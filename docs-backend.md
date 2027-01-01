@@ -1,0 +1,45 @@
+# Backend da Lexia — etapas e pontos de ligação
+
+Decisões do Andre (2027-01-01): tudo liberado no Free nesta fase,
+hospedagem do pacote no GitHub (repo `lexia-app`), sem APK novo até
+ele pedir, Pix/Plus depois. Nada de gasto ou conta paga sem o sim dele.
+
+## 1. Pacote de leis + atualização (feito)
+
+Pipeline coleta do Planalto, gera `data/manifest.json` +
+`data/leis/*.json` com hash por artigo e `data/diff.json`
+antes/depois. O app confere o manifest no endereço fixo
+`raw.githubusercontent.com/Andrevictor20/lexia-app/main/data`,
+baixa só leis com hash mudado, valida e aplica atomicamente.
+Publicar pacote novo = rodar o pipeline e commitar `data/`
+(etapa 5 automatiza isso no GitHub Actions).
+
+## 2. IA do spark (feito, local; generativa aguardando provedor)
+
+Recuperação local nos 9.324 artigos do aparelho (sem custo, sem
+chave, offline) + resposta extrativa só com trecho real e fonte
+clicável; sem artigo correspondente, admite que não encontrou.
+Ponto de ligação generativa: `ENDPOINT_IA` em
+`expo/src/logica/ia.ts`. Contrato: POST `{pergunta, contexto,
+fontes:[{leiId, rotulo, texto}]}` → `{resposta}`. O backend fino
+recomendado é um Cloudflare Worker gratuito guardando a chave do
+provedor que o Andre escolher (a chave nunca vai no app). Sem
+endpoint, o app responde local e diz isso na folha.
+
+## 3. Estudo (em andamento)
+
+Banco de questões autorais ligado ao artigo, fila do dia, revisão
+espaçada, simulado com pontos fracos e correção de discursiva por
+rubrica local; correção generativa usa o mesmo `ENDPOINT_IA`.
+
+## 4. Contas e sincronização (em andamento)
+
+Local-first: perfil e dados no aparelho, exportar/importar para
+trocar de aparelho. Ponto de ligação para sincronização de verdade:
+conta + banco gerenciado gratuito (ex.: Neon + Cloudflare, direção
+já escolhida para o Baú) — exige conta/decisão do Andre.
+
+## 5. Pipeline agendado (em andamento)
+
+GitHub Actions no repo coleta, confere e commita `data/` quando
+mudar; o app pega na próxima abertura pela etapa 1.

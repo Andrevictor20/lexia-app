@@ -4,40 +4,61 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cores, fontes, raios, sombraFlutuante } from "../tema/tokens";
 import { Icone } from "./Icones";
 import { AnelFoco, Entrada, Folha, PopAoMudar, Toque } from "./motion";
+import { pacote } from "../dados/pacote";
+import { responder, type RespostaIA } from "../logica/ia.ts";
+import type { AbrirArtigo } from "../logica/navegacao";
 
 export interface ContextoSpark {
   rotulo: string;
   detalhe: string;
   sugestoes: string[];
+  leiId?: string;
+  indice?: number;
 }
 
 // Spark violeta flutuante contextual em todas as telas (violeta só IA):
 // folha "Perguntar à IA" com contexto, sugestões e compositor. Fase de
 // teste (2027-01-01): sem limite e sem trava de plano — o aviso discreto
-// fica só aqui (e na tela do plano). Sem chat solto e sem fingir IA:
-// enviar mostra o estado honesto de que a IA ainda não está ligada.
+// fica só aqui (e na tela do plano). Backend etapa 2: responde a partir
+// dos artigos do pacote com fonte clicável (resposta local extrativa,
+// sem custo/chave); IA generativa externa entra pelo ENDPOINT_IA de
+// logica/ia.ts quando o Andre escolher provedor.
 export function Spark({
   contexto,
   aberta,
   aoAbrir,
   aoFechar,
   sobreOverlay,
+  abrirArtigo,
 }: {
   contexto: ContextoSpark;
   aberta: boolean;
   aoAbrir: () => void;
   aoFechar: () => void;
   sobreOverlay?: boolean;
+  abrirArtigo?: AbrirArtigo;
 }) {
   const insets = useSafeAreaInsets();
   const [focado, setFocado] = useState(false);
   const [pergunta, setPergunta] = useState("");
-  const [enviadas, setEnviadas] = useState<string[]>([]);
-  const enviar = () => {
-    const texto = pergunta.trim();
+  const [enviadas, setEnviadas] = useState<{ pergunta: string; resposta: RespostaIA | null }[]>([]);
+  const enviar = (textoBruto?: string) => {
+    const texto = (textoBruto ?? pergunta).trim();
     if (!texto) return;
-    setEnviadas((antes) => [...antes, texto]);
+    const posicao = enviadas.length;
+    setEnviadas((antes) => [...antes, { pergunta: texto, resposta: null }]);
     setPergunta("");
+    responder(
+      pacote,
+      texto,
+      contexto.leiId != null && contexto.indice != null
+        ? { leiId: contexto.leiId, indice: contexto.indice }
+        : null,
+    ).then((resposta) =>
+      setEnviadas((antes) =>
+        antes.map((m, i) => (i === posicao ? { ...m, resposta } : m)),
+      ),
+    );
   };
 
   return (
@@ -85,7 +106,7 @@ export function Spark({
                 {contexto.sugestoes.map((s) => (
                   <Entrada key={s} indice={contexto.sugestoes.indexOf(s)}>
                   <Toque
-                    onPress={() => setPergunta(s)}
+                    onPress={() => enviar(s)}
                     accessibilityRole="button"
                     style={estilos.sugestao}
                   >
@@ -96,19 +117,48 @@ export function Spark({
               </View>
             )}
 
-            {enviadas.map((texto, i) => (
+            {enviadas.map((mensagem, i) => (
               <Entrada key={i} style={{ marginTop: 16, gap: 10 }}>
                 <View style={estilos.msgUsuario}>
-                  <Text style={estilos.msgUsuarioTexto}>{texto}</Text>
+                  <Text style={estilos.msgUsuarioTexto}>{mensagem.pergunta}</Text>
                 </View>
-                <View style={estilos.msgHonesta}>
-                  <Text style={estilos.msgHonestaCabeca}>IA ainda não ligada</Text>
-                  <Text style={estilos.msgHonestaTexto}>
-                    A resposta com fonte clicável entra quando a IA for ligada — nada aqui finge
-                    resposta. Nesta fase de teste não há limite nem trava de plano. Enquanto isso,
-                    a busca pousa no artigo exato.
-                  </Text>
-                </View>
+                {mensagem.resposta === null ? (
+                  <View style={estilos.msgResposta}>
+                    <Text style={estilos.msgRespostaTexto}>Procurando na lei…</Text>
+                  </View>
+                ) : (
+                  <View style={estilos.msgResposta}>
+                    <Text style={estilos.msgRespostaCabeca}>
+                      {mensagem.resposta.encontrou
+                        ? mensagem.resposta.modo === "externa"
+                          ? "Resposta com fonte na lei"
+                          : "Resposta local, a partir do texto da lei"
+                        : "Não encontrei na lei"}
+                    </Text>
+                    <Text style={estilos.msgRespostaTexto}>{mensagem.resposta.texto}</Text>
+                    {mensagem.resposta.fontes.length > 0 && (
+                      <View style={estilos.fontes}>
+                        {mensagem.resposta.fontes.map((fonte) => (
+                          <Toque
+                            key={`${fonte.leiId}:${fonte.indice}`}
+                            escala={0.97}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Abrir fonte ${fonte.apelido} ${fonte.rotulo}`}
+                            onPress={() => {
+                              aoFechar();
+                              abrirArtigo?.(fonte.leiId, fonte.indice);
+                            }}
+                            style={estilos.fonteChip}
+                          >
+                            <Text style={estilos.fonteChipTexto}>
+                              {fonte.sigla || fonte.apelido} · {fonte.rotulo}
+                            </Text>
+                          </Toque>
+                        ))}
+                      </View>
+                    )}
+                  </View>
+                )}
               </Entrada>
             ))}
 
@@ -120,7 +170,7 @@ export function Spark({
                 onBlur={() => setFocado(false)}
                 value={pergunta}
                 onChangeText={setPergunta}
-                onSubmitEditing={enviar}
+                onSubmitEditing={() => enviar()}
                 placeholder="Pergunte sobre esta tela…"
                 placeholderTextColor={cores.tinta3}
             underlineColorAndroid="transparent"
@@ -133,7 +183,7 @@ export function Spark({
               </View>
               <Toque
                 escala={0.9}
-                onPress={enviar}
+                onPress={() => enviar()}
                 accessibilityRole="button"
                 accessibilityLabel="Enviar pergunta"
                 style={[estilos.enviar, !pergunta.trim() && { opacity: 0.4 }]}
@@ -145,8 +195,8 @@ export function Spark({
             </View>
 
             <Text style={estilos.cota}>
-              Fase de teste: sem limite de perguntas e sem trava de plano. A IA ainda não está
-              ligada.
+              Fase de teste: sem limite e sem trava de plano. Resposta local a partir dos
+              artigos do aparelho; IA generativa entra com provedor escolhido por você.
             </Text>
           </ScrollView>
         </>
@@ -195,12 +245,15 @@ const estilos = StyleSheet.create({
     borderRadius: raios.medio, borderBottomRightRadius: 6, paddingVertical: 10, paddingHorizontal: 14,
   },
   msgUsuarioTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: "#f2f5fb" },
-  msgHonesta: {
+  msgResposta: {
     borderRadius: raios.medio, padding: 16,
-    backgroundColor: "rgba(150,105,15,0.12)", borderWidth: 1, borderColor: "rgba(150,105,15,0.32)",
+    backgroundColor: cores.iaFundo, borderWidth: 1, borderColor: "rgba(112,71,232,0.28)",
   },
-  msgHonestaCabeca: { fontFamily: fontes.interfaceForte, fontSize: 13, color: cores.ambar },
-  msgHonestaTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta2, marginTop: 6 },
+  msgRespostaCabeca: { fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.4, textTransform: "uppercase", color: cores.ia },
+  msgRespostaTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta, marginTop: 6 },
+  fontes: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
+  fonteChip: { minHeight: 40, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula, backgroundColor: cores.superficie, borderWidth: 1, borderColor: "rgba(112,71,232,0.45)" },
+  fonteChipTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.ia },
   compositor: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16 },
   campoCaixa: { flex: 1, minWidth: 0, position: "relative" },
   campo: {

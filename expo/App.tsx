@@ -237,6 +237,8 @@ function LexiaApp() {
       const art = indiceAlvo != null ? leiAberta.artigos[indiceAlvo] : leiAberta.artigos[0];
       return {
         rotulo: `${leiAberta.apelido || leiAberta.titulo}${art ? ` · ${art.rotulo || `Art. ${art.numero}`}` : ""}`,
+        leiId: leiAberta.id,
+        indice: indiceAlvo ?? 0,
         detalhe: "A IA responde a partir do texto que você está lendo, com fonte clicável — sem inventar lei.",
         sugestoes: ["Explica em linguagem simples", "Me dá um exemplo", "Isso cai em prova?"],
       };
@@ -314,6 +316,7 @@ function LexiaApp() {
           }}
           aoFechar={() => setSparkAberto(false)}
           sobreOverlay={!!leiAberta || planoAberto}
+          abrirArtigo={abrirArtigo}
         />
         {!leiAberta && !planoAberto && (
           <BarraAbas ativa={aba} aoTrocar={irPara} revisoesPendentes={revisoesPendentes} />

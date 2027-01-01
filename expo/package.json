@@ -29,7 +29,7 @@
     "atualizar-dados": "node scripts/atualizar-dados.mjs",
     "ios": "expo run:ios",
     "start": "expo start",
-    "test": "node --test src/logica/busca.test.ts src/logica/atualizacao.test.ts src/componentes/motion.test.ts",
+    "test": "node --test src/logica/busca.test.ts src/logica/atualizacao.test.ts src/logica/ia.test.ts src/componentes/motion.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "version": "0.2.1"

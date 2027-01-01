@@ -9,7 +9,8 @@
     "node_modules",
     "src/logica/busca.test.ts",
     "src/logica/atualizacao.test.ts",
-    "src/componentes/motion.test.ts"
+    "src/componentes/motion.test.ts",
+    "src/logica/ia.test.ts"
   ],
   "extends": "expo/tsconfig.base",
   "include": [
