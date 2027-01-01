@@ -55,3 +55,10 @@ a pasta; a URL no app é `URL_PACOTE_REMOTO` em
 
 Ícones PNG não vão no snapshot (limite de arquivo binário da
 ferramenta de push): regenere com `python3 expo/scripts/gerar-icone.py`.
+
+Nota de sincronização (2027-01-01): `data/dados.js` e
+`expo/src/dados/leis.json` são gerados e grandes demais para o push
+pela ferramenta (HTTP 413); regenere com `python3 pipeline/coletar.py`
+e `cd expo && npm run atualizar-dados`. O pacote que o app consome
+para atualização é `data/manifest.json` + `data/leis/*.json`, esses
+sim publicados e versionados.
