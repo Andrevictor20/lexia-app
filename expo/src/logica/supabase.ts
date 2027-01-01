@@ -50,3 +50,61 @@ export async function sincronizar(
     return sobe.ok ? final : null;
   } catch { return null; }
 }
+
+// Exclusão de conta (0.5.1): a linha de sincronização precisa sair
+// ANTES de user.delete() no Clerk — depois da exclusão o token some
+// e a linha ficaria órfã no Supabase, com salvos/lidos/estudo do
+// usuário. A policy/grant DELETE da própria linha está em
+// supabase/schema.sql (aplicar no painel do Supabase, SQL Editor;
+// sem painel/chave de serviço aqui, o app não aplica schema).
+// Conferência em duas chamadas de propósito: primeiro lê se a linha
+// existe; se existe, o DELETE precisa devolver a linha apagada
+// (return=representation). Sem a policy aplicada, o RLS apagaria 0
+// linhas com HTTP de sucesso — e isso aqui conta como falha, nunca
+// como exclusão feita. Sem linha (nunca sincronizou), já está limpo.
+export async function apagarSincronizacao(
+  cfg: ConfigSupabase, token: string, usuarioId: string,
+  buscar: typeof fetch = fetch,
+): Promise<boolean> {
+  const filtro =
+    `usuario_id=eq.${encodeURIComponent(usuarioId)}`;
+  try {
+    const busca = await buscar(
+      `${cfg.url}/rest/v1/sincronizacao?${filtro}&select=usuario_id`,
+      { headers: cabecalhos(cfg, token) });
+    if (!busca.ok) return false;
+    const linhas = await busca.json().catch(() => null);
+    if (!Array.isArray(linhas)) return false;
+    if (linhas.length === 0) return true;
+    const apaga = await buscar(
+      `${cfg.url}/rest/v1/sincronizacao?${filtro}`,
+      { method: "DELETE",
+        headers: { ...cabecalhos(cfg, token),
+                   prefer: "return=representation" } });
+    if (!apaga.ok) return false;
+    const apagadas = await apaga.json().catch(() => null);
+    return Array.isArray(apagadas) && apagadas.length >= 1;
+  } catch { return false; }
+}
+
+export type ResultadoExclusaoConta =
+  | "excluida" | "sync-falhou" | "conta-falhou";
+
+// Ordem garantida e testável: sincronização primeiro; se ela falhar,
+// a conta NÃO é excluída (o texto na tela diz isso). Se a conta
+// falhar depois, o resultado nomeia que os dados sincronizados já
+// saíram e falta concluir a exclusão da conta.
+export async function excluirContaESincronizacao(acoes: {
+  apagarSincronizacao: () => Promise<boolean>;
+  apagarConta: () => Promise<void>;
+}): Promise<ResultadoExclusaoConta> {
+  let syncOk = false;
+  try { syncOk = await acoes.apagarSincronizacao(); } catch { syncOk = false; }
+  if (!syncOk) return "sync-falhou";
+  try {
+    await acoes.apagarConta();
+    return "excluida";
+  } catch {
+    return "conta-falhou";
+  }
+}

@@ -8,7 +8,7 @@ import { StyleSheet, Text, TextInput, View } from "react-native";
 import * as Linking from "expo-linking";
 import { useAuth, useOAuth, useSignIn, useSignUp, useUser } from "@clerk/clerk-expo";
 import type { PacoteSync } from "../logica/conta";
-import { configSupabase, sincronizar } from "../logica/supabase";
+import { apagarSincronizacao, configSupabase, excluirContaESincronizacao, sincronizar } from "../logica/supabase";
 import { AnelFoco, Entrada, Toque } from "../componentes/motion";
 import { OtpCodigo, type StatusOtp } from "../componentes/OtpCodigo";
 import { cores, fontes, raios } from "../tema/tokens";
@@ -173,21 +173,44 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
         </Toque>
         {confirmarExclusao ? (<>
           <Text style={estilos.texto}>
-            Excluir apaga a conta e os dados sincronizados de forma definitiva — não é desativar.
-            Os dados que estão só neste aparelho continuam aqui até você apagá-los.
+            Excluir apaga primeiro os dados sincronizados e depois a conta, de forma
+            definitiva — não é desativar. Se os dados sincronizados não puderem ser
+            apagados, a conta não é excluída e a Lexia avisa aqui. Os dados que estão
+            só neste aparelho continuam aqui até você apagá-los.
           </Text>
           <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoPerigo]}
             accessibilityLabel="Confirmar exclusão definitiva da conta"
             onPress={async () => {
+              if (ocupado) return;
+              setOcupado(true);
               try {
-                await user?.delete();
-                setConfirmarExclusao(false);
-                setRecado("Conta excluída. Você continua usando a Lexia sem conta, com tudo liberado neste aparelho.");
-              } catch {
-                setRecado("Não consegui excluir agora. Confira a internet e tente de novo; nada foi alterado.");
-              }
+                // 0.5.1: linha de sincronização do Supabase sai ANTES
+                // do user.delete() do Clerk; sem confirmar essa
+                // exclusão, a conta fica (texto honesto abaixo).
+                const resultado = await excluirContaESincronizacao({
+                  apagarSincronizacao: async () => {
+                    if (!supa || !user) return false;
+                    const token = await getToken();
+                    return token
+                      ? apagarSincronizacao(supa, token, user.id)
+                      : false;
+                  },
+                  apagarConta: async () => {
+                    if (!user) throw new Error("sem usuário");
+                    await user.delete();
+                  },
+                });
+                if (resultado === "excluida") {
+                  setConfirmarExclusao(false);
+                  setRecado("Conta e dados sincronizados excluídos. Você continua usando a Lexia sem conta, com tudo liberado neste aparelho.");
+                } else if (resultado === "sync-falhou") {
+                  setRecado("Não consegui apagar seus dados sincronizados, então a conta NÃO foi excluída. Confira a internet e tente de novo; se repetir, a permissão de exclusão no servidor ainda precisa ser aplicada.");
+                } else {
+                  setRecado("Seus dados sincronizados foram apagados, mas não consegui excluir a conta agora. Toque em excluir de novo para concluir; os dados deste aparelho continuam aqui.");
+                }
+              } finally { setOcupado(false); }
             }}>
-            <Text style={estilos.botaoPerigoTexto}>Excluir minha conta definitivamente</Text>
+            <Text style={estilos.botaoPerigoTexto}>{ocupado ? "Excluindo…" : "Excluir minha conta definitivamente"}</Text>
           </Toque>
           <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoClaro]}
             onPress={() => setConfirmarExclusao(false)}>

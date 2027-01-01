@@ -1,6 +1,12 @@
 -- Lexia — schema Supabase (etapa 8, Clerk como autenticação de
--- terceiros). Rodar no SQL Editor do projeto lexia. Idempotente:
--- pode rodar de novo sem quebrar.
+-- terceiros; 0.5.1 acrescenta DELETE da própria linha para a
+-- exclusão de conta apagar a sincronização antes do user.delete()).
+-- APLICAR NO PAINEL: rodar este arquivo inteiro no SQL Editor do
+-- projeto lexia no painel do Supabase — o app não aplica schema e
+-- não há chave de serviço no aparelho/repo. Enquanto a policy/grant
+-- DELETE não forem aplicados no painel, o app detecta que nada foi
+-- apagado e NÃO exclui a conta, dizendo isso na tela.
+-- Idempotente: pode rodar de novo sem quebrar.
 --
 -- Quem faz o login é o Clerk (Google pronto + código por e-mail);
 -- o Supabase valida o token do Clerk (integração de terceiros com o
@@ -22,6 +28,7 @@ create table if not exists public.sincronizacao (
 drop policy if exists "propria linha select" on public.sincronizacao;
 drop policy if exists "propria linha insert" on public.sincronizacao;
 drop policy if exists "propria linha update" on public.sincronizacao;
+drop policy if exists "propria linha delete" on public.sincronizacao;
 
 -- Migração da etapa 6 (usuario_id uuid ligado a auth.users) para
 -- texto do Clerk, se a tabela antiga ainda estiver nesse formato.
@@ -43,6 +50,7 @@ alter table public.sincronizacao enable row level security;
 drop policy if exists "propria linha select" on public.sincronizacao;
 drop policy if exists "propria linha insert" on public.sincronizacao;
 drop policy if exists "propria linha update" on public.sincronizacao;
+drop policy if exists "propria linha delete" on public.sincronizacao;
 create policy "propria linha select" on public.sincronizacao
   for select using ((auth.jwt() ->> 'sub') = usuario_id);
 create policy "propria linha insert" on public.sincronizacao
@@ -50,7 +58,11 @@ create policy "propria linha insert" on public.sincronizacao
 create policy "propria linha update" on public.sincronizacao
   for update using ((auth.jwt() ->> 'sub') = usuario_id)
   with check ((auth.jwt() ->> 'sub') = usuario_id);
+-- 0.5.1: o dono apaga a própria linha ao excluir a conta; ninguém
+-- apaga a linha de outro (sub do token do Clerk = usuario_id).
+create policy "propria linha delete" on public.sincronizacao
+  for delete using ((auth.jwt() ->> 'sub') = usuario_id);
 
 -- Privilégios explícitos: quem acessa é o papel authenticated (token
 -- do Clerk); o RLS acima decide a linha. Anônimo não ganha nada.
-grant select, insert, update on public.sincronizacao to authenticated;
+grant select, insert, update, delete on public.sincronizacao to authenticated;

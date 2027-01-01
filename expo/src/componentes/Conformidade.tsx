@@ -2,10 +2,15 @@
 // conformidade App Store/Play Store): o texto integral vive aqui até
 // a política ser publicada num domínio do Andre — nenhum link falso.
 // A folha fecha por arrasto, véu e voltar do Android (Folha).
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Folha, Toque } from "./motion";
 import { cores, fontes, raios } from "../tema/tokens";
+import {
+  gravarConsentimento, lerConsentimento, rotuloConsentimento,
+  type ConsentimentoIA,
+} from "../logica/consentimento";
 
 const SECOES: { titulo: string; texto: string }[] = [
   {
@@ -22,7 +27,7 @@ const SECOES: { titulo: string; texto: string }[] = [
   },
   {
     titulo: "Inteligência artificial",
-    texto: "Situações simples respondem no aparelho, a partir do texto da lei. Quando uma pergunta precisa de análise, a Lexia pede sua permissão antes de enviar a pergunta minimizada (sem e-mail, documento, telefone ou segredo) e trechos de lei pública ao provedor de IA. Sem permissão, a resposta continua local. Toda resposta cita a fonte; você pode denunciar uma resposta pelo botão Denunciar na folha da IA.",
+    texto: "Situações simples respondem no aparelho, a partir do texto da lei. Quando uma pergunta precisa de análise, a Lexia pede sua permissão antes de enviar a pergunta minimizada (sem e-mail, documento, telefone ou segredo) e trechos de lei pública ao provedor de IA. Sem permissão, a resposta continua local. Você pode revogar ou permitir de novo a qualquer momento em Plano, na seção Privacidade e seus dados, e nesta folha. Toda resposta cita a fonte; você pode denunciar uma resposta pelo botão Denunciar na folha da IA.",
   },
   {
     titulo: "Permissões",
@@ -33,6 +38,64 @@ const SECOES: { titulo: string; texto: string }[] = [
     texto: "O texto da lei vem do Planalto, fonte oficial, com data de última conferência em cada lei. Se algo divergir da fonte oficial, vale a fonte oficial.",
   },
 ];
+
+
+// Controle de consentimento de IA externa (0.5.1): revogar/permitir
+// a qualquer momento, na seção Privacidade do Plano e nesta folha.
+// Grava na mesma chave que o spark relê ao abrir, então a mudança
+// vale já na próxima pergunta, sem reiniciar o app.
+export function ControleConsentimentoIA() {
+  const [consentimento, setConsentimento] =
+    useState<ConsentimentoIA | null>(null);
+  const [carregou, setCarregou] = useState(false);
+  const [recado, setRecado] = useState("");
+  useEffect(() => {
+    lerConsentimento(AsyncStorage).then((v) => {
+      setConsentimento(v);
+      setCarregou(true);
+    });
+  }, []);
+  const mudar = async (novo: ConsentimentoIA) => {
+    const ok = await gravarConsentimento(AsyncStorage, novo);
+    if (ok) {
+      setConsentimento(novo);
+      setRecado(novo === "permitiu"
+        ? "Permitido. A próxima pergunta de análise já pode usar a IA externa."
+        : "Revogado. A partir de agora a IA responde só neste aparelho.");
+    } else {
+      setRecado("Não consegui guardar essa escolha neste aparelho. Tente de novo.");
+    }
+  };
+  return (
+    <View style={estilos.controle}>
+      <Text style={estilos.controleTitulo}>IA externa: sua permissão</Text>
+      <Text style={estilos.controleTexto} accessibilityLiveRegion="polite">
+        {carregou ? rotuloConsentimento(consentimento) : "Lendo sua escolha neste aparelho…"}
+      </Text>
+      <View style={estilos.controleBotoes}>
+        <Toque escala={0.97} accessibilityRole="button"
+          accessibilityLabel="Revogar permissão da IA externa e responder só no aparelho"
+          accessibilityState={{ selected: consentimento === "so-aparelho" }}
+          style={[estilos.controleBotao,
+            consentimento === "so-aparelho" && estilos.controleBotaoAtivo]}
+          onPress={() => mudar("so-aparelho")}>
+          <Text style={estilos.controleBotaoTexto}>Revogar · só no aparelho</Text>
+        </Toque>
+        <Toque escala={0.97} accessibilityRole="button"
+          accessibilityLabel="Permitir IA externa com pergunta minimizada"
+          accessibilityState={{ selected: consentimento === "permitiu" }}
+          style={[estilos.controleBotao,
+            consentimento === "permitiu" && estilos.controleBotaoAtivo]}
+          onPress={() => mudar("permitiu")}>
+          <Text style={estilos.controleBotaoTexto}>Permitir IA externa</Text>
+        </Toque>
+      </View>
+      {recado ? (
+        <Text style={estilos.controleTexto} accessibilityLiveRegion="polite">{recado}</Text>
+      ) : null}
+    </View>
+  );
+}
 
 export function BotaoPrivacidade({ rotulo = "Privacidade e termos" }: { rotulo?: string }) {
   const [aberta, setAberta] = useState(false);
@@ -56,6 +119,7 @@ export function BotaoPrivacidade({ rotulo = "Privacidade e termos" }: { rotulo?:
                 <Text style={estilos.secaoTexto}>{s.texto}</Text>
               </View>
             ))}
+            <ControleConsentimentoIA />
             <Toque escala={0.97} onPress={fechar} accessibilityRole="button" style={estilos.fechar}>
               <Text style={estilos.fecharTexto}>Entendi</Text>
             </Toque>
@@ -74,6 +138,21 @@ const estilos = StyleSheet.create({
   secao: { marginTop: 18, paddingTop: 14, borderTopWidth: 1, borderTopColor: cores.linha },
   secaoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
   secaoTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta2, marginTop: 4 },
+  controle: {
+    marginTop: 18, padding: 16, borderRadius: raios.medio,
+    backgroundColor: cores.superficie, borderWidth: 1,
+    borderColor: "rgba(112,71,232,0.45)",
+  },
+  controleTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
+  controleTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 6 },
+  controleBotoes: { gap: 8, marginTop: 12 },
+  controleBotao: {
+    minHeight: 52, alignItems: "center", justifyContent: "center",
+    paddingHorizontal: 16, borderRadius: raios.medio,
+    borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.superficie,
+  },
+  controleBotaoAtivo: { borderColor: cores.ia, backgroundColor: cores.iaFundo },
+  controleBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta, textAlign: "center" },
   fechar: {
     minHeight: 52, alignItems: "center", justifyContent: "center", marginTop: 22,
     borderRadius: raios.medio, backgroundColor: cores.marinho,

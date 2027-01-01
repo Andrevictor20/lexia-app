@@ -11,7 +11,7 @@ import {
   Fundo, Marca, SecHead, Segmentos, estilosComuns,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
-import { BotaoPrivacidade } from "../componentes/Conformidade";
+import { BotaoPrivacidade, ControleConsentimentoIA } from "../componentes/Conformidade";
 
 // Tela do plano (protótipo Plus) como vitrine honesta da fase de teste
 // (decisão do Andre, 2027-01-01): tudo liberado, nada trancado atrás do
@@ -239,10 +239,12 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
           <Text style={estilos.testeTitulo}>Sem conta, nada sai do aparelho</Text>
           <Text style={estilos.testeTexto}>
             A Lexia pede só internet. A IA pede permissão antes de enviar qualquer pergunta
-            a um provedor externo, e você pode denunciar uma resposta na folha da IA.
+            a um provedor externo; você pode revogar ou permitir de novo aqui embaixo, a
+            qualquer momento, e denunciar uma resposta na folha da IA.
             Excluir a conta fica logo acima, quando você está logado. A Lexia mostra a lei
             oficial para estudo; não é aconselhamento jurídico.
           </Text>
+          <ControleConsentimentoIA />
           <BotaoPrivacidade rotulo="Ler privacidade, termos e aviso jurídico" />
         </View>
       </ScrollView>

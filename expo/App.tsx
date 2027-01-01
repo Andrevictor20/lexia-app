@@ -332,7 +332,7 @@ function LexiaApp({ sessao }: {
       return {
         rotulo: "Plano · fase de teste",
         detalhe: "Nesta fase tudo está liberado e nada é cobrado; o Plus é a vitrine do que vem depois.",
-        sugestoes: ["O que está liberado no teste?", "Como o Pix vai funcionar?"],
+        sugestoes: ["O que está liberado no teste?", "Como vai funcionar a compra do Plus?"],
       };
     }
     if (leiAberta) {

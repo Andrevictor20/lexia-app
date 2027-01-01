@@ -10,6 +10,10 @@ import { BarraReacaoAffect } from "./affect";
 import { ENDPOINT_IA } from "../logica/ia.ts";
 import { responder, type RespostaIA } from "../logica/ia.ts";
 import type { AbrirArtigo } from "../logica/navegacao";
+import {
+  gravarConsentimento, lerConsentimento, precisaPedirConsentimento,
+  type ConsentimentoIA,
+} from "../logica/consentimento";
 
 export interface ContextoSpark {
   rotulo: string;
@@ -47,19 +51,29 @@ export function Spark({
   const [enviadas, setEnviadas] = useState<{ pergunta: string; resposta: RespostaIA | null }[]>([]);
   // Consentimento de IA externa (Apple 5.1.2(i) / Play User Data):
   // nada vai a provedor terceiro antes da permissão explícita.
-  const [consentimento, setConsentimento] = useState<null | "permitiu" | "so-aparelho">(null);
+  const [consentimento, setConsentimento] = useState<ConsentimentoIA | null>(null);
   const [pedindoConsentimento, setPedindoConsentimento] = useState<string | null>(null);
   const [reacoes, setReacoes] = useState<Record<number, string>>({});
   const [fonteAcesa, setFonteAcesa] = useState<string | null>(null);
+  // Relê a decisão toda vez que a folha abre (0.5.1): revogar ou
+  // permitir em Plano/Privacidade vale já nesta abertura, sem
+  // reiniciar o app. Enquanto relê, volta a "sem decisão" para
+  // nenhuma pergunta sair com a permissão antiga revogada.
   useEffect(() => {
-    AsyncStorage.getItem("lexia:consentimento-ia").then((v) => {
-      if (v === "permitiu" || v === "so-aparelho") setConsentimento(v);
-    }).catch(() => {});
-  }, []);
+    if (!aberta) return;
+    setConsentimento(null);
+    let vivo = true;
+    lerConsentimento(AsyncStorage).then((v) => {
+      if (!vivo) return;
+      setConsentimento(v);
+      if (v === "permitiu") setPedindoConsentimento(null);
+    });
+    return () => { vivo = false; };
+  }, [aberta]);
   const enviar = (textoBruto?: string, consentiuAgora?: boolean | "local") => {
     const texto = (textoBruto ?? pergunta).trim();
     if (!texto) return;
-    if (ENDPOINT_IA && consentimento === null && !consentiuAgora) {
+    if (precisaPedirConsentimento(consentimento, !!ENDPOINT_IA) && !consentiuAgora) {
       setPedindoConsentimento(texto);
       return;
     }
@@ -221,12 +235,12 @@ export function Spark({
                   Perguntas de análise podem ser enviadas a um provedor de IA terceiro, só com a
                   pergunta minimizada (sem e-mail, documento, telefone ou segredo) e trechos de
                   lei pública. Sem permissão, a Lexia responde só no aparelho, a partir do texto
-                  da lei. Você pode mudar isso depois em Privacidade, na tela Plano.
+                  da lei. Você pode revogar ou permitir de novo depois em Plano, na seção Privacidade e seus dados.
                 </Text>
                 <Toque escala={0.97} accessibilityRole="button" style={estilos.consentimentoBotao}
                   onPress={() => {
                     setConsentimento("permitiu");
-                    AsyncStorage.setItem("lexia:consentimento-ia", "permitiu").catch(() => {});
+                    gravarConsentimento(AsyncStorage, "permitiu");
                     enviar(pedindoConsentimento, true);
                   }}>
                   <Text style={estilos.consentimentoBotaoTexto}>Permitir e perguntar</Text>
@@ -234,7 +248,7 @@ export function Spark({
                 <Toque escala={0.97} accessibilityRole="button" style={estilos.consentimentoClaro}
                   onPress={() => {
                     setConsentimento("so-aparelho");
-                    AsyncStorage.setItem("lexia:consentimento-ia", "so-aparelho").catch(() => {});
+                    gravarConsentimento(AsyncStorage, "so-aparelho");
                     enviar(pedindoConsentimento, "local");
                   }}>
                   <Text style={estilos.consentimentoClaroTexto}>Responder só no aparelho</Text>
