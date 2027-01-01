@@ -1,0 +1,43 @@
+# Pipeline agendado da Lexia (backend etapa 5): coleta as leis do
+# Planalto, confere com os testes e commita data/ só quando o pacote
+# mudar. O app confere esse pacote no endereço raw do repo e baixa
+# só as leis alteradas (etapa 1). Quarentena = job falha e nada é
+# commitado: pacote anterior continua vigente.
+name: Atualizar leis
+
+on:
+  schedule:
+    # Diário às 06:00 UTC (03:00 em Fortaleza), fora do horário de uso.
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-leis
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes do pipeline
+        run: python3 -m unittest discover -s tests
+      - name: Coletar leis do Planalto
+        run: python3 pipeline/coletar.py
+      - name: Publicar pacote se mudou
+        run: |
+          if git diff --quiet -- data; then
+            echo "Pacote sem mudança; nada para publicar."
+            exit 0
+          fi
+          git config user.name "lexia-pipeline"
+          git config user.email "lexia-pipeline@users.noreply.github.com"
+          git add data
+          git commit -m "Pacote de leis atualizado pelo pipeline agendado"
+          git push
