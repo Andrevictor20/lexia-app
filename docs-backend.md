@@ -32,12 +32,14 @@ Banco autoral de 24 questões ligado ao artigo, fila do dia com revisão
 espaçada, simulado com pontos fracos e correção de discursiva por
 rubrica local; correção generativa usa o mesmo `ENDPOINT_IA`.
 
-## 4. Contas e sincronização (em andamento)
+## 4. Contas e sincronização (feito, local-first)
 
-Local-first: perfil e dados no aparelho, exportar/importar para
-trocar de aparelho. Ponto de ligação para sincronização de verdade:
-conta + banco gerenciado gratuito (ex.: Neon + Cloudflare, direção
-já escolhida para o Baú) — exige conta/decisão do Andre.
+Perfil local nomeável e código de sincronização (exportar/importar
+com mesclagem que nunca apaga o local) na tela Plano. Ponto de
+ligação para conta de verdade: `ENDPOINT_SYNC` em
+`expo/src/logica/conta.ts`; recomendado Neon + Cloudflare gratuito
+(direção do Baú) com login Google ou código por e-mail — exige
+decisão/conta do Andre, sem senha guardada no app.
 
 ## 5. Pipeline agendado (em andamento)
 

@@ -269,7 +269,17 @@ function LexiaApp() {
         <StatusBar style="dark" />
         <TelaAnimada chave={planoAberto ? "plano" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto}>
         {planoAberto ? (
-          <Plano voltar={() => setPlanoAberto(false)} />
+          <Plano
+            voltar={() => setPlanoAberto(false)}
+            salvos={salvos}
+            lidos={lidos}
+            revisados={revisados}
+            aplicarSync={(m) => {
+              setSalvos(m.salvos); gravar("salvos", m.salvos);
+              setLidos(m.lidos); gravar("lidos", m.lidos);
+              setRevisados(m.revisados); gravar("revisados", m.revisados);
+            }}
+          />
         ) : leiAberta ? (
           <Leitor
             lei={leiAberta}

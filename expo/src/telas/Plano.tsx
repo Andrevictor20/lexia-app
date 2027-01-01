@@ -1,5 +1,8 @@
 import React, { useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import type { ItemGuardado } from "../dados/tipos";
+import { ENDPOINT_SYNC, exportarCodigo, lerCodigo, mesclar, type PacoteSync } from "../logica/conta";
 import { Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import {
@@ -37,7 +40,27 @@ const COMPARACAO: { recurso: string; free: string; plus: string }[] = [
   { recurso: "Conta e anúncios", free: "Sem conta, sem anúncio", plus: "Sem anúncio" },
 ];
 
-export function Plano({ voltar }: { voltar: () => void }) {
+export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
+  voltar: () => void;
+  salvos: ItemGuardado[];
+  lidos: ItemGuardado[];
+  revisados: Record<string, string[]>;
+  aplicarSync: (m: PacoteSync) => void;
+}) {
+  const [perfil, setPerfil] = React.useState("");
+  const [codigo, setCodigo] = React.useState("");
+  const [recadoConta, setRecadoConta] = React.useState("");
+  React.useEffect(() => {
+    AsyncStorage.getItem("lexia:perfil").then((v) => { if (v) setPerfil(v); }).catch(() => {});
+  }, []);
+  const pacoteAtual = async (): Promise<PacoteSync> => {
+    const [hist, cart] = await AsyncStorage.multiGet(["lexia:estudo-historico", "lexia:estudo-cartoes"]);
+    return {
+      schema: 1, perfil, exportadoEm: new Date().toISOString(), salvos, lidos, revisados,
+      historico: hist[1] ? JSON.parse(hist[1]) : [],
+      cartoes: cart[1] ? JSON.parse(cart[1]) : [],
+    };
+  };
   const [periodo, setPeriodo] = useState<(typeof PERIODOS)[number]["id"]>("1");
   const [aviso, setAviso] = useState<null | "pix" | "cancelar">(null);
   const atual = PERIODOS.find((p) => p.id === periodo) ?? PERIODOS[0];
@@ -150,6 +173,61 @@ export function Plano({ voltar }: { voltar: () => void }) {
             <Text style={estilos.botaoPerigoTexto}>Cancelar o Plus</Text>
           </Toque>
         </View>
+
+        <SecHead titulo="Conta e sincronização" />
+        <View style={estilos.teste}>
+          <Text style={estilos.testeTitulo}>{perfil ? `Perfil local: ${perfil}` : "Sem conta, tudo no aparelho"}</Text>
+          <Text style={estilos.testeTexto}>
+            Salvos, lidos, revisões e estudo ficam neste aparelho. Para trocar de aparelho,
+            gere o código de sincronização aqui e cole no outro: a importação mescla sem apagar
+            nada. Conta de verdade {ENDPOINT_SYNC ? "ligada" : "entra quando você escolher o serviço"}.
+          </Text>
+          <TextInput
+            style={estilos.campoConta}
+            value={perfil}
+            onChangeText={(v) => { setPerfil(v); AsyncStorage.setItem("lexia:perfil", v).catch(() => {}); }}
+            placeholder="Seu nome (perfil local)"
+            placeholderTextColor={cores.tinta3}
+            underlineColorAndroid="transparent"
+            accessibilityLabel="Nome do perfil local"
+          />
+          <Toque escala={0.97}
+            onPress={async () => { setCodigo(exportarCodigo(await pacoteAtual())); setRecadoConta("Código gerado. Copie e guarde: ele carrega seus dados."); }}
+            accessibilityRole="button"
+            style={[estilos.botaoConta]}       >
+            <Text style={estilos.botaoContaTexto}>Gerar código de sincronização</Text>
+          </Toque>
+          <TextInput
+            style={[estilos.campoConta, { minHeight: 72 }]}
+            value={codigo}
+            onChangeText={setCodigo}
+            placeholder="Cole aqui o código do outro aparelho"
+            placeholderTextColor={cores.tinta3}
+            underlineColorAndroid="transparent"
+            multiline
+            accessibilityLabel="Código de sincronização"
+          />
+          <Toque escala={0.97}
+            onPress={async () => {
+              try {
+                const importado = lerCodigo(codigo);
+                const mesclado = mesclar(await pacoteAtual(), importado);
+                aplicarSync(mesclado);
+                await AsyncStorage.multiSet([
+                  ["lexia:estudo-historico", JSON.stringify(mesclado.historico)],
+                  ["lexia:estudo-cartoes", JSON.stringify(mesclado.cartoes)],
+                ]);
+                setRecadoConta(`Importado e mesclado: ${mesclado.salvos.length} salvos, ${mesclado.lidos.length} lidos, ${mesclado.historico.length} respostas de estudo.`);
+              } catch (e) {
+                setRecadoConta(e instanceof Error ? e.message : "Código inválido. Nada foi alterado.");
+              }
+            }}
+            accessibilityRole="button"
+            style={[estilos.botaoConta]}       >
+            <Text style={estilos.botaoContaTexto}>Importar e mesclar</Text>
+          </Toque>
+          {recadoConta ? <Text style={estilos.testeTexto}>{recadoConta}</Text> : null}
+        </View>
       </ScrollView>
 
       <Folha aberta={aviso !== null} aoFechar={() => setAviso(null)}>
@@ -173,6 +251,16 @@ export function Plano({ voltar }: { voltar: () => void }) {
 }
 
 const estilos = StyleSheet.create({
+  campoConta: {
+    marginTop: 12, paddingHorizontal: 14, paddingVertical: 10, borderRadius: raios.medio,
+    backgroundColor: cores.vidroForte, borderWidth: 1, borderColor: cores.vidroBorda,
+    fontFamily: fontes.interface, fontSize: 13, color: cores.tinta,
+  },
+  botaoConta: {
+    marginTop: 12, minHeight: 48, alignItems: "center", justifyContent: "center",
+    borderRadius: raios.medio, backgroundColor: cores.marinho,
+  },
+  botaoContaTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: "#f2f5fb" },
   topbar: {
     flexDirection: "row", alignItems: "center", gap: 12, minHeight: 65,
     paddingHorizontal: 16, paddingVertical: 8,

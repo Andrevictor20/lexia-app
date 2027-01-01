@@ -11,7 +11,8 @@
     "src/logica/atualizacao.test.ts",
     "src/componentes/motion.test.ts",
     "src/logica/ia.test.ts",
-    "src/logica/estudo.test.ts"
+    "src/logica/estudo.test.ts",
+    "src/logica/conta.test.ts"
   ],
   "extends": "expo/tsconfig.base",
   "include": [
