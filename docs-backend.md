@@ -26,9 +26,9 @@ recomendado é um Cloudflare Worker gratuito guardando a chave do
 provedor que o Andre escolher (a chave nunca vai no app). Sem
 endpoint, o app responde local e diz isso na folha.
 
-## 3. Estudo (em andamento)
+## 3. Estudo (feito)
 
-Banco de questões autorais ligado ao artigo, fila do dia, revisão
+Banco autoral de 24 questões ligado ao artigo, fila do dia com revisão
 espaçada, simulado com pontos fracos e correção de discursiva por
 rubrica local; correção generativa usa o mesmo `ENDPOINT_IA`.
 

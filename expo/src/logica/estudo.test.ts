@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  TEMAS_DISCURSIVA, corrigirDiscursiva, pontosFracos, questoesDoSimulado,
+  revisarCartao, vencidos,
+} from "./estudo.ts";
+import { QUESTOES } from "../dados/questoes.ts";
+
+test("banco autoral tem 24 questões ligadas a lei e artigo", () => {
+  assert.equal(QUESTOES.length, 24);
+  for (const q of QUESTOES) {
+    assert.ok(q.leiId && q.numero && q.alts.length === 4 && q.certa >= 0 && q.certa < 4, q.id);
+  }
+  assert.equal(new Set(QUESTOES.map((q) => q.id)).size, 24);
+});
+
+test("SM-2 lite: acertos espaçam, erro volta para amanhã", () => {
+  let c = revisarCartao(undefined, "cdc:48", 2, "2027-01-01");
+  assert.equal(c.venceEm, "2027-01-02");
+  c = revisarCartao(c, "cdc:48", 2, "2027-01-02");
+  assert.equal(c.venceEm, "2027-01-05");
+  c = revisarCartao(c, "cdc:48", 2, "2027-01-05");
+  assert.ok(c.intervaloDias >= 7);
+  const erro = revisarCartao(c, "cdc:48", 0, "2027-01-12");
+  assert.equal(erro.venceEm, "2027-01-13");
+  assert.equal(erro.repeticoes, 0);
+});
+
+test("vencidos só traz o que venceu", () => {
+  const cartoes = [
+    revisarCartao(undefined, "a:1", 2, "2027-01-01"),
+    revisarCartao(undefined, "b:2", 2, "2027-01-10"),
+  ];
+  assert.deepEqual(vencidos(cartoes, "2027-01-02").map((c) => c.chave), ["a:1"]);
+});
+
+test("pontos fracos agrupa erro por área e artigo", () => {
+  const pf = pontosFracos([
+    { questaoId: "1", area: "Consumidor", ref: "CDC · Art. 49", acertou: false, quando: "2027-01-01" },
+    { questaoId: "2", area: "Consumidor", ref: "CDC · Art. 42", acertou: true, quando: "2027-01-01" },
+    { questaoId: "3", area: "Penal", ref: "CP · Art. 155", acertou: false, quando: "2027-01-01" },
+  ]);
+  assert.equal(pf.areas.length, 2);
+  assert.equal(pf.artigos[0].erros, 1);
+});
+
+test("simulado sorteia 10 sem repetir e gira por dia", () => {
+  const a = questoesDoSimulado(QUESTOES, "2027-01-01");
+  const b = questoesDoSimulado(QUESTOES, "2027-01-02");
+  assert.equal(a.length, 10);
+  assert.equal(new Set(a.map((q) => q.id)).size, 10);
+  assert.notDeepEqual(a.map((q) => q.id), b.map((q) => q.id));
+});
+
+test("discursiva por rubrica marca presença e ausência", () => {
+  const tema = TEMAS_DISCURSIVA[0];
+  const boa = corrigirDiscursiva(
+    tema,
+    "A consumidora tem direito de arrependimento pelo art. 49 do CDC: comprou fora do estabelecimento, pela internet, e está dentro do prazo de 7 dias do recebimento, podendo desistir sem justificativa, com devolução dos valores pagos. " +
+      "A recusa da loja é indevida porque o direito não depende de defeito do produto nem de concordância do fornecedor, bastando a manifestação no prazo legal.",
+  );
+  assert.ok(boa.itens.every((i) => i.presente));
+  assert.ok(boa.nota >= 8);
+  const fraca = corrigirDiscursiva(tema, "Acho que ela pode devolver porque sim.");
+  assert.ok(fraca.nota < 4);
+  assert.ok(fraca.itens.some((i) => !i.presente));
+});

@@ -12,6 +12,13 @@ import {
   Cabecalho, EstadoVazio, Fundo, Grupo, Medidor, SecHead, TelaAnimada, estilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { QUESTOES, type Questao } from "../dados/questoes";
+import {
+  TEMAS_DISCURSIVA, corrigirDiscursiva, hojeISO, pontosFracos,
+  questoesDoSimulado, revisarCartao, vencidos,
+  type CartaoRevisao, type RespostaHistorico,
+} from "../logica/estudo";
 
 // Estudar (protótipo Plus): objetivo OAB 1ª fase, números, "Hoje, numa
 // fila só", Mapa livre, Lei seca ativa, Discursiva, Simulado, pontos
@@ -26,37 +33,7 @@ const OBJETIVOS = [
   { id: "concurso", nome: "Concurso · tribunais", titulo: "Concurso · tribunais", sub: "Trilha pelo edital, lei seca das matérias que mais caem." },
 ] as const;
 
-// Questões ligadas a artigos reais do pacote (mesmas do protótipo).
-const QUESTOES = [
-  {
-    leiId: "cdc", numero: "49", ref: "CDC · Art. 49", area: "Consumidor",
-    q: "Consumidora comprou um celular em loja virtual e o recebeu em 10 de março. Em 16 de março, arrependida, quer devolver o aparelho sem defeito. Segundo o CDC, ela:",
-    alts: [
-      "Não pode devolver, porque o produto não tem defeito.",
-      "Pode desistir em até 7 dias do recebimento, sem precisar justificar.",
-      "Pode desistir em até 30 dias, desde que pague o frete de retorno.",
-      "Só pode desistir se a loja concordar por escrito.",
-    ],
-    certa: 1,
-    porque: "A compra foi fora do estabelecimento comercial (online), então vale o direito de arrependimento: 7 dias do recebimento, sem justificativa.",
-    trechoLei: "“O consumidor pode desistir do contrato, no prazo de 7 dias a contar de sua assinatura ou do ato de recebimento do produto ou serviço…” — CDC, art. 49",
-  },
-  {
-    leiId: "constituicao-federal", numero: "5", ref: "CF/88 · Art. 5º", area: "Constitucional",
-    q: "O caput do art. 5º da Constituição garante a inviolabilidade do direito à:",
-    alts: [
-      "Vida, liberdade, igualdade, segurança e propriedade.",
-      "Vida, saúde, educação, moradia e transporte.",
-      "Liberdade, propriedade, herança, voto e sigilo.",
-      "Igualdade, segurança, previdência, lazer e cultura.",
-    ],
-    certa: 0,
-    porque: "São os cinco direitos-base do caput; saúde, educação e moradia são direitos sociais do art. 6º — pegadinha clássica.",
-    trechoLei: "“...garantindo-se... a inviolabilidade do direito à vida, à liberdade, à igualdade, à segurança e à propriedade...” — CF, art. 5º, caput",
-  },
-] as const;
-
-type Questao = (typeof QUESTOES)[number];
+// Banco autoral em dados/questoes.ts (24 questões ligadas a artigos).
 
 function indiceDoNumero(leiId: string, numero: string): number {
   const lei = leiPorId(leiId);
@@ -128,7 +105,7 @@ function CartaoQuestao({
         <View style={[estilos.feedback, acertou ? estilos.feedbackOk : estilos.feedbackErro]}>
           <Text style={estilos.feedbackTitulo}>{acertou ? "Certo." : "Não foi dessa vez."}</Text>
           <Text style={estilos.feedbackTexto}>{questao.porque}</Text>
-          <Text style={estilos.feedbackTrecho}>{questao.trechoLei}</Text>
+          <Text style={estilos.feedbackTrecho}>“{trecho(leiPorId(questao.leiId)?.artigos[indiceDoNumero(questao.leiId, questao.numero)]?.texto ?? "", [], 180)}” — {questao.ref}</Text>
           <Toque escala={0.97}
             onPress={() => abrirArtigo(questao.leiId, indiceDoNumero(questao.leiId, questao.numero))}
             accessibilityRole="button"
@@ -165,10 +142,34 @@ export function Estudar({
   const [respostaDiscursiva, setRespostaDiscursiva] = useState("");
   const [simuladoAberto, setSimuladoAberto] = useState(false);
   const [respostasSimulado, setRespostasSimulado] = useState<boolean[]>([]);
+  const [historico, setHistorico] = useState<RespostaHistorico[]>([]);
+  const [cartoes, setCartoes] = useState<CartaoRevisao[]>([]);
+  const [temaDiscursiva, setTemaDiscursiva] = useState(0);
+  const [correcao, setCorrecao] = useState<ReturnType<typeof corrigirDiscursiva> | null>(null);
+  useEffect(() => {
+    AsyncStorage.multiGet(["lexia:estudo-historico", "lexia:estudo-cartoes"]).then((pares) => {
+      try { if (pares[0][1]) setHistorico(JSON.parse(pares[0][1])); } catch {}
+      try { if (pares[1][1]) setCartoes(JSON.parse(pares[1][1])); } catch {}
+    }).catch(() => {});
+  }, []);
+  const registrarResposta = (q: Questao, acertou: boolean) => {
+    const novoHist = [...historico, { questaoId: q.id, area: q.area, ref: q.ref, acertou, quando: hojeISO() }];
+    setHistorico(novoHist);
+    AsyncStorage.setItem("lexia:estudo-historico", JSON.stringify(novoHist)).catch(() => {});
+    const chave = `${q.leiId}:${indiceDoNumero(q.leiId, q.numero)}`;
+    const novos = [...cartoes.filter((c) => c.chave !== chave),
+      revisarCartao(cartoes.find((c) => c.chave === chave), chave, acertou ? 2 : 0)];
+    setCartoes(novos);
+    AsyncStorage.setItem("lexia:estudo-cartoes", JSON.stringify(novos)).catch(() => {});
+  };
 
   const fila = useMemo(() => {
     const vistos = new Set<string>();
-    return [...salvos, ...lidos]
+    const dosCartoes = vencidos(cartoes).map((c) => {
+      const [leiId, indice] = c.chave.split(":");
+      return { leiId, indice: Number(indice), titulo: "", quando: c.venceEm };
+    });
+    return [...dosCartoes, ...salvos, ...lidos]
       .filter((item) => {
         const chave = `${item.leiId}:${item.indice}`;
         if (vistos.has(chave) || !leiPorId(item.leiId)) return false;
@@ -176,7 +177,7 @@ export function Estudar({
         return true;
       })
       .slice(0, 20);
-  }, [salvos, lidos]);
+  }, [salvos, lidos, cartoes]);
   const pendentes = fila.filter((f) => !revisadosHoje.includes(`${f.leiId}:${f.indice}`)).length;
   const objetivoAtual = OBJETIVOS.find((o) => o.id === objetivo) ?? OBJETIVOS[0];
 
@@ -215,7 +216,11 @@ export function Estudar({
     });
   }, [lidos]);
 
-  const fracos = QUESTOES.filter((_, i) => respostasSimulado[i] === false);
+  const fracosInfo = pontosFracos(historico);
+  const fracos = fracosInfo.artigos.map((a) => {
+    const q = QUESTOES.find((x) => x.ref === a.ref)!;
+    return { ...q, erros: a.erros };
+  }).filter((q) => q.leiId);
   const leiCDC = leisLista.find((l) => metaLei(l).sigla.toUpperCase() === "CDC");
 
   return (
@@ -285,7 +290,7 @@ export function Estudar({
           ) : (
             fila.slice(0, 6).map((item, i) => {
               const lei = leiPorId(item.leiId)!;
-              const art = artigoGuardado(lei, item);
+              const art = lei.artigos[item.indice] ?? artigoGuardado(lei, item as never);
               if (!art) return null;
               const chave = `${item.leiId}:${item.indice}`;
               const feito = revisadosHoje.includes(chave);
@@ -337,9 +342,9 @@ export function Estudar({
             },
             {
               titulo: "Lei que mudou vira estudo",
-              meta: "Antes/depois + 1 questão nova · ainda não ligado",
-              tag: "em breve",
-              acao: abrirPlano,
+              meta: "Antes/depois no Diário da lei, ao atualizar o pacote",
+              tag: "no Diário",
+              acao: () => irPara("inicio"),
             },
             {
               titulo: "Questões ligadas a artigos",
@@ -398,6 +403,7 @@ export function Estudar({
             key={questaoDoDia}
             questao={QUESTOES[questaoDoDia]}
             abrirArtigo={abrirArtigo}
+            aoResponder={(acertou) => registrarResposta(QUESTOES[questaoDoDia], acertou)}
           />
           </TelaAnimada>
           <Toque escala={0.97}
@@ -414,8 +420,8 @@ export function Estudar({
           accessibilityRole="button"
           style={[estilos.linhaAcao, estilos.linhaDiscursiva]}     >
           <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={estilos.linhaAcaoTitulo}>Corrigir resposta com IA</Text>
-            <Text style={estilos.linhaAcaoMeta}>Rubrica da banca, fundamento e o que faltou</Text>
+            <Text style={estilos.linhaAcaoTitulo}>Discursiva com rubrica</Text>
+            <Text style={estilos.linhaAcaoMeta}>Pontos da banca, fundamento e o que faltou</Text>
           </View>
           <Icone nome="chevron" tamanho={18} cor={cores.ia} espessura={2.2} />
         </Toque>
@@ -429,7 +435,7 @@ export function Estudar({
           accessibilityRole="button"
           style={[estilos.simuladoCta]}     >
           <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={estilos.simuladoTitulo}>Simulado curto · {QUESTOES.length} questões</Text>
+            <Text style={estilos.simuladoTitulo}>Simulado curto · 10 questões</Text>
             <Text style={estilos.simuladoMeta}>
               Cronometrado, com pontos fracos por matéria e por artigo.
             </Text>
@@ -440,15 +446,15 @@ export function Estudar({
         </Toque>
 
         <SecHead titulo="Pontos fracos" />
-        {respostasSimulado.length === 0 ? (
+        {historico.length === 0 ? (
           <EstadoVazio
             titulo="Sem mapa de pontos fracos ainda."
-            texto="Responda o simulado curto e os erros viram mapa por matéria e por artigo, para refazer focado."
+            texto="Responda questões ou o simulado e os erros viram mapa por matéria e por artigo, para refazer focado."
           />
         ) : fracos.length === 0 ? (
           <EstadoVazio
-            titulo="Nenhum ponto fraco neste simulado."
-            texto={`Você acertou ${respostasSimulado.filter(Boolean).length} de ${QUESTOES.length}. O mapa está liberado nesta fase de teste e cresce com novas questões ligadas.`}
+            titulo="Nenhum ponto fraco até aqui."
+            texto={`Você respondeu ${historico.length} questão(ões) sem erro registrado. O mapa cresce com o banco autoral ligado aos artigos.`}
           />
         ) : (
           <Grupo>
@@ -461,7 +467,7 @@ export function Estudar({
                   i < fracos.length - 1 && estilos.divisor]}           >
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={estilos.mapaArea}>{q.area} · {q.ref}</Text>
-                  <Text style={estilos.mapaMeta}>errou no simulado · refazer focado</Text>
+                  <Text style={estilos.mapaMeta}>{q.erros} erro(s) registrado(s) · refazer focado</Text>
                 </View>
                 <Text style={estilos.fracoAcao}>Abrir artigo</Text>
               </Toque>
@@ -490,10 +496,10 @@ export function Estudar({
 
       <Folha aberta={discursivaAberta} aoFechar={() => setDiscursivaAberta(false)}>
           <Text style={estilos.folhaTitulo}>Discursiva</Text>
-          <Text style={estilos.folhaTexto}>
-            Escreva sua resposta. A correção por rubrica da banca, com fundamento e o que faltou,
-            depende da IA — ainda não ligada, então nada aqui finge correção. Nesta fase de teste
-            não há trava de plano: quando a IA ligar, ela entra liberada.
+          <Text style={estilos.folhaTexto}>{TEMAS_DISCURSIVA[temaDiscursiva].enunciado}</Text>
+          <Text style={estilos.notaHonesta}>
+            Correção por rubrica local: confere os pontos que a banca cobraria e o fundamento.
+            A correção generativa entra com o provedor de IA escolhido por você.
           </Text>
           <TextInput
             style={estilos.areaTexto}
@@ -507,11 +513,37 @@ export function Estudar({
             multiline
             accessibilityLabel="Resposta discursiva"
           />
+          {correcao && (
+            <View style={[estilos.feedback, correcao.nota >= 6 ? estilos.feedbackOk : estilos.feedbackErro]}>
+              <Text style={estilos.feedbackTitulo}>Nota pela rubrica: {correcao.nota.toFixed(1)}/10 · {correcao.palavras} palavras</Text>
+              {correcao.itens.map((item) => (
+                <Text key={item.rotulo} style={estilos.feedbackTexto}>
+                  {item.presente ? "✓" : "Faltou:"} {item.rotulo}
+                </Text>
+              ))}
+              <Toque escala={0.97}
+                onPress={() => {
+                  const tema = TEMAS_DISCURSIVA[temaDiscursiva];
+                  setDiscursivaAberta(false);
+                  abrirArtigo(tema.leiId, indiceDoNumero(tema.leiId, tema.numero));
+                }}
+                accessibilityRole="button"
+                style={[estilos.feedbackBotao]}       >
+                <Text style={estilos.feedbackBotaoTexto}>Ver fundamento · {TEMAS_DISCURSIVA[temaDiscursiva].ref}</Text>
+              </Toque>
+            </View>
+          )}
           <Toque escala={0.97}
-            onPress={() => setDiscursivaAberta(false)}
+            onPress={() => setCorrecao(corrigirDiscursiva(TEMAS_DISCURSIVA[temaDiscursiva], respostaDiscursiva))}
             accessibilityRole="button"
             style={[estilos.botaoVioleta]}       >
-            <Text style={estilos.botaoVioletaTexto}>IA ainda não ligada · entendi</Text>
+            <Text style={estilos.botaoVioletaTexto}>Corrigir pela rubrica</Text>
+          </Toque>
+          <Toque escala={0.97}
+            onPress={() => { setTemaDiscursiva((t) => (t + 1) % TEMAS_DISCURSIVA.length); setCorrecao(null); setRespostaDiscursiva(""); }}
+            accessibilityRole="button"
+            style={[estilos.outraQuestao]}       >
+            <Text style={estilos.outraQuestaoTexto}>Outro tema</Text>
           </Toque>
       </Folha>
 
@@ -519,6 +551,7 @@ export function Estudar({
         aberto={simuladoAberto}
         fechar={() => setSimuladoAberto(false)}
         abrirArtigo={abrirArtigo}
+        aoResponderQuestao={registrarResposta}
         aoTerminar={(respostas) => setRespostasSimulado(respostas)}
       />
     </View>
@@ -529,17 +562,20 @@ function Simulado({
   aberto,
   fechar,
   abrirArtigo,
+  aoResponderQuestao,
   aoTerminar,
 }: {
   aberto: boolean;
   fechar: () => void;
   abrirArtigo: AbrirArtigo;
+  aoResponderQuestao: (q: Questao, acertou: boolean) => void;
   aoTerminar: (respostas: boolean[]) => void;
 }) {
+  const questoes = useMemo(() => questoesDoSimulado(QUESTOES), [aberto]);
   const [indice, setIndice] = useState(0);
   const [respostas, setRespostas] = useState<boolean[]>([]);
   const [segundos, setSegundos] = useState(0);
-  const terminou = indice >= QUESTOES.length;
+  const terminou = indice >= questoes.length;
   const cronometro = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -579,14 +615,14 @@ function Simulado({
           <View style={estilos.simMeta}>
             <Text style={estilos.cronometro}>{tempo}</Text>
             <View style={estilos.simProgresso}>
-              {QUESTOES.map((_, i) => (
+              {questoes.map((_, i) => (
                 <View key={i} style={estilos.simSegmento}>
                   <Medidor pct={i < respostas.length ? 100 : 0} cor={cores.marinho} />
                 </View>
               ))}
             </View>
             <Text style={estilos.simContagem}>
-              {Math.min(indice + 1, QUESTOES.length)}/{QUESTOES.length}
+              {Math.min(indice + 1, questoes.length)}/{questoes.length}
             </Text>
           </View>
 
@@ -594,31 +630,32 @@ function Simulado({
             <View style={estilos.cartaoQuestao}>
               <CartaoQuestao
                 key={indice}
-                questao={QUESTOES[indice]}
+                questao={questoes[indice]}
                 abrirArtigo={abrirArtigo}
                 aoResponder={(acertou) => {
+                  aoResponderQuestao(questoes[indice], acertou);
                   const novas = [...respostas, acertou];
                   setRespostas(novas);
                   setTimeout(() => {
-                    if (indice + 1 >= QUESTOES.length) aoTerminar(novas);
+                    if (indice + 1 >= questoes.length) aoTerminar(novas);
                     setIndice(indice + 1);
                   }, 900);
                 }}
               />
               <Text style={estilos.notaHonesta}>
-                Questões ligadas a artigos reais do pacote, liberadas nesta fase de teste; o banco
-                completo de questões ainda está sendo montado.
+                Questões autorais da Lexia ligadas a artigos reais do pacote, liberadas nesta
+                fase de teste. Erros viram revisão espaçada e ponto fraco.
               </Text>
             </View>
           ) : (
             <View>
               <Entrada indice={0}>
               <Text style={estilos.placar}>
-                {acertos}/{QUESTOES.length}
+                {acertos}/{questoes.length}
               </Text>
               </Entrada>
               <Text style={estilos.placarTexto}>
-                {acertos === QUESTOES.length
+                {acertos === questoes.length
                   ? "Tudo certo neste simulado curto. O mapa de pontos fracos ficou limpo."
                   : "Os erros viraram pontos fracos por matéria e por artigo, logo abaixo do simulado na tela Estudar."}
               </Text>
