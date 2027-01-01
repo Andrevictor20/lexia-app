@@ -61,3 +61,29 @@ test("sem endpoint, responder cai para o local honesto", async () => {
   assert.equal(r.modo, "local");
   assert.equal(r.encontrou, true);
 });
+
+import { minimizarPergunta, validarCitacoes } from "./ia.ts";
+
+test("citação válida da fonte enviada é aceita", () => {
+  const fontes = responderLocal(dados as never, "posso devolver compra online?").fontes;
+  assert.equal(validarCitacoes("Sim, pelo [CDC · Art. 49], em 7 dias.", fontes), true);
+});
+
+test("citação de artigo fora das fontes é recusada", () => {
+  const fontes = responderLocal(dados as never, "posso devolver compra online?").fontes;
+  assert.equal(validarCitacoes("Sim, pelo Art. 999 do CDC.", fontes), false);
+  assert.equal(validarCitacoes("Resposta sem citar artigo nenhum.", fontes), false);
+});
+
+test("pergunta minimizada remove dado pessoal", () => {
+  const p = minimizarPergunta("meu e-mail é a@b.com, CPF 123.456.789-00, posso devolver?");
+  assert.ok(!p.includes("a@b.com") && !p.includes("123"));
+  assert.match(p, /posso devolver/);
+});
+
+test("colchete genérico, lei trocada e artigo inventado são recusados", () => {
+  const fontes = responderLocal(dados as never, "posso devolver compra online?").fontes;
+  assert.equal(validarCitacoes("[fonte] texto inventado sem artigo", fontes), false);
+  assert.equal(validarCitacoes("Pelo [CLT · Art. 49], sim.", fontes), false);
+  assert.equal(validarCitacoes("Pelo [CDC · Art. 49-A], sim.", fontes), false);
+});

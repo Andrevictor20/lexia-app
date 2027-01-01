@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { ItemGuardado } from "../dados/tipos";
-import { ENDPOINT_SYNC, exportarCodigo, lerCodigo, mesclar, type PacoteSync } from "../logica/conta";
+import { exportarCodigo, lerCodigo, mesclar, type PacoteSync } from "../logica/conta";
+import { configSupabase, pedirCodigoEmail, confirmarCodigoEmail, sincronizar } from "../logica/supabase";
 import { Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import {
@@ -50,6 +51,10 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
   const [perfil, setPerfil] = React.useState("");
   const [codigo, setCodigo] = React.useState("");
   const [recadoConta, setRecadoConta] = React.useState("");
+  const supa = configSupabase();
+  const [email, setEmail] = React.useState("");
+  const [codigoEmail, setCodigoEmail] = React.useState("");
+  const [sessao, setSessao] = React.useState<{ token: string; usuarioId: string } | null>(null);
   React.useEffect(() => {
     AsyncStorage.getItem("lexia:perfil").then((v) => { if (v) setPerfil(v); }).catch(() => {});
   }, []);
@@ -180,8 +185,34 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
           <Text style={estilos.testeTexto}>
             Salvos, lidos, revisões e estudo ficam neste aparelho. Para trocar de aparelho,
             gere o código de sincronização aqui e cole no outro: a importação mescla sem apagar
-            nada. Conta de verdade {ENDPOINT_SYNC ? "ligada" : "entra quando você escolher o serviço"}.
+            nada. Conta de verdade {supa ? "pelo Supabase, código por e-mail abaixo" : "entra quando o projeto Supabase for criado e configurado"}.
           </Text>
+          {supa ? (<>
+            <TextInput style={estilos.campoConta} value={email} onChangeText={setEmail}
+              placeholder="Seu e-mail para entrar" placeholderTextColor={cores.tinta3}
+              underlineColorAndroid="transparent" keyboardType="email-address"
+              autoCapitalize="none" accessibilityLabel="E-mail da conta" />
+            <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoConta]}
+              onPress={async () => setRecadoConta(await pedirCodigoEmail(supa, email.trim())
+                ? "Código enviado. Confira seu e-mail e cole abaixo." : "Não consegui enviar o código. Confira o e-mail.")}>
+              <Text style={estilos.botaoContaTexto}>Receber código por e-mail</Text>
+            </Toque>
+            <TextInput style={estilos.campoConta} value={codigoEmail} onChangeText={setCodigoEmail}
+              placeholder="Código recebido por e-mail" placeholderTextColor={cores.tinta3}
+              underlineColorAndroid="transparent" keyboardType="number-pad"
+              accessibilityLabel="Código recebido por e-mail" />
+            <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoConta]}
+              onPress={async () => {
+                const s = await confirmarCodigoEmail(supa, email.trim(), codigoEmail.trim());
+                if (!s) { setRecadoConta("Código inválido ou vencido. Nada foi alterado."); return; }
+                setSessao(s);
+                const final = await sincronizar(supa, s.token, s.usuarioId, await pacoteAtual());
+                if (final) { aplicarSync(final); setRecadoConta("Conta ligada e dados sincronizados."); }
+                else setRecadoConta("Entrou, mas a sincronização falhou. Seus dados locais estão intactos.");
+              }}>
+              <Text style={estilos.botaoContaTexto}>{sessao ? "Sincronizar de novo" : "Entrar e sincronizar"}</Text>
+            </Toque>
+          </>) : null}
           <TextInput
             style={estilos.campoConta}
             value={perfil}

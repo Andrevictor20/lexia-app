@@ -167,9 +167,39 @@ export function responderLocal(
   return { encontrou: true, texto, fontes: [principal, ...outras], modo: "local" };
 }
 
+// Privacidade (etapa 6, freeai.com de teste): ao provedor externo vai
+// só lei pública + pergunta minimizada. Remove e-mail, CPF, telefone
+// e sequências longas de dígitos antes de enviar.
+export function minimizarPergunta(pergunta: string): string {
+  return pergunta
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[e-mail removido]")
+    .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[documento removido]")
+    .replace(/\(?\b\d{2}\)?\s?9?\d{4}[- ]?\d{4}\b/g, "[telefone removido]")
+    .replace(/\b\d{7,}\b/g, "[número removido]")
+    .slice(0, 600);
+}
+
+// Validação de citações (etapa 6): resposta externa só é aceita se
+// citar ao menos uma fonte enviada e não citar artigo fora das fontes.
+// Citação esperada no formato [CDC · Art. 49] ou menção "Art. 49".
+export function validarCitacoes(texto: string, fontes: FonteIA[]): boolean {
+  // Citação válida casa lei + rótulo de uma fonte enviada, ex.:
+  // [CDC · Art. 49]. Colchete sem isso, lei trocada ou artigo
+  // inventado (49-A fora das fontes) recusam a resposta inteira.
+  const validas = new Set(fontes.flatMap((f) => [
+    normalizar(`${f.apelido} · ${f.rotulo}`),
+    ...(f.sigla ? [normalizar(`${f.sigla} · ${f.rotulo}`)] : []),
+  ]));
+  const citacoes = [...texto.matchAll(/\[([^\]]+)\]/g)].map((m) => normalizar(m[1].trim()));
+  if (!citacoes.length) return false;
+  return citacoes.every((c) => validas.has(c));
+}
+
 // Ponto de ligação da IA generativa externa (ver cabeçalho). Sem
-// endpoint configurado, responde local. Com endpoint, manda pergunta
-// + fontes recuperadas e só aceita resposta que cite essas fontes.
+// endpoint configurado, responde local. Com endpoint (intermediário
+// que guarda a chave, ex.: Cloudflare Worker — nunca a chave no app),
+// manda pergunta minimizada + fontes e só aceita resposta com
+// citação validada; qualquer falha cai para o local.
 export async function responder(
   dados: Pacote,
   pergunta: string,
@@ -186,10 +216,11 @@ export async function responder(
       headers: { "content-type": "application/json" },
       signal: controle.signal,
       body: JSON.stringify({
-        pergunta,
+        pergunta: minimizarPergunta(pergunta),
         contexto: contexto ?? null,
         fontes: local.fontes.map((f) => ({
           leiId: f.leiId,
+          apelido: f.sigla ?? f.apelido,
           rotulo: f.rotulo,
           texto: dados.leis[f.leiId]?.artigos[f.indice]?.texto ?? f.trecho,
         })),
@@ -198,6 +229,7 @@ export async function responder(
     if (!resposta.ok) return local;
     const corpo = (await resposta.json()) as { resposta?: string };
     if (!corpo.resposta?.trim()) return local;
+    if (!validarCitacoes(corpo.resposta, local.fontes)) return local;
     return { ...local, texto: corpo.resposta.trim(), modo: "externa" };
   } catch {
     return local;
