@@ -32,14 +32,12 @@ Banco autoral de 24 questões ligado ao artigo, fila do dia com revisão
 espaçada, simulado com pontos fracos e correção de discursiva por
 rubrica local; correção generativa usa o mesmo `ENDPOINT_IA`.
 
-## 4. Contas e sincronização (feito, local-first)
+## 4. Contas e sincronização (feito, Supabase ligado)
 
 Perfil local nomeável e código de sincronização (exportar/importar
-com mesclagem que nunca apaga o local) na tela Plano. Ponto de
-ligação para conta de verdade: `ENDPOINT_SYNC` em
-`expo/src/logica/conta.ts`; recomendado Neon + Cloudflare gratuito
-(direção do Baú) com login Google ou código por e-mail — exige
-decisão/conta do Andre, sem senha guardada no app.
+com mesclagem que nunca apaga o local) na tela Plano, mais conta
+Supabase real (etapa 6/7 abaixo): código por e-mail e sincronização
+com mesclagem que nunca apaga o local. Sem senha guardada no app.
 
 ## 5. Pipeline agendado (feito)
 
@@ -63,12 +61,23 @@ validada contra as fontes enviadas, fallback local em qualquer falha.
 Produção: publicar `backend/worker-ia.js` como Cloudflare Worker
 gratuito com o secret FREEAI_API_KEY e apontar ENDPOINT_IA para ele.
 
-Supabase preparado no código, falta só o projeto: cliente em
-`expo/src/logica/supabase.ts` (código por e-mail, login Google,
-sincronização com mesclagem) atrás de EXPO_PUBLIC_SUPABASE_URL +
-EXPO_PUBLIC_SUPABASE_ANON_KEY (chave pública; proteção é o RLS).
-Passo do Andre no painel: 1) criar projeto gratuito em supabase.com;
-2) SQL Editor > colar e rodar `supabase/schema.sql`; 3) Authentication
-> Providers: ativar Email e Google; 4) Settings > API: copiar a URL
-do projeto e a chave anon e cadastrar na configuração do app (nunca
-a service_role). Sem isso, o app segue local-first honesto.
+Supabase ligado de verdade (2027-01-01): projeto `lexia` na
+organização do Andre, região sa-east-1 (São Paulo), schema
+`public.sincronizacao` com RLS executado, provedor Email ativado.
+URL pública `https://gnfmfydyrtmhgxmvafim.supabase.co` e chave
+publishable configuradas como variáveis públicas do Expo
+(`expo/.env` local, `expo/.env.example` e `env` dos perfis em
+`expo/eas.json`; chave publishable é pública por desenho, quem
+protege é o RLS; service_role nunca foi lida nem usada).
+Provas reais sem criar usuário: `GET /auth/v1/settings` 200 com
+email=true e google=false; leitura anônima da tabela 200 com lista
+vazia; escrita anônima barrada pelo RLS com 401 (42501). Login por
+código não foi provado com envio real para não usar e-mail do Andre
+nem criar usuário falso; o app pede o código com create_user=true.
+Antes do primeiro login real, conferir no painel (Authentication >
+Email Templates) se o e-mail traz o código de 6 dígitos
+({{ .Token }}), e não só o link mágico.
+Google segue desativado: exige credenciais OAuth externas (client ID
+e secret no Google Cloud + redirect no Supabase), decisão/ação do
+Andre quando quiser. A tela Plano mostra a conta pelo Supabase com
+código por e-mail quando a configuração pública está presente.

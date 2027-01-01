@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { configSupabase, urlLoginGoogle } from "./supabase.ts";
+import * as fs from "node:fs";
 
 test("sem configuração, Supabase fica desligado e honesto", () => {
   assert.equal(configSupabase({}), null);
@@ -12,4 +13,16 @@ test("com configuração pública, monta cliente e URL do Google", () => {
     EXPO_PUBLIC_SUPABASE_ANON_KEY: "chave-publica" });
   assert.equal(cfg?.url, "https://x.supabase.co");
   assert.match(urlLoginGoogle(cfg!, "lexia://auth"), /provider=google/);
+});
+
+test("configuração pública versionada é consistente (.env.example = eas.json)", () => {
+  const env = Object.fromEntries(fs.readFileSync(".env.example", "utf8")
+    .split("\n").filter((l) => l.includes("=")).map((l) => l.split(/=(.*)/s).slice(0, 2)));
+  assert.match(env.EXPO_PUBLIC_SUPABASE_URL, /^https:\/\/[a-z]+\.supabase\.co$/);
+  assert.match(env.EXPO_PUBLIC_SUPABASE_ANON_KEY, /^sb_publishable_/);
+  const eas = JSON.parse(fs.readFileSync("eas.json", "utf8"));
+  for (const perfil of Object.values<any>(eas.build)) {
+    assert.equal(perfil.env.EXPO_PUBLIC_SUPABASE_URL, env.EXPO_PUBLIC_SUPABASE_URL);
+    assert.equal(perfil.env.EXPO_PUBLIC_SUPABASE_ANON_KEY, env.EXPO_PUBLIC_SUPABASE_ANON_KEY);
+  }
 });

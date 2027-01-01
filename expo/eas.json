@@ -1,1 +1,38 @@
-{"build":{"development":{"android":{"buildType":"apk"},"developmentClient":true,"distribution":"internal"},"preview":{"android":{"buildType":"apk"},"distribution":"internal"},"production":{"android":{"buildType":"app-bundle"},"autoIncrement":true}},"cli":{"version":">= 12.0.0"}}
+{
+  "build": {
+    "development": {
+      "android": {
+        "buildType": "apk"
+      },
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://gnfmfydyrtmhgxmvafim.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable__eqatG0RxqaXUcl511-Txw_gIyDAoLz"
+      }
+    },
+    "preview": {
+      "android": {
+        "buildType": "apk"
+      },
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://gnfmfydyrtmhgxmvafim.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable__eqatG0RxqaXUcl511-Txw_gIyDAoLz"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://gnfmfydyrtmhgxmvafim.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable__eqatG0RxqaXUcl511-Txw_gIyDAoLz"
+      }
+    }
+  },
+  "cli": {
+    "version": ">= 12.0.0"
+  }
+}

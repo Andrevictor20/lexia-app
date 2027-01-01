@@ -57,6 +57,9 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
   const [sessao, setSessao] = React.useState<{ token: string; usuarioId: string } | null>(null);
   React.useEffect(() => {
     AsyncStorage.getItem("lexia:perfil").then((v) => { if (v) setPerfil(v); }).catch(() => {});
+    AsyncStorage.getItem("lexia:sessao-supabase").then((v) => {
+      if (v) { try { setSessao(JSON.parse(v)); } catch { /* sessão inválida: entra de novo */ } }
+    }).catch(() => {});
   }, []);
   const pacoteAtual = async (): Promise<PacoteSync> => {
     const [hist, cart] = await AsyncStorage.multiGet(["lexia:estudo-historico", "lexia:estudo-cartoes"]);
@@ -203,12 +206,20 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
               accessibilityLabel="Código recebido por e-mail" />
             <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoConta]}
               onPress={async () => {
-                const s = await confirmarCodigoEmail(supa, email.trim(), codigoEmail.trim());
-                if (!s) { setRecadoConta("Código inválido ou vencido. Nada foi alterado."); return; }
-                setSessao(s);
+                let s = sessao;
+                if (!s) {
+                  s = await confirmarCodigoEmail(supa, email.trim(), codigoEmail.trim());
+                  if (!s) { setRecadoConta("Código inválido ou vencido. Nada foi alterado."); return; }
+                  setSessao(s);
+                  AsyncStorage.setItem("lexia:sessao-supabase", JSON.stringify(s)).catch(() => {});
+                }
                 const final = await sincronizar(supa, s.token, s.usuarioId, await pacoteAtual());
                 if (final) { aplicarSync(final); setRecadoConta("Conta ligada e dados sincronizados."); }
-                else setRecadoConta("Entrou, mas a sincronização falhou. Seus dados locais estão intactos.");
+                else {
+                  setSessao(null);
+                  AsyncStorage.removeItem("lexia:sessao-supabase").catch(() => {});
+                  setRecadoConta("Sessão vencida ou sincronização falhou. Peça um código novo e entre de novo; seus dados locais estão intactos.");
+                }
               }}>
               <Text style={estilos.botaoContaTexto}>{sessao ? "Sincronizar de novo" : "Entrar e sincronizar"}</Text>
             </Toque>

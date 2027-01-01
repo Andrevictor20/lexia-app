@@ -6,6 +6,7 @@ dist/
 *.keystore
 .env
 .env.*
+!expo/.env.example
 __pycache__/
 data/quarentena/
 .DS_Store
