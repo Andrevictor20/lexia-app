@@ -1,49 +1,307 @@
 import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { cores, espacos, fontes, raios } from "../tema/tokens";
+import { Animated, StyleSheet, Text, View, type ViewStyle } from "react-native";
+import { Entrada, Toque, animarMola, molas, useMovimentoReduzido } from "./motion";
+import { cores, espacos, fontes, raios, sombraCartao } from "../tema/tokens";
 import { dataBR, ehExemplo, pacote } from "../dados/pacote";
 import type { Lei } from "../dados/tipos";
 import { Icone } from "./Icones";
 
-// Título forte com palavra em marca-texto atrás (efeito único da tela, P8).
-export function Titulo({ antes, marca, depois = "" }: { antes: string; marca: string; depois?: string }) {
+// Componentes fiéis ao protótipo aprovado: appbar de vidro claro (blur só
+// no flutuante), marca-texto atrás da palavra-chave (P8), sec-head com
+// meta na mesma linha de base (auditoria regra 1/8), grupo de vidro com
+// linhas finas, chip só para estado real (P5).
+
+export const pressionado = { transform: [{ scale: 0.97 }] } as const;
+
+export function Fundo() {
+  // Fundo chapado do fallback opaco do protótipo: os halos sólidos
+  // desenhavam arco duro no topo no aparelho (prints 31/12/2026).
+  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: cores.fundo }]} />;
+}
+
+export function Cabecalho({
+  nome,
+  marca,
+  aoAbrirPlano,
+}: {
+  nome?: string;
+  marca?: boolean;
+  aoAbrirPlano?: () => void;
+}) {
   return (
-    <Text style={estilos.titulo}>
-      {antes}
-      <Text style={estilos.marca}>{marca}</Text>
-      {depois}
-    </Text>
+    <View style={estilos.appbar}>
+      {marca ? (
+        <Text style={estilos.wordmark}>
+          Lex<Text style={estilos.wordmarkIa}>ia</Text>
+        </Text>
+      ) : (
+        <Text style={estilos.nomeTela}>{nome}</Text>
+      )}
+      {aoAbrirPlano && (
+        // Fase de teste (decisão do Andre, 2027-01-01): tudo liberado,
+        // nada trancado atrás do Plus. O selo diz o estado real (P5) e
+        // leva à vitrine do plano, sem fingir cobrança.
+        <Toque
+          onPress={aoAbrirPlano}
+          accessibilityRole="button"
+          accessibilityLabel="Fase de teste, tudo liberado. Ver o plano"
+          style={estilos.plusTag}
+        >
+          <Text style={estilos.plusTagTexto}>TESTE · TUDO LIBERADO</Text>
+        </Toque>
+      )}
+    </View>
+  );
+}
+
+// Palavra com marca-texto amarelo atrás (faixa centrada na altura-x no
+// protótipo; em RN o fundo do texto inline aproxima o efeito).
+export function Marca({ children, tamanho = 34 }: { children: string; tamanho?: number }) {
+  // Faixa baixa atrás da palavra (0,72em do protótipo), não bloco cheio.
+  // O marca-texto "passa" da esquerda para a direita ao entrar (P8: o
+  // efeito forte da tela), com spring.suave e origem na esquerda.
+  const reduzido = useMovimentoReduzido();
+  const progresso = React.useRef(new Animated.Value(0)).current;
+  React.useEffect(() => {
+    const t = setTimeout(
+      () => animarMola(progresso, 1, molas.suave, reduzido).start(),
+      reduzido ? 0 : 120,
+    );
+    return () => clearTimeout(t);
+  }, [progresso, reduzido]);
+  return (
+    <View style={estilos.marcaCaixa}>
+      <Animated.View
+        style={[
+          estilos.marcaFaixa,
+          {
+            opacity: progresso.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0, 1, 1] }),
+            transform: [
+              { scaleX: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.05, 1] }) },
+            ],
+          },
+        ]}
+      />
+      <Text style={[estilos.marcaPalavra, { fontSize: tamanho, lineHeight: Math.round(tamanho * 1.12) }]}>{children}</Text>
+    </View>
+  );
+}
+
+export function SecHead({ titulo, meta }: { titulo: string; meta?: string }) {
+  return (
+    <View style={estilos.secHead}>
+      <Text style={estilos.secTitulo}>{titulo}</Text>
+      {!!meta && <Text style={estilos.secMeta}>{meta}</Text>}
+    </View>
+  );
+}
+
+export function Grupo({ children, style }: { children: React.ReactNode; style?: ViewStyle }) {
+  return <View style={[estilos.grupo, style]}>{children}</View>;
+}
+
+export function Medidor({
+  pct,
+  cor = cores.marinho,
+  trilha,
+}: {
+  pct: number;
+  cor?: string;
+  trilha?: string;
+}) {
+  // Preenchimento cresce com spring.suave via scaleX (driver nativo),
+  // origem na esquerda; muda de valor retomando da posição atual (P1).
+  const reduzido = useMovimentoReduzido();
+  const progresso = React.useRef(new Animated.Value(0)).current;
+  const alvo = Math.max(0, Math.min(100, pct)) / 100;
+  React.useEffect(() => {
+    animarMola(progresso, alvo, molas.suave, reduzido).start();
+  }, [alvo, progresso, reduzido]);
+  return (
+    <View style={[estilos.medidor, trilha ? { backgroundColor: trilha } : null]}>
+      <Animated.View
+        style={[
+          estilos.medidorPreenchimento,
+          { backgroundColor: cor, transform: [{ scaleX: progresso }] },
+        ]}
+      />
+    </View>
+  );
+}
+
+export function Selo({
+  texto,
+  tom,
+}: {
+  texto: string;
+  tom: "ambar" | "verde" | "dourado" | "vermelho";
+}) {
+  const mapa = {
+    ambar: [cores.ambarFundo, cores.ambar],
+    verde: [cores.verdeFundo, cores.verde],
+    dourado: [cores.marcaSuave, cores.douradoTinta],
+    vermelho: [cores.vermelhoFundo, cores.vermelho],
+  } as const;
+  const [fundo, cor] = mapa[tom];
+  return (
+    <View style={[estilos.selo, { backgroundColor: fundo }]}>
+      <Text style={[estilos.seloTexto, { color: cor }]}>{texto}</Text>
+    </View>
+  );
+}
+
+// Segmentos do protótipo (escopo da busca, tipo de salvo, período):
+// o fundo ativo DESLIZA entre as opções com spring.snappy a partir da
+// posição atual (P1/P2), em vez de trocar seco; toque com mola press.
+export function Segmentos<T extends string>({
+  opcoes,
+  valor,
+  aoTrocar,
+}: {
+  opcoes: { id: T; nome: string; detalhe?: string }[];
+  valor: T;
+  aoTrocar: (v: T) => void;
+}) {
+  const reduzido = useMovimentoReduzido();
+  const [largura, setLargura] = React.useState(0);
+  const indice = Math.max(0, opcoes.findIndex((o) => o.id === valor));
+  const posicao = React.useRef(new Animated.Value(indice)).current;
+  React.useEffect(() => {
+    animarMola(posicao, indice, molas.snappy, reduzido).start();
+  }, [indice, posicao, reduzido]);
+  const larguraItem = largura > 0 ? (largura - 8 - (opcoes.length - 1) * 4) / opcoes.length : 0;
+  return (
+    <View
+      style={estilos.segmentos}
+      onLayout={(e) => setLargura(e.nativeEvent.layout.width)}
+    >
+      {larguraItem > 0 && (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            estilos.segmentoIndicador,
+            {
+              width: larguraItem,
+              transform: [
+                { translateX: Animated.multiply(posicao, larguraItem + 4) },
+              ],
+            },
+          ]}
+        />
+      )}
+      {opcoes.map((o) => {
+        const ativo = o.id === valor;
+        return (
+          <Toque
+            key={o.id}
+            escala={0.98}
+            onPress={() => aoTrocar(o.id)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: ativo }}
+            style={estilos.segmento}
+          >
+            <Text style={[estilos.segmentoTexto, ativo && estilos.segmentoTextoAtivo]}>{o.nome}</Text>
+            {!!o.detalhe && (
+              <Text style={[estilos.segmentoDetalhe, ativo && estilos.segmentoDetalheAtivo]}>{o.detalhe}</Text>
+            )}
+          </Toque>
+        );
+      })}
+    </View>
   );
 }
 
 export function Prova({ lei }: { lei?: Lei }) {
   return (
     <View style={estilos.prova}>
-      <Icone nome="selo" tamanho={17} cor={cores.verde} />
-      <Text style={estilos.provaTexto}>
-        {ehExemplo
-          ? "Conteúdo de exemplo. O pacote real de leis ainda não foi gerado."
-          : `Fonte oficial: ${lei?.fonte_url ?? ""}. Conferido em ${dataBR(lei?.conferido_em ?? "")}. ` +
-            `Pacote versão ${pacote.manifest.versao}, gerado em ${dataBR(pacote.manifest.gerado_em)}. Funciona offline.`}
-      </Text>
+      <Icone nome="selo" tamanho={20} cor={cores.verde} />
+      <View style={{ flex: 1 }}>
+        <Text style={estilos.provaTitulo}>
+          {ehExemplo
+            ? "Conteúdo de exemplo"
+            : `Conferido na fonte oficial em ${dataBR(lei?.conferido_em ?? "")}`}
+        </Text>
+        <Text style={estilos.provaTexto}>
+          {ehExemplo
+            ? "O pacote real de leis ainda não foi gerado."
+            : `Planalto, fonte oficial · pacote ${pacote.manifest.versao}. Leitura e busca offline.`}
+        </Text>
+      </View>
     </View>
   );
 }
 
-export function CartaoLei({ lei, aoTocar }: { lei: Lei; aoTocar: () => void }) {
+// Áreas do app, na ordem da grade da tela Leis (3×4 com "Todas").
+export const AREAS_LEI = [
+  "Constitucional", "Consumidor", "Trabalho", "Civil", "Penal", "Processo",
+  "Tributário", "Infância", "Administrativo", "Empresarial", "Social",
+] as const;
+
+// Sigla e área vêm da própria lei no pacote 0.2.0+ (sigla/categoria no
+// JSON ou no manifest). Fallback para as 2 leis do pacote antigo e,
+// por último, sigla derivada do apelido — nunca inventa área: sem
+// categoria conhecida, a lei cai em "Outras" (só aparece em "Todas").
+const CATEGORIA_NORMALIZADA: Record<string, string> = {
+  constitucional: "Constitucional",
+  consumidor: "Consumidor", consumerista: "Consumidor",
+  trabalho: "Trabalho", trabalhista: "Trabalho",
+  civil: "Civil",
+  penal: "Penal", criminal: "Penal",
+  processo: "Processo", processual: "Processo",
+  tributario: "Tributário", "tributário": "Tributário", fiscal: "Tributário",
+  infancia: "Infância", "infância": "Infância", "infancia e juventude": "Infância",
+  "infância e juventude": "Infância",
+  administrativo: "Administrativo", administrativa: "Administrativo",
+  empresarial: "Empresarial", comercial: "Empresarial",
+  social: "Social", previdenciario: "Social", "previdenciário": "Social",
+  seguridade: "Social",
+};
+
+export function metaLei(lei: Lei): { sigla: string; area: string } {
+  const doManifest = pacote.manifest.leis.find((m) => m.id === lei.id);
+  const siglaBruta = (lei.sigla || doManifest?.sigla || "").trim();
+  const categoriaBruta = (lei.categoria || doManifest?.categoria || "").trim();
+  const area = CATEGORIA_NORMALIZADA[categoriaBruta.toLowerCase()] || categoriaBruta;
+  if (siglaBruta || categoriaBruta) {
+    return {
+      sigla: siglaBruta || (lei.apelido || lei.titulo).slice(0, 3).toUpperCase(),
+      area: area || "Outras",
+    };
+  }
+  if (lei.id === "constituicao-federal") return { sigla: "CF", area: "Constitucional" };
+  if (lei.id === "cdc") return { sigla: "CDC", area: "Consumidor" };
+  return { sigla: (lei.apelido || lei.titulo).slice(0, 3).toUpperCase(), area: "Outras" };
+}
+
+export function LinhaLei({ lei, aoTocar, ultima }: { lei: Lei; aoTocar: () => void; ultima?: boolean }) {
+  const { sigla } = metaLei(lei);
   return (
-    <Pressable
+    <Toque
+      escala={0.99}
+      opacidade={0.82}
       onPress={aoTocar}
-      style={({ pressed }) => [estilos.cartao, pressed && estilos.pressionado]}
       accessibilityRole="button"
+      accessibilityLabel={`Abrir ${lei.apelido || lei.titulo}`}
+      style={[estilos.linhaLei, !ultima && estilos.linhaDivisor]}
     >
-      <Text style={estilos.rotulo}>{lei.apelido || "Lei"}</Text>
-      <Text style={estilos.nome}>{lei.titulo}</Text>
-      <Text style={estilos.meta}>
-        {lei.artigos.length} {lei.artigos.length === 1 ? "artigo" : "artigos"}
-        {lei.conferido_em ? ` · conferido em ${dataBR(lei.conferido_em)}` : ""}
-      </Text>
-    </Pressable>
+      <View style={estilos.siglaTile}>
+        <Text style={[estilos.siglaTexto, sigla.length > 3 && { fontSize: 11.5 }]}>{sigla}</Text>
+      </View>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <Text style={estilos.linhaLeiNome} numberOfLines={2}>{lei.apelido || lei.titulo}</Text>
+        <Text style={estilos.linhaLeiMeta}>
+          <Text style={estilos.vigente}>Vigente</Text>
+          {` · ${lei.artigos.length} artigos`}
+        </Text>
+      </View>
+      <View style={estilos.linhaLeiEstado}>
+        <View style={estilos.offline}>
+          <View style={estilos.offlinePonto} />
+          <Text style={estilos.offlineTexto}>Offline</Text>
+        </View>
+        <Text style={estilos.linhaLeiData}>{dataBR(lei.conferido_em).slice(0, 5)}</Text>
+      </View>
+    </Toque>
   );
 }
 
@@ -59,57 +317,165 @@ export function EstadoVazio({
   aoAgir?: () => void;
 }) {
   return (
+    <Entrada>
     <View style={estilos.vazio}>
       <Text style={estilos.vazioTitulo}>{titulo}</Text>
       <Text style={estilos.vazioTexto}>{texto}</Text>
       {acao && aoAgir && (
-        <Pressable onPress={aoAgir} style={estilos.botaoEscuro} accessibilityRole="button">
-          <Text style={estilos.botaoEscuroTexto}>{acao}</Text>
-        </Pressable>
+        <Toque
+          onPress={aoAgir}
+          accessibilityRole="button"
+          style={estilos.botaoMarinho}
+        >
+          <Text style={estilos.botaoMarinhoTexto}>{acao}</Text>
+        </Toque>
       )}
     </View>
+    </Entrada>
   );
 }
 
 export const estilosComuns = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  rolagem: { paddingHorizontal: espacos.margem, paddingTop: 20, paddingBottom: 140 },
-  subtitulo: { fontFamily: fontes.interface, fontSize: 15, color: cores.tinta2, marginTop: 8 },
-  secao: {
-    fontFamily: fontes.interfaceMedia, fontSize: 13, letterSpacing: 1,
-    textTransform: "uppercase", color: cores.tinta3, marginTop: espacos.secao, marginBottom: 12,
-  },
-  grade: { flexDirection: "row", flexWrap: "wrap", gap: espacos.grade },
+  rolagem: { paddingHorizontal: espacos.margem, paddingBottom: 196 },
+  rolagemOverlay: { paddingHorizontal: espacos.margem, paddingBottom: 132 },
 });
 
 const estilos = StyleSheet.create({
-  titulo: {
-    fontFamily: fontes.interfaceForte, fontSize: 32, lineHeight: 36,
-    letterSpacing: -0.6, color: cores.tinta,
+  halo: { position: "absolute", width: 340, height: 340, borderRadius: 170, opacity: 0.5 },
+  haloDourado: { top: -190, right: -120, backgroundColor: "rgba(184,145,47,0.14)" },
+  haloMarinho: { top: -210, left: -150, backgroundColor: "rgba(11,36,71,0.10)" },
+  appbar: {
+    minHeight: 65, flexDirection: "row", alignItems: "center", justifyContent: "space-between",
+    gap: 12, paddingHorizontal: espacos.margem, paddingVertical: 8,
+    backgroundColor: cores.vidroForte,
+    borderBottomWidth: 1, borderBottomColor: cores.vidroBorda,
   },
-  marca: { backgroundColor: cores.marca },
+  wordmark: { fontFamily: fontes.interfaceForte, fontSize: 24, letterSpacing: -0.7, color: cores.tinta },
+  wordmarkIa: { color: cores.douradoTinta },
+  nomeTela: { fontFamily: fontes.interfaceForte, fontSize: 26, letterSpacing: -0.8, color: cores.tinta },
+  plusTag: {
+    minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula,
+    backgroundColor: "rgba(184,145,47,0.14)", borderWidth: 1, borderColor: "rgba(184,145,47,0.38)",
+  },
+  plusTagTexto: { fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.6, color: cores.douradoTinta },
+  marcaCaixa: { position: "relative", paddingHorizontal: 3, marginHorizontal: -3 },
+  marcaFaixa: { position: "absolute", left: 0, right: 0, bottom: 3, height: "58%", backgroundColor: cores.marca, transformOrigin: "left center" },
+  marcaPalavra: { fontFamily: fontes.interfaceForte, fontSize: 34, lineHeight: 38, letterSpacing: -1.1, color: cores.tinta },
+  secHead: {
+    flexDirection: "row", alignItems: "baseline", justifyContent: "space-between",
+    gap: 12, marginTop: espacos.secao, marginBottom: 12,
+  },
+  secTitulo: { fontFamily: fontes.interfaceForte, fontSize: 18, letterSpacing: -0.4, color: cores.tinta },
+  secMeta: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta2, textAlign: "right", flexShrink: 1 },
+  grupo: {
+    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
+    borderRadius: raios.cartao, paddingHorizontal: 18, borderTopColor: cores.vidroLuz, ...sombraCartao,
+  },
+  medidor: { height: 5, borderRadius: 99, backgroundColor: cores.vidroTrilha, overflow: "hidden" },
+  medidorPreenchimento: { height: "100%", width: "100%", borderRadius: 99, transformOrigin: "left center" },
+  selo: { alignSelf: "flex-start", paddingHorizontal: 8, paddingVertical: 3, borderRadius: raios.pilula, borderWidth: 1, borderColor: "rgba(11,30,58,0.14)" },
+  seloTexto: { fontFamily: fontes.interfaceForte, fontSize: 11 },
+  segmentos: {
+    flexDirection: "row", gap: 4, padding: 4, marginTop: 12,
+    backgroundColor: cores.vidroTrilha, borderWidth: 1, borderColor: cores.vidroBorda,
+    borderRadius: 24,
+  },
+  segmento: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center", borderRadius: 20, paddingVertical: 6, paddingHorizontal: 4 },
+  segmentoIndicador: {
+    position: "absolute", top: 4, bottom: 4, left: 4, borderRadius: 20,
+    backgroundColor: cores.vidroForte, borderWidth: 1, borderColor: cores.vidroBorda,
+  },
+  segmentoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta2, textAlign: "center" },
+  segmentoTextoAtivo: { color: cores.tinta },
+  segmentoDetalhe: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta3, marginTop: 2 },
+  segmentoDetalheAtivo: { color: cores.douradoTinta },
   prova: {
-    flexDirection: "row", gap: 8, backgroundColor: cores.superficie2,
-    borderRadius: raios.pequeno, padding: 12, marginTop: 16,
+    flexDirection: "row", gap: 12, padding: 14, marginTop: 16, borderRadius: raios.medio,
+    backgroundColor: "rgba(30,125,79,0.09)", borderWidth: 1, borderColor: "rgba(30,125,79,0.26)",
   },
-  provaTexto: { flex: 1, fontFamily: fontes.interface, fontSize: 13, color: cores.tinta2 },
-  cartao: {
-    flexBasis: "47%", flexGrow: 1, minHeight: 132, backgroundColor: cores.superficie,
-    borderWidth: 1, borderColor: cores.linha, borderRadius: raios.cartao, padding: 16,
+  provaTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta },
+  provaTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 2 },
+  linhaLei: { flexDirection: "row", gap: 10, alignItems: "flex-start", paddingVertical: 12, minHeight: 72 },
+  linhaDivisor: { borderBottomWidth: 1, borderBottomColor: cores.linha },
+  siglaTile: {
+    width: 44, height: 44, borderRadius: 16, alignItems: "center", justifyContent: "center",
+    backgroundColor: "rgba(11,36,71,0.10)", borderWidth: 1, borderColor: "rgba(11,36,71,0.16)",
   },
-  pressionado: { transform: [{ scale: 0.97 }] },
-  rotulo: {
-    fontFamily: fontes.interfaceMedia, fontSize: 12, letterSpacing: 0.8,
-    textTransform: "uppercase", color: cores.acao,
+  siglaTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: "#143d8f" },
+  linhaLeiNome: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta, minHeight: 40 },
+  linhaLeiMeta: { fontFamily: fontes.interface, fontSize: 13, color: cores.tinta2, marginTop: 2 },
+  vigente: { fontFamily: fontes.interfaceNegrito, color: cores.verde },
+  linhaLeiEstado: { minWidth: 76, alignItems: "flex-end", gap: 2 },
+  offline: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 22 },
+  offlinePonto: { width: 7, height: 7, borderRadius: 4, backgroundColor: cores.verde },
+  offlineTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 12, color: cores.verde },
+  linhaLeiData: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta2 },
+  vazio: {
+    paddingVertical: 24, paddingHorizontal: 20, borderRadius: raios.cartao,
+    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
+    borderStyle: "dashed", ...sombraCartao,
   },
-  nome: { fontFamily: fontes.interfaceMedia, fontSize: 16, color: cores.tinta, marginTop: 4 },
-  meta: { fontFamily: fontes.interface, fontSize: 13, color: cores.tinta2, marginTop: "auto", paddingTop: 12 },
-  vazio: { alignItems: "center", paddingVertical: 48, paddingHorizontal: 24 },
-  vazioTitulo: { fontFamily: fontes.interfaceMedia, fontSize: 18, color: cores.tinta, marginBottom: 6 },
-  vazioTexto: { fontFamily: fontes.interface, fontSize: 15, color: cores.tinta2, textAlign: "center" },
-  botaoEscuro: {
-    marginTop: 18, backgroundColor: cores.tinta, borderRadius: raios.pilula,
-    paddingVertical: 12, paddingHorizontal: 22,
+  vazioTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta, marginBottom: 4 },
+  vazioTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta2 },
+  botaoMarinho: {
+    alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginTop: 12,
+    paddingHorizontal: 16, borderRadius: raios.pilula, backgroundColor: cores.marinho,
   },
-  botaoEscuroTexto: { fontFamily: fontes.interfaceMedia, color: "#fff", fontSize: 15 },
+  botaoMarinhoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: "#f2f5fb" },
 });
+
+// Transição de tela com continuidade espacial (P1/P2): aba vizinha
+// entra do lado para onde o dedo foi (direcao -1/1), tela de detalhe
+// (leitor/plano) avança em profundidade (sobe, escala 0,99→1), voltar
+// recua. Spring.suave interrompível por troca rápida; reduced-motion
+// vira fade de 120ms. Só transform/opacity no driver nativo.
+export function TelaAnimada({
+  chave,
+  direcao = 0,
+  profundidade = false,
+  children,
+}: {
+  chave: string;
+  direcao?: -1 | 0 | 1;
+  profundidade?: boolean;
+  children: React.ReactNode;
+}) {
+  const reduzido = useMovimentoReduzido();
+  const progresso = React.useRef(new Animated.Value(0)).current;
+  const atual = React.useRef(0);
+  React.useEffect(() => {
+    const id = progresso.addListener(({ value }) => { atual.current = value; });
+    return () => progresso.removeListener(id);
+  }, [progresso]);
+  React.useEffect(() => {
+    // Troca rápida não reinicia do zero: retoma de onde a transição
+    // anterior estava (teto de 0,45 para a entrada continuar legível).
+    progresso.setValue(Math.min(atual.current, 0.45));
+    const anim = animarMola(progresso, 1, molas.suave, reduzido);
+    anim.start();
+    return () => anim.stop();
+  }, [chave, progresso, reduzido]);
+  const entradaX = profundidade ? 26 : direcao * 22;
+  const entradaY = profundidade ? 10 : 8;
+  return (
+    <Animated.View
+      style={{
+        flex: 1,
+        opacity: progresso.interpolate({ inputRange: [0, 0.55, 1], outputRange: [0, 1, 1] }),
+        transform: [
+          { translateX: progresso.interpolate({ inputRange: [0, 1], outputRange: [entradaX, 0] }) },
+          { translateY: progresso.interpolate({ inputRange: [0, 1], outputRange: [entradaY, 0] }) },
+          {
+            scale: progresso.interpolate({
+              inputRange: [0, 1],
+              outputRange: [profundidade ? 0.99 : 0.997, 1],
+            }),
+          },
+        ],
+      }}
+    >
+      {children}
+    </Animated.View>
+  );
+}

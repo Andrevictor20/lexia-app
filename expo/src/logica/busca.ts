@@ -52,7 +52,11 @@ export function buscar(dados: Pacote, consulta: string, limite = 60): ResultadoB
   if (!c.numero && !c.termos.length) return [];
   const resultados: ResultadoBusca[] = [];
   for (const lei of Object.values(dados.leis)) {
-    const tituloNorm = normalizar(`${lei.titulo} ${lei.apelido ?? ""}`);
+    // Sigla e categoria entram no casamento: "CLT art. 477" e "trabalho"
+    // pousam na lei certa mesmo sem o nome dela no texto do artigo.
+    const tituloNorm = normalizar(
+      `${lei.titulo} ${lei.apelido ?? ""} ${lei.sigla ?? ""} ${lei.categoria ?? ""}`,
+    );
     const leiCasa =
       !c.termos.length || c.termos.every((t) => tituloNorm.includes(t));
     lei.artigos.forEach((art, indice) => {

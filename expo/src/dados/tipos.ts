@@ -10,6 +10,11 @@ export interface Lei {
   id: string;
   titulo: string;
   apelido: string;
+  // Pacote 0.2.0+: sigla (CF, CDC, CLT…) e categoria/área (Constitucional,
+  // Consumidor, Trabalho…) vêm da própria lei; opcionais para o pacote
+  // antigo continuar abrindo (metaLei tem fallback).
+  sigla?: string;
+  categoria?: string;
   fonte_url: string;
   conferido_em: string;
   artigos: Artigo[];
@@ -18,6 +23,8 @@ export interface LeiManifest {
   id: string;
   titulo: string;
   apelido: string;
+  sigla?: string;
+  categoria?: string;
   fonte_url: string;
   conferido_em: string;
   artigos: number;

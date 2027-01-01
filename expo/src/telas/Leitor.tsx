@@ -1,16 +1,26 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, View,
+  Animated, FlatList, StyleSheet, Text, TextInput, View,
   type ViewToken,
 } from "react-native";
-import { cores, espacos, fontes, raios } from "../tema/tokens";
+import { AnelFoco, Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
+import { cores, fontes, raios } from "../tema/tokens";
 import type { Artigo, Lei } from "../dados/tipos";
-import { fatiarDestaque } from "../logica/busca";
-import { Prova } from "../componentes/comuns";
+import { analisarConsulta, fatiarDestaque, normalizar } from "../logica/busca";
+import { Prova, Selo, metaLei } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 
-// Leitor contínuo: artigos em sequência, sumário, prova de atualização no
-// topo, texto da lei em Source Serif 4 e o resto em Inter.
+// Leitor contínuo (protótipo): topbar, barra de capítulo com Sumário e
+// Aa, cabeçalho da lei com prova de atualização, artigos em sequência
+// com texto oficial em Source Serif 4 (Inter no resto), ações Salvar /
+// Perguntar à IA e camadas 01–03. Busca no texto pousa no artigo.
+type TemaLeitura = "claro" | "sepia" | "escuro";
+const TEMAS: Record<TemaLeitura, { papel: string; tinta: string; tinta2: string; linha: string; barra: string }> = {
+  claro: { papel: "#fcfdff", tinta: cores.tinta, tinta2: cores.tinta2, linha: cores.linha, barra: "rgba(255,255,255,0.72)" },
+  sepia: { papel: "#f6efdd", tinta: "#2c2416", tinta2: "#6f6249", linha: "#e3d7ba", barra: "rgba(255,250,240,0.8)" },
+  escuro: { papel: "#0a1424", tinta: "#eef1f7", tinta2: "#9fb0c9", linha: "#22365a", barra: "rgba(16,31,56,0.85)" },
+};
+
 export function Leitor({
   lei,
   indiceAlvo,
@@ -19,6 +29,7 @@ export function Leitor({
   alternarSalvo,
   registrarLeitura,
   voltar,
+  aoPerguntarIA,
 }: {
   lei: Lei;
   indiceAlvo?: number;
@@ -27,17 +38,57 @@ export function Leitor({
   alternarSalvo: (leiId: string, indice: number) => void;
   registrarLeitura: (leiId: string, indice: number) => void;
   voltar: () => void;
+  aoPerguntarIA: (rotulo: string) => void;
 }) {
   const lista = useRef<FlatList<Artigo>>(null);
   const [sumarioAberto, setSumarioAberto] = useState(false);
+  const [aaAberto, setAaAberto] = useState(false);
+  const [buscaAberta, setBuscaAberta] = useState(false);
+  const [consulta, setConsulta] = useState("");
+  const [semResultado, setSemResultado] = useState(false);
+  const [termosLocais, setTermosLocais] = useState<string[]>(termos);
+  const [capituloAtual, setCapituloAtual] = useState(lei.artigos[indiceAlvo ?? 0]?.capitulo ?? "");
+  const [camadaAberta, setCamadaAberta] = useState<string | null>(null);
+  const [tamanho, setTamanho] = useState(18);
+  const [tema, setTema] = useState<TemaLeitura>("claro");
+  const [serifada, setSerifada] = useState(true);
+  const [focado, setFocado] = useState(false);
+  // Cabeçalho reage à rolagem no driver nativo: progresso de leitura e
+  // sombra/divisor que acendem ao sair do topo, sem trabalho na thread JS.
+  const rolagemY = useRef(new Animated.Value(0)).current;
+  const [alturaConteudo, setAlturaConteudo] = useState(1);
+  const [alturaVisivel, setAlturaVisivel] = useState(1);
   const alvo = indiceAlvo != null && lei.artigos[indiceAlvo] ? indiceAlvo : -1;
+  // Janela de leitura: lei grande (CLT 1.027, CC 2.083) não pousa no
+  // alvo com scrollToIndex distante. A lista nasce ao redor do alvo e
+  // expande rolando nos dois sentidos.
+  const [janela, setJanela] = useState(() => {
+    const centro = alvo >= 0 ? alvo : 0;
+    return {
+      inicio: centro,
+      fim: Math.min(lei.artigos.length, centro + 60),
+    };
+  });
+  const janelaRef = useRef(janela);
+  const usuarioRolou = useRef(false);
+  janelaRef.current = janela;
+  const paleta = TEMAS[tema];
+  const { sigla } = metaLei(lei);
+
+  useEffect(() => {
+    setTermosLocais(termos);
+  }, [termos, lei]);
 
   useEffect(() => {
     if (alvo >= 0) {
       registrarLeitura(lei.id, alvo);
-      // Espera a lista montar antes de pousar no artigo exato.
+      if (alvo === janelaRef.current.inicio) return;
       const t = setTimeout(() => {
-        lista.current?.scrollToIndex({ index: alvo, animated: false, viewPosition: 0.05 });
+        lista.current?.scrollToIndex({
+          index: alvo - janelaRef.current.inicio,
+          animated: false,
+          viewPosition: 0.02,
+        });
       }, 60);
       return () => clearTimeout(t);
     }
@@ -45,157 +96,560 @@ export function Leitor({
 
   const aoVer = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
     const primeiro = viewableItems[0];
-    if (primeiro && primeiro.index != null) registrarLeitura(lei.id, primeiro.index);
+    if (primeiro && primeiro.index != null) {
+      const real = primeiro.index + janelaRef.current.inicio;
+      registrarLeitura(lei.id, real);
+      const cap = lei.artigos[real]?.capitulo;
+      if (cap) setCapituloAtual(cap);
+    }
   }).current;
-
-  const grupos = useMemo(() => {
-    const saida: { capitulo: string; artigos: { art: Artigo; indice: number }[] }[] = [];
-    lei.artigos.forEach((a, indice) => {
-      const cap = a.capitulo || "Artigos";
-      const ultimo = saida[saida.length - 1];
-      if (!ultimo || ultimo.capitulo !== cap) saida.push({ capitulo: cap, artigos: [{ art: a, indice }] });
-      else ultimo.artigos.push({ art: a, indice });
-    });
-    return saida;
-  }, [lei]);
 
   const irParaArtigo = (indice: number) => {
     setSumarioAberto(false);
-    lista.current?.scrollToIndex({ index: indice, animated: true, viewPosition: 0.05 });
+    const j = janelaRef.current;
+    if (indice >= j.inicio && indice < j.fim) {
+      lista.current?.scrollToIndex({ index: indice - j.inicio, animated: true, viewPosition: 0.02 });
+    } else {
+      setJanela({
+        inicio: indice,
+        fim: Math.min(lei.artigos.length, indice + 60),
+      });
+      setTimeout(() => {
+        lista.current?.scrollToIndex({
+          index: 0,
+          animated: false,
+          viewPosition: 0.02,
+        });
+      }, 80);
+    }
   };
 
+  const buscarNoTexto = () => {
+    const { numero, termos: ts } = analisarConsulta(consulta);
+    if (!numero && !ts.length) return;
+    const indice = lei.artigos.findIndex((a) => {
+      if (numero && String(a.numero).replace(/\D/g, "") !== numero) return false;
+      if (!ts.length) return true;
+      const texto = normalizar(a.texto);
+      return ts.every((t) => texto.includes(t));
+    });
+    if (indice < 0) {
+      setSemResultado(true);
+      return;
+    }
+    setSemResultado(false);
+    setTermosLocais(ts);
+    irParaArtigo(indice);
+  };
+
+  const camadas = useMemo(
+    () => [
+      {
+        id: "simples", n: "01", titulo: "Linguagem simples",
+        corpo: "A explicação em linguagem simples, gerada a partir do texto oficial com fonte, entra com a IA contextual. Ainda não ligada — o texto oficial acima é a referência. Nesta fase de teste não há trava de plano.",
+      },
+      {
+        id: "exemplo", n: "02", titulo: "Exemplo",
+        corpo: "Exemplo prático de aplicação deste artigo, ligado ao trecho exato, entra junto da linguagem simples.",
+      },
+      {
+        id: "questoes", n: "03", titulo: "Questões deste artigo",
+        corpo: "Questões ligadas a este artigo, com correção pelo trecho exato, fazem parte do modo estudo — liberado nesta fase de teste, na aba Estudar.",
+      },
+    ],
+    [],
+  );
+
   return (
-    <View style={estilos.tela}>
-      <FlatList
+    <View style={[estilos.tela, { backgroundColor: paleta.papel }]}>
+      <View style={[estilos.topbar, { backgroundColor: paleta.barra, borderBottomColor: paleta.linha }]}>
+        <Toque escala={0.97}
+          onPress={voltar}
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+          style={[estilos.botaoCirculo]}     >
+          <Icone nome="voltar" tamanho={18} cor={paleta.tinta} espessura={2.4} />
+        </Toque>
+        <Text style={[estilos.migalha, { color: paleta.tinta }]} numberOfLines={1}>
+          {lei.apelido || lei.titulo}
+        </Text>
+        <Toque escala={0.97}
+          onPress={() => setBuscaAberta((v) => !v)}
+          accessibilityRole="button"
+          accessibilityLabel="Buscar no texto desta lei"
+          style={[estilos.botaoCirculo]}     >
+          <Icone nome="busca" tamanho={19} cor={paleta.tinta} />
+        </Toque>
+      </View>
+
+      <View style={[estilos.barraCapitulo, { backgroundColor: paleta.barra, borderBottomColor: paleta.linha }]}>
+        <Animated.Text
+          style={[
+            estilos.capituloAtual,
+            {
+              color: paleta.tinta2,
+              opacity: rolagemY.interpolate({ inputRange: [0, 24, 80], outputRange: [0.55, 1, 1], extrapolate: "clamp" }),
+              transform: [{ translateY: rolagemY.interpolate({ inputRange: [0, 80], outputRange: [3, 0], extrapolate: "clamp" }) }],
+            },
+          ]}
+          numberOfLines={1}
+        >
+          {capituloAtual}
+        </Animated.Text>
+        <Toque escala={0.97}
+          onPress={() => setSumarioAberto(true)}
+          accessibilityRole="button"
+          style={[estilos.pilulaBarra]}     >
+          <Text style={[estilos.pilulaBarraTexto, { color: paleta.tinta }]}>Sumário</Text>
+        </Toque>
+        <Toque escala={0.97}
+          onPress={() => setAaAberto(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Aparência de leitura"
+          style={[estilos.pilulaBarra]}     >
+          <Text style={[estilos.pilulaBarraTexto, { color: paleta.tinta }]}>Aa</Text>
+        </Toque>
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            estilos.progressoLeitura,
+            {
+              opacity: rolagemY.interpolate({ inputRange: [0, 40], outputRange: [0, 1], extrapolate: "clamp" }),
+              transform: [{
+                scaleX: rolagemY.interpolate({
+                  inputRange: [0, Math.max(1, alturaConteudo - alturaVisivel)],
+                  outputRange: [0, 1], extrapolate: "clamp",
+                }),
+              }],
+            },
+          ]}
+        />
+      </View>
+
+      {buscaAberta && (
+        <Entrada distancia={-8}>
+        <View style={[estilos.buscaTexto, { borderBottomColor: paleta.linha }]}>
+          <View style={estilos.buscaCaixa}>
+            <Icone nome="busca" tamanho={19} cor={cores.tinta2} />
+            <TextInput
+              style={estilos.buscaCampo}
+              onFocus={() => setFocado(true)}
+              onBlur={() => setFocado(false)}
+              value={consulta}
+              onChangeText={(v) => {
+                setConsulta(v);
+                setSemResultado(false);
+              }}
+              onSubmitEditing={buscarNoTexto}
+              placeholder="Buscar nesta lei: palavra ou “art. 49”"
+              placeholderTextColor={cores.tinta3}
+            underlineColorAndroid="transparent"
+            cursorColor={cores.marinho}
+            selectionColor="rgba(11,36,71,0.25)"
+              returnKeyType="search"
+              accessibilityLabel="Buscar no texto"
+              autoFocus
+            />
+            <Toque escala={0.97}
+              onPress={buscarNoTexto}
+              accessibilityRole="button"
+              style={[estilos.botaoBuscar]}         >
+              <Text style={estilos.botaoBuscarTexto}>Buscar</Text>
+            </Toque>
+            <AnelFoco focado={focado} />
+          </View>
+          {semResultado && (
+            <Text style={estilos.semResultado}>
+              Nada nesta lei para “{consulta.trim()}”. Tente outra palavra ou o número do artigo.
+            </Text>
+          )}
+        </View>
+        </Entrada>
+      )}
+
+      <Animated.FlatList
         ref={lista}
-        data={lei.artigos}
-        keyExtractor={(_, indice) => String(indice)}
+        data={lei.artigos.slice(janela.inicio, janela.fim)}
+        keyExtractor={(_, indice) => String(indice + janela.inicio)}
+        maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
+        onEndReachedThreshold={0.6}
+        onEndReached={() =>
+          setJanela((j) =>
+            j.fim >= lei.artigos.length
+              ? j
+              : { ...j, fim: Math.min(lei.artigos.length, j.fim + 80) },
+          )
+        }
+        onStartReachedThreshold={0.6}
+        onScrollBeginDrag={() => {
+          usuarioRolou.current = true;
+        }}
+        onStartReached={() => {
+          if (!usuarioRolou.current) return;
+          setJanela((j) =>
+            j.inicio <= 0 ? j : { ...j, inicio: Math.max(0, j.inicio - 80) },
+          );
+        }}
         contentContainerStyle={estilos.rolagem}
+        initialNumToRender={6}
+        maxToRenderPerBatch={6}
+        windowSize={7}
+        updateCellsBatchingPeriod={50}
+        removeClippedSubviews
+        scrollEventThrottle={16}
+        onScroll={Animated.event(
+          [{ nativeEvent: { contentOffset: { y: rolagemY } } }],
+          { useNativeDriver: true },
+        )}
+        onContentSizeChange={(_, h) => setAlturaConteudo(h)}
+        onLayout={(e) => setAlturaVisivel(e.nativeEvent.layout.height)}
         onViewableItemsChanged={aoVer}
         viewabilityConfig={{ itemVisiblePercentThreshold: 40 }}
-        onScrollToIndexFailed={({ index }) => {
-          setTimeout(() => lista.current?.scrollToIndex({ index, animated: false }), 120);
+        onScrollToIndexFailed={({ index, averageItemLength }) => {
+          // Lei grande (CLT/CC): sem getItemLayout o salto direto falha.
+          // Pula para a vizinhança estimada e tenta de novo já medido.
+          lista.current?.scrollToOffset({
+            offset: Math.max(0, index * averageItemLength),
+            animated: false,
+          });
+          setTimeout(() => lista.current?.scrollToIndex({ index, animated: false, viewPosition: 0.02 }), 350);
         }}
         ListHeaderComponent={
-          <View>
-            <View style={estilos.topo}>
-              <Pressable onPress={voltar} style={estilos.botaoIcone} accessibilityRole="button" accessibilityLabel="Voltar">
-                <Icone nome="voltar" cor={cores.tinta} />
-              </Pressable>
-              <Text style={estilos.onde}>{lei.apelido || "Lei"}</Text>
-              <View style={{ flex: 1 }} />
-              <Pressable
-                onPress={() => setSumarioAberto(true)}
-                style={estilos.botaoIcone}
-                accessibilityRole="button"
-                accessibilityLabel="Sumário da lei"
-              >
-                <Icone nome="lista" cor={cores.tinta} />
-              </Pressable>
+          janela.inicio === 0 ? (
+            <View style={estilos.cabecaLei}>
+              <Text style={estilos.sigla}>{sigla === "CF" ? "CF/88" : sigla}</Text>
+              <Text style={[estilos.tituloLei, { color: paleta.tinta }]}>{lei.titulo}</Text>
+              <Prova lei={lei} />
             </View>
-            <Text style={estilos.tituloLei}>{lei.titulo}</Text>
-            <Prova lei={lei} />
-          </View>
+          ) : (
+            <Text style={[estilos.fim, { color: paleta.tinta2 }]}>
+              Role para cima para os artigos anteriores · {lei.artigos.length.toLocaleString("pt-BR")} no pacote
+            </Text>
+          )
         }
-        renderItem={({ item: art, index: indice }) => {
+        ListFooterComponent={
+          janela.fim >= lei.artigos.length ? (
+            <Text style={[estilos.fim, { color: paleta.tinta2 }]}>
+              Fim do texto no pacote · {lei.artigos.length.toLocaleString("pt-BR")} artigos, offline.
+            </Text>
+          ) : null
+        }
+        renderItem={({ item: art, index: indiceRelativo }) => {
+          const indice = indiceRelativo + janela.inicio;
           const salvo = estaSalvo(lei.id, indice);
           const ehAlvo = indice === alvo;
+          const rotulo = art.rotulo || `Art. ${art.numero}`;
           return (
-            <View style={[estilos.artigo, ehAlvo && estilos.artigoAlvo]}>
-              <View style={estilos.cabeca}>
-                <View style={{ flex: 1 }}>
-                  <Text style={estilos.numero}>{art.rotulo || `Art. ${art.numero}`}</Text>
-                  {!!art.capitulo && <Text style={estilos.capitulo}>{art.capitulo}</Text>}
-                </View>
-                <Pressable
-                  onPress={() => alternarSalvo(lei.id, indice)}
-                  style={estilos.salvar}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: salvo }}
-                  accessibilityLabel={salvo ? "Remover dos salvos" : "Salvar artigo"}
-                >
-                  <Icone nome="salvos" tamanho={21} cor={salvo ? cores.dourado : cores.tinta3} preenchido={salvo} />
-                </Pressable>
+            <View
+              style={[
+                estilos.artigo,
+                { borderBottomColor: paleta.linha },
+                ehAlvo && estilos.artigoAlvo,
+              ]}
+            >
+              <View style={estilos.artRef}>
+                <Text style={estilos.ref}>
+                  {sigla === "CF" ? "CF/88" : sigla} · {rotulo}
+                </Text>
+                <Selo texto="Vigente" tom="verde" />
               </View>
-              <Text style={estilos.textoLei}>
-                {fatiarDestaque(art.texto, termos).map((p, i) => (
+              {!!art.capitulo && (
+                <Text style={[estilos.capitulo, { color: paleta.tinta2 }]}>{art.capitulo}</Text>
+              )}
+              <Text style={[estilos.rotuloOficial, { color: paleta.tinta2 }]}>Texto oficial</Text>
+              <Text
+                style={[
+                  estilos.textoLei,
+                  {
+                    color: paleta.tinta,
+                    fontSize: tamanho,
+                    lineHeight: Math.round(tamanho * 1.65),
+                    fontFamily: serifada ? fontes.lei : fontes.interface,
+                  },
+                ]}
+              >
+                {fatiarDestaque(art.texto, termosLocais).map((p, i) => (
                   <Text key={i} style={p.destaque ? estilos.destaque : undefined}>{p.texto}</Text>
                 ))}
               </Text>
+
+              <View style={estilos.acoes}>
+                <Toque escala={0.97}
+                  onPress={() => alternarSalvo(lei.id, indice)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: salvo }}
+                  style={[estilos.acao,
+                    salvo && estilos.acaoSalva]}             >
+                  <PopAoMudar chave={salvo}>
+                  <Icone
+                    nome="salvos"
+                    tamanho={16}
+                    cor={salvo ? cores.douradoTinta : paleta.tinta}
+                    preenchido={salvo}
+                  />
+                  </PopAoMudar>
+                  <Text style={[estilos.acaoTexto, { color: salvo ? cores.douradoTinta : paleta.tinta }]}>
+                    {salvo ? "Salvo" : "Salvar"}
+                  </Text>
+                </Toque>
+                <Toque escala={0.97}
+                  onPress={() => aoPerguntarIA(`${lei.apelido} · ${rotulo}`)}
+                  accessibilityRole="button"
+                  style={[estilos.acao, estilos.acaoIa]}             >
+                  <Icone nome="spark" tamanho={15} cor={cores.ia} />
+                  <Text style={[estilos.acaoTexto, { color: cores.ia }]}>Perguntar à IA</Text>
+                </Toque>
+              </View>
+
+              <View style={[estilos.camadas, { borderTopColor: paleta.linha }]}>
+                {camadas.map((camada) => {
+                  const chave = `${indice}:${camada.id}`;
+                  const aberta = camadaAberta === chave;
+                  return (
+                    <View key={camada.id} style={[estilos.camada, { borderBottomColor: paleta.linha }]}>
+                      <Toque escala={0.99} opacidade={0.82}
+                        onPress={() => setCamadaAberta(aberta ? null : chave)}
+                        accessibilityRole="button"
+                        accessibilityState={{ expanded: aberta }}
+                        style={[estilos.camadaCabeca]}                   >
+                        <Text style={estilos.camadaNumero}>{camada.n}</Text>
+                        <Text style={[estilos.camadaTitulo, { color: paleta.tinta }]}>{camada.titulo}</Text>
+                        <View style={{ transform: [{ rotate: aberta ? "270deg" : "90deg" }] }}>
+                          <Icone nome="chevron" tamanho={16} cor={cores.tinta3} espessura={2.2} />
+                        </View>
+                      </Toque>
+                      {aberta && (
+                        <Entrada distancia={6}>
+                        <View style={estilos.camadaCorpo}>
+                          <Text style={[estilos.camadaTexto, { color: paleta.tinta }]}>{camada.corpo}</Text>
+                        </View>
+                        </Entrada>
+                      )}
+                    </View>
+                  );
+                })}
+              </View>
             </View>
           );
         }}
       />
 
-      <Modal visible={sumarioAberto} transparent animationType="slide" onRequestClose={() => setSumarioAberto(false)}>
-        <Pressable style={estilos.veu} onPress={() => setSumarioAberto(false)} />
-        <View style={estilos.folha}>
-          <View style={estilos.alca} />
-          <Text style={estilos.contexto}>Sumário</Text>
-          <Text style={estilos.folhaTitulo}>{lei.apelido || lei.titulo}</Text>
-          <ScrollView>
-            {grupos.map((g) => (
-              <View key={g.capitulo}>
-                <Text style={estilos.sumarioCapitulo}>{g.capitulo}</Text>
-                <View style={estilos.sumarioGrade}>
-                  {g.artigos.map(({ art: a, indice }) => (
-                    <Pressable
-                      key={indice}
-                      style={estilos.sumarioItem}
-                      onPress={() => irParaArtigo(indice)}
-                      accessibilityRole="button"
-                    >
-                      <Text style={estilos.sumarioTexto}>{a.rotulo || `Art. ${a.numero}`}</Text>
-                    </Pressable>
-                  ))}
-                </View>
-              </View>
-            ))}
-          </ScrollView>
-        </View>
-      </Modal>
+      <Folha aberta={sumarioAberto} aoFechar={() => setSumarioAberto(false)}>
+          <Text style={estilos.folhaTitulo}>Sumário</Text>
+          <Text style={estilos.folhaSub}>{lei.apelido || lei.titulo} · {lei.artigos.length} artigos</Text>
+          <FlatList
+            data={lei.artigos}
+            keyExtractor={(_, indice) => String(indice)}
+            initialNumToRender={16}
+            maxToRenderPerBatch={12}
+            windowSize={9}
+            removeClippedSubviews
+            renderItem={({ item: art, index: indice }) => (
+              <Toque escala={0.99} opacidade={0.82}
+                onPress={() => irParaArtigo(indice)}
+                accessibilityRole="button"
+                style={[estilos.sumarioLinha]}           >
+                <Text style={estilos.sumarioRef}>{art.rotulo || `Art. ${art.numero}`}</Text>
+                <Text style={estilos.sumarioTitulo} numberOfLines={1}>
+                  {art.capitulo || art.texto.slice(0, 60)}
+                </Text>
+              </Toque>
+            )}
+          />
+      </Folha>
+
+      <Folha aberta={aaAberto} aoFechar={() => setAaAberto(false)}>
+          <Text style={estilos.folhaTitulo}>Aparência de leitura</Text>
+
+          <View style={estilos.aaLinha}>
+            <View style={{ flex: 1 }}>
+              <Text style={estilos.aaRotulo}>Tamanho do texto</Text>
+              <Text style={estilos.aaMeta}>Texto oficial da lei</Text>
+            </View>
+            <View style={estilos.aaControles}>
+              {[16, 18, 20].map((t) => (
+                <Toque escala={0.97}
+                  key={t}
+                  onPress={() => setTamanho(t)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: tamanho === t }}
+                  style={[estilos.aaBotao, tamanho === t && estilos.aaBotaoAtivo]}
+                >
+                  <Text style={[estilos.aaBotaoTexto, tamanho === t && estilos.aaBotaoTextoAtivo]}>
+                    {t === 16 ? "A−" : t === 18 ? "A" : "A+"}
+                  </Text>
+                </Toque>
+              ))}
+            </View>
+          </View>
+
+          <View style={estilos.aaLinha}>
+            <View style={{ flex: 1 }}>
+              <Text style={estilos.aaRotulo}>Tema</Text>
+              <Text style={estilos.aaMeta}>Claro, sépia ou escuro</Text>
+            </View>
+            <View style={estilos.aaControles}>
+              {(["claro", "sepia", "escuro"] as TemaLeitura[]).map((t) => (
+                <Toque escala={0.97}
+                  key={t}
+                  onPress={() => setTema(t)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: tema === t }}
+                  style={[estilos.aaBotao, tema === t && estilos.aaBotaoAtivo]}
+                >
+                  <Text style={[estilos.aaBotaoTexto, tema === t && estilos.aaBotaoTextoAtivo]}>
+                    {t === "claro" ? "Claro" : t === "sepia" ? "Sépia" : "Escuro"}
+                  </Text>
+                </Toque>
+              ))}
+            </View>
+          </View>
+
+          <View style={estilos.aaLinha}>
+            <View style={{ flex: 1 }}>
+              <Text style={estilos.aaRotulo}>Fonte do texto oficial</Text>
+              <Text style={estilos.aaMeta}>Serifada é o padrão da lei</Text>
+            </View>
+            <View style={estilos.aaControles}>
+              <Toque escala={0.97}
+                onPress={() => setSerifada(true)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: serifada }}
+                style={[estilos.aaBotao, serifada && estilos.aaBotaoAtivo]}
+              >
+                <Text style={[estilos.aaBotaoTexto, serifada && estilos.aaBotaoTextoAtivo]}>Serifada</Text>
+              </Toque>
+              <Toque escala={0.97}
+                onPress={() => setSerifada(false)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: !serifada }}
+                style={[estilos.aaBotao, !serifada && estilos.aaBotaoAtivo]}
+              >
+                <Text style={[estilos.aaBotaoTexto, !serifada && estilos.aaBotaoTextoAtivo]}>Sem serifa</Text>
+              </Toque>
+            </View>
+          </View>
+
+          <Text
+            style={[
+              estilos.aaPrevia,
+              {
+                fontSize: tamanho,
+                lineHeight: Math.round(tamanho * 1.6),
+                fontFamily: serifada ? fontes.lei : fontes.interface,
+              },
+            ]}
+          >
+            Todos são iguais perante a lei, sem distinção de qualquer natureza.
+          </Text>
+      </Folha>
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
-  rolagem: { paddingHorizontal: espacos.margem, paddingTop: 20, paddingBottom: 140 },
-  topo: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 14 },
-  botaoIcone: { width: 44, height: 44, borderRadius: raios.pilula, alignItems: "center", justifyContent: "center" },
-  onde: {
-    fontFamily: fontes.interfaceMedia, fontSize: 13, letterSpacing: 0.8,
-    textTransform: "uppercase", color: cores.tinta3,
+  tela: { flex: 1 },
+  topbar: {
+    flexDirection: "row", alignItems: "center", gap: 12, minHeight: 65,
+    paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1,
   },
-  tituloLei: { fontFamily: fontes.interfaceForte, fontSize: 26, lineHeight: 32, color: cores.tinta },
-  artigo: { paddingVertical: 22, borderBottomWidth: 1, borderBottomColor: cores.linha, borderRadius: 8 },
-  artigoAlvo: { backgroundColor: cores.marcaSuave, paddingHorizontal: 10, marginHorizontal: -10 },
-  cabeca: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
-  numero: { fontFamily: fontes.interfaceForte, fontSize: 14, letterSpacing: 0.5, color: cores.tinta },
-  capitulo: { fontFamily: fontes.interface, fontSize: 12, color: cores.tinta3, marginTop: 2 },
-  salvar: { width: 44, height: 44, borderRadius: raios.pilula, alignItems: "center", justifyContent: "center" },
-  textoLei: { fontFamily: fontes.lei, fontSize: 18, lineHeight: 30, color: cores.tinta, marginTop: 10 },
-  destaque: { backgroundColor: cores.marcaSuave },
-  veu: { flex: 1, backgroundColor: "rgba(22,35,63,0.32)" },
-  folha: {
-    maxHeight: "82%", backgroundColor: cores.superficie, borderTopLeftRadius: 26,
-    borderTopRightRadius: 26, paddingHorizontal: 22, paddingTop: 12, paddingBottom: 26,
+  botaoCirculo: {
+    width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center",
+    borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
   },
-  alca: { width: 40, height: 5, borderRadius: raios.pilula, backgroundColor: cores.linha, alignSelf: "center", marginBottom: 16 },
-  contexto: {
-    fontFamily: fontes.interfaceMedia, fontSize: 13, letterSpacing: 0.8,
-    textTransform: "uppercase", color: cores.ia,
+  migalha: { fontFamily: fontes.interfaceNegrito, fontSize: 15, flex: 1 },
+  barraCapitulo: {
+    position: "relative", flexDirection: "row", alignItems: "center", gap: 8,
+    paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1,
   },
-  folhaTitulo: { fontFamily: fontes.interfaceForte, fontSize: 20, color: cores.tinta, marginTop: 4 },
-  sumarioCapitulo: {
-    fontFamily: fontes.interfaceMedia, fontSize: 12, letterSpacing: 0.8,
-    textTransform: "uppercase", color: cores.tinta3, marginTop: 18, marginBottom: 8,
+  capituloAtual: { flex: 1, minWidth: 0, fontFamily: fontes.interfaceNegrito, fontSize: 13 },
+  progressoLeitura: {
+    position: "absolute", left: 0, right: 0, bottom: -1, height: 2,
+    backgroundColor: cores.dourado, transformOrigin: "left center",
   },
-  sumarioGrade: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  sumarioItem: {
-    minWidth: 64, minHeight: 44, alignItems: "center", justifyContent: "center",
-    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
-    borderRadius: raios.pequeno, paddingHorizontal: 8,
+  pilulaBarra: {
+    minHeight: 44, justifyContent: "center", paddingHorizontal: 16, borderRadius: raios.pilula,
+    borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
   },
-  sumarioTexto: { fontFamily: fontes.interfaceMedia, fontSize: 13, color: cores.tinta },
+  pilulaBarraTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13 },
+  buscaTexto: { paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1 },
+  buscaCaixa: {
+    position: "relative", flexDirection: "row", alignItems: "center", gap: 8,
+    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
+    borderRadius: raios.pilula, padding: 4, paddingLeft: 14,
+  },
+  buscaCampo: { flex: 1, minWidth: 0, minHeight: 48, fontFamily: fontes.interface, fontSize: 16, color: cores.tinta },
+  botaoBuscar: {
+    height: 48, paddingHorizontal: 18, borderRadius: raios.pilula, backgroundColor: cores.marinho,
+    alignItems: "center", justifyContent: "center",
+  },
+  botaoBuscarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#f2f5fb" },
+  semResultado: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.vermelho, marginTop: 10 },
+  rolagem: { paddingHorizontal: 16, paddingBottom: 108 },
+  cabecaLei: { paddingTop: 20, paddingBottom: 4 },
+  sigla: {
+    fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.8,
+    textTransform: "uppercase", color: cores.douradoTinta,
+  },
+  tituloLei: {
+    fontFamily: fontes.interfaceForte, fontSize: 24, lineHeight: 28,
+    letterSpacing: -0.6, marginTop: 6,
+  },
+  artigo: { paddingVertical: 24, paddingBottom: 8, borderBottomWidth: 1 },
+  artigoAlvo: { backgroundColor: "rgba(255,228,92,0.14)", paddingHorizontal: 12, marginHorizontal: -12, borderRadius: raios.medio, borderLeftWidth: 3, borderLeftColor: cores.marca },
+  artRef: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
+  ref: {
+    fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.7,
+    textTransform: "uppercase", color: cores.douradoTinta,
+  },
+  capitulo: { fontFamily: fontes.interfaceMedia, fontSize: 13, lineHeight: 19, marginTop: 8 },
+  rotuloOficial: {
+    fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.8,
+    textTransform: "uppercase", marginTop: 12, marginBottom: 8,
+  },
+  textoLei: { fontFamily: fontes.lei },
+  destaque: { backgroundColor: cores.marca },
+  acoes: { flexDirection: "row", gap: 8, flexWrap: "wrap", marginTop: 16 },
+  acao: {
+    flexDirection: "row", alignItems: "center", gap: 7, minHeight: 44,
+    paddingHorizontal: 16, borderRadius: raios.pilula,
+    borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidro,
+  },
+  acaoSalva: { borderColor: "rgba(184,145,47,0.6)", backgroundColor: "rgba(184,145,47,0.14)" },
+  acaoIa: { borderColor: "rgba(112,71,232,0.55)", backgroundColor: "rgba(112,71,232,0.09)" },
+  acaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13 },
+  camadas: { marginTop: 18, borderTopWidth: 1 },
+  camada: { borderBottomWidth: 1 },
+  camadaCabeca: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 56, paddingVertical: 12 },
+  camadaNumero: { width: 20, fontFamily: fontes.interfaceForte, fontSize: 11, color: cores.douradoTinta },
+  camadaTitulo: { flex: 1, fontFamily: fontes.interfaceNegrito, fontSize: 15 },
+  camadaCorpo: { paddingBottom: 20 },
+  camadaTexto: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 25 },
+  fim: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, textAlign: "center", paddingVertical: 28 },
+  folhaTitulo: { fontFamily: fontes.interfaceForte, fontSize: 20, letterSpacing: -0.4, color: cores.tinta },
+  folhaSub: { fontFamily: fontes.interface, fontSize: 13, color: cores.tinta2, marginTop: 4, marginBottom: 8 },
+  sumarioLinha: {
+    flexDirection: "row", gap: 12, alignItems: "baseline", minHeight: 56,
+    paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: cores.linha,
+  },
+  sumarioRef: {
+    width: 104, fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.6,
+    textTransform: "uppercase", color: cores.douradoTinta,
+  },
+  sumarioTitulo: { flex: 1, fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 21, color: cores.tinta },
+  aaLinha: {
+    flexDirection: "row", alignItems: "center", gap: 12, flexWrap: "wrap",
+    paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: cores.linha,
+  },
+  aaRotulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
+  aaMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 2 },
+  aaControles: { flexDirection: "row", gap: 8 },
+  aaBotao: {
+    minHeight: 44, justifyContent: "center", paddingHorizontal: 16, borderRadius: raios.pequeno,
+    borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.vidro,
+  },
+  aaBotaoAtivo: { backgroundColor: cores.marinho, borderColor: "rgba(255,255,255,0.24)" },
+  aaBotaoTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: cores.tinta },
+  aaBotaoTextoAtivo: { color: "#f2f5fb" },
+  aaPrevia: { color: cores.tinta, marginTop: 16, marginBottom: 4 },
 });

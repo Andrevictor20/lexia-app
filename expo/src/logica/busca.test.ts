@@ -45,6 +45,22 @@ test("número + nome da lei filtra pela lei", () => {
   assert.equal(buscar(dados, "art 5 inexistente").length, 0);
 });
 
+test("sigla e categoria da lei casam na busca (pacote 0.2.0)", () => {
+  const comSigla = {
+    manifest: { versao: "teste", gerado_em: "", fonte: "teste", leis: [] },
+    leis: {
+      exemplo: {
+        ...dados.leis.exemplo,
+        sigla: "CLT",
+        categoria: "Trabalho",
+      },
+    },
+  };
+  assert.equal(buscar(comSigla, "clt art 5")[0].numero, "5");
+  assert.equal(buscar(comSigla, "trabalho art 6")[0].numero, "6");
+  assert.equal(buscar(comSigla, "cdc art 5").length, 0);
+});
+
 test("consulta vazia não retorna nada", () => {
   assert.deepEqual(buscar(dados, "  "), []);
 });

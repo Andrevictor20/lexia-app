@@ -1,24 +1,27 @@
 // Lexia — TypeScript + React Native + Expo (decisão do Andre, 2026-12-31,
 // substituindo Flutter). Entrada única App.tsx sem expo-router: navegação
 // por abas é estado simples, menos dependência para o MVP.
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useFonts, Inter_400Regular, Inter_600SemiBold, Inter_800ExtraBold } from "@expo-google-fonts/inter";
-import { SourceSerif4_400Regular } from "@expo-google-fonts/source-serif-4";
+import { useFonts } from "expo-font";
+import { TelaAnimada } from "./src/componentes/comuns";
 import { cores } from "./src/tema/tokens";
-import { leiPorId } from "./src/dados/pacote";
+import { leiPorId, pacote } from "./src/dados/pacote";
+import { carregarAtualizacaoSalva, conferirAtualizacao } from "./src/dados/atualizacaoApp";
+import type { RegistroAtualizacao } from "./src/logica/atualizacao.ts";
 import type { ItemGuardado, Lei } from "./src/dados/tipos";
 import type { Aba } from "./src/logica/navegacao";
 import { BarraAbas } from "./src/componentes/BarraAbas";
-import { Spark } from "./src/componentes/Spark";
+import { Spark, type ContextoSpark } from "./src/componentes/Spark";
 import { Inicio } from "./src/telas/Inicio";
 import { Leis } from "./src/telas/Leis";
 import { Estudar } from "./src/telas/Estudar";
 import { Salvos } from "./src/telas/Salvos";
 import { Leitor } from "./src/telas/Leitor";
+import { Plano } from "./src/telas/Plano";
 
 async function ler<T>(chave: string, padrao: T): Promise<T> {
   try {
@@ -32,10 +35,65 @@ function gravar(chave: string, valor: unknown) {
   AsyncStorage.setItem(`lexia:${chave}`, JSON.stringify(valor)).catch(() => {});
 }
 
+// Proteção de inicialização: se algo quebrar ao abrir, o Andre vê uma
+// mensagem e um botão para tentar de novo, nunca uma tela branca vazia.
+class ProtecaoInicio extends React.Component<
+  { children: React.ReactNode },
+  { erro: Error | null }
+> {
+  state = { erro: null as Error | null };
+  static getDerivedStateFromError(erro: Error) {
+    return { erro };
+  }
+  render() {
+    if (this.state.erro) {
+      return (
+        <View style={estilos.erroTela}>
+          <Text style={estilos.erroTitulo}>A Lexia tropeçou ao abrir</Text>
+          <Text style={estilos.erroTexto}>
+            Algo falhou na inicialização. Toque para tentar de novo; se
+            continuar, mande um print desta tela.
+          </Text>
+          <Text style={estilos.erroDetalhe}>{String(this.state.erro.message || this.state.erro)}</Text>
+          <Pressable style={estilos.erroBotao} onPress={() => this.setState({ erro: null })}>
+            <Text style={estilos.erroBotaoTexto}>Tentar de novo</Text>
+          </Pressable>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
-  const [fontesProntas] = useFonts({
-    Inter_400Regular, Inter_600SemiBold, Inter_800ExtraBold, SourceSerif4_400Regular,
+  return (
+    <ProtecaoInicio>
+      <LexiaApp />
+    </ProtecaoInicio>
+  );
+}
+
+function LexiaApp() {
+  // Fonte nunca segura a tela: se falhar ou demorar mais de 2,5s, a
+  // interface abre com a fonte do sistema (o Android faz esse fallback
+  // sozinho quando a família nomeada ainda não carregou). Antes, o erro
+  // do useFonts era ignorado e `fontesProntas` ficava falso para sempre,
+  // deixando o app numa tela branca vazia no aparelho.
+  // Só os 5 pesos usados, importados direto: importar o pacote inteiro
+  // embutia 25 fontes no APK (medido na 0.1.1).
+  const [fontesProntas, erroFonte] = useFonts({
+    Inter_400Regular: require("@expo-google-fonts/inter/Inter_400Regular.ttf"),
+    Inter_600SemiBold: require("@expo-google-fonts/inter/Inter_600SemiBold.ttf"),
+    Inter_700Bold: require("@expo-google-fonts/inter/Inter_700Bold.ttf"),
+    Inter_800ExtraBold: require("@expo-google-fonts/inter/Inter_800ExtraBold.ttf"),
+    SourceSerif4_400Regular: require("@expo-google-fonts/source-serif-4/SourceSerif4_400Regular.ttf"),
   });
+  const [tempoEsgotado, setTempoEsgotado] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setTempoEsgotado(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
+  const podeRenderizar = fontesProntas || !!erroFonte || tempoEsgotado;
   const [aba, setAba] = useState<Aba>("inicio");
   const [leiAberta, setLeiAberta] = useState<Lei | null>(null);
   const [indiceAlvo, setIndiceAlvo] = useState<number | undefined>(undefined);
@@ -44,6 +102,11 @@ export default function App() {
   const [lidos, setLidos] = useState<ItemGuardado[]>([]);
   const [ultima, setUltima] = useState<ItemGuardado | null>(null);
   const [revisados, setRevisados] = useState<Record<string, string[]>>({});
+  const [planoAberto, setPlanoAberto] = useState(false);
+  const [sparkAberto, setSparkAberto] = useState(false);
+  const [sparkRotulo, setSparkRotulo] = useState<string | null>(null);
+  const [registroAtualizacao, setRegistroAtualizacao] = useState<RegistroAtualizacao | null>(null);
+  const [, setPacoteVersao] = useState(pacote.manifest.versao);
   const hoje = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
   useEffect(() => {
@@ -52,6 +115,23 @@ export default function App() {
       setLidos(await ler("lidos", []));
       setUltima(await ler("ultima", null));
       setRevisados(await ler("revisados", {}));
+      // Atualização do pacote: aplica a já baixada e confere o remoto
+      // sem bloquear a abertura. Sem rede/erro, segue offline com o
+      // pacote atual, sem tela de erro (0.2.1).
+      const salva = await carregarAtualizacaoSalva();
+      if (salva) {
+        setRegistroAtualizacao(salva);
+        setPacoteVersao(pacote.manifest.versao);
+      }
+      try {
+        const nova = await conferirAtualizacao();
+        if (nova) {
+          setRegistroAtualizacao(nova);
+          setPacoteVersao(pacote.manifest.versao);
+        }
+      } catch {
+        // offline ou pacote remoto inválido: pacote atual continua valendo
+      }
     })();
   }, []);
 
@@ -108,39 +188,87 @@ export default function App() {
     setIndiceAlvo(indice);
     setTermos(termosBusca);
   }, []);
+  // Continuidade espacial: a tela nova entra do lado da aba de destino
+  // em relação à atual; detalhe (leitor/plano) avança em profundidade.
+  const ORDEM: Aba[] = ["inicio", "leis", "estudar", "salvos"];
+  const [direcao, setDirecao] = useState<-1 | 0 | 1>(0);
+  const abaRef = useRef<Aba>("inicio");
   const irPara = useCallback((destino: Aba) => {
+    const de = ORDEM.indexOf(abaRef.current);
+    const para = ORDEM.indexOf(destino);
+    setDirecao(para === de ? 0 : para > de ? 1 : -1);
+    abaRef.current = destino;
     setLeiAberta(null);
+    setPlanoAberto(false);
     setAba(destino);
   }, []);
+  const abrirPlano = useCallback(() => setPlanoAberto(true), []);
+  const perguntarIA = useCallback((rotulo: string) => {
+    setSparkRotulo(rotulo);
+    setSparkAberto(true);
+  }, []);
 
-  const contextoSpark = useMemo(() => {
+  const revisoesPendentes = useMemo(() => {
+    const vistos = new Set<string>();
+    return [...salvos, ...lidos].filter((item) => {
+      const chave = `${item.leiId}:${item.indice}`;
+      if (vistos.has(chave) || (revisados[hoje] ?? []).includes(chave)) return false;
+      vistos.add(chave);
+      return true;
+    }).length;
+  }, [salvos, lidos, revisados, hoje]);
+
+  const contextoSpark = useMemo<ContextoSpark>(() => {
+    if (sparkRotulo) {
+      return {
+        rotulo: sparkRotulo,
+        detalhe: "A IA explica este artigo em linguagem simples, mostra onde ele se aplica e cita a fonte oficial.",
+        sugestoes: ["Explica em linguagem simples", "Onde isso se aplica?", "Isso cai em prova?"],
+      };
+    }
+    if (planoAberto) {
+      return {
+        rotulo: "Plano · fase de teste",
+        detalhe: "Nesta fase tudo está liberado e nada é cobrado; o Plus é a vitrine do que vem depois.",
+        sugestoes: ["O que está liberado no teste?", "Como o Pix vai funcionar?"],
+      };
+    }
     if (leiAberta) {
       const art = indiceAlvo != null ? leiAberta.artigos[indiceAlvo] : leiAberta.artigos[0];
       return {
         rotulo: `${leiAberta.apelido || leiAberta.titulo}${art ? ` · ${art.rotulo || `Art. ${art.numero}`}` : ""}`,
-        texto:
-          "Aqui a IA vai explicar este artigo em linguagem simples, mostrar onde ele se aplica e citar a fonte oficial — sempre a partir do texto que você está lendo, sem inventar lei.",
+        detalhe: "A IA responde a partir do texto que você está lendo, com fonte clicável — sem inventar lei.",
+        sugestoes: ["Explica em linguagem simples", "Me dá um exemplo", "Isso cai em prova?"],
       };
     }
     switch (aba) {
       case "estudar":
-        return { rotulo: "Estudar", texto: "Aqui a IA vai montar sua fila do dia e corrigir questões ligadas ao artigo, no modo estudo OAB/concurso." };
+        return { rotulo: "Estudar · OAB 1ª fase", detalhe: "A IA monta sua fila do dia, corrige questões ligadas ao artigo e vira tutor do erro.", sugestoes: ["O que reviso hoje?", "Onde estou fraco?"] };
       case "salvos":
-        return { rotulo: "Salvos", texto: "Aqui a IA vai resumir e relacionar os artigos que você salvou." };
+        return { rotulo: "Salvos", detalhe: "A IA resume e relaciona os artigos que você salvou, sempre com a fonte.", sugestoes: ["Resume meus salvos", "O que cai em prova daqui?"] };
       case "leis":
-        return { rotulo: "Leis", texto: "Aqui a IA vai ajudar a encontrar a lei certa para a sua situação e pousar no artigo exato." };
+        return { rotulo: "Leis", detalhe: "A IA ajuda a encontrar a lei certa para a sua situação e pousa no artigo exato.", sugestoes: ["Qual lei vale para cobrança indevida?", "Onde fala de arrependimento?"] };
       default:
-        return { rotulo: "Início", texto: "Aqui a IA vai responder a partir das leis do pacote, citando o artigo exato e a fonte oficial." };
+        return { rotulo: "Início", detalhe: "A IA responde a partir das leis do pacote, citando o artigo exato e a fonte oficial.", sugestoes: ["Comprei online, posso devolver?", "Cobrança indevida devolve em dobro?"] };
     }
-  }, [leiAberta, indiceAlvo, aba]);
+  }, [sparkRotulo, planoAberto, leiAberta, indiceAlvo, aba]);
 
-  if (!fontesProntas) return <View style={estilos.tela} />;
+  if (!podeRenderizar) {
+    return (
+      <View style={estilos.carregando}>
+        <Text style={estilos.carregandoTexto}>Lexia</Text>
+      </View>
+    );
+  }
 
   return (
     <SafeAreaProvider>
       <SafeAreaView style={estilos.tela} edges={["top"]}>
         <StatusBar style="dark" />
-        {leiAberta ? (
+        <TelaAnimada chave={planoAberto ? "plano" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto}>
+        {planoAberto ? (
+          <Plano voltar={() => setPlanoAberto(false)} />
+        ) : leiAberta ? (
           <Leitor
             lei={leiAberta}
             indiceAlvo={indiceAlvo}
@@ -149,9 +277,18 @@ export default function App() {
             alternarSalvo={alternarSalvo}
             registrarLeitura={registrarLeitura}
             voltar={() => irPara("leis")}
+            aoPerguntarIA={perguntarIA}
           />
         ) : aba === "inicio" ? (
-          <Inicio ultima={ultima} abrirArtigo={abrirArtigo} />
+          <Inicio
+            ultima={ultima}
+            salvos={salvos}
+            revisoesPendentes={revisoesPendentes}
+            abrirArtigo={abrirArtigo}
+            irPara={irPara}
+            abrirPlano={abrirPlano}
+            registroAtualizacao={registroAtualizacao}
+          />
         ) : aba === "leis" ? (
           <Leis abrirArtigo={abrirArtigo} />
         ) : aba === "estudar" ? (
@@ -162,12 +299,25 @@ export default function App() {
             alternarRevisado={alternarRevisado}
             abrirArtigo={abrirArtigo}
             irPara={irPara}
+            abrirPlano={abrirPlano}
           />
         ) : (
           <Salvos salvos={salvos} alternarSalvo={alternarSalvo} abrirArtigo={abrirArtigo} irPara={irPara} />
         )}
-        <Spark rotulo={contextoSpark.rotulo} texto={contextoSpark.texto} />
-        <BarraAbas ativa={leiAberta ? "leis" : aba} aoTrocar={irPara} />
+        </TelaAnimada>
+        <Spark
+          contexto={contextoSpark}
+          aberta={sparkAberto}
+          aoAbrir={() => {
+            setSparkRotulo(null);
+            setSparkAberto(true);
+          }}
+          aoFechar={() => setSparkAberto(false)}
+          sobreOverlay={!!leiAberta || planoAberto}
+        />
+        {!leiAberta && !planoAberto && (
+          <BarraAbas ativa={aba} aoTrocar={irPara} revisoesPendentes={revisoesPendentes} />
+        )}
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -175,4 +325,21 @@ export default function App() {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
+  carregando: {
+    flex: 1, backgroundColor: cores.fundo,
+    alignItems: "center", justifyContent: "center",
+  },
+  carregandoTexto: { fontSize: 28, fontWeight: "800", color: cores.tinta },
+  erroTela: {
+    flex: 1, backgroundColor: cores.fundo, padding: 28,
+    alignItems: "flex-start", justifyContent: "center",
+  },
+  erroTitulo: { fontSize: 24, fontWeight: "800", color: cores.tinta },
+  erroTexto: { fontSize: 16, lineHeight: 23, color: cores.tinta2, marginTop: 12 },
+  erroDetalhe: { fontSize: 13, lineHeight: 18, color: cores.tinta3, marginTop: 16 },
+  erroBotao: {
+    marginTop: 24, backgroundColor: cores.tinta, borderRadius: 999,
+    paddingHorizontal: 22, paddingVertical: 12,
+  },
+  erroBotaoTexto: { color: "#fff", fontSize: 16, fontWeight: "600" },
 });

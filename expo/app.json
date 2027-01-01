@@ -1,1 +1,34 @@
-{"expo":{"android":{"package":"br.com.lexia.app"},"ios":{"bundleIdentifier":"br.com.lexia.app","supportsTablet":true},"name":"Lexia","orientation":"portrait","plugins":["expo-font"],"scheme":"lexia","slug":"lexia","splash":{"backgroundColor":"#fbfbfa"},"userInterfaceStyle":"light","version":"0.1.0"}}
+{
+  "expo": {
+    "name": "Lexia",
+    "slug": "lexia",
+    "version": "0.2.1",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "lexia",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f3f5fa"
+    },
+    "ios": {
+      "bundleIdentifier": "br.com.lexia.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "br.com.lexia.app",
+      "versionCode": 7,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0b2447"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

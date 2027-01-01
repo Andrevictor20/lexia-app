@@ -1,35 +1,81 @@
-// Tokens Lexia — mesmos do app web (app/styles.css).
-// Padrões da skill aprendizagem_design_motion: base clara, marinho como
-// tinta, cores semânticas, vidro claro só em flutuante, sem gradiente/glow.
+// Tokens Lexia — fiéis ao protótipo aprovado (lexia-prototipo/index.html).
+// Skill aprendizagem_design_motion: base clara, marinho como tinta, cores
+// semânticas (violeta só IA, dourado Plus/marcador, verde vigente, âmbar
+// mudou/atenção, vermelho erro), vidro claro só em componente/flutuante,
+// sem glow/gradiente decorativo (P3), um efeito forte por tela (P8:
+// marca-texto atrás da palavra-chave).
 export const cores = {
-  fundo: "#fbfbfa",
+  fundo: "#f3f5fa", // --paper
+  fundoTopo: "#f7f9fd",
   superficie: "#ffffff",
-  superficie2: "#f4f4f1",
-  tinta: "#16233f", // marinho
-  tinta2: "#4a5872",
-  tinta3: "#7c8699",
-  linha: "#e5e5df",
-  acao: "#1d4fb8",
-  ia: "#6d4fc2", // violeta só IA
-  dourado: "#9a7414", // Plus / marcador
-  verde: "#1e7d4f", // vigente / sucesso
-  ambar: "#9a6a00", // mudou / atenção
-  vermelho: "#b3261e",
-  marca: "#ffe45e", // marca-texto atrás da palavra
+  superficie2: "#e9eef7", // --wash
+  tinta: "#0b1e3a", // --ink
+  marinho: "#0b2447", // --navy
+  marinhoFundo: "#071831", // --navy-deep
+  tinta2: "#52637c", // --muted
+  tinta3: "#71809a", // --faint
+  linha: "#e1e7f1",
+  acao: "#0b2447",
+  ia: "#7047e8", // --violet, só IA
+  iaFundo: "#efeaff",
+  dourado: "#b8912f", // --gold, Plus/marcador
+  douradoClaro: "#e7d3a8",
+  douradoTinta: "#7a5c1d",
+  verde: "#1e7d4f", // vigente/sucesso
+  verdeFundo: "#e7f3ec",
+  ambar: "#96690f", // mudou/atenção
+  ambarFundo: "#f8efdb",
+  vermelho: "#b3372f",
+  vermelhoFundo: "#f9e9e6",
+  marca: "#ffe45c", // --hl, marca-texto atrás da palavra
   marcaSuave: "#fff3b0",
-  vidro: "rgba(255,255,255,0.78)",
-  vidroBorda: "rgba(22,35,63,0.10)",
+  // Atmospheric Glass bem levinho (0.1.3): translucidez leve simulada,
+  // sem BlurView e SEM elevation em nenhuma superfície translúcida —
+  // elevation através do translúcido era o retângulo branco da 0.1.1.
+  vidro: "rgba(255,255,255,0.84)",
+  vidroForte: "rgba(255,255,255,0.96)",
+  vidroBorda: "rgba(11,30,58,0.10)",
+  vidroLuz: "rgba(255,255,255,0.85)", // borda de luz no topo do vidro
+  vidroTrilha: "#e8edf5",
+  sobreMarinho: "#eef1f7",
+  sobreMarinho2: "#a9bcd9",
 } as const;
 
 export const fontes = {
   // Inter em tudo; Source Serif 4 só no texto oficial da lei.
   interface: "Inter_400Regular",
   interfaceMedia: "Inter_600SemiBold",
+  interfaceNegrito: "Inter_700Bold",
   interfaceForte: "Inter_800ExtraBold",
   lei: "SourceSerif4_400Regular",
 } as const;
 
-export const espacos = { margem: 20, grade: 12, secao: 28 } as const;
-export const raios = { cartao: 18, pequeno: 12, pilula: 999 } as const;
-// Motion curto e interrompível (P1); respeitar reduced-motion no aparelho.
+// Grade 4pt do protótipo: margem única 16, seções 32.
+export const espacos = { margem: 16, grade: 12, secao: 32 } as const;
+// Raios macios do protótipo, um degrau acima (0.1.3, pedido do Andre:
+// aspecto mais arredondado e consistente). Padding proporcional ao raio.
+export const raios = { pequeno: 14, medio: 20, cartao: 26, grande: 30, folha: 32, pilula: 999 } as const;
+// Motion curto e interrompível (P1/P2); press escala .97 em ~180ms.
 export const motion = { rapido: 180, folha: 280 } as const;
+// Sombra de cartão do protótipo (aproximação RN, sem glow).
+export const sombraCartao = {
+  // Sem elevation: no Android, elevation sobre superfície translúcida
+  // desenhava uma caixa branca interna menor que o cartão (prints
+  // 31/12/2026). Cartão é superfície opaca única, borda fina e sombra
+  // suave só onde a plataforma desenha sem artefato.
+  shadowColor: "#0b2447",
+  shadowOpacity: 0.07,
+  shadowRadius: 14,
+  shadowOffset: { width: 0, height: 6 },
+  elevation: 0,
+} as const;
+export const sombraFlutuante = {
+  shadowColor: "#071831",
+  shadowOpacity: 0.18,
+  shadowRadius: 22,
+  shadowOffset: { width: 0, height: 12 },
+  // elevation 0 também no flutuante: vidro translúcido + elevation =
+  // retângulo branco interno no Android (defeito da 0.1.1). A separação
+  // vem da borda de luz e da sombra suave onde a plataforma desenha.
+  elevation: 0,
+} as const;

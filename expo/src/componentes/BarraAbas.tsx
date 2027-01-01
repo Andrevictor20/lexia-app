@@ -1,8 +1,8 @@
-import React from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { BlurView } from "expo-blur";
+import React, { useEffect, useRef, useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { PopAoMudar, Toque, animarMola, molas, useMovimentoReduzido } from "./motion";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { cores, fontes, raios } from "../tema/tokens";
+import { cores, fontes, raios, sombraFlutuante } from "../tema/tokens";
 import type { Aba } from "../logica/navegacao";
 import { Icone } from "./Icones";
 
@@ -13,45 +13,108 @@ const ABAS: { id: Aba; nome: string }[] = [
   { id: "salvos", nome: "Salvos" },
 ];
 
-// Tab pílula flutuante de vidro claro (blur só no flutuante).
-export function BarraAbas({ ativa, aoTrocar }: { ativa: Aba; aoTrocar: (a: Aba) => void }) {
+// Tab pílula flutuante: superfície opaca clara (blur do Android custava
+// fluidez e sujava o acabamento), indicador marinho deslizando com
+// spring.snappy da posição atual (interrompível, P1/P2 da biblioteca).
+export function BarraAbas({
+  ativa,
+  aoTrocar,
+  revisoesPendentes = 0,
+}: {
+  ativa: Aba;
+  aoTrocar: (a: Aba) => void;
+  revisoesPendentes?: number;
+}) {
   const insets = useSafeAreaInsets();
+  const [largura, setLargura] = useState(0);
+  const indice = Math.max(0, ABAS.findIndex((a) => a.id === ativa));
+  const posicao = useRef(new Animated.Value(indice)).current;
+
+  const reduzido = useMovimentoReduzido();
+  useEffect(() => {
+    // Indicador viaja com spring.snappy da posição atual: tocar outra
+    // aba no meio redireciona sem pulo nem reinício (P1).
+    const anim = animarMola(posicao, indice, molas.snappy, reduzido);
+    anim.start();
+    return () => anim.stop();
+  }, [indice, posicao, reduzido]);
+
+  const larguraAba = largura > 0 ? (largura - 12) / ABAS.length : 0;
+
   return (
-    <View style={[estilos.envelope, { bottom: insets.bottom + 14 }]}>
-      <BlurView intensity={40} tint="light" experimentalBlurMethod="dimezisBlurView" style={estilos.barra}>
+    <View style={[estilos.envelope, { bottom: insets.bottom + 12 }]}>
+      <View
+        style={estilos.barra}
+        onLayout={(e) => setLargura(e.nativeEvent.layout.width)}
+      >
+        {larguraAba > 0 && (
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              estilos.indicador,
+              {
+                width: larguraAba,
+                transform: [
+                  { translateX: Animated.multiply(posicao, larguraAba) },
+                ],
+              },
+            ]}
+          />
+        )}
         {ABAS.map((aba) => {
           const selecionada = ativa === aba.id;
           return (
-            <Pressable
+            <Toque
               key={aba.id}
+              escala={0.94}
               onPress={() => aoTrocar(aba.id)}
               accessibilityRole="tab"
               accessibilityState={{ selected: selecionada }}
-              style={[estilos.aba, selecionada && estilos.abaAtiva]}
+              accessibilityLabel={aba.nome}
+              style={estilos.aba}
             >
-              <Icone nome={aba.id} cor={selecionada ? "#fff" : cores.tinta2} />
+              <PopAoMudar chave={selecionada}>
+              <View>
+                <Icone nome={aba.id} tamanho={21} cor={selecionada ? "#f2f5fb" : cores.tinta2} />
+                {aba.id === "estudar" && revisoesPendentes > 0 && (
+                  <View style={estilos.contador}>
+                    <PopAoMudar chave={revisoesPendentes}>
+                      <Text style={estilos.contadorTexto}>{revisoesPendentes}</Text>
+                    </PopAoMudar>
+                  </View>
+                )}
+              </View>
+              </PopAoMudar>
               <Text style={[estilos.nome, selecionada && estilos.nomeAtivo]}>{aba.nome}</Text>
-            </Pressable>
+            </Toque>
           );
         })}
-      </BlurView>
+      </View>
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  envelope: { position: "absolute", left: 0, right: 0, alignItems: "center" },
+  envelope: { position: "absolute", left: 12, right: 12 },
   barra: {
-    flexDirection: "row", gap: 2, padding: 6, borderRadius: raios.pilula, overflow: "hidden",
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
-    shadowColor: cores.tinta, shadowOpacity: 0.14, shadowRadius: 18, shadowOffset: { width: 0, height: 8 },
-    elevation: 6,
+    flexDirection: "row", padding: 6, borderRadius: raios.pilula,
+    backgroundColor: cores.vidroForte, borderWidth: 1, borderColor: cores.vidroBorda, borderTopColor: cores.vidroLuz,
+    ...sombraFlutuante,
+  },
+  indicador: {
+    position: "absolute", top: 6, bottom: 6, left: 6,
+    borderRadius: raios.pilula, backgroundColor: cores.marinho,
   },
   aba: {
-    minWidth: 72, alignItems: "center", gap: 2, paddingVertical: 8,
-    paddingHorizontal: 10, borderRadius: raios.pilula,
+    flex: 1, minHeight: 56, alignItems: "center", justifyContent: "center", gap: 2,
+    paddingVertical: 8, paddingHorizontal: 2, borderRadius: raios.pilula,
   },
-  abaAtiva: { backgroundColor: cores.tinta },
-  nome: { fontFamily: fontes.interfaceMedia, fontSize: 11.5, color: cores.tinta2 },
-  nomeAtivo: { color: "#fff" },
+  nome: { fontFamily: fontes.interfaceNegrito, fontSize: 12, color: cores.tinta2 },
+  nomeAtivo: { color: "#f2f5fb" },
+  contador: {
+    position: "absolute", top: -5, right: -11, minWidth: 16, height: 16, paddingHorizontal: 4,
+    borderRadius: 99, backgroundColor: cores.ambar, alignItems: "center", justifyContent: "center",
+    borderWidth: 1.5, borderColor: "#ffffff",
+  },
+  contadorTexto: { fontFamily: fontes.interfaceForte, fontSize: 10, color: "#fff" },
 });
