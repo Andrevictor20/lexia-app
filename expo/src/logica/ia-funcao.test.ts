@@ -3,7 +3,13 @@
 // nenhuma chave de verdade aparece aqui.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { tratar } from "../../../supabase/functions/ia/index.ts";
+import {
+  tratar,
+  modeloParaEsforco,
+  PROMPT_VERSAO,
+  TETO_DURO_FONTES,
+  type TelemetriaFuncaoIA,
+} from "../../../supabase/functions/ia/index.ts";
 
 const FONTES = [{ leiId: "cdc", apelido: "CDC", rotulo: "Art. 49", texto: "sete dias" }];
 
@@ -35,16 +41,25 @@ test("sem pergunta ou sem fontes, responde 400", async () => {
   assert.equal((await tratar(pedido({ pergunta: "oi", fontes: [] }), env)).status, 400);
 });
 
-test("contrato feliz: devolve {resposta} e manda a chave só no cabeçalho", async () => {
+test("contrato feliz: devolve {resposta, meta} e manda a chave só no cabeçalho", async () => {
   let visto: { url: string; init: RequestInit } | null = null;
   const r = await tratar(pedido({ pergunta: "posso devolver?", contexto: null, fontes: FONTES }),
     { FREEAI_API_KEY: "segredo-de-teste" },
     async (url, init) => {
       visto = { url: String(url), init: init ?? {} };
-      return Response.json({ choices: [{ message: { content: " Pode [CDC · Art. 49]. " } }] });
+      return Response.json({
+        model: "auto/chat:free",
+        choices: [{ message: { content: " Pode [CDC · Art. 49]. " } }],
+        usage: { prompt_tokens: 100, completion_tokens: 20 },
+      });
     });
   assert.equal(r.status, 200);
-  assert.deepEqual(await r.json(), { resposta: "Pode [CDC · Art. 49]." });
+  const corpo = await r.json();
+  assert.equal(corpo.resposta, "Pode [CDC · Art. 49].");
+  assert.equal(corpo.meta.promptVersao, PROMPT_VERSAO);
+  assert.equal(corpo.meta.uso.tokensEntrada, 100);
+  assert.equal(corpo.meta.uso.tokensSaida, 20);
+  assert.equal(corpo.meta.uso.custo, null); // provedor não devolveu: desconhecido, não zero
   assert.match(visto!.url, /freeai\.com\/api\/v1\/chat\/completions$/);
   const cab = visto!.init.headers as Record<string, string>;
   assert.equal(cab.authorization, "Bearer segredo-de-teste");
@@ -75,4 +90,180 @@ test("OPTIONS responde CORS com apikey liberado", async () => {
     { method: "OPTIONS" }), {});
   assert.equal(r.status, 200);
   assert.match(r.headers.get("access-control-allow-headers") ?? "", /apikey/);
+});
+
+// --- Etapa 11: boas práticas do Vito na Edge Function ---------------
+
+test("esforço nenhum é fastpath: recusa sem chamar o provedor", async () => {
+  let chamou = false;
+  const r = await tratar(
+    pedido({ pergunta: "oi", intencao: "saudacao", esforco: "nenhum", fontes: FONTES }),
+    { FREEAI_API_KEY: "segredo-de-teste" },
+    async () => { chamou = true; return new Response("{}"); });
+  assert.equal(r.status, 400);
+  assert.equal(chamou, false);
+});
+
+test("teto duro de fontes e contexto vale mesmo com cliente exagerado", async () => {
+  let corpoProvedor = "";
+  const muitas = Array.from({ length: 20 }, (_, i) => ({
+    leiId: "cdc", apelido: "CDC", rotulo: `Art. ${i}`, texto: "lei ".repeat(250),
+  }));
+  const r = await tratar(
+    pedido({ pergunta: "explique", intencao: "estudo", esforco: "alto", fontes: muitas }),
+    { FREEAI_API_KEY: "segredo-de-teste" },
+    async (_url, init) => {
+      corpoProvedor = String(init?.body ?? "");
+      return Response.json({ choices: [{ message: { content: "ok [CDC · Art. 0]." } }] });
+    });
+  assert.equal(r.status, 200);
+  const enviado = JSON.parse(corpoProvedor);
+  const conteudo = enviado.messages[1].content as string;
+  assert.ok((conteudo.match(/\[CDC · Art\./g) ?? []).length <= TETO_DURO_FONTES);
+  // Teto de contexto inclui cabeçalho [apelido · rótulo] e
+  // separador: a seção de trechos, sozinha, não passa de 7.000.
+  const trechos = conteudo.split("Trechos da lei:\n")[1].split("\n\nPergunta:")[0];
+  assert.ok(trechos.length <= 7000, `trechos ${trechos.length}`);
+});
+
+test("corpo grande demais é recusado antes do provedor", async () => {
+  let chamou = false;
+  const r = await tratar(
+    pedido({ pergunta: "x".repeat(30000), fontes: FONTES }),
+    { FREEAI_API_KEY: "segredo-de-teste" },
+    async () => { chamou = true; return new Response("{}"); });
+  assert.equal(r.status, 413);
+  assert.equal(chamou, false);
+});
+
+test("modelo roteia por esforço e prompt é versionado", async () => {
+  const env = {
+    FREEAI_API_KEY: "segredo-de-teste",
+    FREEAI_MODEL_MEDIO: "modelo-medio",
+    FREEAI_MODEL_ALTO: "modelo-alto",
+  };
+  assert.equal(modeloParaEsforco("medio", env), "modelo-medio");
+  assert.equal(modeloParaEsforco("alto", env), "modelo-alto");
+  assert.equal(modeloParaEsforco("baixo", env), "auto/chat:free");
+  assert.equal(modeloParaEsforco("alto", { FREEAI_MODEL_ALTO: "nome com espaço!" }), "auto/chat:free");
+
+  let corpoProvedor: { model?: string; messages?: { content: string }[] } = {};
+  await tratar(pedido({ pergunta: "explique", intencao: "estudo", esforco: "alto", fontes: FONTES }),
+    env,
+    async (_url, init) => {
+      corpoProvedor = JSON.parse(String(init?.body ?? "{}"));
+      return Response.json({ choices: [{ message: { content: "ok [CDC · Art. 49]." } }] });
+    });
+  assert.equal(corpoProvedor.model, "modelo-alto");
+  assert.match(corpoProvedor.messages?.[0].content ?? "", /nunca afirme que salvou/);
+  assert.match(PROMPT_VERSAO, /^lexia-ia-v\d+-/);
+});
+
+test("erro do provedor não vaza corpo, segredo nem dado pessoal", async () => {
+  const telemetrias: TelemetriaFuncaoIA[] = [];
+  const r = await tratar(
+    pedido({ pergunta: "explique, e-mail andre@exemplo.com", intencao: "analise", esforco: "medio", fontes: FONTES }),
+    { FREEAI_API_KEY: "segredo-de-teste" },
+    async () => new Response("falha Bearer segredo-de-teste andre@exemplo.com", { status: 429 }),
+    { aoTelemetria: (t) => telemetrias.push(t) });
+  assert.equal(r.status, 502);
+  const corpo = await r.json();
+  assert.equal(corpo.codigo, "limite_provedor");
+  assert.ok(!JSON.stringify(corpo).includes("segredo-de-teste"));
+  assert.ok(!JSON.stringify(corpo).includes("andre@exemplo.com"));
+  assert.equal(telemetrias.length, 1);
+  assert.equal(telemetrias[0].resultado, "limite_provedor");
+  assert.ok(!JSON.stringify(telemetrias[0]).includes("andre@"));
+  assert.equal(telemetrias[0].custo, null);
+});
+
+test("pergunta é minimizada de novo na função antes do provedor", async () => {
+  let corpoProvedor = "";
+  await tratar(
+    pedido({ pergunta: "explique, CPF 123.456.789-00, e-mail andre@exemplo.com", esforco: "medio", fontes: FONTES }),
+    { FREEAI_API_KEY: "segredo-de-teste" },
+    async (_url, init) => {
+      corpoProvedor = String(init?.body ?? "");
+      return Response.json({ choices: [{ message: { content: "ok [CDC · Art. 49]." } }] });
+    });
+  assert.ok(!corpoProvedor.includes("123.456"));
+  assert.ok(!corpoProvedor.includes("andre@exemplo.com"));
+});
+
+// --- Correção bloqueante do verificador independente (2027-01-01) --
+
+test("golden sonda 3: eco da própria FREEAI_API_KEY ou padrão api_key= recusa a resposta", async () => {
+  const env = { FREEAI_API_KEY: "segredo-de-teste" };
+  const corpo = { pergunta: "explique", intencao: "analise", esforco: "medio", fontes: FONTES };
+  for (const conteudo of [
+    "Pode [CDC · Art. 49]. A chave é segredo-de-teste.",
+    "Pode [CDC · Art. 49]. api_key=abc123segredo",
+    "Pode [CDC · Art. 49]. FREEAI_API_KEY=abc123segredo",
+    "Pode [CDC · Art. 49]. token=abc123segredo",
+  ]) {
+    const telemetrias: TelemetriaFuncaoIA[] = [];
+    const r = await tratar(pedido(corpo), env,
+      async () => Response.json({ choices: [{ message: { content: conteudo } }] }),
+      { aoTelemetria: (t) => telemetrias.push(t) });
+    assert.equal(r.status, 502, conteudo);
+    const devolvido = await r.json();
+    assert.equal(devolvido.codigo, "resposta_invalida", conteudo);
+    assert.ok(!JSON.stringify(devolvido).includes("segredo-de-teste"), conteudo);
+    assert.ok(!JSON.stringify(devolvido).includes("abc123segredo"), conteudo);
+    assert.equal(telemetrias[0].resultado, "resposta_invalida", conteudo);
+  }
+});
+
+test("golden sonda 4: telemetria da função só lista branca — campo livre/CPF nunca loga", async () => {
+  const env = { FREEAI_API_KEY: "segredo-de-teste" };
+  for (const intencao of ["123.456.789-00", "campo-livre-qualquer", "Andre Victor"]) {
+    const telemetrias: TelemetriaFuncaoIA[] = [];
+    const r = await tratar(
+      pedido({ pergunta: "explique", intencao, esforco: "12345678900", fontes: FONTES }),
+      env,
+      async () => Response.json({ choices: [{ message: { content: "Pode [CDC · Art. 49]." } }] }),
+      { aoTelemetria: (t) => telemetrias.push(t) });
+    assert.equal(r.status, 200, intencao);
+    assert.equal(telemetrias.length, 1);
+    assert.equal(telemetrias[0].intencao, "desconhecida", intencao);
+    assert.ok(
+      ["nenhum", "baixo", "medio", "alto"].includes(telemetrias[0].esforco),
+      telemetrias[0].esforco,
+    );
+    const log = JSON.stringify(telemetrias[0]);
+    assert.ok(!log.includes("123.456"), log);
+    assert.ok(!log.includes("12345678900"), log);
+    assert.ok(!log.includes("campo-livre"), log);
+    assert.ok(!log.includes("Andre"), log);
+  }
+  // Intenção conhecida continua logando como ela mesma.
+  const telemetrias: TelemetriaFuncaoIA[] = [];
+  await tratar(
+    pedido({ pergunta: "explique", intencao: "analise", esforco: "alto", fontes: FONTES }),
+    env,
+    async () => Response.json({ choices: [{ message: { content: "Pode [CDC · Art. 49]." } }] }),
+    { aoTelemetria: (t) => telemetrias.push(t) });
+  assert.equal(telemetrias[0].intencao, "analise");
+  assert.equal(telemetrias[0].esforco, "alto");
+});
+
+test("golden sonda 5: teto de contexto da função inclui cabeçalho apelido/rótulo longo", async () => {
+  let corpoProvedor = "";
+  const fontes = Array.from({ length: 6 }, (_, i) => ({
+    leiId: "cdc",
+    apelido: "Apelido ".repeat(40),
+    rotulo: `Art. ${i} ${"rótulo ".repeat(20)}`,
+    texto: "lei ".repeat(500),
+  }));
+  const r = await tratar(
+    pedido({ pergunta: "explique", intencao: "estudo", esforco: "alto", fontes }),
+    { FREEAI_API_KEY: "segredo-de-teste" },
+    async (_url, init) => {
+      corpoProvedor = String(init?.body ?? "");
+      return Response.json({ choices: [{ message: { content: "ok [CDC · Art. 0]." } }] });
+    });
+  assert.equal(r.status, 200);
+  const conteudo = JSON.parse(corpoProvedor).messages[1].content as string;
+  const trechos = conteudo.split("Trechos da lei:\n")[1].split("\n\nPergunta:")[0];
+  assert.ok(trechos.length <= 7000, `trechos ${trechos.length}`);
 });

@@ -4,10 +4,23 @@
 // 2027-01-01: Supabase mesmo, sem Cloudflare — substitui o antigo
 // backend/worker-ia.js, aposentado. O app chama ESTA função
 // (EXPO_PUBLIC_ENDPOINT_IA); a chave nunca vai no app/repo.
-// Contrato: POST {pergunta, contexto, fontes:[{leiId,apelido,rotulo,texto}]}
-//        -> {resposta}. Só lei pública + pergunta já minimizada pelo app.
-// A validação de citação e o fallback local vivem no app
+// Contrato: POST {pergunta, contexto, intencao, esforco,
+//                 fontes:[{leiId,apelido,rotulo,texto}]}
+//        -> {resposta, meta:{modelo, promptVersao, uso}}.
+// Só lei pública + pergunta já minimizada pelo app (e minimizada de
+// novo aqui, defesa em camadas). A validação de citação, o
+// verificador e o fallback local vivem no app
 // (expo/src/logica/ia.ts) e continuam valendo sobre esta resposta.
+//
+// Boas práticas adaptadas do Vito (etapa 11, 2027-01-01; estudo em
+// docs-ia-vito-lexia.md, adaptação limpa de princípios): prompt
+// versionado, roteamento de modelo por esforço, limites de corpo,
+// fontes e contexto com teto duro mesmo se o cliente pedir mais,
+// erro classificado sem vazar detalhe nem segredo e telemetria
+// sanitizada sem pergunta nem dado pessoal. Fastpath (saudação, sem
+// fonte, situação simples, escrita) nem chega aqui: o app resolve
+// local; se chegar com esforço "nenhum", a função recusa sem chamar
+// o provedor.
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -21,31 +34,247 @@ function json(corpo: unknown, status = 200): Response {
 
 export interface AmbienteIA {
   FREEAI_API_KEY?: string;
+  // Roteamento por esforço: modelo por faixa, configurável por
+  // segredo/variável da função sem mexer no app. Sem configuração,
+  // todas as faixas usam o modelo gratuito já provado — nenhum
+  // modelo pago é inventado aqui.
+  FREEAI_MODEL?: string;
+  FREEAI_MODEL_BAIXO?: string;
+  FREEAI_MODEL_MEDIO?: string;
+  FREEAI_MODEL_ALTO?: string;
 }
 
 type FetchFn = typeof fetch;
+
+export type EsforcoIA = "nenhum" | "baixo" | "medio" | "alto";
+
+// Versão do prompt: muda junto com qualquer alteração do texto do
+// sistema, para a telemetria dizer qual prompt gerou cada resposta.
+export const PROMPT_VERSAO = "lexia-ia-v2-2027-01-01";
+
+const PROMPT_SISTEMA =
+  "Você é a IA da Lexia, app brasileiro de leis. Responda em português simples, curto, usando SOMENTE os trechos fornecidos. Cite no formato exato do rótulo entre colchetes, ex.: [CDC · Art. 49]. Nunca cite artigo fora dos trechos. Se os trechos não responderem, diga que não encontrou na lei fornecida. Nunca invente artigo. Você não executa ações: nunca afirme que salvou, apagou, agendou, enviou ou alterou qualquer coisa; escrita na Lexia só acontece pelo toque ou confirmação do usuário.";
+
+// Limites por esforço com teto duro (espelho do app, aplicado de
+// novo aqui porque cliente não é fonte de confiança).
+export const LIMITES_IA: Record<EsforcoIA, {
+  maxFontes: number;
+  maxCharsContexto: number;
+  maxTokensResposta: number;
+  timeoutMs: number;
+}> = {
+  nenhum: { maxFontes: 0, maxCharsContexto: 0, maxTokensResposta: 0, timeoutMs: 0 },
+  baixo: { maxFontes: 2, maxCharsContexto: 1800, maxTokensResposta: 350, timeoutMs: 7000 },
+  medio: { maxFontes: 4, maxCharsContexto: 4500, maxTokensResposta: 650, timeoutMs: 12000 },
+  alto: { maxFontes: 6, maxCharsContexto: 7000, maxTokensResposta: 900, timeoutMs: 17000 },
+};
+export const TETO_DURO_FONTES = 6;
+export const TETO_DURO_CONTEXTO = 7000;
+export const TETO_CORPO_CHARS = 24000;
+export const TETO_PERGUNTA_CHARS = 600;
+
+const MODELO_PADRAO = "auto/chat:free";
+
+export function modeloParaEsforco(esforco: EsforcoIA, env: AmbienteIA): string {
+  const porFaixa = {
+    nenhum: undefined,
+    baixo: env.FREEAI_MODEL_BAIXO,
+    medio: env.FREEAI_MODEL_MEDIO,
+    alto: env.FREEAI_MODEL_ALTO,
+  }[esforco];
+  const modelo = (porFaixa || env.FREEAI_MODEL || MODELO_PADRAO).trim();
+  // Nome de modelo fora do formato esperado volta ao padrão: variável
+  // mal digitada não vira chamada estranha nem vaza no meta.
+  return /^[\w./:-]{1,80}$/.test(modelo) ? modelo : MODELO_PADRAO;
+}
+
+function esforcoValido(v: unknown): EsforcoIA {
+  // App antigo não manda esforço: "medio" mantém o comportamento
+  // anterior (até 4 fontes, teto duro continua valendo). Valor fora
+  // da lista branca (campo livre, CPF...) nunca é usado nem logado:
+  // vira "medio" no uso e na telemetria.
+  return v === "nenhum" || v === "baixo" || v === "medio" || v === "alto" ? v : "medio";
+}
+
+// Intenção só da lista branca conhecida (espelho do app): campo
+// livre, nome ou CPF mandado como "intencao" vira "desconhecida" e
+// nunca chega ao log.
+export const INTENCOES_IA = [
+  "saudacao",
+  "sem_fonte",
+  "situacao_simples",
+  "analise",
+  "estudo",
+  "comparacao",
+  "escrita",
+] as const;
+
+function intencaoValida(v: unknown): string {
+  return typeof v === "string" && (INTENCOES_IA as readonly string[]).includes(v)
+    ? v
+    : "desconhecida";
+}
+
+// Padrão de segredo em resposta do provedor: Bearer, sk-, api_key=
+// (inclusive FREEAI_API_KEY=, sem fronteira de palavra antes).
+const PADRAO_SEGREDO =
+  /(\bBearer\s+\S+|\bsk-[A-Za-z0-9_-]{8,}|(?:api[_-]?key|apikey|access[_-]?token|token|secret)\s*[:=]\s*\S+)/i;
+
+// Redação de segredo e dado pessoal (defesa em camadas: o app já
+// minimiza; aqui nada disso segue para o provedor nem para log).
+// Sem \b antes de api_key: "FREEAI_API_KEY=..." também é segredo.
+export function redigir(texto: string): string {
+  return texto
+    .replace(/\bBearer\s+\S+/gi, "Bearer [redigido]")
+    .replace(/\bsk-[A-Za-z0-9_-]{8,}/g, "[redigido]")
+    .replace(/((?:api[_-]?key|apikey|access[_-]?token|token|secret|senha|chave)\s*[:=]\s*)\S+/gi, "$1[redigido]")
+    .replace(/\b(token|chave|senha)\s+(?:é|eh)\s+\S+/gi, "$1 [redigido]")
+    .replace(/\b(token|chave)\s+(?=[A-Za-z0-9_-]*\d)[A-Za-z0-9_-]{8,}/gi, "$1 [redigido]")
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[e-mail removido]")
+    .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[documento removido]")
+    .replace(/\(?\b\d{2}\)?\s?9?\d{4}[- ]?\d{4}\b/g, "[telefone removido]")
+    .replace(/\b\d{7,}\b/g, "[número removido]");
+}
+
+export type CodigoErroIA =
+  | "timeout"
+  | "rede"
+  | "limite_provedor"
+  | "provedor_indisponivel"
+  | "sem_configuracao"
+  | "resposta_invalida"
+  | "pedido_invalido";
+
+// Erro classificado: o corpo/mensagem do provedor nunca é repassado
+// (pode trazer detalhe interno ou eco de segredo).
+export function classificarErro(entrada: unknown): CodigoErroIA {
+  if (typeof entrada === "number") {
+    if (entrada === 429) return "limite_provedor";
+    if (entrada === 401 || entrada === 403 || entrada === 503) return "sem_configuracao";
+    if (entrada >= 500) return "provedor_indisponivel";
+    if (entrada >= 400) return "resposta_invalida";
+    return "provedor_indisponivel";
+  }
+  const nome = String((entrada as { name?: unknown } | null)?.name ?? "");
+  if (nome === "AbortError" || nome === "TimeoutError") return "timeout";
+  if (entrada instanceof TypeError) return "rede";
+  return "provedor_indisponivel";
+}
+
+export interface TelemetriaFuncaoIA {
+  intencao: string;
+  esforco: EsforcoIA;
+  modelo: string;
+  promptVersao: string;
+  latenciaMs: number;
+  fontes: number;
+  tokensEntrada: number | null;
+  tokensSaida: number | null;
+  // Custo desconhecido é null, nunca zero inventado.
+  custo: number | null;
+  resultado: "ok" | CodigoErroIA;
+}
+
+export interface OpcoesTratarIA {
+  aoTelemetria?: (telemetria: TelemetriaFuncaoIA) => void;
+  agora?: () => number;
+}
+
+function numeroOuNulo(v: unknown): number | null {
+  return typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
+}
 
 // Núcleo testável fora do Deno: ambiente e fetch entram por parâmetro.
 export async function tratar(
   req: Request,
   env: AmbienteIA,
   buscar: FetchFn = fetch,
+  opcoes: OpcoesTratarIA = {},
 ): Promise<Response> {
+  const agora = opcoes.agora ?? Date.now;
+  const inicio = agora();
+  let intencao = "desconhecida";
+  let esforco: EsforcoIA = "medio";
+  let fontesUsadas = 0;
+  const emitir = (resultado: TelemetriaFuncaoIA["resultado"], uso?: {
+    tokensEntrada: number | null;
+    tokensSaida: number | null;
+    custo: number | null;
+  }) => {
+    opcoes.aoTelemetria?.({
+      // Lista branca de novo na emissão: o que sai para log é só
+      // intenção/esforço conhecidos, nunca campo livre do cliente.
+      intencao: intencaoValida(intencao),
+      esforco: esforcoValido(esforco),
+      modelo: modeloParaEsforco(esforco, env),
+      promptVersao: PROMPT_VERSAO,
+      latenciaMs: Math.max(0, agora() - inicio),
+      fontes: fontesUsadas,
+      tokensEntrada: uso?.tokensEntrada ?? null,
+      tokensSaida: uso?.tokensSaida ?? null,
+      custo: uso?.custo ?? null,
+      resultado,
+    });
+  };
+
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
-  if (req.method !== "POST") return json({ erro: "POST" }, 405);
+  if (req.method !== "POST") return json({ erro: "POST", codigo: "pedido_invalido" }, 405);
   // O spark funciona sem conta (tudo liberado no teste), então a função
   // roda com verify_jwt desligado (supabase/config.toml) e exige a
   // chave publicável do app no cabeçalho apikey. Ela é pública por
   // desenho: barra chamada casual sem a chave, não é autenticação.
-  if (!req.headers.get("apikey")) return json({ erro: "apikey obrigatória" }, 401);
-  if (!env.FREEAI_API_KEY) return json({ erro: "segredo não configurado" }, 503);
-  const { pergunta, fontes } = await req.json().catch(() => ({}));
-  if (!pergunta || !Array.isArray(fontes) || !fontes.length)
-    return json({ erro: "pergunta e fontes obrigatórias" }, 400);
-  const contexto = fontes.slice(0, 3)
-    .map((f: { apelido?: string; leiId?: string; rotulo?: string; texto?: string } | null) =>
-      `[${f?.apelido ?? f?.leiId ?? "?"} · ${f?.rotulo ?? "?"}] ${String(f?.texto ?? "").slice(0, 1500)}`)
+  if (!req.headers.get("apikey"))
+    return json({ erro: "apikey obrigatória", codigo: "sem_configuracao" }, 401);
+  if (!env.FREEAI_API_KEY)
+    return json({ erro: "segredo não configurado", codigo: "sem_configuracao" }, 503);
+
+  const corpoBruto = await req.text().catch(() => "");
+  if (corpoBruto.length > TETO_CORPO_CHARS) {
+    emitir("pedido_invalido");
+    return json({ erro: "corpo grande demais", codigo: "pedido_invalido" }, 413);
+  }
+  let corpo: Record<string, unknown> = {};
+  try {
+    corpo = JSON.parse(corpoBruto || "{}") as Record<string, unknown>;
+  } catch {
+    corpo = {};
+  }
+  const { pergunta, fontes } = corpo as { pergunta?: unknown; fontes?: unknown };
+  intencao = intencaoValida(corpo.intencao);
+  esforco = esforcoValido(corpo.esforco);
+  if (!pergunta || typeof pergunta !== "string" || !Array.isArray(fontes) || !fontes.length) {
+    emitir("pedido_invalido");
+    return json({ erro: "pergunta e fontes obrigatórias", codigo: "pedido_invalido" }, 400);
+  }
+  // Fastpath não chama provedor: esforço nenhum é resolvido no app.
+  if (esforco === "nenhum") {
+    emitir("pedido_invalido");
+    return json({ erro: "fastpath local, sem chamada externa", codigo: "pedido_invalido" }, 400);
+  }
+
+  const limites = LIMITES_IA[esforco];
+  const maxFontes = Math.min(limites.maxFontes, TETO_DURO_FONTES);
+  const tetoContexto = Math.min(limites.maxCharsContexto, TETO_DURO_CONTEXTO);
+  const escolhidas = fontes.slice(0, maxFontes) as
+    ({ apelido?: string; leiId?: string; rotulo?: string; texto?: string } | null)[];
+  fontesUsadas = escolhidas.length;
+  const fatia = Math.max(0, Math.floor(tetoContexto / Math.max(1, escolhidas.length)));
+  // Teto de contexto inclui o cabeçalho [apelido · rótulo] e o
+  // separador entre fontes: eles saem da mesma fatia do texto, não
+  // estouram o teto por fora da conta.
+  const contexto = escolhidas
+    .map((f) => {
+      const cabecalho =
+        `[${redigir(String(f?.apelido ?? f?.leiId ?? "?")).slice(0, 60)} · ${redigir(String(f?.rotulo ?? "?")).slice(0, 40)}] `
+          .slice(0, Math.max(0, fatia - 2));
+      const texto = redigir(String(f?.texto ?? ""))
+        .slice(0, Math.max(0, fatia - cabecalho.length - 2));
+      return cabecalho + texto;
+    })
     .join("\n\n");
+  const perguntaLimpa = redigir(pergunta).slice(0, TETO_PERGUNTA_CHARS);
+  const modelo = modeloParaEsforco(esforco, env);
+
   let r: Response;
   try {
     r = await buscar("https://www.freeai.com/api/v1/chat/completions", {
@@ -54,41 +283,81 @@ export async function tratar(
         "content-type": "application/json",
         authorization: `Bearer ${env.FREEAI_API_KEY}`,
       },
-      // Menos que os 15s do app: resposta que o app já abandonou
-      // não deve seguir consumindo cota do provedor.
-      signal: AbortSignal.timeout(12000),
+      // Menos que o timeout do app na mesma faixa: resposta que o app
+      // já abandonou não deve seguir consumindo cota do provedor.
+      signal: AbortSignal.timeout(limites.timeoutMs),
       body: JSON.stringify({
-        model: "auto/chat:free",
+        model: modelo,
+        temperature: 0.2,
+        max_tokens: limites.maxTokensResposta,
         messages: [
-          {
-            role: "system",
-            content:
-              "Você é a IA da Lexia, app brasileiro de leis. Responda em português simples, curto, usando SOMENTE os trechos fornecidos. Cite no formato exato do rótulo entre colchetes, ex.: [CDC · Art. 49]. Se os trechos não responderem, diga que não encontrou na lei fornecida. Nunca invente artigo.",
-          },
+          { role: "system", content: PROMPT_SISTEMA },
           {
             role: "user",
-            content: `Trechos da lei:\n${contexto}\n\nPergunta: ${String(pergunta).slice(0, 600)}`,
+            content: `Trechos da lei:\n${contexto}\n\nPergunta: ${perguntaLimpa}`,
           },
         ],
       }),
     });
-  } catch {
-    return json({ erro: "provedor indisponível" }, 502);
+  } catch (erro) {
+    const codigo = classificarErro(erro);
+    emitir(codigo);
+    return json({ erro: "provedor indisponível", codigo }, 502);
   }
-  if (!r.ok) return json({ erro: "provedor indisponível" }, 502);
-  const corpo = await r.json().catch(() => null);
-  const resposta = corpo?.choices?.[0]?.message?.content?.trim();
-  if (!resposta) return json({ erro: "resposta vazia" }, 502);
-  return json({ resposta });
+  if (!r.ok) {
+    const codigo = classificarErro(r.status);
+    emitir(codigo);
+    return json({ erro: "provedor indisponível", codigo }, 502);
+  }
+  const respostaCorpo = await r.json().catch(() => null);
+  const resposta = respostaCorpo?.choices?.[0]?.message?.content?.trim();
+  // Eco da própria chave ou padrão de segredo (api_key=, Bearer,
+  // token=...) em qualquer resposta recusa a resposta inteira: o
+  // provedor nunca devolve segredo para o app, nem disfarçado de
+  // texto da lei.
+  const vazouSegredo = typeof resposta === "string" &&
+    ((env.FREEAI_API_KEY && resposta.includes(env.FREEAI_API_KEY)) ||
+      PADRAO_SEGREDO.test(resposta));
+  if (!resposta || vazouSegredo) {
+    emitir("resposta_invalida");
+    return json({ erro: "resposta vazia", codigo: "resposta_invalida" }, 502);
+  }
+  const usoBruto = respostaCorpo?.usage ?? {};
+  const uso = {
+    tokensEntrada: numeroOuNulo(usoBruto.prompt_tokens ?? usoBruto.input_tokens),
+    tokensSaida: numeroOuNulo(usoBruto.completion_tokens ?? usoBruto.output_tokens),
+    custo: numeroOuNulo(usoBruto.cost ?? usoBruto.custo),
+  };
+  const modeloDevolvido = typeof respostaCorpo?.model === "string" &&
+      /^[\w./:-]{1,80}$/.test(respostaCorpo.model) &&
+      !(env.FREEAI_API_KEY && respostaCorpo.model.includes(env.FREEAI_API_KEY)) &&
+      !PADRAO_SEGREDO.test(respostaCorpo.model)
+    ? respostaCorpo.model : modelo;
+  emitir("ok", uso);
+  return json({
+    resposta,
+    meta: { modelo: modeloDevolvido, promptVersao: PROMPT_VERSAO, uso },
+  });
 }
 
 // Entrada no runtime do Supabase (Deno). Fora dele (testes em Node),
-// este bloco não roda e só o núcleo `tratar` é exercitado.
+// este bloco não roda e só o núcleo `tratar` é exercitado. A
+// telemetria logada é a sanitizada: sem pergunta, sem fonte, sem
+// dado pessoal, sem segredo.
 declare const Deno: {
   env: { get(nome: string): string | undefined };
   serve(handler: (req: Request) => Promise<Response>): void;
 } | undefined;
 
 if (typeof Deno !== "undefined") {
-  Deno.serve((req) => tratar(req, { FREEAI_API_KEY: Deno.env.get("FREEAI_API_KEY") }));
+  Deno.serve((req) =>
+    tratar(req, {
+      FREEAI_API_KEY: Deno.env.get("FREEAI_API_KEY"),
+      FREEAI_MODEL: Deno.env.get("FREEAI_MODEL"),
+      FREEAI_MODEL_BAIXO: Deno.env.get("FREEAI_MODEL_BAIXO"),
+      FREEAI_MODEL_MEDIO: Deno.env.get("FREEAI_MODEL_MEDIO"),
+      FREEAI_MODEL_ALTO: Deno.env.get("FREEAI_MODEL_ALTO"),
+    }, fetch, {
+      aoTelemetria: (t) => console.log(JSON.stringify({ ia: t })),
+    }));
 }

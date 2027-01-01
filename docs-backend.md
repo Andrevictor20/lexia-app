@@ -160,3 +160,30 @@ a função `ia` no projeto lexia (passo exato em
 `https://gnfmfydyrtmhgxmvafim.supabase.co/functions/v1/ia` e sai o
 próximo APK; até lá o endpoint fica vazio e o spark segue local
 honesto com fonte.
+
+## 11. Boas práticas de IA do Vito (2027-01-01)
+
+Estudo somente-leitura do Vito (commit `2716720e...`, sem LICENSE na
+raiz: adaptação limpa de princípios, nada copiado) e mapa completo
+prática → Lexia/fora com motivo em `docs-ia-vito-lexia.md`. Entrou:
+classificação de intenção/esforço da pergunta; fastpath local sem
+chamada externa para saudação, sem fonte, situação simples (trecho
+extrativo basta) e pedido de escrita — provedor só em
+análise/estudo/comparação; orçamento de fontes/contexto por esforço
+com teto duro (6 fontes, 7.000 caracteres) no app e na Edge
+Function; cooldown de 2 min do provedor após falha com fallback
+local; erro classificado sem vazar detalhe/segredo; telemetria
+sanitizada sem pergunta/dado pessoal (custo desconhecido é `null`,
+nunca zero inventado); verificador da resposta externa além da
+citação (artigo solto fora das fontes e alegação de escrita
+executada recusam); política explícita de que a IA não executa
+escrita sem toque/confirmação do usuário; prompt versionado
+(`lexia-ia-v2-2027-01-01`) e roteamento de modelo por esforço na
+Edge Function (todas as faixas no modelo gratuito já provado, sem
+gasto), com limites de corpo/fontes/contexto e redação de segredo.
+Ficou fora, com motivo no estudo: topologia de agentes/ADK, taint
+como mecanismo, failover entre provedores (há um só) e rotinas de
+IA. Evals golden em português em `expo/src/logica/ia-evals.test.ts`.
+Contrato compatível: `{resposta}` ganhou `meta` ao lado; app antigo
+sem intenção/esforço segue aceito. Sem APK novo; a publicação da
+função com o segredo continua sendo o passo da etapa 10.
