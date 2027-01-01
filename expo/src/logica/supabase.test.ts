@@ -19,9 +19,14 @@ test("configuração pública versionada é consistente (.env.example = eas.json
     .split("\n").filter((l) => l.includes("=")).map((l) => l.split(/=(.*)/s).slice(0, 2)));
   assert.match(env.EXPO_PUBLIC_SUPABASE_URL, /^https:\/\/[a-z]+\.supabase\.co$/);
   assert.match(env.EXPO_PUBLIC_SUPABASE_ANON_KEY, /^sb_publishable_/);
+  assert.equal(
+    env.EXPO_PUBLIC_ENDPOINT_IA,
+    `${env.EXPO_PUBLIC_SUPABASE_URL}/functions/v1/ia`,
+  );
   const eas = JSON.parse(fs.readFileSync("eas.json", "utf8"));
   for (const perfil of Object.values<any>(eas.build)) {
     assert.equal(perfil.env.EXPO_PUBLIC_SUPABASE_URL, env.EXPO_PUBLIC_SUPABASE_URL);
     assert.equal(perfil.env.EXPO_PUBLIC_SUPABASE_ANON_KEY, env.EXPO_PUBLIC_SUPABASE_ANON_KEY);
+    assert.equal(perfil.env.EXPO_PUBLIC_ENDPOINT_IA, env.EXPO_PUBLIC_ENDPOINT_IA);
   }
 });

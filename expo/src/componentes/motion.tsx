@@ -176,7 +176,7 @@ export function PopAoMudar({
 // Anel de foco da busca: borda marinho que acende com mola ao focar e
 // apaga ao sair, sem mexer no layout (overlay absoluto, sem elevation
 // sobre translúcido — defeito da 0.1.1 não volta).
-export function AnelFoco({ focado, cor = cores.marinho }: { focado: boolean; cor?: string }) {
+export function AnelFoco({ focado, cor = cores.marinho, raio = raios.pilula }: { focado: boolean; cor?: string; raio?: number }) {
   const reduzido = useMovimentoReduzido();
   const progresso = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -187,7 +187,7 @@ export function AnelFoco({ focado, cor = cores.marinho }: { focado: boolean; cor
       pointerEvents="none"
       style={{
         position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
-        borderRadius: raios.pilula, borderWidth: 1.5, borderColor: cor,
+        borderRadius: raio, borderWidth: 1.5, borderColor: cor,
         opacity: progresso,
         transform: [
           { scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.995, 1] }) },

@@ -29,13 +29,15 @@ import { normalizar, trecho } from "./busca.ts";
 // (https://<projeto>.supabase.co/functions/v1/ia), quando existir:
 // variável pública do Expo, sem chave. Só entra depois da função
 // publicada e do segredo cadastrado. Vazio = só local.
-export const ENDPOINT_IA =
-  (typeof process !== "undefined" && process.env?.EXPO_PUBLIC_ENDPOINT_IA) || "";
+// Referência estática obrigatória: o Expo só embute EXPO_PUBLIC_*
+// quando lê process.env.NOME direto; acesso opcional dinâmico sai
+// vazio no bundle (provado na 0.3.2, endpoint gravado e ausente).
+export const ENDPOINT_IA = process.env.EXPO_PUBLIC_ENDPOINT_IA || "";
 
 // Chave publicável do Supabase, pública por desenho: a função a exige
 // no cabeçalho apikey. Referência estática, como o Expo embute.
 const CHAVE_PUBLICA_SUPABASE =
-  (typeof process !== "undefined" && process.env?.EXPO_PUBLIC_SUPABASE_ANON_KEY) || "";
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || "";
 
 export interface FonteIA {
   leiId: string;

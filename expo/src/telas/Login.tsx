@@ -1,55 +1,112 @@
-// Tela de login de verdade (teste no aparelho, 2027-01-01: "faltou a
-// tela de login pra eu testar o login"). Entrada em 1 toque pelo
-// botão Entrar do cabeçalho do Início; Google pelo Clerk (credenciais
-// prontas, sem Google Cloud) e código por e-mail, reusando ContaClerk.
-// Conta é opcional nesta fase: sem ela, tudo segue liberado no aparelho.
+// Primeira tela da Lexia (Andre, 2027-01-01): login primeiro e mais
+// bonito que o da 0.3.1. Skills aprendizagem_design_motion +
+// design_from_reference_library + d3-motion-replica; affectUI mobile
+// como referência de fluxo (folha que muda de passo no código, M8/M10),
+// sem instalar nem copiar item pago. P1/P2 springs interrompíveis,
+// P3 sem glow/gradiente decorativo, P5 estado real, P8 um efeito forte
+// (marca-texto). Conta continua opcional: continuar sem conta visível
+// e tudo liberado depois; sessão existente nem passa por aqui.
 import React from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import type { PacoteSync } from "../logica/conta";
 import { chaveClerk } from "../logica/clerk";
+import { leisLista } from "../dados/pacote";
 import { ContaClerk } from "./ContaClerk";
 import { Entrada, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { Fundo, Marca, estilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 
-export function Login({ voltar, pacoteAtual, aplicarSync }: {
-  voltar: () => void;
+export function Login({
+  voltar,
+  continuarSemConta,
+  aoEntrar,
+  pacoteAtual,
+  aplicarSync,
+}: {
+  voltar?: () => void;
+  continuarSemConta: () => void;
+  aoEntrar: () => void;
   pacoteAtual: () => Promise<PacoteSync>;
   aplicarSync: (m: PacoteSync) => void;
 }) {
   const clerkLigado = chaveClerk() !== null;
+  const totalArtigos = leisLista.reduce((n, lei) => n + lei.artigos.length, 0);
   return (
     <View style={estilosComuns.tela}>
       <Fundo />
-      <View style={estilos.topbar}>
-        <Toque escala={0.97} onPress={voltar} accessibilityRole="button"
-          accessibilityLabel="Voltar" style={estilos.voltar}>
-          <Icone nome="voltar" tamanho={18} cor={cores.tinta} espessura={2.4} />
-        </Toque>
-        <Text style={estilos.migalha}>Conta</Text>
-      </View>
-      <ScrollView showsVerticalScrollIndicator={false}
-        contentContainerStyle={estilosComuns.rolagemOverlay}
-        keyboardShouldPersistTaps="handled">
-        <Entrada indice={0}>
-          <Text style={estilos.marca}>
-            Lex<Text style={estilos.marcaIa}>ia</Text>
-          </Text>
-          <View style={estilos.tituloLinha}>
-            <Text style={estilos.titulo}>Entrar na </Text>
-            <Marca tamanho={32}>conta</Marca>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={estilos.rolagem}
+        keyboardShouldPersistTaps="handled"
+      >
+        <Entrada indice={0} distancia={8}>
+          <View style={estilos.topo}>
+            {voltar ? (
+              <Toque escala={0.97} onPress={voltar} accessibilityRole="button"
+                accessibilityLabel="Voltar" style={estilos.voltar}>
+                <Icone nome="voltar" tamanho={18} cor={cores.tinta} espessura={2.4} />
+              </Toque>
+            ) : null}
+            <Text style={estilos.marca}>
+              Lex<Text style={estilos.marcaIa}>ia</Text>
+            </Text>
+            {!voltar && (
+              <View style={estilos.selo}>
+                <Text style={estilos.seloTexto}>TESTE · TUDO LIBERADO</Text>
+              </View>
+            )}
           </View>
-          <Text style={estilos.subtitulo}>
-            Com conta, salvos, revisões e estudo sincronizam entre aparelhos.
-            Sem conta, tudo continua liberado neste aparelho — nesta fase de
-            teste nada é cobrado.
-          </Text>
         </Entrada>
-        <Entrada indice={1}>
+
+        <Entrada indice={1} distancia={16}>
+          <View style={estilos.hero}>
+            <Text style={estilos.heroParagrafo}>§</Text>
+            <View style={estilos.heroPonto} pointerEvents="none" />
+            <Text style={estilos.heroRotulo}>LEIS BRASILEIRAS · FONTE OFICIAL</Text>
+            <Text style={estilos.heroTitulo}>A lei certa,</Text>
+            <View style={estilos.heroTituloLinha}>
+              <Text style={estilos.heroTitulo}>sem </Text>
+              <Marca tamanho={39}>labirinto.</Marca>
+            </View>
+            <Text style={estilos.heroTexto}>
+              Busque pela situação, pouse no artigo exato e estude com a
+              fonte sempre à vista.
+            </Text>
+            <View style={estilos.heroNumeros}>
+              <View style={estilos.heroNumero}>
+                <Text style={estilos.heroNumeroValor}>{leisLista.length}</Text>
+                <Text style={estilos.heroNumeroRotulo}>leis no pacote</Text>
+              </View>
+              <View style={estilos.heroDivisor} />
+              <View style={estilos.heroNumero}>
+                <Text style={estilos.heroNumeroValor}>
+                  {totalArtigos.toLocaleString("pt-BR")}
+                </Text>
+                <Text style={estilos.heroNumeroRotulo}>artigos offline</Text>
+              </View>
+              <View style={estilos.heroDivisor} />
+              <View style={estilos.heroNumero}>
+                <Text style={estilos.heroNumeroValor}>Planalto</Text>
+                <Text style={estilos.heroNumeroRotulo}>texto oficial</Text>
+              </View>
+            </View>
+          </View>
+        </Entrada>
+
+        <Entrada indice={2}>
+          <Text style={estilos.titulo}>Entre para sincronizar</Text>
+          <Text style={estilos.subtitulo}>
+            Salvos, revisões e estudo acompanham você entre aparelhos.
+          </Text>
           <View style={estilos.cartao}>
             {clerkLigado ? (
-              <ContaClerk pacoteAtual={pacoteAtual} aplicarSync={aplicarSync} />
+              <ContaClerk
+                variante="entrada"
+                aoEntrar={aoEntrar}
+                pacoteAtual={pacoteAtual}
+                aplicarSync={aplicarSync}
+              />
             ) : (
               <Text style={estilos.aviso}>
                 Login ainda não configurado neste aparelho. Seus dados seguem
@@ -58,13 +115,17 @@ export function Login({ voltar, pacoteAtual, aplicarSync }: {
             )}
           </View>
         </Entrada>
-        <Entrada indice={2}>
-          <Toque escala={0.97} onPress={voltar} accessibilityRole="button"
+
+        <Entrada indice={3}>
+          <Toque escala={0.97} onPress={continuarSemConta} accessibilityRole="button"
+            accessibilityLabel="Continuar sem conta, tudo liberado"
             style={estilos.semConta}>
             <Text style={estilos.semContaTexto}>Continuar sem conta</Text>
+            <Icone nome="seta" tamanho={18} cor={cores.tinta} espessura={2.3} />
           </Toque>
           <Text style={estilos.fino}>
-            A sincronização mescla sem apagar nada deste aparelho.
+            Nesta fase nada é cobrado. A sincronização mescla sem apagar
+            nada deste aparelho.
           </Text>
         </Entrada>
       </ScrollView>
@@ -73,45 +134,92 @@ export function Login({ voltar, pacoteAtual, aplicarSync }: {
 }
 
 const estilos = StyleSheet.create({
-  topbar: {
-    flexDirection: "row", alignItems: "center", gap: 12, minHeight: 65,
-    paddingHorizontal: 16, paddingVertical: 8,
-    backgroundColor: cores.vidro,
-    borderBottomWidth: 1, borderBottomColor: cores.vidroBorda,
-  },
+  rolagem: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 36 },
+  topo: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48 },
   voltar: {
-    width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center",
-    borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
+    width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center",
+    borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.superficie,
   },
-  migalha: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta, flex: 1 },
   marca: {
-    fontFamily: fontes.interfaceForte, fontSize: 24, letterSpacing: -0.7,
-    color: cores.tinta, marginTop: 16,
+    flex: 1, fontFamily: fontes.interfaceForte, fontSize: 27,
+    letterSpacing: -0.8, color: cores.tinta,
   },
   marcaIa: { color: cores.douradoTinta },
-  tituloLinha: { flexDirection: "row", alignItems: "flex-end", flexWrap: "wrap", marginTop: 8 },
+  selo: {
+    paddingHorizontal: 11, paddingVertical: 7, borderRadius: raios.pilula,
+    backgroundColor: cores.marcaSuave,
+  },
+  seloTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 10,
+    letterSpacing: 0.4, color: cores.douradoTinta,
+  },
+  hero: {
+    marginTop: 14, minHeight: 306, overflow: "hidden",
+    paddingHorizontal: 24, paddingTop: 26, paddingBottom: 22,
+    borderRadius: 34, backgroundColor: cores.marinhoFundo,
+  },
+  // § do ícone como marca d'água estrutural, opaco e sem glow: é a
+  // identidade, não ornamento genérico. Serifada só aqui como símbolo
+  // da marca e no texto da lei, nunca na interface.
+  heroParagrafo: {
+    position: "absolute", right: -26, top: -58,
+    fontFamily: fontes.lei, fontSize: 238, lineHeight: 238,
+    color: "rgba(247,242,230,0.10)",
+  },
+  heroPonto: {
+    position: "absolute", right: 38, top: 198, width: 15, height: 15,
+    borderRadius: 8, backgroundColor: cores.dourado,
+  },
+  heroRotulo: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 11, letterSpacing: 1.1,
+    color: cores.sobreMarinho2,
+  },
+  heroTitulo: {
+    fontFamily: fontes.interfaceForte, fontSize: 39, lineHeight: 44,
+    letterSpacing: -1.2, color: "#f7f2e6", marginTop: 14,
+  },
+  heroTituloLinha: { flexDirection: "row", alignItems: "flex-end", flexWrap: "wrap" },
+  heroTexto: {
+    maxWidth: 268, fontFamily: fontes.interface, fontSize: 15, lineHeight: 23,
+    color: cores.sobreMarinho, marginTop: 16,
+  },
+  heroNumeros: {
+    flexDirection: "row", alignItems: "stretch", gap: 14,
+    marginTop: 24, paddingTop: 18,
+    borderTopWidth: 1, borderTopColor: "rgba(238,241,247,0.16)",
+  },
+  heroNumero: { flex: 1 },
+  heroNumeroValor: {
+    fontFamily: fontes.interfaceForte, fontSize: 18, color: "#f7f2e6",
+  },
+  heroNumeroRotulo: {
+    fontFamily: fontes.interface, fontSize: 11, lineHeight: 15,
+    color: cores.sobreMarinho2, marginTop: 2,
+  },
+  heroDivisor: { width: 1, backgroundColor: "rgba(238,241,247,0.16)" },
   titulo: {
-    fontFamily: fontes.interfaceForte, fontSize: 32, lineHeight: 36,
-    letterSpacing: -1, color: cores.tinta,
+    fontFamily: fontes.interfaceForte, fontSize: 25, letterSpacing: -0.6,
+    color: cores.tinta, marginTop: 26,
   },
   subtitulo: {
-    fontFamily: fontes.interface, fontSize: 15, lineHeight: 24,
-    color: cores.tinta2, marginTop: 12,
+    fontFamily: fontes.interface, fontSize: 14, lineHeight: 21,
+    color: cores.tinta2, marginTop: 5,
   },
   cartao: {
-    marginTop: 20, padding: 16, borderRadius: raios.cartao,
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
-    borderTopColor: cores.vidroLuz, ...sombraCartao,
+    marginTop: 16, padding: 18, borderRadius: raios.grande,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
+    ...sombraCartao,
   },
-  aviso: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2 },
+  aviso: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 21, color: cores.tinta2 },
   semConta: {
-    marginTop: 16, minHeight: 52, alignItems: "center", justifyContent: "center",
-    borderRadius: raios.medio, borderWidth: 1, borderColor: cores.vidroBorda,
-    backgroundColor: cores.vidroForte,
+    marginTop: 14, minHeight: 56, flexDirection: "row", gap: 10,
+    alignItems: "center", justifyContent: "center",
+    borderRadius: raios.medio, borderWidth: 1, borderColor: cores.tinta,
+    backgroundColor: "transparent",
   },
-  semContaTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
+  semContaTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
   fino: {
-    fontFamily: fontes.interface, fontSize: 13, lineHeight: 20,
-    color: cores.tinta2, textAlign: "center", marginTop: 12,
+    fontFamily: fontes.interface, fontSize: 12, lineHeight: 18,
+    color: cores.tinta3, textAlign: "center", marginTop: 12, paddingHorizontal: 12,
   },
 });

@@ -3,7 +3,7 @@
 // por abas é estado simples, menos dependência para o MVP.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import { ClerkProvider } from "@clerk/clerk-expo";
+import { ClerkProvider, useAuth } from "@clerk/clerk-expo";
 import * as SecureStore from "expo-secure-store";
 import * as WebBrowser from "expo-web-browser";
 import { chaveClerk } from "./src/logica/clerk";
@@ -28,6 +28,7 @@ import { Leitor } from "./src/telas/Leitor";
 import { Plano } from "./src/telas/Plano";
 import { Login } from "./src/telas/Login";
 import type { PacoteSync } from "./src/logica/conta";
+import { decidirEntrada } from "./src/logica/entrada";
 
 async function ler<T>(chave: string, padrao: T): Promise<T> {
   try {
@@ -84,18 +85,29 @@ const cacheToken = Platform.OS === "web" ? undefined : {
 
 export default function App() {
   const chave = chaveClerk();
-  const app = (
+  // Sem chave do Clerk, o app abre local-first do mesmo jeito, com o
+  // login honesto e a saída sem conta.
+  return chave ? (
+    <ClerkProvider publishableKey={chave} tokenCache={cacheToken}>
+      <ProtecaoInicio>
+        <ComSessaoClerk />
+      </ProtecaoInicio>
+    </ClerkProvider>
+  ) : (
     <ProtecaoInicio>
-      <LexiaApp />
+      <LexiaApp sessao={null} />
     </ProtecaoInicio>
   );
-  // Sem chave do Clerk, o app abre local-first do mesmo jeito.
-  return chave ? (
-    <ClerkProvider publishableKey={chave} tokenCache={cacheToken}>{app}</ClerkProvider>
-  ) : app;
 }
 
-function LexiaApp() {
+function ComSessaoClerk() {
+  const { isLoaded, isSignedIn } = useAuth();
+  return <LexiaApp sessao={{ carregada: isLoaded, logado: !!isSignedIn }} />;
+}
+
+function LexiaApp({ sessao }: {
+  sessao: { carregada: boolean; logado: boolean } | null;
+}) {
   // Fonte nunca segura a tela: se falhar ou demorar mais de 2,5s, a
   // interface abre com a fonte do sistema (o Android faz esse fallback
   // sozinho quando a família nomeada ainda não carregou). Antes, o erro
@@ -126,6 +138,20 @@ function LexiaApp() {
   const [revisados, setRevisados] = useState<Record<string, string[]>>({});
   const [planoAberto, setPlanoAberto] = useState(false);
   const [loginAberto, setLoginAberto] = useState(false);
+  const [entrouSemConta, setEntrouSemConta] = useState(false);
+  const [esperaSessaoEsgotada, setEsperaSessaoEsgotada] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setEsperaSessaoEsgotada(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
+  const telaEntrada = decidirEntrada({
+    clerkLigado: sessao !== null,
+    sessaoCarregada: sessao?.carregada ?? false,
+    logado: sessao?.logado ?? false,
+    escolheuSemConta: entrouSemConta,
+    esperaEsgotada: esperaSessaoEsgotada,
+  });
+  const mostrarLogin = loginAberto || telaEntrada === "login";
   const [sparkAberto, setSparkAberto] = useState(false);
   const [sparkRotulo, setSparkRotulo] = useState<string | null>(null);
   const [registroAtualizacao, setRegistroAtualizacao] = useState<RegistroAtualizacao | null>(null);
@@ -307,13 +333,30 @@ function LexiaApp() {
     );
   }
 
+  if (telaEntrada === "carregando" && !loginAberto) {
+    return (
+      <View style={estilos.abertura} accessibilityLiveRegion="polite">
+        <Text style={estilos.aberturaParagrafo}>§</Text>
+        <Text style={estilos.aberturaMarca}>
+          Lex<Text style={estilos.aberturaMarcaIa}>ia</Text>
+        </Text>
+      </View>
+    );
+  }
+
   return (
     <SafeAreaProvider>
       <SafeAreaView style={estilos.tela} edges={["top"]}>
         <StatusBar style="dark" />
-        <TelaAnimada chave={loginAberto ? "login" : planoAberto ? "plano" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto || loginAberto}>
-        {loginAberto ? (
-          <Login voltar={() => setLoginAberto(false)} pacoteAtual={pacoteAtual} aplicarSync={aplicarSync} />
+        <TelaAnimada chave={mostrarLogin ? "login" : planoAberto ? "plano" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto || mostrarLogin}>
+        {mostrarLogin ? (
+          <Login
+            voltar={loginAberto ? () => setLoginAberto(false) : undefined}
+            continuarSemConta={() => { setEntrouSemConta(true); setLoginAberto(false); }}
+            aoEntrar={() => { if (!loginAberto) { setEntrouSemConta(true); } }}
+            pacoteAtual={pacoteAtual}
+            aplicarSync={aplicarSync}
+          />
         ) : planoAberto ? (
           <Plano
             voltar={() => setPlanoAberto(false)}
@@ -342,6 +385,7 @@ function LexiaApp() {
             irPara={irPara}
             abrirPlano={abrirPlano}
             abrirLogin={abrirLogin}
+            logado={!!sessao?.logado}
             registroAtualizacao={registroAtualizacao}
           />
         ) : aba === "leis" ? (
@@ -360,7 +404,7 @@ function LexiaApp() {
           <Salvos salvos={salvos} alternarSalvo={alternarSalvo} abrirArtigo={abrirArtigo} irPara={irPara} />
         )}
         </TelaAnimada>
-        <Spark
+        {!mostrarLogin && (<Spark
           contexto={contextoSpark}
           aberta={sparkAberto}
           aoAbrir={() => {
@@ -368,10 +412,10 @@ function LexiaApp() {
             setSparkAberto(true);
           }}
           aoFechar={() => setSparkAberto(false)}
-          sobreOverlay={!!leiAberta || planoAberto || loginAberto}
+          sobreOverlay={!!leiAberta || planoAberto}
           abrirArtigo={abrirArtigo}
-        />
-        {!leiAberta && !planoAberto && !loginAberto && (
+        />)}
+        {!leiAberta && !planoAberto && !mostrarLogin && (
           <BarraAbas ativa={aba} aoTrocar={irPara} revisoesPendentes={revisoesPendentes} />
         )}
       </SafeAreaView>
@@ -386,6 +430,19 @@ const estilos = StyleSheet.create({
     alignItems: "center", justifyContent: "center",
   },
   carregandoTexto: { fontSize: 28, fontWeight: "800", color: cores.tinta },
+  abertura: {
+    flex: 1, backgroundColor: cores.marinhoFundo,
+    alignItems: "center", justifyContent: "center",
+  },
+  aberturaParagrafo: {
+    fontFamily: "SourceSerif4_400Regular", fontSize: 118, lineHeight: 124,
+    color: "#f7f2e6",
+  },
+  aberturaMarca: {
+    fontSize: 30, fontWeight: "800", letterSpacing: -0.8, color: "#f7f2e6",
+    marginTop: -12,
+  },
+  aberturaMarcaIa: { color: cores.marca },
   erroTela: {
     flex: 1, backgroundColor: cores.fundo, padding: 28,
     alignItems: "flex-start", justifyContent: "center",

@@ -9,12 +9,14 @@ import * as Linking from "expo-linking";
 import { useAuth, useOAuth, useSignIn, useSignUp, useUser } from "@clerk/clerk-expo";
 import type { PacoteSync } from "../logica/conta";
 import { configSupabase, sincronizar } from "../logica/supabase";
-import { Toque } from "../componentes/motion";
+import { AnelFoco, Entrada, Toque } from "../componentes/motion";
 import { cores, fontes, raios } from "../tema/tokens";
 
-export function ContaClerk({ pacoteAtual, aplicarSync }: {
+export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEntrar }: {
   pacoteAtual: () => Promise<PacoteSync>;
   aplicarSync: (m: PacoteSync) => void;
+  variante?: "plano" | "entrada";
+  aoEntrar?: () => void;
 }) {
   const { isLoaded, isSignedIn, getToken, signOut } = useAuth();
   const { user } = useUser();
@@ -26,6 +28,8 @@ export function ContaClerk({ pacoteAtual, aplicarSync }: {
   const [aguardandoCodigo, setAguardandoCodigo] = React.useState<null | "entrada" | "cadastro">(null);
   const [recado, setRecado] = React.useState("");
   const [ocupado, setOcupado] = React.useState(false);
+  const [foco, setFoco] = React.useState<"email" | "codigo" | null>(null);
+  const entrada = variante === "entrada";
   const supa = configSupabase();
 
   const sincronizarAgora = async () => {
@@ -120,13 +124,26 @@ export function ContaClerk({ pacoteAtual, aplicarSync }: {
     const t = setTimeout(() => setDemorou(true), 8000);
     return () => clearTimeout(t);
   }, [isLoaded]);
+  // Na primeira tela, login concluído entra direto no app; na tela
+  // Plano, a conta continua visível para sincronizar/sair.
+  React.useEffect(() => {
+    if (entrada && isLoaded && isSignedIn) aoEntrar?.();
+  }, [entrada, isLoaded, isSignedIn, aoEntrar]);
   if (!isLoaded) {
     return (
-      <Text style={estilos.texto}>
-        {demorou
-          ? "Não consegui carregar a conta. Confira a internet e tente de novo — sem conta, tudo segue liberado neste aparelho."
-          : "Carregando conta…"}
-      </Text>
+      <View accessibilityLiveRegion="polite">
+        <View style={estilos.carregandoLinha}>
+          <View style={estilos.carregandoPonto} />
+          <Text style={estilos.carregandoTitulo}>
+            {demorou ? "Conta indisponível agora" : "Preparando sua entrada"}
+          </Text>
+        </View>
+        <Text style={estilos.texto}>
+          {demorou
+            ? "Confira a internet e tente de novo. Sem conta, tudo segue liberado neste aparelho."
+            : "Google e código por e-mail aparecem aqui em instantes."}
+        </Text>
+      </View>
     );
   }
 
@@ -147,52 +164,113 @@ export function ContaClerk({ pacoteAtual, aplicarSync }: {
           <Text style={estilos.botaoClaroTexto}>Sair da conta</Text>
         </Toque>
       </>) : (<>
-        <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoGoogle]}
+        <Toque escala={0.97} accessibilityRole="button"
+          accessibilityLabel="Entrar com Google"
+          style={[estilos.botaoGoogle, entrada && estilos.botaoGoogleEntrada]}
           onPress={entrarComGoogle}>
-          <Text style={estilos.botaoGoogleTexto}>Entrar com Google</Text>
+          <View style={estilos.googleMarca}><Text style={estilos.googleG}>G</Text></View>
+          <Text style={[estilos.botaoGoogleTexto, entrada && estilos.botaoGoogleTextoEntrada]}>
+            {ocupado ? "Abrindo o Google…" : "Entrar com Google"}
+          </Text>
         </Toque>
-        <TextInput style={estilos.campo} value={email} onChangeText={setEmail}
-          placeholder="Seu e-mail para entrar" placeholderTextColor={cores.tinta3}
-          underlineColorAndroid="transparent" keyboardType="email-address"
-          autoCapitalize="none" accessibilityLabel="E-mail da conta" />
-        <Toque escala={0.97} accessibilityRole="button" style={[estilos.botao]}
-          onPress={pedirCodigo}>
-          <Text style={estilos.botaoTexto}>Receber código por e-mail</Text>
-        </Toque>
-        {aguardandoCodigo ? (<>
-          <TextInput style={estilos.campo} value={codigo} onChangeText={setCodigo}
-            placeholder="Código recebido por e-mail" placeholderTextColor={cores.tinta3}
-            underlineColorAndroid="transparent" keyboardType="number-pad"
-            accessibilityLabel="Código recebido por e-mail" />
-          <Toque escala={0.97} accessibilityRole="button" style={[estilos.botao]}
-            onPress={confirmarCodigo}>
-            <Text style={estilos.botaoTexto}>Confirmar código e entrar</Text>
+        <View style={estilos.divisor}>
+          <View style={estilos.divisorLinha} />
+          <Text style={estilos.divisorTexto}>ou com e-mail</Text>
+          <View style={estilos.divisorLinha} />
+        </View>
+        {aguardandoCodigo ? (
+          <Entrada indice={0} distancia={8}>
+            <View style={estilos.codigoResumo}>
+              <Text style={estilos.codigoResumoTexto} numberOfLines={1}>{email.trim()}</Text>
+              <Toque escala={0.97} accessibilityRole="button" style={estilos.trocar}
+                accessibilityLabel="Trocar e-mail"
+                onPress={() => { setAguardandoCodigo(null); setCodigo(""); setRecado(""); }}>
+                <Text style={estilos.trocarTexto}>Trocar</Text>
+              </Toque>
+            </View>
+            <View style={estilos.campoCaixa}>
+              <TextInput style={[estilos.campo, estilos.campoCodigo]} value={codigo}
+                onChangeText={(v) => setCodigo(v.replace(/[^0-9]/g, "").slice(0, 8))}
+                onFocus={() => setFoco("codigo")} onBlur={() => setFoco(null)}
+                placeholder="Código do e-mail" placeholderTextColor={cores.tinta3}
+                underlineColorAndroid="transparent" keyboardType="number-pad"
+                autoComplete="one-time-code" textContentType="oneTimeCode"
+                returnKeyType="send" onSubmitEditing={confirmarCodigo}
+                accessibilityLabel="Código recebido por e-mail" />
+              <AnelFoco focado={foco === "codigo"} raio={raios.medio} />
+            </View>
+            <Toque escala={0.97} accessibilityRole="button" style={[estilos.botao, entrada && estilos.botaoEntrada]}
+              onPress={confirmarCodigo}>
+              <Text style={estilos.botaoTexto}>{ocupado ? "Conferindo…" : "Confirmar código e entrar"}</Text>
+            </Toque>
+          </Entrada>
+        ) : (<>
+          <View style={estilos.campoCaixa}>
+            <TextInput style={estilos.campo} value={email} onChangeText={setEmail}
+              onFocus={() => setFoco("email")} onBlur={() => setFoco(null)}
+              placeholder="Seu e-mail" placeholderTextColor={cores.tinta3}
+              underlineColorAndroid="transparent" keyboardType="email-address"
+              autoCapitalize="none" autoComplete="email" textContentType="emailAddress"
+              returnKeyType="send" onSubmitEditing={pedirCodigo}
+              accessibilityLabel="E-mail da conta" />
+            <AnelFoco focado={foco === "email"} raio={raios.medio} />
+          </View>
+          <Toque escala={0.97} accessibilityRole="button" style={[estilos.botao, entrada && estilos.botaoEntrada]}
+            onPress={pedirCodigo}>
+            <Text style={estilos.botaoTexto}>{ocupado ? "Enviando código…" : "Receber código por e-mail"}</Text>
           </Toque>
-        </>) : null}
+        </>)}
       </>)}
-      {recado ? <Text style={estilos.texto}>{recado}</Text> : null}
+      {recado ? <Text style={estilos.texto} accessibilityLiveRegion="polite">{recado}</Text> : null}
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
   texto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 10 },
+  campoCaixa: { position: "relative", marginTop: 12 },
   campo: {
-    marginTop: 12, paddingHorizontal: 14, paddingVertical: 10, borderRadius: raios.medio,
-    backgroundColor: cores.vidroForte, borderWidth: 1, borderColor: cores.vidroBorda,
-    fontFamily: fontes.interface, fontSize: 13, color: cores.tinta,
+    minHeight: 56, paddingHorizontal: 16, paddingVertical: 12, borderRadius: raios.medio,
+    backgroundColor: cores.fundo, borderWidth: 1, borderColor: cores.linha,
+    fontFamily: fontes.interface, fontSize: 15, color: cores.tinta,
+  },
+  campoCodigo: {
+    textAlign: "center", fontFamily: fontes.interfaceForte, fontSize: 22,
+    letterSpacing: 6,
   },
   botao: {
     marginTop: 12, minHeight: 48, alignItems: "center", justifyContent: "center",
     borderRadius: raios.medio, backgroundColor: cores.marinho,
   },
-  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: "#f2f5fb" },
+  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: "#f2f5fb" },
   botaoGoogle: {
-    marginTop: 12, minHeight: 48, alignItems: "center", justifyContent: "center",
-    borderRadius: raios.medio, backgroundColor: cores.vidroForte,
-    borderWidth: 1, borderColor: cores.vidroBorda,
+    marginTop: 12, minHeight: 52, flexDirection: "row", gap: 12,
+    alignItems: "center", justifyContent: "center",
+    borderRadius: raios.medio, backgroundColor: cores.superficie,
+    borderWidth: 1, borderColor: cores.linha,
   },
-  botaoGoogleTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta },
+  botaoGoogleEntrada: { marginTop: 0, minHeight: 58, borderColor: cores.tinta },
+  botaoGoogleTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
+  botaoGoogleTextoEntrada: { fontSize: 16 },
+  googleMarca: {
+    width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center",
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
+  },
+  googleG: { fontFamily: fontes.interfaceForte, fontSize: 17, color: "#4285f4" },
+  divisor: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 18 },
+  divisorLinha: { flex: 1, height: 1, backgroundColor: cores.linha },
+  divisorTexto: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta3 },
+  codigoResumo: {
+    marginTop: 14, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 12,
+    paddingHorizontal: 14, borderRadius: raios.medio, backgroundColor: cores.superficie2,
+  },
+  codigoResumoTexto: { flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 14, color: cores.tinta },
+  trocar: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8 },
+  trocarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.marinho },
+  botaoEntrada: { minHeight: 56 },
+  carregandoLinha: { flexDirection: "row", alignItems: "center", gap: 10 },
+  carregandoPonto: { width: 9, height: 9, borderRadius: 5, backgroundColor: cores.dourado },
+  carregandoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
   botaoClaro: {
     marginTop: 12, minHeight: 48, alignItems: "center", justifyContent: "center",
     borderRadius: raios.medio, borderWidth: 1, borderColor: cores.vidroBorda,

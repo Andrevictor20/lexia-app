@@ -67,6 +67,7 @@ export function Inicio({
   irPara,
   abrirPlano,
   abrirLogin,
+  logado,
   registroAtualizacao,
 }: {
   ultima: ItemGuardado | null;
@@ -76,6 +77,7 @@ export function Inicio({
   irPara: (a: Aba) => void;
   abrirPlano: () => void;
   abrirLogin: () => void;
+  logado?: boolean;
   registroAtualizacao?: RegistroAtualizacao | null;
 }) {
   const [consulta, setConsulta] = useState("");
@@ -110,7 +112,7 @@ export function Inicio({
   return (
     <View style={estilosComuns.tela}>
       <Fundo />
-      <Cabecalho marca aoAbrirPlano={abrirPlano} aoAbrirLogin={abrirLogin} />
+      <Cabecalho marca aoAbrirPlano={abrirPlano} aoAbrirLogin={abrirLogin} loginRotulo={logado ? "Conta" : "Entrar"} />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagem} keyboardShouldPersistTaps="handled" removeClippedSubviews>
         <Entrada indice={0}>
         <View style={estilos.tituloCaixa}>

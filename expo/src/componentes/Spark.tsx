@@ -129,11 +129,13 @@ export function Spark({
                 ) : (
                   <View style={estilos.msgResposta}>
                     <Text style={estilos.msgRespostaCabeca}>
-                      {mensagem.resposta.encontrou
-                        ? mensagem.resposta.modo === "externa"
-                          ? "Resposta com fonte na lei"
-                          : "Resposta local, a partir do texto da lei"
-                        : "Não encontrei na lei"}
+                      {mensagem.resposta.telemetria?.intencao === "saudacao"
+                        ? "Olá"
+                        : mensagem.resposta.encontrou
+                          ? mensagem.resposta.modo === "externa"
+                            ? "Resposta com fonte na lei"
+                            : "Resposta local, a partir do texto da lei"
+                          : "Não encontrei na lei"}
                     </Text>
                     <Text style={estilos.msgRespostaTexto}>{mensagem.resposta.texto}</Text>
                     {mensagem.resposta.fontes.length > 0 && (
@@ -195,8 +197,8 @@ export function Spark({
             </View>
 
             <Text style={estilos.cota}>
-              Fase de teste: sem limite e sem trava de plano. Resposta local a partir dos
-              artigos do aparelho; IA generativa entra com provedor escolhido por você.
+              Fase de teste: sem limite e sem trava de plano. Situação simples responde
+              no aparelho; análise usa a IA com fonte, e qualquer falha volta ao local.
             </Text>
           </ScrollView>
         </>

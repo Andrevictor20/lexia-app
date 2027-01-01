@@ -24,11 +24,13 @@ export function Cabecalho({
   marca,
   aoAbrirPlano,
   aoAbrirLogin,
+  loginRotulo = "Entrar",
 }: {
   nome?: string;
   marca?: boolean;
   aoAbrirPlano?: () => void;
   aoAbrirLogin?: () => void;
+  loginRotulo?: string;
 }) {
   return (
     <View style={estilos.appbar}>
@@ -60,10 +62,10 @@ export function Cabecalho({
           <Toque
             onPress={aoAbrirLogin}
             accessibilityRole="button"
-            accessibilityLabel="Entrar na conta"
+            accessibilityLabel={loginRotulo === "Conta" ? "Abrir conta" : "Entrar na conta"}
             style={estilos.entrarTag}
           >
-            <Text style={estilos.entrarTagTexto}>Entrar</Text>
+            <Text style={estilos.entrarTagTexto}>{loginRotulo}</Text>
           </Toque>
         )}
       </View>
