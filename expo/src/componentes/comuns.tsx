@@ -5,6 +5,7 @@ import { cores, espacos, fontes, raios, sombraCartao } from "../tema/tokens";
 import { dataBR, ehExemplo, pacote } from "../dados/pacote";
 import type { Lei } from "../dados/tipos";
 import { Icone } from "./Icones";
+import { BotaoAffect } from "./affect";
 
 // Componentes fiéis ao protótipo aprovado: appbar de vidro claro (blur só
 // no flutuante), marca-texto atrás da palavra-chave (P8), sec-head com
@@ -169,9 +170,9 @@ export function Selo({
   );
 }
 
-// Segmentos do protótipo (escopo da busca, tipo de salvo, período):
-// o fundo ativo DESLIZA entre as opções com spring.snappy a partir da
-// posição atual (P1/P2), em vez de trocar seco; toque com mola press.
+// Segmentos: anatomia do Segmented Control gratuito do affectUI
+// (MIT, pílula que desliza entre opções) adaptada ao RN; o fundo ativo
+// DESLIZA com spring.snappy da posição atual (P1/P2), toque com press.
 export function Segmentos<T extends string>({
   opcoes,
   valor,
@@ -341,13 +342,7 @@ export function EstadoVazio({
       <Text style={estilos.vazioTitulo}>{titulo}</Text>
       <Text style={estilos.vazioTexto}>{texto}</Text>
       {acao && aoAgir && (
-        <Toque
-          onPress={aoAgir}
-          accessibilityRole="button"
-          style={estilos.botaoMarinho}
-        >
-          <Text style={estilos.botaoMarinhoTexto}>{acao}</Text>
-        </Toque>
+        <BotaoAffect rotulo={acao} aoTocar={aoAgir} style={{ alignSelf: "flex-start", marginTop: 14 }} />
       )}
     </View>
     </Entrada>

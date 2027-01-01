@@ -9,6 +9,7 @@ import type { Artigo, Lei } from "../dados/tipos";
 import { analisarConsulta, fatiarDestaque, normalizar } from "../logica/busca";
 import { Prova, Selo, metaLei } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Leitor contínuo (protótipo): topbar, barra de capítulo com Sumário e
 // Aa, cabeçalho da lei com prova de atualização, artigos em sequência
@@ -53,6 +54,31 @@ export function Leitor({
   const [tema, setTema] = useState<TemaLeitura>("claro");
   const [serifada, setSerifada] = useState(true);
   const [focado, setFocado] = useState(false);
+  // Grifo e nota por artigo, locais neste aparelho (qualidade 0.4.0):
+  // grifo marca o artigo inteiro; nota é texto livre salvo ao digitar.
+  const [grifos, setGrifos] = useState<Record<string, boolean>>({});
+  const [notas, setNotas] = useState<Record<string, string>>({});
+  const [notaAberta, setNotaAberta] = useState<string | null>(null);
+  useEffect(() => {
+    AsyncStorage.multiGet(["lexia:grifos", "lexia:notas"]).then((pares) => {
+      try { setGrifos(JSON.parse(pares[0][1] ?? "{}")); } catch {}
+      try { setNotas(JSON.parse(pares[1][1] ?? "{}")); } catch {}
+    }).catch(() => {});
+  }, []);
+  const alternarGrifo = (chave: string) => {
+    setGrifos((atual) => {
+      const novos = { ...atual, [chave]: !atual[chave] };
+      AsyncStorage.setItem("lexia:grifos", JSON.stringify(novos)).catch(() => {});
+      return novos;
+    });
+  };
+  const gravarNota = (chave: string, texto: string) => {
+    setNotas((atual) => {
+      const novas = { ...atual, [chave]: texto };
+      AsyncStorage.setItem("lexia:notas", JSON.stringify(novas)).catch(() => {});
+      return novas;
+    });
+  };
   // Cabeçalho reage à rolagem no driver nativo: progresso de leitura e
   // sombra/divisor que acendem ao sair do topo, sem trabalho na thread JS.
   const rolagemY = useRef(new Animated.Value(0)).current;
@@ -365,6 +391,7 @@ export function Leitor({
                     fontSize: tamanho,
                     lineHeight: Math.round(tamanho * 1.65),
                     fontFamily: serifada ? fontes.lei : fontes.interface,
+                    backgroundColor: grifos[`${lei.id}:${indice}`] ? cores.marcaSuave : undefined,
                   },
                 ]}
               >
@@ -399,7 +426,38 @@ export function Leitor({
                   <Icone nome="spark" tamanho={15} cor={cores.ia} />
                   <Text style={[estilos.acaoTexto, { color: cores.ia }]}>Perguntar à IA</Text>
                 </Toque>
+                <Toque escala={0.97}
+                  onPress={() => alternarGrifo(`${lei.id}:${indice}`)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: !!grifos[`${lei.id}:${indice}`] }}
+                  accessibilityLabel={grifos[`${lei.id}:${indice}`] ? "Remover grifo deste artigo" : "Grifar este artigo"}
+                  style={[estilos.acao, grifos[`${lei.id}:${indice}`] && estilos.acaoGrifo]}>
+                  <Text style={[estilos.acaoTexto, { color: paleta.tinta }]}>
+                    {grifos[`${lei.id}:${indice}`] ? "Grifado" : "Grifar"}
+                  </Text>
+                </Toque>
+                <Toque escala={0.97}
+                  onPress={() => setNotaAberta(notaAberta === `${lei.id}:${indice}` ? null : `${lei.id}:${indice}`)}
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded: notaAberta === `${lei.id}:${indice}` }}
+                  accessibilityLabel="Nota neste artigo"
+                  style={[estilos.acao]}>
+                  <Text style={[estilos.acaoTexto, { color: paleta.tinta }]}>
+                    {notas[`${lei.id}:${indice}`] ? "Nota ✓" : "Nota"}
+                  </Text>
+                </Toque>
               </View>
+              {notaAberta === `${lei.id}:${indice}` && (
+                <TextInput
+                  value={notas[`${lei.id}:${indice}`] ?? ""}
+                  onChangeText={(t) => gravarNota(`${lei.id}:${indice}`, t)}
+                  placeholder="Sua nota neste artigo…"
+                  placeholderTextColor={paleta.tinta2}
+                  multiline
+                  accessibilityLabel={`Nota no ${rotulo}`}
+                  style={[estilos.notaCampo, { color: paleta.tinta, borderColor: paleta.linha }]}
+                />
+              )}
 
               <View style={[estilos.camadas, { borderTopColor: paleta.linha }]}>
                 {camadas.map((camada) => {
@@ -616,6 +674,12 @@ const estilos = StyleSheet.create({
     borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidro,
   },
   acaoSalva: { borderColor: "rgba(184,145,47,0.6)", backgroundColor: "rgba(184,145,47,0.14)" },
+  acaoGrifo: { backgroundColor: cores.marcaSuave, borderColor: cores.douradoClaro },
+  notaCampo: {
+    marginTop: 12, minHeight: 64, padding: 14, borderRadius: 16,
+    borderWidth: 1, fontFamily: fontes.interface, fontSize: 14, lineHeight: 20,
+    textAlignVertical: "top",
+  },
   acaoIa: { borderColor: "rgba(112,71,232,0.55)", backgroundColor: "rgba(112,71,232,0.09)" },
   acaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13 },
   camadas: { marginTop: 18, borderTopWidth: 1 },

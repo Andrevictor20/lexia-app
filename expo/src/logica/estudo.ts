@@ -131,3 +131,25 @@ export function corrigirDiscursiva(tema: TemaDiscursiva, resposta: string) {
   const nota = Math.min(10, pontosConteudo * 1.6 + estrutura);
   return { itens, palavras, nota: Math.round(nota * 10) / 10 };
 }
+
+// Alternativas embaralhadas (qualidade 0.4.0): o banco autoral tinha
+// viés de gabarito (A/B concentrados). A ordem exibida gira por
+// questão+dia de forma determinística, a certa acompanha o texto e a
+// distribuição das letras fica equilibrada ao longo dos dias.
+export function embaralharAlternativas<T extends { alts: string[]; certa: number }>(
+  questao: T,
+  semente: string,
+): { alts: string[]; certa: number } {
+  let h = 2166136261;
+  for (const c of semente) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const ordem = questao.alts.map((_, i) => i);
+  for (let i = ordem.length - 1; i > 0; i -= 1) {
+    h = Math.imul(h ^ (h >>> 13), 16777619);
+    const j = Math.abs(h) % (i + 1);
+    [ordem[i], ordem[j]] = [ordem[j], ordem[i]];
+  }
+  return {
+    alts: ordem.map((i) => questao.alts[i]),
+    certa: ordem.indexOf(questao.certa),
+  };
+}

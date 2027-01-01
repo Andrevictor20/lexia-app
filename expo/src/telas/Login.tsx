@@ -1,8 +1,11 @@
 // Primeira tela da Lexia (Andre, 2027-01-01): login primeiro e mais
-// bonito que o da 0.3.1. Skills aprendizagem_design_motion +
-// design_from_reference_library + d3-motion-replica; affectUI mobile
-// como referência de fluxo (folha que muda de passo no código, M8/M10),
-// sem instalar nem copiar item pago. P1/P2 springs interrompíveis,
+// bonito que o da 0.3.1, refeito a cobrança do Andre no nível das
+// referências: folha de autenticação sobreposta ao painel (referência
+// de boas-vindas da biblioteca, item Outclass) + fluxo que muda de
+// passo na mesma folha (affectUI mobile pago, só princípio M8/M10) +
+// OTP Input gratuito do affectUI adaptado em OtpCodigo.tsx (MIT).
+// Skills aprendizagem_design_motion + design_from_reference_library +
+// d3-motion-replica. P1/P2 springs interrompíveis,
 // P3 sem glow/gradiente decorativo, P5 estado real, P8 um efeito forte
 // (marca-texto). Conta continua opcional: continuar sem conta visível
 // e tudo liberado depois; sessão existente nem passa por aqui.
@@ -73,6 +76,16 @@ export function Login({
               Busque pela situação, pouse no artigo exato e estude com a
               fonte sempre à vista.
             </Text>
+            <View style={estilos.prova}>
+              <View style={estilos.provaTopo}>
+                <Text style={estilos.provaSigla}>CDC · Art. 49</Text>
+                <Text style={estilos.provaFonte}>Planalto</Text>
+              </View>
+              <Text style={estilos.provaTexto} numberOfLines={3}>
+                O consumidor pode desistir do contrato, no prazo de 7 dias,
+                quando a contratação ocorrer fora do estabelecimento comercial.
+              </Text>
+            </View>
             <View style={estilos.heroNumeros}>
               <View style={estilos.heroNumero}>
                 <Text style={estilos.heroNumeroValor}>{leisLista.length}</Text>
@@ -95,11 +108,13 @@ export function Login({
         </Entrada>
 
         <Entrada indice={2}>
+          <View style={estilos.folha}>
+          <View style={estilos.folhaAlca} />
           <Text style={estilos.titulo}>Entre para sincronizar</Text>
           <Text style={estilos.subtitulo}>
             Salvos, revisões e estudo acompanham você entre aparelhos.
           </Text>
-          <View style={estilos.cartao}>
+          <View>
             {clerkLigado ? (
               <ContaClerk
                 variante="entrada"
@@ -113,6 +128,7 @@ export function Login({
                 salvos aqui, sem conta.
               </Text>
             )}
+          </View>
           </View>
         </Entrada>
 
@@ -154,8 +170,8 @@ const estilos = StyleSheet.create({
     letterSpacing: 0.4, color: cores.douradoTinta,
   },
   hero: {
-    marginTop: 14, minHeight: 306, overflow: "hidden",
-    paddingHorizontal: 24, paddingTop: 26, paddingBottom: 22,
+    marginTop: 14, minHeight: 392, overflow: "hidden",
+    paddingHorizontal: 24, paddingTop: 26, paddingBottom: 52,
     borderRadius: 34, backgroundColor: cores.marinhoFundo,
   },
   // § do ícone como marca d'água estrutural, opaco e sem glow: é a
@@ -197,22 +213,42 @@ const estilos = StyleSheet.create({
     color: cores.sobreMarinho2, marginTop: 2,
   },
   heroDivisor: { width: 1, backgroundColor: "rgba(238,241,247,0.16)" },
+  prova: {
+    marginTop: 20, padding: 16, borderRadius: 20,
+    backgroundColor: "rgba(247,242,230,0.08)",
+    borderWidth: 1, borderColor: "rgba(247,242,230,0.16)",
+  },
+  provaTopo: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  provaSigla: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 11, letterSpacing: 0.8,
+    color: cores.marca,
+  },
+  provaFonte: { fontFamily: fontes.interfaceMedia, fontSize: 11, color: cores.sobreMarinho2 },
+  provaTexto: {
+    fontFamily: fontes.lei, fontSize: 15, lineHeight: 22,
+    color: "#f7f2e6", marginTop: 8,
+  },
+  folha: {
+    marginTop: -34, marginHorizontal: 4, paddingHorizontal: 20,
+    paddingTop: 14, paddingBottom: 20, borderRadius: 30,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
+    ...sombraCartao,
+  },
+  folhaAlca: {
+    alignSelf: "center", width: 42, height: 5, borderRadius: 3,
+    backgroundColor: cores.linha, marginBottom: 16,
+  },
   titulo: {
     fontFamily: fontes.interfaceForte, fontSize: 25, letterSpacing: -0.6,
-    color: cores.tinta, marginTop: 26,
+    color: cores.tinta,
   },
   subtitulo: {
     fontFamily: fontes.interface, fontSize: 14, lineHeight: 21,
     color: cores.tinta2, marginTop: 5,
   },
-  cartao: {
-    marginTop: 16, padding: 18, borderRadius: raios.grande,
-    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
-    ...sombraCartao,
-  },
   aviso: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 21, color: cores.tinta2 },
   semConta: {
-    marginTop: 14, minHeight: 56, flexDirection: "row", gap: 10,
+    marginTop: 16, minHeight: 58, flexDirection: "row", gap: 10,
     alignItems: "center", justifyContent: "center",
     borderRadius: raios.medio, borderWidth: 1, borderColor: cores.tinta,
     backgroundColor: "transparent",

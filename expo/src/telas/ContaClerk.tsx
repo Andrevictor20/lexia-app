@@ -10,6 +10,7 @@ import { useAuth, useOAuth, useSignIn, useSignUp, useUser } from "@clerk/clerk-e
 import type { PacoteSync } from "../logica/conta";
 import { configSupabase, sincronizar } from "../logica/supabase";
 import { AnelFoco, Entrada, Toque } from "../componentes/motion";
+import { OtpCodigo, type StatusOtp } from "../componentes/OtpCodigo";
 import { cores, fontes, raios } from "../tema/tokens";
 
 export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEntrar }: {
@@ -29,6 +30,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
   const [recado, setRecado] = React.useState("");
   const [ocupado, setOcupado] = React.useState(false);
   const [foco, setFoco] = React.useState<"email" | "codigo" | null>(null);
+  const [statusOtp, setStatusOtp] = React.useState<StatusOtp>("idle");
   const entrada = variante === "entrada";
   const supa = configSupabase();
 
@@ -76,7 +78,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
       await signIn.prepareFirstFactor({
         strategy: "email_code", emailAddressId: fator.emailAddressId,
       });
-      setAguardandoCodigo("entrada");
+      setAguardandoCodigo("entrada"); setStatusOtp("idle");
       setRecado("Código enviado. Confira seu e-mail e cole abaixo.");
     } catch (e: any) {
       const codigoErro = e?.errors?.[0]?.code;
@@ -84,34 +86,39 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
         try {
           await signUp.create({ emailAddress: alvo });
           await signUp.prepareEmailAddressVerification({ strategy: "email_code" });
-          setAguardandoCodigo("cadastro");
+          setAguardandoCodigo("cadastro"); setStatusOtp("idle");
           setRecado("Conta nova: código enviado. Confira seu e-mail e cole abaixo.");
         } catch { setRecado("Não consegui enviar o código. Confira o e-mail."); }
       } else setRecado("Não consegui enviar o código. Confira o e-mail.");
     } finally { setOcupado(false); }
   };
 
-  const confirmarCodigo = async () => {
+  const confirmarCodigo = async (codigoDireto?: string) => {
     if (ocupado) return;
+    const codigoUso = (codigoDireto ?? codigo).trim();
+    setStatusOtp("verifying");
     if (!signIn || !signUp || !aguardandoCodigo) return;
     setOcupado(true);
     try {
       if (aguardandoCodigo === "entrada") {
         const r = await signIn.attemptFirstFactor({
-          strategy: "email_code", code: codigo.trim(),
+          strategy: "email_code", code: codigoUso,
         });
         if (r.status === "complete" && r.createdSessionId) {
+          setStatusOtp("success");
           await ativarEntrada?.({ session: r.createdSessionId });
           setRecado("Entrou. Toque em sincronizar para ligar os dados.");
-        } else setRecado("Código inválido ou vencido. Nada foi alterado.");
+        } else { setStatusOtp("error"); setRecado("Código inválido ou vencido. Nada foi alterado."); }
       } else {
-        const r = await signUp.attemptEmailAddressVerification({ code: codigo.trim() });
+        const r = await signUp.attemptEmailAddressVerification({ code: codigoUso });
         if (r.status === "complete" && r.createdSessionId) {
+          setStatusOtp("success");
           await ativarCadastro?.({ session: r.createdSessionId });
           setRecado("Conta criada. Toque em sincronizar para ligar os dados.");
-        } else setRecado("Código inválido ou vencido. Nada foi alterado.");
+        } else { setStatusOtp("error"); setRecado("Código inválido ou vencido. Nada foi alterado."); }
       }
     } catch {
+      setStatusOtp("error");
       setRecado("Código inválido ou vencido. Nada foi alterado.");
     } finally { setOcupado(false); }
   };
@@ -188,19 +195,11 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
                 <Text style={estilos.trocarTexto}>Trocar</Text>
               </Toque>
             </View>
-            <View style={estilos.campoCaixa}>
-              <TextInput style={[estilos.campo, estilos.campoCodigo]} value={codigo}
-                onChangeText={(v) => setCodigo(v.replace(/[^0-9]/g, "").slice(0, 8))}
-                onFocus={() => setFoco("codigo")} onBlur={() => setFoco(null)}
-                placeholder="Código do e-mail" placeholderTextColor={cores.tinta3}
-                underlineColorAndroid="transparent" keyboardType="number-pad"
-                autoComplete="one-time-code" textContentType="oneTimeCode"
-                returnKeyType="send" onSubmitEditing={confirmarCodigo}
-                accessibilityLabel="Código recebido por e-mail" />
-              <AnelFoco focado={foco === "codigo"} raio={raios.medio} />
-            </View>
+            <OtpCodigo valor={codigo} status={statusOtp}
+              aoMudar={(v) => { setCodigo(v); if (statusOtp === "error") setStatusOtp("idle"); }}
+              aoCompletar={(v) => confirmarCodigo(v)} />
             <Toque escala={0.97} accessibilityRole="button" style={[estilos.botao, entrada && estilos.botaoEntrada]}
-              onPress={confirmarCodigo}>
+              onPress={() => confirmarCodigo()}>
               <Text style={estilos.botaoTexto}>{ocupado ? "Conferindo…" : "Confirmar código e entrar"}</Text>
             </Toque>
           </Entrada>
@@ -211,7 +210,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
               placeholder="Seu e-mail" placeholderTextColor={cores.tinta3}
               underlineColorAndroid="transparent" keyboardType="email-address"
               autoCapitalize="none" autoComplete="email" textContentType="emailAddress"
-              returnKeyType="send" onSubmitEditing={pedirCodigo}
+              returnKeyType="send" onSubmitEditing={() => pedirCodigo()}
               accessibilityLabel="E-mail da conta" />
             <AnelFoco focado={foco === "email"} raio={raios.medio} />
           </View>

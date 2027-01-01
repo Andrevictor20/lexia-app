@@ -15,7 +15,7 @@ import { Icone } from "../componentes/Icones";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QUESTOES, type Questao } from "../dados/questoes";
 import {
-  TEMAS_DISCURSIVA, corrigirDiscursiva, hojeISO, pontosFracos,
+  TEMAS_DISCURSIVA, corrigirDiscursiva, embaralharAlternativas, hojeISO, pontosFracos,
   questoesDoSimulado, revisarCartao, vencidos,
   type CartaoRevisao, type RespostaHistorico,
 } from "../logica/estudo";
@@ -52,23 +52,29 @@ function CartaoQuestao({
   aoResponder?: (acertou: boolean) => void;
 }) {
   const [escolha, setEscolha] = useState<number | null>(null);
-  const acertou = escolha !== null && escolha === questao.certa;
+  const exibida = useMemo(
+    () => embaralharAlternativas(questao, `${questao.id}:${hojeISO()}`),
+    [questao],
+  );
+  const acertou = escolha !== null && escolha === exibida.certa;
   return (
     <View>
       <Text style={estilos.questaoRef}>{questao.ref}</Text>
       <Text style={estilos.questaoTexto}>{questao.q}</Text>
-      {questao.alts.map((alt, i) => {
+      {exibida.alts.map((alt, i) => {
         const estado =
-          escolha === null ? "" : i === questao.certa ? "certa" : i === escolha ? "errada" : "";
+          escolha === null ? "" : i === exibida.certa ? "certa" : i === escolha ? "errada" : "";
         return (
           <Toque escala={0.99} opacidade={0.82}
             key={i}
             disabled={escolha !== null}
             onPress={() => {
               setEscolha(i);
-              aoResponder?.(i === questao.certa);
+              aoResponder?.(i === exibida.certa);
             }}
             accessibilityRole="button"
+            accessibilityLabel={`Alternativa ${"ABCD"[i]}: ${alt}`}
+            accessibilityState={{ disabled: escolha !== null, selected: escolha === i }}
             style={[estilos.alternativa]}       >
             <PopAoMudar chave={estado}>
             <View
@@ -102,7 +108,7 @@ function CartaoQuestao({
       })}
       {escolha !== null && (
         <Entrada distancia={10}>
-        <View style={[estilos.feedback, acertou ? estilos.feedbackOk : estilos.feedbackErro]}>
+        <View style={[estilos.feedback, acertou ? estilos.feedbackOk : estilos.feedbackErro]} accessibilityLiveRegion="polite">
           <Text style={estilos.feedbackTitulo}>{acertou ? "Certo." : "Não foi dessa vez."}</Text>
           <Text style={estilos.feedbackTexto}>{questao.porque}</Text>
           <Text style={estilos.feedbackTrecho}>“{trecho(leiPorId(questao.leiId)?.artigos[indiceDoNumero(questao.leiId, questao.numero)]?.texto ?? "", [], 180)}” — {questao.ref}</Text>

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  TEMAS_DISCURSIVA, corrigirDiscursiva, pontosFracos, questoesDoSimulado,
+  TEMAS_DISCURSIVA, corrigirDiscursiva, embaralharAlternativas, pontosFracos, questoesDoSimulado,
   revisarCartao, vencidos,
 } from "./estudo.ts";
 import { QUESTOES } from "../dados/questoes.ts";
@@ -64,4 +64,18 @@ test("discursiva por rubrica marca presença e ausência", () => {
   const fraca = corrigirDiscursiva(tema, "Acho que ela pode devolver porque sim.");
   assert.ok(fraca.nota < 4);
   assert.ok(fraca.itens.some((i) => !i.presente));
+});
+
+test("alternativas embaralhadas corrigem o viés de gabarito", () => {
+  const letras = [0, 0, 0, 0];
+  for (let dia = 1; dia <= 28; dia += 1) {
+    for (const q of QUESTOES) {
+      const e = embaralharAlternativas(q, `${q.id}:2027-01-${String(dia).padStart(2, "0")}`);
+      assert.equal(e.alts[e.certa], q.alts[q.certa]);
+      assert.deepEqual([...e.alts].sort(), [...q.alts].sort());
+      letras[e.certa] += 1;
+    }
+  }
+  const total = letras.reduce((a, b) => a + b, 0);
+  for (const n of letras) assert.ok(n / total > 0.15 && n / total < 0.35, `letra fora do equilíbrio: ${letras}`);
 });

@@ -88,7 +88,7 @@ export function Salvos({
           ) : segmento === "respostas" ? (
             <EstadoVazio
               titulo="Nenhuma resposta salva."
-              texto="Pergunte pelo spark de IA e toque em “Salvar resposta”. A IA ainda não está ligada, então nada é inventado aqui."
+              texto="Pergunte pelo spark de IA e toque em “Salvar resposta”. Respostas com fonte ficam guardadas neste aparelho."
             />
           ) : salvos.length === 0 ? (
             <EstadoVazio
