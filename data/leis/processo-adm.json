@@ -1,0 +1,571 @@
+{
+  "id": "processo-adm",
+  "titulo": "Lei nº 9.784, de 29 de janeiro de 1999",
+  "apelido": "Lei do Processo Administrativo Federal",
+  "sigla": "LPA",
+  "categoria": "Administrativo",
+  "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
+  "conferido_em": "2027-01-01",
+  "artigos": [
+    {
+      "numero": "1",
+      "rotulo": "Art. 1º",
+      "capitulo": "CAPÍTULO I — DAS DISPOSIÇÕES GERAIS",
+      "texto": "Esta Lei estabelece normas básicas sobre o processo administrativo no âmbito da Administração Federal direta e indireta, visando, em especial, à proteção dos direitos dos administrados e ao melhor cumprimento dos fins da Administração.\n\n§ 1o Os preceitos desta Lei também se aplicam aos órgãos dos Poderes Legislativo e Judiciário da União, quando no desempenho de função administrativa.\n\n§ 2o Para os fins desta Lei, consideram-se:\n\nI - órgão - a unidade de atuação integrante da estrutura da Administração direta e da estrutura da Administração indireta;\n\nII - entidade - a unidade de atuação dotada de personalidade jurídica;\n\nIII - autoridade - o servidor ou agente público dotado de poder de decisão.",
+      "hash": "d8d923a98a355a2a8a904aeb832408aaf6331b218a728f7c5aa6b8e3c2446ead"
+    },
+    {
+      "numero": "2",
+      "rotulo": "Art. 2º",
+      "capitulo": "CAPÍTULO I — DAS DISPOSIÇÕES GERAIS",
+      "texto": "A Administração Pública obedecerá, dentre outros, aos princípios da legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência.\n\nParágrafo único. Nos processos administrativos serão observados, entre outros, os critérios de:\n\nI - atuação conforme a lei e o Direito;\n\nII - atendimento a fins de interesse geral, vedada a renúncia total ou parcial de poderes ou competências, salvo autorização em lei;\n\nIII - objetividade no atendimento do interesse público, vedada a promoção pessoal de agentes ou autoridades;\n\nIV - atuação segundo padrões éticos de probidade, decoro e boa-fé;\n\nV - divulgação oficial dos atos administrativos, ressalvadas as hipóteses de sigilo previstas na Constituição;\n\nVI - adequação entre meios e fins, vedada a imposição de obrigações, restrições e sanções em medida superior àquelas estritamente necessárias ao atendimento do interesse público;\n\nVII - indicação dos pressupostos de fato e de direito que determinarem a decisão;\n\nVIII – observância das formalidades essenciais à garantia dos direitos dos administrados;\n\nIX - adoção de formas simples, suficientes para propiciar adequado grau de certeza, segurança e respeito aos direitos dos administrados;\n\nX - garantia dos direitos à comunicação, à apresentação de alegações finais, à produção de provas e à interposição de recursos, nos processos de que possam resultar sanções e nas situações de litígio;\n\nXI - proibição de cobrança de despesas processuais, ressalvadas as previstas em lei;\n\nXII - impulsão, de ofício, do processo administrativo, sem prejuízo da atuação dos interessados;\n\nXIII - interpretação da norma administrativa da forma que melhor garanta o atendimento do fim público a que se dirige, vedada aplicação retroativa de nova interpretação.",
+      "hash": "1f94716cfb073bfa14e3f1cbd14868cbc0de64e3b7231faab8158449b4d1e76d"
+    },
+    {
+      "numero": "3",
+      "rotulo": "Art. 3º",
+      "capitulo": "CAPÍTULO II — DOS DIREITOS DOS ADMINISTRADOS",
+      "texto": "O administrado tem os seguintes direitos perante a Administração, sem prejuízo de outros que lhe sejam assegurados:\n\nI - ser tratado com respeito pelas autoridades e servidores, que deverão facilitar o exercício de seus direitos e o cumprimento de suas obrigações;\n\nII - ter ciência da tramitação dos processos administrativos em que tenha a condição de interessado, ter vista dos autos, obter cópias de documentos neles contidos e conhecer as decisões proferidas;\n\nIII - formular alegações e apresentar documentos antes da decisão, os quais serão objeto de consideração pelo órgão competente;\n\nIV - fazer-se assistir, facultativamente, por advogado, salvo quando obrigatória a representação, por força de lei.",
+      "hash": "c131d06d6380b9b1dfc05d01b8c02bfabd85b564c76614cde8cefe6fe0729fc8"
+    },
+    {
+      "numero": "4",
+      "rotulo": "Art. 4º",
+      "capitulo": "CAPÍTULO III — DOS DEVERES DO ADMINISTRADO",
+      "texto": "São deveres do administrado perante a Administração, sem prejuízo de outros previstos em ato normativo:\n\nI - expor os fatos conforme a verdade;\n\nII - proceder com lealdade, urbanidade e boa-fé;\n\nIII - não agir de modo temerário;\n\nIV - prestar as informações que lhe forem solicitadas e colaborar para o esclarecimento dos fatos.",
+      "hash": "793685e0df0935fe7aeed633259ab571329057a10e803929941ba3860d01d0b4"
+    },
+    {
+      "numero": "5",
+      "rotulo": "Art. 5º",
+      "capitulo": "CAPÍTULO IV — DO INÍCIO DO PROCESSO",
+      "texto": "O processo administrativo pode iniciar-se de ofício ou a pedido de interessado.",
+      "hash": "0fa5ced5e511fbdf73b4ae601cbe7f373cfbe1b866371be761468fc606bf4426"
+    },
+    {
+      "numero": "6",
+      "rotulo": "Art. 6º",
+      "capitulo": "CAPÍTULO IV — DO INÍCIO DO PROCESSO",
+      "texto": "O requerimento inicial do interessado, salvo casos em que for admitida solicitação oral, deve ser formulado por escrito e conter os seguintes dados:\n\nI - órgão ou autoridade administrativa a que se dirige;\n\nII - identificação do interessado ou de quem o represente;\n\nIII - domicílio do requerente ou local para recebimento de comunicações;\n\nIV - formulação do pedido, com exposição dos fatos e de seus fundamentos;\n\nV - data e assinatura do requerente ou de seu representante.\n\nParágrafo único. É vedada à Administração a recusa imotivada de recebimento de documentos, devendo o servidor orientar o interessado quanto ao suprimento de eventuais falhas.",
+      "hash": "c3f8ca0b8f9b8b4c94418e433e38436782a23e51150f4293f5d7781a3898b4af"
+    },
+    {
+      "numero": "7",
+      "rotulo": "Art. 7º",
+      "capitulo": "CAPÍTULO IV — DO INÍCIO DO PROCESSO",
+      "texto": "Os órgãos e entidades administrativas deverão elaborar modelos ou formulários padronizados para assuntos que importem pretensões equivalentes.",
+      "hash": "2bf9eb6f79fb6e70c545d3817091c1c3875576935155efa70f49d033a77ac457"
+    },
+    {
+      "numero": "8",
+      "rotulo": "Art. 8º",
+      "capitulo": "CAPÍTULO IV — DO INÍCIO DO PROCESSO",
+      "texto": "Quando os pedidos de uma pluralidade de interessados tiverem conteúdo e fundamentos idênticos, poderão ser formulados em um único requerimento, salvo preceito legal em contrário.",
+      "hash": "0cddd4e1fc2d3b7c1093a361896ed5ffe0f3e4753cbfd01c6b8df0969e9802fa"
+    },
+    {
+      "numero": "9",
+      "rotulo": "Art. 9º",
+      "capitulo": "CAPÍTULO V — DOS INTERESSADOS",
+      "texto": "São legitimados como interessados no processo administrativo:\n\nI - pessoas físicas ou jurídicas que o iniciem como titulares de direitos ou interesses individuais ou no exercício do direito de representação;\n\nII - aqueles que, sem terem iniciado o processo, têm direitos ou interesses que possam ser afetados pela decisão a ser adotada;\n\nIII - as organizações e associações representativas, no tocante a direitos e interesses coletivos;\n\nIV - as pessoas ou as associações legalmente constituídas quanto a direitos ou interesses difusos.",
+      "hash": "4c8df978b2e7f87ef161b0797c68eda190f49f6cb4af364c98418ea1ce321083"
+    },
+    {
+      "numero": "10",
+      "rotulo": "Art. 10",
+      "capitulo": "CAPÍTULO V — DOS INTERESSADOS",
+      "texto": "São capazes, para fins de processo administrativo, os maiores de dezoito anos, ressalvada previsão especial em ato normativo próprio.",
+      "hash": "6fa789c99271afce3a00b5c3e79957ee8740aeaa554623f8cfede6f87bd17491"
+    },
+    {
+      "numero": "11",
+      "rotulo": "Art. 11",
+      "capitulo": "CAPÍTULO VI — DA COMPETÊNCIA",
+      "texto": "A competência é irrenunciável e se exerce pelos órgãos administrativos a que foi atribuída como própria, salvo os casos de delegação e avocação legalmente admitidos.",
+      "hash": "dea85fe74aa997df5527e40d704a7da38bc342ccae70f962605c6e7dd615e95f"
+    },
+    {
+      "numero": "12",
+      "rotulo": "Art. 12",
+      "capitulo": "CAPÍTULO VI — DA COMPETÊNCIA",
+      "texto": "Um órgão administrativo e seu titular poderão, se não houver impedimento legal, delegar parte da sua competência a outros órgãos ou titulares, ainda que estes não lhe sejam hierarquicamente subordinados, quando for conveniente, em razão de circunstâncias de índole técnica, social, econômica, jurídica ou territorial.\n\nParágrafo único. O disposto no caput deste artigo aplica-se à delegação de competência dos órgãos colegiados aos respectivos presidentes.",
+      "hash": "30078623d33c1a4e70866e6aa4f102ea83c7b63478ebe0a83a3f2f93a43ca222"
+    },
+    {
+      "numero": "13",
+      "rotulo": "Art. 13",
+      "capitulo": "CAPÍTULO VI — DA COMPETÊNCIA",
+      "texto": "Não podem ser objeto de delegação:\n\nI - a edição de atos de caráter normativo;\n\nII - a decisão de recursos administrativos;\n\nIII - as matérias de competência exclusiva do órgão ou autoridade.",
+      "hash": "5eb9ba12af34be3901a32cca95c285ecfcb8131d27e6b6562ee85a6030aa69e3"
+    },
+    {
+      "numero": "14",
+      "rotulo": "Art. 14",
+      "capitulo": "CAPÍTULO VI — DA COMPETÊNCIA",
+      "texto": "O ato de delegação e sua revogação deverão ser publicados no meio oficial.\n\n§ 1o O ato de delegação especificará as matérias e poderes transferidos, os limites da atuação do delegado, a duração e os objetivos da delegação e o recurso cabível, podendo conter ressalva de exercício da atribuição delegada.\n\n§ 2o O ato de delegação é revogável a qualquer tempo pela autoridade delegante.\n\n§ 3o As decisões adotadas por delegação devem mencionar explicitamente esta qualidade e considerar-se-ão editadas pelo delegado.",
+      "hash": "a968184194c201c015eba4c29d5fb13db6adc90f2d3bb6093e28ccc98cf80e95"
+    },
+    {
+      "numero": "15",
+      "rotulo": "Art. 15",
+      "capitulo": "CAPÍTULO VI — DA COMPETÊNCIA",
+      "texto": "Será permitida, em caráter excepcional e por motivos relevantes devidamente justificados, a avocação temporária de competência atribuída a órgão hierarquicamente inferior.",
+      "hash": "ce0b9dcf69083bf075bbf5329e48f9c2a56d3f9503a8d64d9e358ee4cdb8207b"
+    },
+    {
+      "numero": "16",
+      "rotulo": "Art. 16",
+      "capitulo": "CAPÍTULO VI — DA COMPETÊNCIA",
+      "texto": "Os órgãos e entidades administrativas divulgarão publicamente os locais das respectivas sedes e, quando conveniente, a unidade fundacional competente em matéria de interesse especial.",
+      "hash": "2d0ba9e48baeacebb5484081795c5cd0dba16a3c3592dd1c84c6968645876e61"
+    },
+    {
+      "numero": "17",
+      "rotulo": "Art. 17",
+      "capitulo": "CAPÍTULO VI — DA COMPETÊNCIA",
+      "texto": "Inexistindo competência legal específica, o processo administrativo deverá ser iniciado perante a autoridade de menor grau hierárquico para decidir.",
+      "hash": "4b76dc4bab44c50bd0920b7b5d61ca1a5d3d785da461dab166dc9daace5b4b00"
+    },
+    {
+      "numero": "18",
+      "rotulo": "Art. 18",
+      "capitulo": "CAPÍTULO VII — DOS IMPEDIMENTOS E DA SUSPEIÇÃO",
+      "texto": "É impedido de atuar em processo administrativo o servidor ou autoridade que:\n\nI - tenha interesse direto ou indireto na matéria;\n\nII - tenha participado ou venha a participar como perito, testemunha ou representante, ou se tais situações ocorrem quanto ao cônjuge, companheiro ou parente e afins até o terceiro grau;\n\nIII - esteja litigando judicial ou administrativamente com o interessado ou respectivo cônjuge ou companheiro.",
+      "hash": "f3bdba43865dc9f738f6d7dcf00ba5157f8d78e90eea226193fcd337d01d6077"
+    },
+    {
+      "numero": "19",
+      "rotulo": "Art. 19",
+      "capitulo": "CAPÍTULO VII — DOS IMPEDIMENTOS E DA SUSPEIÇÃO",
+      "texto": "A autoridade ou servidor que incorrer em impedimento deve comunicar o fato à autoridade competente, abstendo-se de atuar.\n\nParágrafo único. A omissão do dever de comunicar o impedimento constitui falta grave, para efeitos disciplinares.",
+      "hash": "2e329df6f3e79edb6b70137e92a977754521533207b61a55b6ea9ce20b517af7"
+    },
+    {
+      "numero": "20",
+      "rotulo": "Art. 20",
+      "capitulo": "CAPÍTULO VII — DOS IMPEDIMENTOS E DA SUSPEIÇÃO",
+      "texto": "Pode ser argüida a suspeição de autoridade ou servidor que tenha amizade íntima ou inimizade notória com algum dos interessados ou com os respectivos cônjuges, companheiros, parentes e afins até o terceiro grau.",
+      "hash": "20494c4d4aee231671c7bc134cd3a147974cb218869ade3dfb54848b462df904"
+    },
+    {
+      "numero": "21",
+      "rotulo": "Art. 21",
+      "capitulo": "CAPÍTULO VII — DOS IMPEDIMENTOS E DA SUSPEIÇÃO",
+      "texto": "O indeferimento de alegação de suspeição poderá ser objeto de recurso, sem efeito suspensivo.",
+      "hash": "f1b8f22fab236c21ba82032d6721e1be671bd0d74b8d9a91138b6d865f3e3482"
+    },
+    {
+      "numero": "22",
+      "rotulo": "Art. 22",
+      "capitulo": "CAPÍTULO VIII — DA FORMA, TEMPO E LUGAR DOS ATOS DO PROCESSO",
+      "texto": "Os atos do processo administrativo não dependem de forma determinada senão quando a lei expressamente a exigir.\n\n§ 1o Os atos do processo devem ser produzidos por escrito, em vernáculo, com a data e o local de sua realização e a assinatura da autoridade responsável.\n\n§ 2o Salvo imposição legal, o reconhecimento de firma somente será exigido quando houver dúvida de autenticidade.\n\n§ 3o A autenticação de documentos exigidos em cópia poderá ser feita pelo órgão administrativo.\n\n§ 4o O processo deverá ter suas páginas numeradas seqüencialmente e rubricadas.",
+      "hash": "2db50caed54a951debbbdaa287634d116041d65666d1e77469220e7ee3b854fe"
+    },
+    {
+      "numero": "23",
+      "rotulo": "Art. 23",
+      "capitulo": "CAPÍTULO VIII — DA FORMA, TEMPO E LUGAR DOS ATOS DO PROCESSO",
+      "texto": "Os atos do processo devem realizar-se em dias úteis, no horário normal de funcionamento da repartição na qual tramitar o processo.\n\nParágrafo único. Serão concluídos depois do horário normal os atos já iniciados, cujo adiamento prejudique o curso regular do procedimento ou cause dano ao interessado ou à Administração.",
+      "hash": "df5c9307f3ea985e60858c3efd2239a0eee464a62082543e94c3bf557f46ca95"
+    },
+    {
+      "numero": "24",
+      "rotulo": "Art. 24",
+      "capitulo": "CAPÍTULO VIII — DA FORMA, TEMPO E LUGAR DOS ATOS DO PROCESSO",
+      "texto": "Inexistindo disposição específica, os atos do órgão ou autoridade responsável pelo processo e dos administrados que dele participem devem ser praticados no prazo de cinco dias, salvo motivo de força maior.\n\nParágrafo único. O prazo previsto neste artigo pode ser dilatado até o dobro, mediante comprovada justificação.",
+      "hash": "87d5964e142a7870b5495918ec61556598cfb4496040b1e42b43725c6876ccb9"
+    },
+    {
+      "numero": "25",
+      "rotulo": "Art. 25",
+      "capitulo": "CAPÍTULO VIII — DA FORMA, TEMPO E LUGAR DOS ATOS DO PROCESSO",
+      "texto": "Os atos do processo devem realizar-se preferencialmente na sede do órgão, cientificando-se o interessado se outro for o local de realização.",
+      "hash": "ef32cb2d3bdfb247c6af1c940d0c9aeb5cf7d1844b0cdf4a0ddf2bc760775149"
+    },
+    {
+      "numero": "26",
+      "rotulo": "Art. 26",
+      "capitulo": "CAPÍTULO IX — DA COMUNICAÇÃO DOS ATOS",
+      "texto": "O órgão competente perante o qual tramita o processo administrativo determinará a intimação do interessado para ciência de decisão ou a efetivação de diligências.\n\n§ 1o A intimação deverá conter:\n\nI - identificação do intimado e nome do órgão ou entidade administrativa;\n\nII - finalidade da intimação;\n\nIII - data, hora e local em que deve comparecer;\n\nIV - se o intimado deve comparecer pessoalmente, ou fazer-se representar;\n\nV - informação da continuidade do processo independentemente do seu comparecimento;\n\nVI - indicação dos fatos e fundamentos legais pertinentes.\n\n§ 2o A intimação observará a antecedência mínima de três dias úteis quanto à data de comparecimento.\n\n§ 3o A intimação pode ser efetuada por ciência no processo, por via postal com aviso de recebimento, por telegrama ou outro meio que assegure a certeza da ciência do interessado.\n\n§ 4o No caso de interessados indeterminados, desconhecidos ou com domicílio indefinido, a intimação deve ser efetuada por meio de publicação oficial.\n\n§ 5o As intimações serão nulas quando feitas sem observância das prescrições legais, mas o comparecimento do administrado supre sua falta ou irregularidade.",
+      "hash": "da7d4b10451580b8548a25eed59fe8abeb45ed7c81df4fc281b5d1accb74b8bb"
+    },
+    {
+      "numero": "27",
+      "rotulo": "Art. 27",
+      "capitulo": "CAPÍTULO IX — DA COMUNICAÇÃO DOS ATOS",
+      "texto": "O desatendimento da intimação não importa o reconhecimento da verdade dos fatos, nem a renúncia a direito pelo administrado.\n\nParágrafo único. No prosseguimento do processo, será garantido direito de ampla defesa ao interessado.",
+      "hash": "b154e18219b52b97e1f4077b2f42eeed207c70f08bd17117a833eec283fd425c"
+    },
+    {
+      "numero": "28",
+      "rotulo": "Art. 28",
+      "capitulo": "CAPÍTULO IX — DA COMUNICAÇÃO DOS ATOS",
+      "texto": "Devem ser objeto de intimação os atos do processo que resultem para o interessado em imposição de deveres, ônus, sanções ou restrição ao exercício de direitos e atividades e os atos de outra natureza, de seu interesse.",
+      "hash": "373e545ffa499d47e4aa10e0ac1c8300b2d2d6032b7918815ad31fa938cc868c"
+    },
+    {
+      "numero": "29",
+      "rotulo": "Art. 29",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "As atividades de instrução destinadas a averiguar e comprovar os dados necessários à tomada de decisão realizam-se de ofício ou mediante impulsão do órgão responsável pelo processo, sem prejuízo do direito dos interessados de propor atuações probatórias.\n\n§ 1o O órgão competente para a instrução fará constar dos autos os dados necessários à decisão do processo.\n\n§ 2o Os atos de instrução que exijam a atuação dos interessados devem realizar-se do modo menos oneroso para estes.",
+      "hash": "1b40d26b62388431228690f2eecbceb09560ea9d1685af2e94f7923239b88789"
+    },
+    {
+      "numero": "30",
+      "rotulo": "Art. 30",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "São inadmissíveis no processo administrativo as provas obtidas por meios ilícitos.",
+      "hash": "eb064f32d98cf194c4739f42c07c32e525be66f5fea9f37946aede6ed72ea81f"
+    },
+    {
+      "numero": "31",
+      "rotulo": "Art. 31",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Quando a matéria do processo envolver assunto de interesse geral, o órgão competente poderá, mediante despacho motivado, abrir período de consulta pública para manifestação de terceiros, antes da decisão do pedido, se não houver prejuízo para a parte interessada.\n\n§ 1o A abertura da consulta pública será objeto de divulgação pelos meios oficiais, a fim de que pessoas físicas ou jurídicas possam examinar os autos, fixando-se prazo para oferecimento de alegações escritas.\n\n§ 2o O comparecimento à consulta pública não confere, por si, a condição de interessado do processo, mas confere o direito de obter da Administração resposta fundamentada, que poderá ser comum a todas as alegações substancialmente iguais.",
+      "hash": "044bc90a802f4563a81aa6d161fd04417b461ec7f7198b4624371a0e45c8ccd9"
+    },
+    {
+      "numero": "32",
+      "rotulo": "Art. 32",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Antes da tomada de decisão, a juízo da autoridade, diante da relevância da questão, poderá ser realizada audiência pública para debates sobre a matéria do processo.",
+      "hash": "63a91c9acd0fcbcc86d13bc4d6b4d05ec943a6ccb5d3413013ae118d2338148d"
+    },
+    {
+      "numero": "33",
+      "rotulo": "Art. 33",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Os órgãos e entidades administrativas, em matéria relevante, poderão estabelecer outros meios de participação de administrados, diretamente ou por meio de organizações e associações legalmente reconhecidas.",
+      "hash": "caedab44d46b06a881e7be58443e80a4891ad6954cd826fa6ea1b093ec235e5a"
+    },
+    {
+      "numero": "34",
+      "rotulo": "Art. 34",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Os resultados da consulta e audiência pública e de outros meios de participação de administrados deverão ser apresentados com a indicação do procedimento adotado.",
+      "hash": "088fb420b33fa580316942168d1c1d39fff9789dbdd8d9a25c8acc16f1a10386"
+    },
+    {
+      "numero": "35",
+      "rotulo": "Art. 35",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Quando necessária à instrução do processo, a audiência de outros órgãos ou entidades administrativas poderá ser realizada em reunião conjunta, com a participação de titulares ou representantes dos órgãos competentes, lavrando-se a respectiva ata, a ser juntada aos autos.",
+      "hash": "ede34f7b6a5cfadc579b23a28fe821c7185fd7311154bcad068a925eb8569fde"
+    },
+    {
+      "numero": "36",
+      "rotulo": "Art. 36",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Cabe ao interessado a prova dos fatos que tenha alegado, sem prejuízo do dever atribuído ao órgão competente para a instrução e do disposto no art. 37 desta Lei.",
+      "hash": "525aa71a8b0a71e52743a643b862ffba4408c37ef9e8714b5c164db865198449"
+    },
+    {
+      "numero": "37",
+      "rotulo": "Art. 37",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Quando o interessado declarar que fatos e dados estão registrados em documentos existentes na própria Administração responsável pelo processo ou em outro órgão administrativo, o órgão competente para a instrução proverá, de ofício, à obtenção dos documentos ou das respectivas cópias.",
+      "hash": "850f0052d34224b60430bfab81e536056ad55facc55dbe5cc7e1f9bec3385e9e"
+    },
+    {
+      "numero": "38",
+      "rotulo": "Art. 38",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "O interessado poderá, na fase instrutória e antes da tomada da decisão, juntar documentos e pareceres, requerer diligências e perícias, bem como aduzir alegações referentes à matéria objeto do processo.\n\n§ 1o Os elementos probatórios deverão ser considerados na motivação do relatório e da decisão.\n\n§ 2o Somente poderão ser recusadas, mediante decisão fundamentada, as provas propostas pelos interessados quando sejam ilícitas, impertinentes, desnecessárias ou protelatórias.",
+      "hash": "90950b6c3a144921488b3615968e790b5b642fd3e6a349fbfb457f23ffd36451"
+    },
+    {
+      "numero": "39",
+      "rotulo": "Art. 39",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Quando for necessária a prestação de informações ou a apresentação de provas pelos interessados ou terceiros, serão expedidas intimações para esse fim, mencionando-se data, prazo, forma e condições de atendimento.\n\nParágrafo único. Não sendo atendida a intimação, poderá o órgão competente, se entender relevante a matéria, suprir de ofício a omissão, não se eximindo de proferir a decisão.",
+      "hash": "a45030aa7f91c75046d9f6fa495efd7065de95a0b547f36c3a37be3b0ca178c6"
+    },
+    {
+      "numero": "40",
+      "rotulo": "Art. 40",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Quando dados, atuações ou documentos solicitados ao interessado forem necessários à apreciação de pedido formulado, o não atendimento no prazo fixado pela Administração para a respectiva apresentação implicará arquivamento do processo.",
+      "hash": "3a43bf8034b8b5ffdcc2317151700175ed736b484651e99618bf5048c537db29"
+    },
+    {
+      "numero": "41",
+      "rotulo": "Art. 41",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Os interessados serão intimados de prova ou diligência ordenada, com antecedência mínima de três dias úteis, mencionando-se data, hora e local de realização.",
+      "hash": "abd4acf1cfbb32723dc48a26b791134e25c924dedec30ac4c2be1ffd1db23f0b"
+    },
+    {
+      "numero": "42",
+      "rotulo": "Art. 42",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Quando deva ser obrigatoriamente ouvido um órgão consultivo, o parecer deverá ser emitido no prazo máximo de quinze dias, salvo norma especial ou comprovada necessidade de maior prazo.\n\n§ 1o Se um parecer obrigatório e vinculante deixar de ser emitido no prazo fixado, o processo não terá seguimento até a respectiva apresentação, responsabilizando-se quem der causa ao atraso.\n\n§ 2o Se um parecer obrigatório e não vinculante deixar de ser emitido no prazo fixado, o processo poderá ter prosseguimento e ser decidido com sua dispensa, sem prejuízo da responsabilidade de quem se omitiu no atendimento.",
+      "hash": "efdc486abc2af26d84cdd46f8fa78bad6fb047b3ab599655b8e1d259394188e5"
+    },
+    {
+      "numero": "43",
+      "rotulo": "Art. 43",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Quando por disposição de ato normativo devam ser previamente obtidos laudos técnicos de órgãos administrativos e estes não cumprirem o encargo no prazo assinalado, o órgão responsável pela instrução deverá solicitar laudo técnico de outro órgão dotado de qualificação e capacidade técnica equivalentes.",
+      "hash": "1a4834151839d915376e12a24e9da46be3071d9fe03edf2e9876aa677b2bdc7e"
+    },
+    {
+      "numero": "44",
+      "rotulo": "Art. 44",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Encerrada a instrução, o interessado terá o direito de manifestar-se no prazo máximo de dez dias, salvo se outro prazo for legalmente fixado.",
+      "hash": "68c5d7d215595335f16f98b6935e0127fc3068c5d9db795bde59002ad9e0f9e3"
+    },
+    {
+      "numero": "45",
+      "rotulo": "Art. 45",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Em caso de risco iminente, a Administração Pública poderá motivadamente adotar providências acauteladoras sem a prévia manifestação do interessado.",
+      "hash": "4f5839009d03d807850458229a9ef02b902d3d8e93fc9976d1da3b23a216b39c"
+    },
+    {
+      "numero": "46",
+      "rotulo": "Art. 46",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "Os interessados têm direito à vista do processo e a obter certidões ou cópias reprográficas dos dados e documentos que o integram, ressalvados os dados e documentos de terceiros protegidos por sigilo ou pelo direito à privacidade, à honra e à imagem.",
+      "hash": "fab073b8874e13efc20994b575b4b46b84e3bc3333281f198fc5fe4be2929140"
+    },
+    {
+      "numero": "47",
+      "rotulo": "Art. 47",
+      "capitulo": "CAPÍTULO X — DA INSTRUÇÃO",
+      "texto": "O órgão de instrução que não for competente para emitir a decisão final elaborará relatório indicando o pedido inicial, o conteúdo das fases do procedimento e formulará proposta de decisão, objetivamente justificada, encaminhando o processo à autoridade competente.",
+      "hash": "17dae0c2bd22dc8e1105ab531f3b5610f38410317c5d9b2e4988643fba50d771"
+    },
+    {
+      "numero": "48",
+      "rotulo": "Art. 48",
+      "capitulo": "CAPÍTULO XI — DO DEVER DE DECIDIR",
+      "texto": "A Administração tem o dever de explicitamente emitir decisão nos processos administrativos e sobre solicitações ou reclamações, em matéria de sua competência.",
+      "hash": "166707748919cac17694a41c876f067f1332129877cd95110d50203cabe3298e"
+    },
+    {
+      "numero": "49",
+      "rotulo": "Art. 49",
+      "capitulo": "CAPÍTULO XI — DO DEVER DE DECIDIR",
+      "texto": "Concluída a instrução de processo administrativo, a Administração tem o prazo de até trinta dias para decidir, salvo prorrogação por igual período expressamente motivada.",
+      "hash": "57ff6b230ead933dbd337a1dd4d0c2a3376e3e2c142a4ebbb874f1c6a7ef5b8d"
+    },
+    {
+      "numero": "49-A",
+      "rotulo": "Art. 49-A",
+      "capitulo": "CAPÍTULO XI-A — DA DECISÃO COORDENADA",
+      "texto": "No âmbito da Administração Pública federal, as decisões administrativas que exijam a participação de 3 (três) ou mais setores, órgãos ou entidades poderão ser tomadas mediante decisão coordenada, sempre que: (Incluído pela Lei nº 14.210, de 2021)\n\nI - for justificável pela relevância da matéria; e (Incluído pela Lei nº 14.210, de 2021)\n\nII - houver discordância que prejudique a celeridade do processo administrativo decisório. (Incluído pela Lei nº 14.210, de 2021)\n\n§ 1º Para os fins desta Lei, considera-se decisão coordenada a instância de natureza interinstitucional ou intersetorial que atua de forma compartilhada com a finalidade de simplificar o processo administrativo mediante participação concomitante de todas as autoridades e agentes decisórios e dos responsáveis pela instrução técnico-jurídica, observada a natureza do objeto e a compatibilidade do procedimento e de sua formalização com a legislação pertinente. (Incluído pela Lei nº 14.210, de 2021)\n\n§ 2º (VETADO). (Incluído pela Lei nº 14.210, de 2021)\n\n§ 3º (VETADO). (Incluído pela Lei nº 14.210, de 2021)\n\n§ 4º A decisão coordenada não exclui a responsabilidade originária de cada órgão ou autoridade envolvida. (Incluído pela Lei nº 14.210, de 2021)\n\n§ 5º A decisão coordenada obedecerá aos princípios da legalidade, da eficiência e da transparência, com utilização, sempre que necessário, da simplificação do procedimento e da concentração das instâncias decisórias. (Incluído pela Lei nº 14.210, de 2021)\n\n§ 6º Não se aplica a decisão coordenada aos processos administrativos: (Incluído pela Lei nº 14.210, de 2021)\n\nI - de licitação; (Incluído pela Lei nº 14.210, de 2021)\n\nII - relacionados ao poder sancionador; ou (Incluído pela Lei nº 14.210, de 2021)\n\nIII - em que estejam envolvidas autoridades de Poderes distintos. (Incluído pela Lei nº 14.210, de 2021)",
+      "hash": "39e84af208b241501695fa2899c3319f0ddb597d12a08d3c28ecca42d3fb6b22"
+    },
+    {
+      "numero": "49-B",
+      "rotulo": "Art. 49-B",
+      "capitulo": "CAPÍTULO XI-A — DA DECISÃO COORDENADA",
+      "texto": "Poderão habilitar-se a participar da decisão coordenada, na qualidade de ouvintes, os interessados de que trata o art. 9º desta Lei. (Incluído pela Lei nº 14.210, de 2021)\n\nParágrafo único. A participação na reunião, que poderá incluir direito a voz, será deferida por decisão irrecorrível da autoridade responsável pela convocação da decisão coordenada. (Incluído pela Lei nº 14.210, de 2021)",
+      "hash": "7fb71bc805e464611a93e75c0104d2a285228d9a3a291d48e4b528cf72f80960"
+    },
+    {
+      "numero": "49-C",
+      "rotulo": "Art. 49-C",
+      "capitulo": "CAPÍTULO XI-A — DA DECISÃO COORDENADA",
+      "texto": "(VETADO). (Incluído pela Lei nº 14.210, de 2021)",
+      "hash": "3d1375059ae2072f4e949e93b68cb113f87b1813dd5097d460a2cda972af83c7"
+    },
+    {
+      "numero": "49-D",
+      "rotulo": "Art. 49-D",
+      "capitulo": "CAPÍTULO XI-A — DA DECISÃO COORDENADA",
+      "texto": "Os participantes da decisão coordenada deverão ser intimados na forma do art. 26 desta Lei. (Incluído pela Lei nº 14.210, de 2021)",
+      "hash": "f40b0232e78cad1844502af4f7835cd658029983321d1e6725ed3b6f5cd1e046"
+    },
+    {
+      "numero": "49-E",
+      "rotulo": "Art. 49-E",
+      "capitulo": "CAPÍTULO XI-A — DA DECISÃO COORDENADA",
+      "texto": "Cada órgão ou entidade participante é responsável pela elaboração de documento específico sobre o tema atinente à respectiva competência, a fim de subsidiar os trabalhos e integrar o processo da decisão coordenada. (Incluído pela Lei nº 14.210, de 2021)\n\nParágrafo único. O documento previsto no caput deste artigo abordará a questão objeto da decisão coordenada e eventuais precedentes. (Incluído pela Lei nº 14.210, de 2021)",
+      "hash": "dedcf82b63beff9265e7b56f67eee6cdc1f97638469680087202829630618221"
+    },
+    {
+      "numero": "49-F",
+      "rotulo": "Art. 49-F",
+      "capitulo": "CAPÍTULO XI-A — DA DECISÃO COORDENADA",
+      "texto": "Eventual dissenso na solução do objeto da decisão coordenada deverá ser manifestado durante as reuniões, de forma fundamentada, acompanhado das propostas de solução e de alteração necessárias para a resolução da questão. (Incluído pela Lei nº 14.210, de 2021)\n\nParágrafo único. Não poderá ser arguida matéria estranha ao objeto da convocação. (Incluído pela Lei nº 14.210, de 2021)",
+      "hash": "da9228ef224844e5efd76965d3f8169ab4f07991a46f5c123211e71bb6a4fd53"
+    },
+    {
+      "numero": "49-G",
+      "rotulo": "Art. 49-G",
+      "capitulo": "CAPÍTULO XI-A — DA DECISÃO COORDENADA",
+      "texto": "A conclusão dos trabalhos da decisão coordenada será consolidada em ata, que conterá as seguintes informações: (Incluído pela Lei nº 14.210, de 2021)\n\nI - relato sobre os itens da pauta; (Incluído pela Lei nº 14.210, de 2021)\n\nII - síntese dos fundamentos aduzidos; (Incluído pela Lei nº 14.210, de 2021)\n\nIII - síntese das teses pertinentes ao objeto da convocação; (Incluído pela Lei nº 14.210, de 2021)\n\nIV - registro das orientações, das diretrizes, das soluções ou das propostas de atos governamentais relativos ao objeto da convocação; (Incluído pela Lei nº 14.210, de 2021)\n\nV - posicionamento dos participantes para subsidiar futura atuação governamental em matéria idêntica ou similar; e (Incluído pela Lei nº 14.210, de 2021)\n\nVI - decisão de cada órgão ou entidade relativa à matéria sujeita à sua competência. (Incluído pela Lei nº 14.210, de 2021)\n\n§ 1º Até a assinatura da ata, poderá ser complementada a fundamentação da decisão da autoridade ou do agente a respeito de matéria de competência do órgão ou da entidade representada. (Incluído pela Lei nº 14.210, de 2021)\n\n§ 2º (VETADO). (Incluído pela Lei nº 14.210, de 2021)\n\n§ 3º A ata será publicada por extrato no Diário Oficial da União, do qual deverão constar, além do registro referido no inciso IV do caput deste artigo, os dados identificadores da decisão coordenada e o órgão e o local em que se encontra a ata em seu inteiro teor, para conhecimento dos interessados. (Incluído pela Lei nº 14.210, de 2021)",
+      "hash": "733fa31bb37f494c3f3a19c0087c3ea931eded6edfced99c23760855cb0f631e"
+    },
+    {
+      "numero": "50",
+      "rotulo": "Art. 50",
+      "capitulo": "CAPÍTULO XII — DA MOTIVAÇÃO",
+      "texto": "Os atos administrativos deverão ser motivados, com indicação dos fatos e dos fundamentos jurídicos, quando:\n\nI - neguem, limitem ou afetem direitos ou interesses;\n\nII - imponham ou agravem deveres, encargos ou sanções;\n\nIII - decidam processos administrativos de concurso ou seleção pública;\n\nIV - dispensem ou declarem a inexigibilidade de processo licitatório;\n\nV - decidam recursos administrativos;\n\nVI - decorram de reexame de ofício;\n\nVII - deixem de aplicar jurisprudência firmada sobre a questão ou discrepem de pareceres, laudos, propostas e relatórios oficiais;\n\nVIII - importem anulação, revogação, suspensão ou convalidação de ato administrativo.\n\n§ 1o A motivação deve ser explícita, clara e congruente, podendo consistir em declaração de concordância com fundamentos de anteriores pareceres, informações, decisões ou propostas, que, neste caso, serão parte integrante do ato.\n\n§ 2o Na solução de vários assuntos da mesma natureza, pode ser utilizado meio mecânico que reproduza os fundamentos das decisões, desde que não prejudique direito ou garantia dos interessados.\n\n§ 3o A motivação das decisões de órgãos colegiados e comissões ou de decisões orais constará da respectiva ata ou de termo escrito.",
+      "hash": "bbf96b74c12b6ad984eaa1866e8b7830a0f72d190c091c117ea33375e89c27a9"
+    },
+    {
+      "numero": "51",
+      "rotulo": "Art. 51",
+      "capitulo": "CAPÍTULO XIII — DA DESISTÊNCIA E OUTROS CASOS DE EXTINÇÃO DO PROCESSO",
+      "texto": "O interessado poderá, mediante manifestação escrita, desistir total ou parcialmente do pedido formulado ou, ainda, renunciar a direitos disponíveis.\n\n§ 1o Havendo vários interessados, a desistência ou renúncia atinge somente quem a tenha formulado.\n\n§ 2o A desistência ou renúncia do interessado, conforme o caso, não prejudica o prosseguimento do processo, se a Administração considerar que o interesse público assim o exige.",
+      "hash": "66f39672a3c9b18a408b97b3790d5c3a00727e51dbd2c9578b0eacd7b6d2f535"
+    },
+    {
+      "numero": "52",
+      "rotulo": "Art. 52",
+      "capitulo": "CAPÍTULO XIII — DA DESISTÊNCIA E OUTROS CASOS DE EXTINÇÃO DO PROCESSO",
+      "texto": "O órgão competente poderá declarar extinto o processo quando exaurida sua finalidade ou o objeto da decisão se tornar impossível, inútil ou prejudicado por fato superveniente.",
+      "hash": "0f4611f991c6fde8ece9c9f9548df24807952415647216ae893eab8743434697"
+    },
+    {
+      "numero": "53",
+      "rotulo": "Art. 53",
+      "capitulo": "CAPÍTULO XIV — DA ANULAÇÃO, REVOGAÇÃO E CONVALIDAÇÃO",
+      "texto": "A Administração deve anular seus próprios atos, quando eivados de vício de legalidade, e pode revogá-los por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos.",
+      "hash": "aa757f944cc45d4d19e97e864921b60efec4f54721bc85729089c45097a8e189"
+    },
+    {
+      "numero": "54",
+      "rotulo": "Art. 54",
+      "capitulo": "CAPÍTULO XIV — DA ANULAÇÃO, REVOGAÇÃO E CONVALIDAÇÃO",
+      "texto": "O direito da Administração de anular os atos administrativos de que decorram efeitos favoráveis para os destinatários decai em cinco anos, contados da data em que foram praticados, salvo comprovada má-fé.\n\n§ 1o No caso de efeitos patrimoniais contínuos, o prazo de decadência contar-se-á da percepção do primeiro pagamento.\n\n§ 2o Considera-se exercício do direito de anular qualquer medida de autoridade administrativa que importe impugnação à validade do ato.",
+      "hash": "b50b6781014a2c56b3cf7b40d52bc1f81b608a76a4c22c515605fb822f1b5add"
+    },
+    {
+      "numero": "55",
+      "rotulo": "Art. 55",
+      "capitulo": "CAPÍTULO XIV — DA ANULAÇÃO, REVOGAÇÃO E CONVALIDAÇÃO",
+      "texto": "Em decisão na qual se evidencie não acarretarem lesão ao interesse público nem prejuízo a terceiros, os atos que apresentarem defeitos sanáveis poderão ser convalidados pela própria Administração.",
+      "hash": "dd791e5b107169a67d61d984f02f1fbe04192da42cebe7550147da0a1cd5dcc9"
+    },
+    {
+      "numero": "56",
+      "rotulo": "Art. 56",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "Das decisões administrativas cabe recurso, em face de razões de legalidade e de mérito.\n\n§ 1o O recurso será dirigido à autoridade que proferiu a decisão, a qual, se não a reconsiderar no prazo de cinco dias, o encaminhará à autoridade superior.\n\n§ 2o Salvo exigência legal, a interposição de recurso administrativo independe de caução.\n\n§ 3o Se o recorrente alegar que a decisão administrativa contraria enunciado da súmula vinculante, caberá à autoridade prolatora da decisão impugnada, se não a reconsiderar, explicitar, antes de encaminhar o recurso à autoridade superior, as razões da aplicabilidade ou inaplicabilidade da súmula, conforme o caso. (Incluído pela Lei nº 11.417, de 2006). Vigência",
+      "hash": "c72363248e2e8df693742b243c98c5152d3c399035fb368be0f9965463252f19"
+    },
+    {
+      "numero": "57",
+      "rotulo": "Art. 57",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "O recurso administrativo tramitará no máximo por três instâncias administrativas, salvo disposição legal diversa.",
+      "hash": "7a0cca3f539030e4bc4b5b2804f2e61b373b51863ae46d748d9e52bfb4546f12"
+    },
+    {
+      "numero": "58",
+      "rotulo": "Art. 58",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "Têm legitimidade para interpor recurso administrativo:\n\nI - os titulares de direitos e interesses que forem parte no processo;\n\nII - aqueles cujos direitos ou interesses forem indiretamente afetados pela decisão recorrida;\n\nIII - as organizações e associações representativas, no tocante a direitos e interesses coletivos;\n\nIV - os cidadãos ou associações, quanto a direitos ou interesses difusos.",
+      "hash": "237cda3ad65aff566cf6c6fa3e4533c9ec6639939620914b621f96cf1162d422"
+    },
+    {
+      "numero": "59",
+      "rotulo": "Art. 59",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "Salvo disposição legal específica, é de dez dias o prazo para interposição de recurso administrativo, contado a partir da ciência ou divulgação oficial da decisão recorrida.\n\n§ 1o Quando a lei não fixar prazo diferente, o recurso administrativo deverá ser decidido no prazo máximo de trinta dias, a partir do recebimento dos autos pelo órgão competente.\n\n§ 2o O prazo mencionado no parágrafo anterior poderá ser prorrogado por igual período, ante justificativa explícita.",
+      "hash": "597405bcc7f9eb3357ad130b20a42e4783f7ae301e82551f20f1145442548ae8"
+    },
+    {
+      "numero": "60",
+      "rotulo": "Art. 60",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "O recurso interpõe-se por meio de requerimento no qual o recorrente deverá expor os fundamentos do pedido de reexame, podendo juntar os documentos que julgar convenientes.",
+      "hash": "4af88b955e7d35756dc3787aed05cb320673ba0e4b5a1b648c4b752f5add8a33"
+    },
+    {
+      "numero": "61",
+      "rotulo": "Art. 61",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "Salvo disposição legal em contrário, o recurso não tem efeito suspensivo.\n\nParágrafo único. Havendo justo receio de prejuízo de difícil ou incerta reparação decorrente da execução, a autoridade recorrida ou a imediatamente superior poderá, de ofício ou a pedido, dar efeito suspensivo ao recurso.",
+      "hash": "6216f15cb6400ddc06216667b6580db3f29282dd44e2cd84598f95fadc03d3ff"
+    },
+    {
+      "numero": "62",
+      "rotulo": "Art. 62",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "Interposto o recurso, o órgão competente para dele conhecer deverá intimar os demais interessados para que, no prazo de cinco dias úteis, apresentem alegações.",
+      "hash": "2f5697e53b9a0634457e60f9b823088ae892700fc7b4172b62d593512c5021b2"
+    },
+    {
+      "numero": "63",
+      "rotulo": "Art. 63",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "O recurso não será conhecido quando interposto:\n\nI - fora do prazo;\n\nII - perante órgão incompetente;\n\nIII - por quem não seja legitimado;\n\nIV - após exaurida a esfera administrativa.\n\n§ 1o Na hipótese do inciso II, será indicada ao recorrente a autoridade competente, sendo-lhe devolvido o prazo para recurso.\n\n§ 2o O não conhecimento do recurso não impede a Administração de rever de ofício o ato ilegal, desde que não ocorrida preclusão administrativa.",
+      "hash": "d449906c93d3b2ea41a487e491671a7cbf5a31bbe8e07a11f4ca3018df8d0c85"
+    },
+    {
+      "numero": "64",
+      "rotulo": "Art. 64",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "O órgão competente para decidir o recurso poderá confirmar, modificar, anular ou revogar, total ou parcialmente, a decisão recorrida, se a matéria for de sua competência.\n\nParágrafo único. Se da aplicação do disposto neste artigo puder decorrer gravame à situação do recorrente, este deverá ser cientificado para que formule suas alegações antes da decisão.",
+      "hash": "73bbae8f1a7fc7ca6c8e241e701feb105cbf5ba0181d82050bc642caf885ff09"
+    },
+    {
+      "numero": "64-A",
+      "rotulo": "Art. 64-A",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "Se o recorrente alegar violação de enunciado da súmula vinculante, o órgão competente para decidir o recurso explicitará as razões da aplicabilidade ou inaplicabilidade da súmula, conforme o caso. (Incluído pela Lei nº 11.417, de 2006). Vigência",
+      "hash": "f3a502516f3b2004b22ba54cf7239e098df00deb5cfd41b3d267eaa6b559b5f1"
+    },
+    {
+      "numero": "64-B",
+      "rotulo": "Art. 64-B",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "Acolhida pelo Supremo Tribunal Federal a reclamação fundada em violação de enunciado da súmula vinculante, dar-se-á ciência à autoridade prolatora e ao órgão competente para o julgamento do recurso, que deverão adequar as futuras decisões administrativas em casos semelhantes, sob pena de responsabilização pessoal nas esferas cível, administrativa e penal. (Incluído pela Lei nº 11.417, de 2006). Vigência",
+      "hash": "602c63456288173f93f31d87072098f952a82e50278c26d2c16bcd2d42e68f80"
+    },
+    {
+      "numero": "65",
+      "rotulo": "Art. 65",
+      "capitulo": "CAPÍTULO XV — DO RECURSO ADMINISTRATIVO E DA REVISÃO",
+      "texto": "Os processos administrativos de que resultem sanções poderão ser revistos, a qualquer tempo, a pedido ou de ofício, quando surgirem fatos novos ou circunstâncias relevantes suscetíveis de justificar a inadequação da sanção aplicada.\n\nParágrafo único. Da revisão do processo não poderá resultar agravamento da sanção.",
+      "hash": "6c9e41fd252ad04cc6a89e693c13a50e909467105458ee6082972cb633dcc27a"
+    },
+    {
+      "numero": "66",
+      "rotulo": "Art. 66",
+      "capitulo": "CAPÍTULO XVI — DOS PRAZOS",
+      "texto": "Os prazos começam a correr a partir da data da cientificação oficial, excluindo-se da contagem o dia do começo e incluindo-se o do vencimento.\n\n§ 1o Considera-se prorrogado o prazo até o primeiro dia útil seguinte se o vencimento cair em dia em que não houver expediente ou este for encerrado antes da hora normal.\n\n§ 2o Os prazos expressos em dias contam-se de modo contínuo.\n\n§ 3o Os prazos fixados em meses ou anos contam-se de data a data. Se no mês do vencimento não houver o dia equivalente àquele do início do prazo, tem-se como termo o último dia do mês.",
+      "hash": "3f259cca62f5ff205502ea45cd219b6a14fb9250ee63f53f11f4142c36374f0c"
+    },
+    {
+      "numero": "67",
+      "rotulo": "Art. 67",
+      "capitulo": "CAPÍTULO XVI — DOS PRAZOS",
+      "texto": "Salvo motivo de força maior devidamente comprovado, os prazos processuais não se suspendem.",
+      "hash": "da2db3ca2563a66d9c73ef578679eecbd1df6acb078460e228e62e5b62a470dd"
+    },
+    {
+      "numero": "68",
+      "rotulo": "Art. 68",
+      "capitulo": "CAPÍTULO XVII — DAS SANÇÕES",
+      "texto": "As sanções, a serem aplicadas por autoridade competente, terão natureza pecuniária ou consistirão em obrigação de fazer ou de não fazer, assegurado sempre o direito de defesa.",
+      "hash": "228ce1845a2dce149d92394527eaab32c436f4e8d31d6e7595f1b5421a2e93a5"
+    },
+    {
+      "numero": "69",
+      "rotulo": "Art. 69",
+      "capitulo": "CAPÍTULO XVIII — DAS DISPOSIÇÕES FINAIS",
+      "texto": "Os processos administrativos específicos continuarão a reger-se por lei própria, aplicando-se-lhes apenas subsidiariamente os preceitos desta Lei.",
+      "hash": "aee0637da72e7937cd28e2933ca9e17481cb9331ed01829191fe61f7b82bee17"
+    },
+    {
+      "numero": "69-A",
+      "rotulo": "Art. 69-A",
+      "capitulo": "CAPÍTULO XVIII — DAS DISPOSIÇÕES FINAIS",
+      "texto": "Terão prioridade na tramitação, em qualquer órgão ou instância, os procedimentos administrativos em que figure como parte ou interessado: (Incluído pela Lei nº 12.008, de 2009).\n\nI - pessoa com idade igual ou superior a 60 (sessenta) anos; (Incluído pela Lei nº 12.008, de 2009).\n\nII - pessoa portadora de deficiência, física ou mental; (Incluído pela Lei nº 12.008, de 2009).\n\nIII – (VETADO) (Incluído pela Lei nº 12.008, de 2009).\n\nIV - pessoa portadora de tuberculose ativa, esclerose múltipla, neoplasia maligna, hanseníase, paralisia irreversível e incapacitante, cardiopatia grave, doença de Parkinson, espondiloartrose anquilosante, nefropatia grave, hepatopatia grave, estados avançados da doença de Paget (osteíte deformante), contaminação por radiação, síndrome de imunodeficiência adquirida, ou outra doença grave, com base em conclusão da medicina especializada, mesmo que a doença tenha sido contraída após o início do processo. (Incluído pela Lei nº 12.008, de 2009).\n\n§ 1o A pessoa interessada na obtenção do benefício, juntando prova de sua condição, deverá requerê-lo à autoridade administrativa competente, que determinará as providências a serem cumpridas. (Incluído pela Lei nº 12.008, de 2009).\n\n§ 2o Deferida a prioridade, os autos receberão identificação própria que evidencie o regime de tramitação prioritária. (Incluído pela Lei nº 12.008, de 2009).\n\n§ 3o (VETADO) (Incluído pela Lei nº 12.008, de 2009).\n\n§ 4o (VETADO) (Incluído pela Lei nº 12.008, de 2009).",
+      "hash": "8fa7667d2a35363b38388de675d9ff32a8825ae5a7a86077b40a919761f07b03"
+    },
+    {
+      "numero": "70",
+      "rotulo": "Art. 70",
+      "capitulo": "CAPÍTULO XVIII — DAS DISPOSIÇÕES FINAIS",
+      "texto": "Esta Lei entra em vigor na data de sua publicação.\n\nBrasília 29 de janeiro de 1999; 178o da Independência e 111o da República.\n\nFERNANDO HENRIQUE CARDOSO Renan Calheiros Paulo Paiva",
+      "hash": "a92fff009212879f4af8d0a514bd968d41cbf317b0654cb5b9f56c800dec3ef9"
+    }
+  ]
+}

@@ -1,0 +1,704 @@
+{
+  "id": "juizados",
+  "titulo": "Lei nº 9.099, de 26 de setembro de 1995",
+  "apelido": "Lei dos Juizados Especiais",
+  "sigla": "JEC",
+  "categoria": "Processo",
+  "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
+  "conferido_em": "2027-01-01",
+  "artigos": [
+    {
+      "numero": "1",
+      "rotulo": "Art. 1º",
+      "capitulo": "CAPÍTULO I — Disposições Gerais",
+      "texto": "Os Juizados Especiais Cíveis e Criminais, órgãos da Justiça Ordinária, serão criados pela União, no Distrito Federal e nos Territórios, e pelos Estados, para conciliação, processo, julgamento e execução, nas causas de sua competência.",
+      "hash": "f63e2b925f0fcf7facb9eb9bd68a0ef233131bd7e45a3c942e3f0dfe7a9235fb"
+    },
+    {
+      "numero": "2",
+      "rotulo": "Art. 2º",
+      "capitulo": "CAPÍTULO I — Disposições Gerais",
+      "texto": "O processo orientar-se-á pelos critérios da oralidade, simplicidade, informalidade, economia processual e celeridade, buscando, sempre que possível, a conciliação ou a transação.",
+      "hash": "99bb03d8d946736ce782ef994c9222313f9198a68e21447bb8a0495a218d4d15"
+    },
+    {
+      "numero": "3",
+      "rotulo": "Art. 3º",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO I — Da Competência",
+      "texto": "O Juizado Especial Cível tem competência para conciliação, processo e julgamento das causas cíveis de menor complexidade, assim consideradas:\n\nI - as causas cujo valor não exceda a quarenta vezes o salário mínimo;\n\nII - as enumeradas no art. 275, inciso II, do Código de Processo Civil;\n\nIII - a ação de despejo para uso próprio;\n\nIV - as ações possessórias sobre bens imóveis de valor não excedente ao fixado no inciso I deste artigo.\n\n§ 1º Compete ao Juizado Especial promover a execução:\n\nI - dos seus julgados;\n\nII - dos títulos executivos extrajudiciais, no valor de até quarenta vezes o salário mínimo, observado o disposto no § 1º do art. 8º desta Lei.\n\n§ 2º Ficam excluídas da competência do Juizado Especial as causas de natureza alimentar, falimentar, fiscal e de interesse da Fazenda Pública, e também as relativas a acidentes de trabalho, a resíduos e ao estado e capacidade das pessoas, ainda que de cunho patrimonial.\n\n§ 3º A opção pelo procedimento previsto nesta Lei importará em renúncia ao crédito excedente ao limite estabelecido neste artigo, excetuada a hipótese de conciliação.",
+      "hash": "ee035f353b8e4a9324bc8b4f685bd971dc67ce769a13f163527e2f026dd2413a"
+    },
+    {
+      "numero": "4",
+      "rotulo": "Art. 4º",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO I — Da Competência",
+      "texto": "É competente, para as causas previstas nesta Lei, o Juizado do foro:\n\nI - do domicílio do réu ou, a critério do autor, do local onde aquele exerça atividades profissionais ou econômicas ou mantenha estabelecimento, filial, agência, sucursal ou escritório;\n\nII - do lugar onde a obrigação deva ser satisfeita;\n\nIII - do domicílio do autor ou do local do ato ou fato, nas ações para reparação de dano de qualquer natureza.\n\nParágrafo único. Em qualquer hipótese, poderá a ação ser proposta no foro previsto no inciso I deste artigo.",
+      "hash": "ebd70398da855653a3b7b081725379e41d28c1e2ff81d52ee7fe51aefa34d29b"
+    },
+    {
+      "numero": "5",
+      "rotulo": "Art. 5º",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO II — Do Juiz, dos Conciliadores e dos Juízes Leigos",
+      "texto": "O Juiz dirigirá o processo com liberdade para determinar as provas a serem produzidas, para apreciá-las e para dar especial valor às regras de experiência comum ou técnica.",
+      "hash": "12bf1ed2d4303a28613a934f949d296fc8781eddbc0ff4f3fe1f6d0acab64cb6"
+    },
+    {
+      "numero": "6",
+      "rotulo": "Art. 6º",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO II — Do Juiz, dos Conciliadores e dos Juízes Leigos",
+      "texto": "O Juiz adotará em cada caso a decisão que reputar mais justa e equânime, atendendo aos fins sociais da lei e às exigências do bem comum.",
+      "hash": "41ede963e2cd88479cae6b327ac1f488411cd04f388a721b8a1bf16673b872b9"
+    },
+    {
+      "numero": "7",
+      "rotulo": "Art. 7º",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO II — Do Juiz, dos Conciliadores e dos Juízes Leigos",
+      "texto": "Os conciliadores e Juízes leigos são auxiliares da Justiça, recrutados, os primeiros, preferentemente, entre os bacharéis em Direito, e os segundos, entre advogados com mais de cinco anos de experiência.\n\nParágrafo único. Os Juízes leigos ficarão impedidos de exercer a advocacia perante os Juizados Especiais, enquanto no desempenho de suas funções.",
+      "hash": "2810ca10399233432128bfbb616eb2ecd4e99ef8f848dafb2de469536dde760d"
+    },
+    {
+      "numero": "8",
+      "rotulo": "Art. 8º",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO III — Das Partes",
+      "texto": "Não poderão ser partes, no processo instituído por esta Lei, o incapaz, o preso, as pessoas jurídicas de direito público, as empresas públicas da União, a massa falida e o insolvente civil.\n\n§ 1o Somente serão admitidas a propor ação perante o Juizado Especial: (Redação dada pela Lei nº 12.126, de 2009)\n\nI - as pessoas físicas capazes, excluídos os cessionários de direito de pessoas jurídicas; (Incluído pela Lei nº 12.126, de 2009)\n\nII - as pessoas enquadradas como microempreendedores individuais, microempresas e empresas de pequeno porte na forma da Lei Complementar no 123, de 14 de dezembro de 2006; (Redação dada pela Lei Complementar nº 147, de 2014)\n\nIII - as pessoas jurídicas qualificadas como Organização da Sociedade Civil de Interesse Público, nos termos da Lei no 9.790, de 23 de março de 1999; (Incluído pela Lei nº 12.126, de 2009)\n\nIV - as sociedades de crédito ao microempreendedor, nos termos do art. 1o da Lei no 10.194, de 14 de fevereiro de 2001. (Incluído pela Lei nº 12.126, de 2009)\n\n§ 2º O maior de dezoito anos poderá ser autor, independentemente de assistência, inclusive para fins de conciliação.",
+      "hash": "a534aa7155b51cac4a4ca02c119bd2af644440ff2e96d870fe252cf27d7d1686"
+    },
+    {
+      "numero": "9",
+      "rotulo": "Art. 9º",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO III — Das Partes",
+      "texto": "Nas causas de valor até vinte salários mínimos, as partes comparecerão pessoalmente, podendo ser assistidas por advogado; nas de valor superior, a assistência é obrigatória.\n\n§ 1º Sendo facultativa a assistência, se uma das partes comparecer assistida por advogado, ou se o réu for pessoa jurídica ou firma individual, terá a outra parte, se quiser, assistência judiciária prestada por órgão instituído junto ao Juizado Especial, na forma da lei local.\n\n§ 2º O Juiz alertará as partes da conveniência do patrocínio por advogado, quando a causa o recomendar.\n\n§ 3º O mandato ao advogado poderá ser verbal, salvo quanto aos poderes especiais.\n\n§ 4o O réu, sendo pessoa jurídica ou titular de firma individual, poderá ser representado por preposto credenciado, munido de carta de preposição com poderes para transigir, sem haver necessidade de vínculo empregatício. (Redação dada pela Lei nº 12.137, de 2009)",
+      "hash": "d047f8cf00bc21faeb258ca3274bcd07c993ecd6223fa406840cb5be62cbdfa6"
+    },
+    {
+      "numero": "10",
+      "rotulo": "Art. 10",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO III — Das Partes",
+      "texto": "Não se admitirá, no processo, qualquer forma de intervenção de terceiro nem de assistência. Admitir-se-á o litisconsórcio.",
+      "hash": "53bcfc02936cc89f8e15a8e212ded45c44d7b487ed66c60701a030bd1b500b36"
+    },
+    {
+      "numero": "11",
+      "rotulo": "Art. 11",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO III — Das Partes",
+      "texto": "O Ministério Público intervirá nos casos previstos em lei.",
+      "hash": "2a73c303402182cdff14343483874651eff17e0918e3a1c1e34c7bb7f9424d6d"
+    },
+    {
+      "numero": "12",
+      "rotulo": "Art. 12",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO IV — Dos atos processuais",
+      "texto": "Os atos processuais serão públicos e poderão realizar-se em horário noturno, conforme dispuserem as normas de organização judiciária.",
+      "hash": "337dd7b1223365567da19aa5cffff50b060809e72e98015ef1dfecb00da5a685"
+    },
+    {
+      "numero": "12-A",
+      "rotulo": "Art. 12-A",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO IV — Dos atos processuais",
+      "texto": "Na contagem de prazo em dias, estabelecido por lei ou pelo juiz, para a prática de qualquer ato processual, inclusive para a interposição de recursos, computar-se-ão somente os dias úteis. (Incluído pela Lei nº 13.728, de 2018)",
+      "hash": "73ac547ef52d67992f658601c53e1b001d90dcab32abe76789124ba8223d5be1"
+    },
+    {
+      "numero": "13",
+      "rotulo": "Art. 13",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO IV — Dos atos processuais",
+      "texto": "Os atos processuais serão válidos sempre que preencherem as finalidades para as quais forem realizados, atendidos os critérios indicados no art. 2º desta Lei.\n\n§ 1º Não se pronunciará qualquer nulidade sem que tenha havido prejuízo.\n\n§ 2º A prática de atos processuais em outras comarcas poderá ser solicitada por qualquer meio idôneo de comunicação.\n\n§ 3º Apenas os atos considerados essenciais serão registrados resumidamente, em notas manuscritas, datilografadas, taquigrafadas ou estenotipadas. Os demais atos poderão ser gravados em fita magnética ou equivalente, que será inutilizada após o trânsito em julgado da decisão.\n\n§ 4º As normas locais disporão sobre a conservação das peças do processo e demais documentos que o instruem.",
+      "hash": "42f02b415e7e43e3b9a66ca7d818c97b13ec9bac500325d3bd2ee313afbca0a2"
+    },
+    {
+      "numero": "14",
+      "rotulo": "Art. 14",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO V — Do pedido",
+      "texto": "O processo instaurar-se-á com a apresentação do pedido, escrito ou oral, à Secretaria do Juizado.\n\n§ 1º Do pedido constarão, de forma simples e em linguagem acessível:\n\nI - o nome, a qualificação e o endereço das partes;\n\nII - os fatos e os fundamentos, de forma sucinta;\n\nIII - o objeto e seu valor.\n\n§ 2º É lícito formular pedido genérico quando não for possível determinar, desde logo, a extensão da obrigação.\n\n§ 3º O pedido oral será reduzido a escrito pela Secretaria do Juizado, podendo ser utilizado o sistema de fichas ou formulários impressos.",
+      "hash": "5a331fcfbc95f565836682d2b719eed351a808f06dc8589d48a27ec67251e327"
+    },
+    {
+      "numero": "15",
+      "rotulo": "Art. 15",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO V — Do pedido",
+      "texto": "Os pedidos mencionados no art. 3º desta Lei poderão ser alternativos ou cumulados; nesta última hipótese, desde que conexos e a soma não ultrapasse o limite fixado naquele dispositivo.",
+      "hash": "947f9099fb969b98faa33f767aab546495300665e1d04398b86e948c3e0be32b"
+    },
+    {
+      "numero": "16",
+      "rotulo": "Art. 16",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO V — Do pedido",
+      "texto": "Registrado o pedido, independentemente de distribuição e autuação, a Secretaria do Juizado designará a sessão de conciliação, a realizar-se no prazo de quinze dias.",
+      "hash": "8f13a57043ebe18a1b23517d5f1dcf8ed273a74a1100be295b9a019a9f41161d"
+    },
+    {
+      "numero": "17",
+      "rotulo": "Art. 17",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO V — Do pedido",
+      "texto": "Comparecendo inicialmente ambas as partes, instaurar-se-á, desde logo, a sessão de conciliação, dispensados o registro prévio de pedido e a citação.\n\nParágrafo único. Havendo pedidos contrapostos, poderá ser dispensada a contestação formal e ambos serão apreciados na mesma sentença.",
+      "hash": "a60e5e2f702272a45308a09078a86300df1947d535634fc75367791eaaf3af42"
+    },
+    {
+      "numero": "18",
+      "rotulo": "Art. 18",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO VI — Das Citações e Intimações",
+      "texto": "A citação far-se-á:\n\nI - por correspondência, com aviso de recebimento em mão própria;\n\nII - tratando-se de pessoa jurídica ou firma individual, mediante entrega ao encarregado da recepção, que será obrigatoriamente identificado;\n\nIII - sendo necessário, por oficial de justiça, independentemente de mandado ou carta precatória.\n\n§ 1º A citação conterá cópia do pedido inicial, dia e hora para comparecimento do citando e advertência de que, não comparecendo este, considerar-se-ão verdadeiras as alegações iniciais, e será proferido julgamento, de plano.\n\n§ 2º Não se fará citação por edital.\n\n§ 3º O comparecimento espontâneo suprirá a falta ou nulidade da citação.",
+      "hash": "a26c001ab95a486d1abd726b4d03e912f49370dee1746460ef060b7cdaa4f3fc"
+    },
+    {
+      "numero": "19",
+      "rotulo": "Art. 19",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO VI — Das Citações e Intimações",
+      "texto": "As intimações serão feitas na forma prevista para citação, ou por qualquer outro meio idôneo de comunicação.\n\n§ 1º Dos atos praticados na audiência, considerar-se-ão desde logo cientes as partes.\n\n§ 2º As partes comunicarão ao juízo as mudanças de endereço ocorridas no curso do processo, reputando-se eficazes as intimações enviadas ao local anteriormente indicado, na ausência da comunicação.",
+      "hash": "0961a18efb1207584e7d171d7b71d18dff90c6e6de49165553e824e2aa8a5e50"
+    },
+    {
+      "numero": "20",
+      "rotulo": "Art. 20",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO VII — Da Revelia",
+      "texto": "Não comparecendo o demandado à sessão de conciliação ou à audiência de instrução e julgamento, reputar-se-ão verdadeiros os fatos alegados no pedido inicial, salvo se o contrário resultar da convicção do Juiz.",
+      "hash": "4c84e6ec049873eab04f91f8a84928fb093d128e51f564bea787f756d2977371"
+    },
+    {
+      "numero": "21",
+      "rotulo": "Art. 21",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO VIII — Da Conciliação e do Juízo Arbitral",
+      "texto": "Aberta a sessão, o Juiz togado ou leigo esclarecerá as partes presentes sobre as vantagens da conciliação, mostrando-lhes os riscos e as conseqüências do litígio, especialmente quanto ao disposto no § 3º do art. 3º desta Lei.",
+      "hash": "75555bb7c30c626ea7db42ccbff819f1e91d00acd5248e219f887eaa97181df1"
+    },
+    {
+      "numero": "22",
+      "rotulo": "Art. 22",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO VIII — Da Conciliação e do Juízo Arbitral",
+      "texto": "A conciliação será conduzida pelo Juiz togado ou leigo ou por conciliador sob sua orientação.\n\n§ 1º Obtida a conciliação, esta será reduzida a escrito e homologada pelo Juiz togado mediante sentença com eficácia de título executivo. (Incluído pela Lei nº 13.994, de 2020).\n\n§ 2º É cabível a conciliação não presencial conduzida pelo Juizado mediante o emprego dos recursos tecnológicos disponíveis de transmissão de sons e imagens em tempo real, devendo o resultado da tentativa de conciliação ser reduzido a escrito com os anexos pertinentes. (Incluído pela Lei nº 13.994, de 2020).",
+      "hash": "ecdb705d26a03771d514f5dd518fe553aca9fe88804f41fd5e4e9ec410d457f8"
+    },
+    {
+      "numero": "23",
+      "rotulo": "Art. 23",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO VIII — Da Conciliação e do Juízo Arbitral",
+      "texto": "Se o demandado não comparecer ou recusar-se a participar da tentativa de conciliação não presencial, o Juiz togado proferirá sentença. (Redação dada pela Lei nº 13.994, de 2020)",
+      "hash": "2d119dae629eebcbc87b08c2a2bb6aee9ac50f1eb3750e2f88e30cf0630efb60"
+    },
+    {
+      "numero": "24",
+      "rotulo": "Art. 24",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO VIII — Da Conciliação e do Juízo Arbitral",
+      "texto": "Não obtida a conciliação, as partes poderão optar, de comum acordo, pelo juízo arbitral, na forma prevista nesta Lei.\n\n§ 1º O juízo arbitral considerar-se-á instaurado, independentemente de termo de compromisso, com a escolha do árbitro pelas partes. Se este não estiver presente, o Juiz convocá-lo-á e designará, de imediato, a data para a audiência de instrução.\n\n§ 2º O árbitro será escolhido dentre os juízes leigos.",
+      "hash": "e01f2bfe98a1e2a0fe9961cd17f4d981445cf8ba6d7e7f8216ba4b59fda9f7e7"
+    },
+    {
+      "numero": "25",
+      "rotulo": "Art. 25",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO VIII — Da Conciliação e do Juízo Arbitral",
+      "texto": "O árbitro conduzirá o processo com os mesmos critérios do Juiz, na forma dos arts. 5º e 6º desta Lei, podendo decidir por eqüidade.",
+      "hash": "3de1818b3dfeb1dfa67edcff0d1828f3ab13b2c4c4344a36922680bcf255c893"
+    },
+    {
+      "numero": "26",
+      "rotulo": "Art. 26",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO VIII — Da Conciliação e do Juízo Arbitral",
+      "texto": "Ao término da instrução, ou nos cinco dias subseqüentes, o árbitro apresentará o laudo ao Juiz togado para homologação por sentença irrecorrível.",
+      "hash": "ff1729258fbb35344bfcc326003bf3384dd50db3fda2f28eb8bea7b83f9e4bb9"
+    },
+    {
+      "numero": "27",
+      "rotulo": "Art. 27",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO IX — Da Instrução e Julgamento",
+      "texto": "Não instituído o juízo arbitral, proceder-se-á imediatamente à audiência de instrução e julgamento, desde que não resulte prejuízo para a defesa.\n\nParágrafo único. Não sendo possível a sua realização imediata, será a audiência designada para um dos quinze dias subseqüentes, cientes, desde logo, as partes e testemunhas eventualmente presentes.",
+      "hash": "1806e59dc296d944406a2754b045972362efea08fe991212390fcd68482c8dea"
+    },
+    {
+      "numero": "28",
+      "rotulo": "Art. 28",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO IX — Da Instrução e Julgamento",
+      "texto": "Na audiência de instrução e julgamento serão ouvidas as partes, colhida a prova e, em seguida, proferida a sentença.",
+      "hash": "9e8bd2917e64215195b2d85a93d673d1e63abf3842e3e6aa4b7d72071f90df6a"
+    },
+    {
+      "numero": "29",
+      "rotulo": "Art. 29",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO IX — Da Instrução e Julgamento",
+      "texto": "Serão decididos de plano todos os incidentes que possam interferir no regular prosseguimento da audiência. As demais questões serão decididas na sentença.\n\nParágrafo único. Sobre os documentos apresentados por uma das partes, manifestar-se-á imediatamente a parte contrária, sem interrupção da audiência.",
+      "hash": "0af95f8e515d27ea31722ab6da0b85468837da742db58d6fb2355f1086cbc5dd"
+    },
+    {
+      "numero": "30",
+      "rotulo": "Art. 30",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO X — Da Resposta do Réu",
+      "texto": "A contestação, que será oral ou escrita, conterá toda matéria de defesa, exceto argüição de suspeição ou impedimento do Juiz, que se processará na forma da legislação em vigor.",
+      "hash": "e70c0c6c1f4a37621d53fd1a2c773c3a10f58ce5c2a4197bc9744c83eba9497f"
+    },
+    {
+      "numero": "31",
+      "rotulo": "Art. 31",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO X — Da Resposta do Réu",
+      "texto": "Não se admitirá a reconvenção. É lícito ao réu, na contestação, formular pedido em seu favor, nos limites do art. 3º desta Lei, desde que fundado nos mesmos fatos que constituem objeto da controvérsia.\n\nParágrafo único. O autor poderá responder ao pedido do réu na própria audiência ou requerer a designação da nova data, que será desde logo fixada, cientes todos os presentes.",
+      "hash": "77fa533c56242d769fd0da8f28b96be31ba8f149dde73153ccde98a47b5e1372"
+    },
+    {
+      "numero": "32",
+      "rotulo": "Art. 32",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XI — Das Provas",
+      "texto": "Todos os meios de prova moralmente legítimos, ainda que não especificados em lei, são hábeis para provar a veracidade dos fatos alegados pelas partes.",
+      "hash": "a575cca4e53f8b1e1d633fe9b4105f284a551b825415adc0aa51c9ba8e74151f"
+    },
+    {
+      "numero": "33",
+      "rotulo": "Art. 33",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XI — Das Provas",
+      "texto": "Todas as provas serão produzidas na audiência de instrução e julgamento, ainda que não requeridas previamente, podendo o Juiz limitar ou excluir as que considerar excessivas, impertinentes ou protelatórias.",
+      "hash": "be54a683e3e7555a1285d5a0beb4634aed7a33b831c31907fda887515e540bfa"
+    },
+    {
+      "numero": "34",
+      "rotulo": "Art. 34",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XI — Das Provas",
+      "texto": "As testemunhas, até o máximo de três para cada parte, comparecerão à audiência de instrução e julgamento levadas pela parte que as tenha arrolado, independentemente de intimação, ou mediante esta, se assim for requerido.\n\n§ 1º O requerimento para intimação das testemunhas será apresentado à Secretaria no mínimo cinco dias antes da audiência de instrução e julgamento.\n\n§ 2º Não comparecendo a testemunha intimada, o Juiz poderá determinar sua imediata condução, valendo-se, se necessário, do concurso da força pública.",
+      "hash": "2f1f5000496a5361121f2d863fc48e26df483b689f01ea5eaeba9c86e9bec4d9"
+    },
+    {
+      "numero": "35",
+      "rotulo": "Art. 35",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XI — Das Provas",
+      "texto": "Quando a prova do fato exigir, o Juiz poderá inquirir técnicos de sua confiança, permitida às partes a apresentação de parecer técnico.\n\nParágrafo único. No curso da audiência, poderá o Juiz, de ofício ou a requerimento das partes, realizar inspeção em pessoas ou coisas, ou determinar que o faça pessoa de sua confiança, que lhe relatará informalmente o verificado.",
+      "hash": "0037d98467874a1e948b1040a384cd7503572fd8db81b539301c06c23a7c7509"
+    },
+    {
+      "numero": "36",
+      "rotulo": "Art. 36",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XI — Das Provas",
+      "texto": "A prova oral não será reduzida a escrito, devendo a sentença referir, no essencial, os informes trazidos nos depoimentos.",
+      "hash": "2ed4f41b0337c3d0a2c72e8823edbcd24414d1945592fa32e3da676bcff92a89"
+    },
+    {
+      "numero": "37",
+      "rotulo": "Art. 37",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XI — Das Provas",
+      "texto": "A instrução poderá ser dirigida por Juiz leigo, sob a supervisão de Juiz togado.",
+      "hash": "9e3741fa5a0e9a802c5370893c693e158615756152dce68da9977ae3cc2a279f"
+    },
+    {
+      "numero": "38",
+      "rotulo": "Art. 38",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "A sentença mencionará os elementos de convicção do Juiz, com breve resumo dos fatos relevantes ocorridos em audiência, dispensado o relatório.\n\nParágrafo único. Não se admitirá sentença condenatória por quantia ilíquida, ainda que genérico o pedido.",
+      "hash": "6c9f4efce47e01646f6c22edce006de08ec91a93a4572591f47e0ad701a1b9a7"
+    },
+    {
+      "numero": "39",
+      "rotulo": "Art. 39",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "É ineficaz a sentença condenatória na parte que exceder a alçada estabelecida nesta Lei.",
+      "hash": "a607c041124121b913a94126b8bf3d7735c2ec8812f22f0c203a72e615ebe8e9"
+    },
+    {
+      "numero": "40",
+      "rotulo": "Art. 40",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "O Juiz leigo que tiver dirigido a instrução proferirá sua decisão e imediatamente a submeterá ao Juiz togado, que poderá homologá-la, proferir outra em substituição ou, antes de se manifestar, determinar a realização de atos probatórios indispensáveis.",
+      "hash": "345b0bb43e70fd6a43c0a7ad9a10f50b7b9548d83112fe78b9543aa19402ab58"
+    },
+    {
+      "numero": "41",
+      "rotulo": "Art. 41",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "Da sentença, excetuada a homologatória de conciliação ou laudo arbitral, caberá recurso para o próprio Juizado.\n\n§ 1º O recurso será julgado por uma turma composta por três Juízes togados, em exercício no primeiro grau de jurisdição, reunidos na sede do Juizado.\n\n§ 2º No recurso, as partes serão obrigatoriamente representadas por advogado.",
+      "hash": "6c4930e107f40fdef5ff9ff0245f7d72ecc0d023f03902fdff3d3632e760385a"
+    },
+    {
+      "numero": "42",
+      "rotulo": "Art. 42",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "O recurso será interposto no prazo de dez dias, contados da ciência da sentença, por petição escrita, da qual constarão as razões e o pedido do recorrente.\n\n§ 1º O preparo será feito, independentemente de intimação, nas quarenta e oito horas seguintes à interposição, sob pena de deserção.\n\n§ 2º Após o preparo, a Secretaria intimará o recorrido para oferecer resposta escrita no prazo de dez dias.",
+      "hash": "676c45359d55b2e3855b3b83d8fc4d15b0b20be83ca4212a01eda7640bee6b67"
+    },
+    {
+      "numero": "43",
+      "rotulo": "Art. 43",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "O recurso terá somente efeito devolutivo, podendo o Juiz dar-lhe efeito suspensivo, para evitar dano irreparável para a parte.",
+      "hash": "e8f9cfb1236dfa9e50fa8d7db091d25f57ade780ed8976cf0c1b258d11006bcb"
+    },
+    {
+      "numero": "44",
+      "rotulo": "Art. 44",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "As partes poderão requerer a transcrição da gravação da fita magnética a que alude o § 3º do art. 13 desta Lei, correndo por conta do requerente as despesas respectivas.",
+      "hash": "d5fac64d15d0b5385f932b292d268d1bbf7a904330a1db5c1bc2d3cfe6fe51f0"
+    },
+    {
+      "numero": "45",
+      "rotulo": "Art. 45",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "As partes serão intimadas da data da sessão de julgamento.",
+      "hash": "46f56d003ad9a37abd8391102f806fa4221db2ca5537f1378716626a523d02e7"
+    },
+    {
+      "numero": "46",
+      "rotulo": "Art. 46",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "O julgamento em segunda instância constará apenas da ata, com a indicação suficiente do processo, fundamentação sucinta e parte dispositiva. Se a sentença for confirmada pelos próprios fundamentos, a súmula do julgamento servirá de acórdão.",
+      "hash": "8f645dbb789752ed76c2ab7df6f9eed833b79e9e87ceaf23473641b6eb0252f1"
+    },
+    {
+      "numero": "47",
+      "rotulo": "Art. 47",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XII — Da Sentença",
+      "texto": "(VETADO)",
+      "hash": "dfc231a0813baf496dcecfb562d6c4b844c45ba97c67b07f997b5c6331871e20"
+    },
+    {
+      "numero": "48",
+      "rotulo": "Art. 48",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XIII — Dos Embargos de Declaração",
+      "texto": "Caberão embargos de declaração contra sentença ou acórdão nos casos previstos no Código de Processo Civil. (Redação dada pela Lei nº 13.105, de 2015) (Vigência)\n\nParágrafo único. Os erros materiais podem ser corrigidos de ofício.",
+      "hash": "09030ef886a36ef7675b82523fd244833f251e67e32c00c00e997521293484da"
+    },
+    {
+      "numero": "49",
+      "rotulo": "Art. 49",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XIII — Dos Embargos de Declaração",
+      "texto": "Os embargos de declaração serão interpostos por escrito ou oralmente, no prazo de cinco dias, contados da ciência da decisão.",
+      "hash": "6f593ca99ee67af850cc9324e62a8f1a600abcc66b8484d5a9ce7bf5af45bb04"
+    },
+    {
+      "numero": "50",
+      "rotulo": "Art. 50",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XIII — Dos Embargos de Declaração",
+      "texto": "Os embargos de declaração interrompem o prazo para a interposição de recurso. (Redação dada pela Lei nº 13.105, de 2015) (Vigência)",
+      "hash": "39e72a80577a6b38b1e93ae9a97c0a1c504c4f473b3be8c7bf7feff7cfb92db6"
+    },
+    {
+      "numero": "51",
+      "rotulo": "Art. 51",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XIV — Da Extinção do Processo Sem Julgamento do Mérito",
+      "texto": "Extingue-se o processo, além dos casos previstos em lei:\n\nI - quando o autor deixar de comparecer a qualquer das audiências do processo;\n\nII - quando inadmissível o procedimento instituído por esta Lei ou seu prosseguimento, após a conciliação;\n\nIII - quando for reconhecida a incompetência territorial;\n\nIV - quando sobrevier qualquer dos impedimentos previstos no art. 8º desta Lei;\n\nV - quando, falecido o autor, a habilitação depender de sentença ou não se der no prazo de trinta dias;\n\nVI - quando, falecido o réu, o autor não promover a citação dos sucessores no prazo de trinta dias da ciência do fato.\n\n§ 1º A extinção do processo independerá, em qualquer hipótese, de prévia intimação pessoal das partes.\n\n§ 2º No caso do inciso I deste artigo, quando comprovar que a ausência decorre de força maior, a parte poderá ser isentada, pelo Juiz, do pagamento das custas.",
+      "hash": "2e548a38b86d660aa8cc9ee0f41a1b2784b295093554b044d8e05ea590a15705"
+    },
+    {
+      "numero": "52",
+      "rotulo": "Art. 52",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XV — Da Execução",
+      "texto": "A execução da sentença processar-se-á no próprio Juizado, aplicando-se, no que couber, o disposto no Código de Processo Civil, com as seguintes alterações:\n\nI - as sentenças serão necessariamente líquidas, contendo a conversão em Bônus do Tesouro Nacional - BTN ou índice equivalente;\n\nII - os cálculos de conversão de índices, de honorários, de juros e de outras parcelas serão efetuados por servidor judicial;\n\nIII - a intimação da sentença será feita, sempre que possível, na própria audiência em que for proferida. Nessa intimação, o vencido será instado a cumprir a sentença tão logo ocorra seu trânsito em julgado, e advertido dos efeitos do seu descumprimento (inciso V);\n\nIV - não cumprida voluntariamente a sentença transitada em julgado, e tendo havido solicitação do interessado, que poderá ser verbal, proceder-se-á desde logo à execução, dispensada nova citação;\n\nV - nos casos de obrigação de entregar, de fazer, ou de não fazer, o Juiz, na sentença ou na fase de execução, cominará multa diária, arbitrada de acordo com as condições econômicas do devedor, para a hipótese de inadimplemento. Não cumprida a obrigação, o credor poderá requerer a elevação da multa ou a transformação da condenação em perdas e danos, que o Juiz de imediato arbitrará, seguindo-se a execução por quantia certa, incluída a multa vencida de obrigação de dar, quando evidenciada a malícia do devedor na execução do julgado;\n\nVI - na obrigação de fazer, o Juiz pode determinar o cumprimento por outrem, fixado o valor que o devedor deve depositar para as despesas, sob pena de multa diária;\n\nVII - na alienação forçada dos bens, o Juiz poderá autorizar o devedor, o credor ou terceira pessoa idônea a tratar da alienação do bem penhorado, a qual se aperfeiçoará em juízo até a data fixada para a praça ou leilão. Sendo o preço inferior ao da avaliação, as partes serão ouvidas. Se o pagamento não for à vista, será oferecida caução idônea, nos casos de alienação de bem móvel, ou hipotecado o imóvel;\n\nVIII - é dispensada a publicação de editais em jornais, quando se tratar de alienação de bens de pequeno valor;\n\nIX - o devedor poderá oferecer embargos, nos autos da execução, versando sobre:\n\na) falta ou nulidade da citação no processo, se ele correu à revelia;\n\nb) manifesto excesso de execução;\n\nc) erro de cálculo;\n\nd) causa impeditiva, modificativa ou extintiva da obrigação, superveniente à sentença.",
+      "hash": "b975603319b0f89bff5fa1526fc219c9d28168a832111f195279b494f57d1bb5"
+    },
+    {
+      "numero": "53",
+      "rotulo": "Art. 53",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XV — Da Execução",
+      "texto": "A execução de título executivo extrajudicial, no valor de até quarenta salários mínimos, obedecerá ao disposto no Código de Processo Civil, com as modificações introduzidas por esta Lei.\n\n§ 1º Efetuada a penhora, o devedor será intimado a comparecer à audiência de conciliação, quando poderá oferecer embargos (art. 52, IX), por escrito ou verbalmente.\n\n§ 2º Na audiência, será buscado o meio mais rápido e eficaz para a solução do litígio, se possível com dispensa da alienação judicial, devendo o conciliador propor, entre outras medidas cabíveis, o pagamento do débito a prazo ou a prestação, a dação em pagamento ou a imediata adjudicação do bem penhorado.\n\n§ 3º Não apresentados os embargos em audiência, ou julgados improcedentes, qualquer das partes poderá requerer ao Juiz a adoção de uma das alternativas do parágrafo anterior.\n\n§ 4º Não encontrado o devedor ou inexistindo bens penhoráveis, o processo será imediatamente extinto, devolvendo-se os documentos ao autor.",
+      "hash": "60b27ea932ed7f41f78e78cb381c43f6fe9adffd5dd50c9d3ed9dc26b5bad1b2"
+    },
+    {
+      "numero": "54",
+      "rotulo": "Art. 54",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XVI — Das Despesas",
+      "texto": "O acesso ao Juizado Especial independerá, em primeiro grau de jurisdição, do pagamento de custas, taxas ou despesas.\n\nParágrafo único. O preparo do recurso, na forma do § 1º do art. 42 desta Lei, compreenderá todas as despesas processuais, inclusive aquelas dispensadas em primeiro grau de jurisdição, ressalvada a hipótese de assistência judiciária gratuita.",
+      "hash": "b48f7885a18875bedba936af45b48e69b5a37af82ee48572e92833885b1f1ef4"
+    },
+    {
+      "numero": "55",
+      "rotulo": "Art. 55",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XVI — Das Despesas",
+      "texto": "A sentença de primeiro grau não condenará o vencido em custas e honorários de advogado, ressalvados os casos de litigância de má-fé. Em segundo grau, o recorrente, vencido, pagará as custas e honorários de advogado, que serão fixados entre dez por cento e vinte por cento do valor de condenação ou, não havendo condenação, do valor corrigido da causa.\n\nParágrafo único. Na execução não serão contadas custas, salvo quando:\n\nI - reconhecida a litigância de má-fé;\n\nII - improcedentes os embargos do devedor;\n\nIII - tratar-se de execução de sentença que tenha sido objeto de recurso improvido do devedor.",
+      "hash": "5a7c1d71fa2988172b10b9372ec9146bb5f94b1142abc274e6a1e4afcb496f00"
+    },
+    {
+      "numero": "56",
+      "rotulo": "Art. 56",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XVII — Disposições Finais",
+      "texto": "Instituído o Juizado Especial, serão implantadas as curadorias necessárias e o serviço de assistência judiciária.",
+      "hash": "586a1f19ac46435a326d43677cef0b9fe546063f13e42198bddd4bc998f585c6"
+    },
+    {
+      "numero": "57",
+      "rotulo": "Art. 57",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XVII — Disposições Finais",
+      "texto": "O acordo extrajudicial, de qualquer natureza ou valor, poderá ser homologado, no juízo competente, independentemente de termo, valendo a sentença como título executivo judicial.\n\nParágrafo único. Valerá como título extrajudicial o acordo celebrado pelas partes, por instrumento escrito, referendado pelo órgão competente do Ministério Público.",
+      "hash": "914e5a75e87ca6b11ec306ddf32bf20b624bb1419b9b0894bf5a0969ef5e3fce"
+    },
+    {
+      "numero": "58",
+      "rotulo": "Art. 58",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XVII — Disposições Finais",
+      "texto": "As normas de organização judiciária local poderão estender a conciliação prevista nos arts. 22 e 23 a causas não abrangidas por esta Lei.",
+      "hash": "11dc260b50fec4b23841d2dc3bb9d5619d9e4af4787a83badb77ee35c47590f5"
+    },
+    {
+      "numero": "59",
+      "rotulo": "Art. 59",
+      "capitulo": "CAPÍTULO II — Dos Juizados Especiais Cíveis · SEÇÃO XVII — Disposições Finais",
+      "texto": "Não se admitirá ação rescisória nas causas sujeitas ao procedimento instituído por esta Lei.",
+      "hash": "262b441502327d977a2d2d5639f99ca0583490f2fe5d17b3d6d54a690a4ca5c3"
+    },
+    {
+      "numero": "60",
+      "rotulo": "Art. 60",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais",
+      "texto": "O Juizado Especial Criminal, provido por juízes togados ou togados e leigos, tem competência para a conciliação, o julgamento e a execução das infrações penais de menor potencial ofensivo, respeitadas as regras de conexão e continência. (Redação dada pela Lei nº 11.313, de 2006)\n\nParágrafo único. Na reunião de processos, perante o juízo comum ou o tribunal do júri, decorrentes da aplicação das regras de conexão e continência, observar-se-ão os institutos da transação penal e da composição dos danos civis. (Incluído pela Lei nº 11.313, de 2006)",
+      "hash": "9a083244bd08aa91d3f460a236129df031c2c18583e851ad4b8a18539448fe03"
+    },
+    {
+      "numero": "61",
+      "rotulo": "Art. 61",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais",
+      "texto": "Consideram-se infrações penais de menor potencial ofensivo, para os efeitos desta Lei, as contravenções penais e os crimes a que a lei comine pena máxima não superior a 2 (dois) anos, cumulada ou não com multa. (Redação dada pela Lei nº 11.313, de 2006)",
+      "hash": "236c5e22bf75a1a7e891fd57ac5ad8e3136b3815d3b54ba0915dc606ce133b42"
+    },
+    {
+      "numero": "62",
+      "rotulo": "Art. 62",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais",
+      "texto": "O processo perante o Juizado Especial orientar-se-á pelos critérios da oralidade, simplicidade, informalidade, economia processual e celeridade, objetivando, sempre que possível, a reparação dos danos sofridos pela vítima e a aplicação de pena não privativa de liberdade. (Redação dada pela Lei nº 13.603, de 2018)",
+      "hash": "69f83f6388c899e9d71cc9728ea081ce79ec15be741b3f2a6af5d74125d08d0a"
+    },
+    {
+      "numero": "63",
+      "rotulo": "Art. 63",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO I — Da Competência e dos Atos Processuais",
+      "texto": "A competência do Juizado será determinada pelo lugar em que foi praticada a infração penal.",
+      "hash": "94da60c441be300c294080de922e108176145fd1e567cea28ba15e22a0cfe78c"
+    },
+    {
+      "numero": "64",
+      "rotulo": "Art. 64",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO I — Da Competência e dos Atos Processuais",
+      "texto": "Os atos processuais serão públicos e poderão realizar-se em horário noturno e em qualquer dia da semana, conforme dispuserem as normas de organização judiciária.",
+      "hash": "22508b6f9f0a316ea7fec2020ed92866c7e6851c818376f1809c02a2ed459064"
+    },
+    {
+      "numero": "65",
+      "rotulo": "Art. 65",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO I — Da Competência e dos Atos Processuais",
+      "texto": "Os atos processuais serão válidos sempre que preencherem as finalidades para as quais foram realizados, atendidos os critérios indicados no art. 62 desta Lei.\n\n§ 1º Não se pronunciará qualquer nulidade sem que tenha havido prejuízo.\n\n§ 2º A prática de atos processuais em outras comarcas poderá ser solicitada por qualquer meio hábil de comunicação.\n\n§ 3º Serão objeto de registro escrito exclusivamente os atos havidos por essenciais. Os atos realizados em audiência de instrução e julgamento poderão ser gravados em fita magnética ou equivalente.",
+      "hash": "b76b3ae7f44db7b16ea30a808d557a4f266d68c5ac0d4c066680814e6128b002"
+    },
+    {
+      "numero": "66",
+      "rotulo": "Art. 66",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO I — Da Competência e dos Atos Processuais",
+      "texto": "A citação será pessoal e far-se-á no próprio Juizado, sempre que possível, ou por mandado.\n\nParágrafo único. Não encontrado o acusado para ser citado, o Juiz encaminhará as peças existentes ao Juízo comum para adoção do procedimento previsto em lei.",
+      "hash": "6a694d8fd2e366905e5728f7d527ca1cb7a675198e5857b427e1d450d173c6f2"
+    },
+    {
+      "numero": "67",
+      "rotulo": "Art. 67",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO I — Da Competência e dos Atos Processuais",
+      "texto": "A intimação far-se-á por correspondência, com aviso de recebimento pessoal ou, tratando-se de pessoa jurídica ou firma individual, mediante entrega ao encarregado da recepção, que será obrigatoriamente identificado, ou, sendo necessário, por oficial de justiça, independentemente de mandado ou carta precatória, ou ainda por qualquer meio idôneo de comunicação.\n\nParágrafo único. Dos atos praticados em audiência considerar-se-ão desde logo cientes as partes, os interessados e defensores.",
+      "hash": "f7de1644244e86b0388fab30e29532f38aa05e70d430c78419aebf500b9ad482"
+    },
+    {
+      "numero": "68",
+      "rotulo": "Art. 68",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO I — Da Competência e dos Atos Processuais",
+      "texto": "Do ato de intimação do autor do fato e do mandado de citação do acusado, constará a necessidade de seu comparecimento acompanhado de advogado, com a advertência de que, na sua falta, ser-lhe-á designado defensor público.",
+      "hash": "a16dd9452261eebf456b186683fde694e5b46fce73a632d971590c6e2c5f2dac"
+    },
+    {
+      "numero": "69",
+      "rotulo": "Art. 69",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO II — Da Fase Preliminar",
+      "texto": "A autoridade policial que tomar conhecimento da ocorrência lavrará termo circunstanciado e o encaminhará imediatamente ao Juizado, com o autor do fato e a vítima, providenciando-se as requisições dos exames periciais necessários.\n\nParágrafo único. Ao autor do fato que, após a lavratura do termo, for imediatamente encaminhado ao juizado ou assumir o compromisso de a ele comparecer, não se imporá prisão em flagrante, nem se exigirá fiança. Em caso de violência doméstica, o juiz poderá determinar, como medida de cautela, seu afastamento do lar, domicílio ou local de convivência com a vítima. (Redação dada pela Lei nº 10.455, de 13.5.2002))",
+      "hash": "5f618c4f9d8b30f24c9ab2017a6c7622295d69e601809ffa3df31530dfd23f53"
+    },
+    {
+      "numero": "70",
+      "rotulo": "Art. 70",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO II — Da Fase Preliminar",
+      "texto": "Comparecendo o autor do fato e a vítima, e não sendo possível a realização imediata da audiência preliminar, será designada data próxima, da qual ambos sairão cientes.",
+      "hash": "9f21ea172fb39e70232e5a596d7742819c2fd07dae314e72022f166a2029fcf8"
+    },
+    {
+      "numero": "71",
+      "rotulo": "Art. 71",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO II — Da Fase Preliminar",
+      "texto": "Na falta do comparecimento de qualquer dos envolvidos, a Secretaria providenciará sua intimação e, se for o caso, a do responsável civil, na forma dos arts. 67 e 68 desta Lei.",
+      "hash": "1b165e0a6a680b56140b87709243f8bb56be554dcdc9fc2726341e519f977855"
+    },
+    {
+      "numero": "72",
+      "rotulo": "Art. 72",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO II — Da Fase Preliminar",
+      "texto": "Na audiência preliminar, presente o representante do Ministério Público, o autor do fato e a vítima e, se possível, o responsável civil, acompanhados por seus advogados, o Juiz esclarecerá sobre a possibilidade da composição dos danos e da aceitação da proposta de aplicação imediata de pena não privativa de liberdade.",
+      "hash": "6f6d1b8abbaffd6aa279bd9e8ed7e85e9cb3fe7a93aa672676162ac1bdde0b71"
+    },
+    {
+      "numero": "73",
+      "rotulo": "Art. 73",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO II — Da Fase Preliminar",
+      "texto": "A conciliação será conduzida pelo Juiz ou por conciliador sob sua orientação.\n\nParágrafo único. Os conciliadores são auxiliares da Justiça, recrutados, na forma da lei local, preferentemente entre bacharéis em Direito, excluídos os que exerçam funções na administração da Justiça Criminal.",
+      "hash": "67daa5bebddea59b38f8f61c9dbe9811a5594a7318bad34f29ab0ab037c0bd00"
+    },
+    {
+      "numero": "74",
+      "rotulo": "Art. 74",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO II — Da Fase Preliminar",
+      "texto": "A composição dos danos civis será reduzida a escrito e, homologada pelo Juiz mediante sentença irrecorrível, terá eficácia de título a ser executado no juízo civil competente.\n\nParágrafo único. Tratando-se de ação penal de iniciativa privada ou de ação penal pública condicionada à representação, o acordo homologado acarreta a renúncia ao direito de queixa ou representação.",
+      "hash": "b28a09bd9b4f3c8e283767a095cee913bb3192867d9c279b99d9ea0f64e0912b"
+    },
+    {
+      "numero": "75",
+      "rotulo": "Art. 75",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO II — Da Fase Preliminar",
+      "texto": "Não obtida a composição dos danos civis, será dada imediatamente ao ofendido a oportunidade de exercer o direito de representação verbal, que será reduzida a termo.\n\nParágrafo único. O não oferecimento da representação na audiência preliminar não implica decadência do direito, que poderá ser exercido no prazo previsto em lei.",
+      "hash": "c159b52e7d4a41d332418ad1f8def6bcee0a0dab7e9faa39225644eb8f12bd3b"
+    },
+    {
+      "numero": "76",
+      "rotulo": "Art. 76",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO II — Da Fase Preliminar",
+      "texto": "Havendo representação ou tratando-se de crime de ação penal pública incondicionada, não sendo caso de arquivamento, o Ministério Público poderá propor a aplicação imediata de pena restritiva de direitos ou multas, a ser especificada na proposta.\n\n§ 1º Nas hipóteses de ser a pena de multa a única aplicável, o Juiz poderá reduzi-la até a metade.\n\n§ 2º Não se admitirá a proposta se ficar comprovado:\n\nI - ter sido o autor da infração condenado, pela prática de crime, à pena privativa de liberdade, por sentença definitiva;\n\nII - ter sido o agente beneficiado anteriormente, no prazo de cinco anos, pela aplicação de pena restritiva ou multa, nos termos deste artigo;\n\nIII - não indicarem os antecedentes, a conduta social e a personalidade do agente, bem como os motivos e as circunstâncias, ser necessária e suficiente a adoção da medida.\n\n§ 3º Aceita a proposta pelo autor da infração e seu defensor, será submetida à apreciação do Juiz.\n\n§ 4º Acolhendo a proposta do Ministério Público aceita pelo autor da infração, o Juiz aplicará a pena restritiva de direitos ou multa, que não importará em reincidência, sendo registrada apenas para impedir novamente o mesmo benefício no prazo de cinco anos.\n\n§ 5º Da sentença prevista no parágrafo anterior caberá a apelação referida no art. 82 desta Lei.\n\n§ 6º A imposição da sanção de que trata o § 4º deste artigo não constará de certidão de antecedentes criminais, salvo para os fins previstos no mesmo dispositivo, e não terá efeitos civis, cabendo aos interessados propor ação cabível no juízo cível.",
+      "hash": "7ec530b51f4ca8ac75cba38bbb37a995c6384bfd474889b764da7a47c487a4ab"
+    },
+    {
+      "numero": "77",
+      "rotulo": "Art. 77",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO III — Do Procedimento Sumariíssimo",
+      "texto": "Na ação penal de iniciativa pública, quando não houver aplicação de pena, pela ausência do autor do fato, ou pela não ocorrência da hipótese prevista no art. 76 desta Lei, o Ministério Público oferecerá ao Juiz, de imediato, denúncia oral, se não houver necessidade de diligências imprescindíveis.\n\n§ 1º Para o oferecimento da denúncia, que será elaborada com base no termo de ocorrência referido no art. 69 desta Lei, com dispensa do inquérito policial, prescindir-se-á do exame do corpo de delito quando a materialidade do crime estiver aferida por boletim médico ou prova equivalente.\n\n§ 2º Se a complexidade ou circunstâncias do caso não permitirem a formulação da denúncia, o Ministério Público poderá requerer ao Juiz o encaminhamento das peças existentes, na forma do parágrafo único do art. 66 desta Lei.\n\n§ 3º Na ação penal de iniciativa do ofendido poderá ser oferecida queixa oral, cabendo ao Juiz verificar se a complexidade e as circunstâncias do caso determinam a adoção das providências previstas no parágrafo único do art. 66 desta Lei.",
+      "hash": "2599b3ceaeca43f8778607d78e61263a53ec13a1adbbec0a097d797fa20503f0"
+    },
+    {
+      "numero": "78",
+      "rotulo": "Art. 78",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO III — Do Procedimento Sumariíssimo",
+      "texto": "Oferecida a denúncia ou queixa, será reduzida a termo, entregando-se cópia ao acusado, que com ela ficará citado e imediatamente cientificado da designação de dia e hora para a audiência de instrução e julgamento, da qual também tomarão ciência o Ministério Público, o ofendido, o responsável civil e seus advogados.\n\n§ 1º Se o acusado não estiver presente, será citado na forma dos arts. 66 e 68 desta Lei e cientificado da data da audiência de instrução e julgamento, devendo a ela trazer suas testemunhas ou apresentar requerimento para intimação, no mínimo cinco dias antes de sua realização.\n\n§ 2º Não estando presentes o ofendido e o responsável civil, serão intimados nos termos do art. 67 desta Lei para comparecerem à audiência de instrução e julgamento.\n\n§ 3º As testemunhas arroladas serão intimadas na forma prevista no art. 67 desta Lei.",
+      "hash": "0a2f47a7bc2b92241245aca0ce9690e761154728a6c1a0d86deb28379a72e689"
+    },
+    {
+      "numero": "79",
+      "rotulo": "Art. 79",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO III — Do Procedimento Sumariíssimo",
+      "texto": "No dia e hora designados para a audiência de instrução e julgamento, se na fase preliminar não tiver havido possibilidade de tentativa de conciliação e de oferecimento de proposta pelo Ministério Público, proceder-se-á nos termos dos arts. 72, 73, 74 e 75 desta Lei.",
+      "hash": "57cea3cdf341f6bfaeed53bcdf425856487021e9a0fe6840869cf931ed84cc84"
+    },
+    {
+      "numero": "80",
+      "rotulo": "Art. 80",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO III — Do Procedimento Sumariíssimo",
+      "texto": "Nenhum ato será adiado, determinando o Juiz, quando imprescindível, a condução coercitiva de quem deva comparecer.",
+      "hash": "6aceb35cdcdd1c8ff87e6c8035a053c98832c6d93884e4d2dcc9a9916601a5bf"
+    },
+    {
+      "numero": "81",
+      "rotulo": "Art. 81",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO III — Do Procedimento Sumariíssimo",
+      "texto": "Aberta a audiência, será dada a palavra ao defensor para responder à acusação, após o que o Juiz receberá, ou não, a denúncia ou queixa; havendo recebimento, serão ouvidas a vítima e as testemunhas de acusação e defesa, interrogando-se a seguir o acusado, se presente, passando-se imediatamente aos debates orais e à prolação da sentença.\n\n§ 1º Todas as provas serão produzidas na audiência de instrução e julgamento, podendo o Juiz limitar ou excluir as que considerar excessivas, impertinentes ou protelatórias.\n\n§ 1º-A. Durante a audiência, todas as partes e demais sujeitos processuais presentes no ato deverão respeitar a dignidade da vítima, sob pena de responsabilização civil, penal e administrativa, cabendo ao juiz garantir o cumprimento do disposto neste artigo, vedadas: (Incluído pela Lei nº 14.245, de 2021)\n\nI - a manifestação sobre circunstâncias ou elementos alheios aos fatos objeto de apuração nos autos; (Incluído pela Lei nº 14.245, de 2021)\n\nII - a utilização de linguagem, de informações ou de material que ofendam a dignidade da vítima ou de testemunhas. (Incluído pela Lei nº 14.245, de 2021)\n\n§ 2º De todo o ocorrido na audiência será lavrado termo, assinado pelo Juiz e pelas partes, contendo breve resumo dos fatos relevantes ocorridos em audiência e a sentença.\n\n§ 3º A sentença, dispensado o relatório, mencionará os elementos de convicção do Juiz.",
+      "hash": "728209b149b8e89efac6522c78c29fb610fbc43669d6ff9035ebf5b9342e8248"
+    },
+    {
+      "numero": "82",
+      "rotulo": "Art. 82",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO III — Do Procedimento Sumariíssimo",
+      "texto": "Da decisão de rejeição da denúncia ou queixa e da sentença caberá apelação, que poderá ser julgada por turma composta de três Juízes em exercício no primeiro grau de jurisdição, reunidos na sede do Juizado.\n\n§ 1º A apelação será interposta no prazo de dez dias, contados da ciência da sentença pelo Ministério Público, pelo réu e seu defensor, por petição escrita, da qual constarão as razões e o pedido do recorrente.\n\n§ 2º O recorrido será intimado para oferecer resposta escrita no prazo de dez dias.\n\n§ 3º As partes poderão requerer a transcrição da gravação da fita magnética a que alude o § 3º do art. 65 desta Lei.\n\n§ 4º As partes serão intimadas da data da sessão de julgamento pela imprensa.\n\n§ 5º Se a sentença for confirmada pelos próprios fundamentos, a súmula do julgamento servirá de acórdão.",
+      "hash": "b0695edc8bb4d1fb4fb93bd254a4368abb786cf95eba052857a9690090ca640a"
+    },
+    {
+      "numero": "83",
+      "rotulo": "Art. 83",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO III — Do Procedimento Sumariíssimo",
+      "texto": "Cabem embargos de declaração quando, em sentença ou acórdão, houver obscuridade, contradição ou omissão. (Redação dada pela Lei nº 13.105, de 2015) (Vigência)\n\n§ 1º Os embargos de declaração serão opostos por escrito ou oralmente, no prazo de cinco dias, contados da ciência da decisão.\n\n§ 2o Os embargos de declaração interrompem o prazo para a interposição de recurso. (Redação dada pela Lei nº 13.105, de 2015) (Vigência)\n\n§ 3º Os erros materiais podem ser corrigidos de ofício.",
+      "hash": "0a89f27bb2d0b1b8927fa25c48b02c658cf65f859fb5568cdb42ce7485d163f8"
+    },
+    {
+      "numero": "84",
+      "rotulo": "Art. 84",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO IV — Da Execução",
+      "texto": "Aplicada exclusivamente pena de multa, seu cumprimento far-se-á mediante pagamento na Secretaria do Juizado.\n\nParágrafo único. Efetuado o pagamento, o Juiz declarará extinta a punibilidade, determinando que a condenação não fique constando dos registros criminais, exceto para fins de requisição judicial.",
+      "hash": "0f817c448ca939e54a5babbc7a5d83c21eedfaeb1c0b28acbdf4fd6515fc62b7"
+    },
+    {
+      "numero": "85",
+      "rotulo": "Art. 85",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO IV — Da Execução",
+      "texto": "Não efetuado o pagamento de multa, será feita a conversão em pena privativa da liberdade, ou restritiva de direitos, nos termos previstos em lei.",
+      "hash": "01622e1d668129a89ee0986b58d8b5fd6869424fa1e86b7c812ac0be38671514"
+    },
+    {
+      "numero": "86",
+      "rotulo": "Art. 86",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO IV — Da Execução",
+      "texto": "A execução das penas privativas de liberdade e restritivas de direitos, ou de multa cumulada com estas, será processada perante o órgão competente, nos termos da lei.",
+      "hash": "97afd35d038eab0663adb02784eebe37f5ad39ecef6fe0d9c85e3e970efa35de"
+    },
+    {
+      "numero": "87",
+      "rotulo": "Art. 87",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO V — Das Despesas Processuais",
+      "texto": "Nos casos de homologação do acordo civil e aplicação de pena restritiva de direitos ou multa (arts. 74 e 76, § 4º), as despesas processuais serão reduzidas, conforme dispuser lei estadual.",
+      "hash": "5533bb8732bc28bdc67a89273649cb081da5beba76acb53c97277e0ac6664535"
+    },
+    {
+      "numero": "88",
+      "rotulo": "Art. 88",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO VI — Disposições Finais",
+      "texto": "Além das hipóteses do Código Penal e da legislação especial, dependerá de representação a ação penal relativa aos crimes de lesões corporais leves e lesões culposas.",
+      "hash": "4453c3202cd8dc80fb8b46e06cb9189f074fd558bc70afff0851065f8c661e66"
+    },
+    {
+      "numero": "89",
+      "rotulo": "Art. 89",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO VI — Disposições Finais",
+      "texto": "Nos crimes em que a pena mínima cominada for igual ou inferior a um ano, abrangidas ou não por esta Lei, o Ministério Público, ao oferecer a denúncia, poderá propor a suspensão do processo, por dois a quatro anos, desde que o acusado não esteja sendo processado ou não tenha sido condenado por outro crime, presentes os demais requisitos que autorizariam a suspensão condicional da pena (art. 77 do Código Penal).\n\n§ 1º Aceita a proposta pelo acusado e seu defensor, na presença do Juiz, este, recebendo a denúncia, poderá suspender o processo, submetendo o acusado a período de prova, sob as seguintes condições:\n\nI - reparação do dano, salvo impossibilidade de fazê-lo;\n\nII - proibição de freqüentar determinados lugares;\n\nIII - proibição de ausentar-se da comarca onde reside, sem autorização do Juiz;\n\nIV - comparecimento pessoal e obrigatório a juízo, mensalmente, para informar e justificar suas atividades.\n\n§ 2º O Juiz poderá especificar outras condições a que fica subordinada a suspensão, desde que adequadas ao fato e à situação pessoal do acusado.\n\n§ 3º A suspensão será revogada se, no curso do prazo, o beneficiário vier a ser processado por outro crime ou não efetuar, sem motivo justificado, a reparação do dano.\n\n§ 4º A suspensão poderá ser revogada se o acusado vier a ser processado, no curso do prazo, por contravenção, ou descumprir qualquer outra condição imposta.\n\n§ 5º Expirado o prazo sem revogação, o Juiz declarará extinta a punibilidade.\n\n§ 6º Não correrá a prescrição durante o prazo de suspensão do processo.\n\n§ 7º Se o acusado não aceitar a proposta prevista neste artigo, o processo prosseguirá em seus ulteriores termos.",
+      "hash": "52fddc72b48aa9b84ebee9d1d19dcb63c572e8d00a06456938f16ca5d75f595e"
+    },
+    {
+      "numero": "90",
+      "rotulo": "Art. 90",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO VI — Disposições Finais",
+      "texto": "As disposições desta Lei não se aplicam aos processos penais cuja instrução já estiver iniciada. (Vide ADIN nº 1.719-9)",
+      "hash": "0085bfdbbeebb0e414d8b3dfe7b744f734daf887b0b8ceb6b1591333e674ac7a"
+    },
+    {
+      "numero": "90-A",
+      "rotulo": "Art. 90-A",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO VI — Disposições Finais",
+      "texto": "As disposições desta Lei não se aplicam no âmbito da Justiça Militar. (Artigo incluído pela Lei nº 9.839, de 27.9.1999)",
+      "hash": "17e12faeaef85ed4823fc611dc06dd58742bf4144dbd891ca9a95f4b32eb9798"
+    },
+    {
+      "numero": "91",
+      "rotulo": "Art. 91",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO VI — Disposições Finais",
+      "texto": "Nos casos em que esta Lei passa a exigir representação para a propositura da ação penal pública, o ofendido ou seu representante legal será intimado para oferecê-la no prazo de trinta dias, sob pena de decadência.",
+      "hash": "349096c8e18dda0be6a3d4b7d0bdc9d3b93562e9ff492e9ad155c6485e08dc47"
+    },
+    {
+      "numero": "92",
+      "rotulo": "Art. 92",
+      "capitulo": "CAPÍTULO III — Dos Juizados Especiais Criminais · SEÇÃO VI — Disposições Finais",
+      "texto": "Aplicam-se subsidiariamente as disposições dos Códigos Penal e de Processo Penal, no que não forem incompatíveis com esta Lei.",
+      "hash": "27d9f507157d4f7791540b56c67588f3fbfa170c50ecda22c134cc1c1188e4f9"
+    },
+    {
+      "numero": "93",
+      "rotulo": "Art. 93",
+      "capitulo": "CAPÍTULO IV — Disposições Finais Comuns",
+      "texto": "Lei Estadual disporá sobre o Sistema de Juizados Especiais Cíveis e Criminais, sua organização, composição e competência.",
+      "hash": "9ac7398286891e950660ac5fe3024a43bc957acb02db8542c898f110e0f4d733"
+    },
+    {
+      "numero": "94",
+      "rotulo": "Art. 94",
+      "capitulo": "CAPÍTULO IV — Disposições Finais Comuns",
+      "texto": "Os serviços de cartório poderão ser prestados, e as audiências realizadas fora da sede da Comarca, em bairros ou cidades a ela pertencentes, ocupando instalações de prédios públicos, de acordo com audiências previamente anunciadas.",
+      "hash": "de73933050fdcbb354dec58263581ecdc38cef5d303a3fdd4abce03cad0c4df0"
+    },
+    {
+      "numero": "95",
+      "rotulo": "Art. 95",
+      "capitulo": "CAPÍTULO IV — Disposições Finais Comuns",
+      "texto": "Os Estados, Distrito Federal e Territórios criarão e instalarão os Juizados Especiais no prazo de seis meses, a contar da vigência desta Lei.\n\nParágrafo único. No prazo de 6 (seis) meses, contado da publicação desta Lei, serão criados e instalados os Juizados Especiais Itinerantes, que deverão dirimir, prioritariamente, os conflitos existentes nas áreas rurais ou nos locais de menor concentração populacional. (Redação dada pela Lei nº 12.726, de 2012)",
+      "hash": "9b31f06e2dabdf45099a29a12c867a6574369d3c2ab9538dad34e98ea74d1b10"
+    },
+    {
+      "numero": "96",
+      "rotulo": "Art. 96",
+      "capitulo": "CAPÍTULO IV — Disposições Finais Comuns",
+      "texto": "Esta Lei entra em vigor no prazo de sessenta dias após a sua publicação.",
+      "hash": "9acb0c49769046a2320facbeb8b48d1e1608dd84b1f603e5cb6f870a2d89116f"
+    },
+    {
+      "numero": "97",
+      "rotulo": "Art. 97",
+      "capitulo": "CAPÍTULO IV — Disposições Finais Comuns",
+      "texto": "Ficam revogadas a Lei nº 4.611, de 2 de abril de 1965 e a Lei nº 7.244, de 7 de novembro de 1984.",
+      "hash": "0a829a2f19e9f28a817469dd454b02f895175a5dd3fde83c138e4e6d1871a65b"
+    }
+  ]
+}

@@ -1,0 +1,1544 @@
+{
+  "id": "execucao-penal",
+  "titulo": "Lei nº 7.210, de 11 de julho de 1984",
+  "apelido": "Lei de Execução Penal",
+  "sigla": "LEP",
+  "categoria": "Penal",
+  "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l7210compilado.htm",
+  "conferido_em": "2027-01-01",
+  "artigos": [
+    {
+      "numero": "1",
+      "rotulo": "Art. 1º",
+      "capitulo": "TÍTULO I — Do Objeto e da Aplicação da Lei de Execução Penal",
+      "texto": "A execução penal tem por objetivo efetivar as disposições de sentença ou decisão criminal e proporcionar condições para a harmônica integração social do condenado e do internado.",
+      "hash": "e9e53f63a551f561ed80c5f4bb63dbad910fa72b4be575b153a9e30535110716"
+    },
+    {
+      "numero": "2",
+      "rotulo": "Art. 2º",
+      "capitulo": "TÍTULO I — Do Objeto e da Aplicação da Lei de Execução Penal",
+      "texto": "A jurisdição penal dos juízes ou tribunais da justiça ordinária, em todo o território nacional, será exercida, no processo de execução, na conformidade desta lei e do Código de Processo Penal.\n\nParágrafo único. Esta lei aplicar-se-á igualmente ao preso provisório e ao condenado pela Justiça Eleitoral ou Militar, quando recolhido a estabelecimento sujeito à jurisdição ordinária.",
+      "hash": "d167b6662ebd1f81e7784923f17d4bc2fa472b905c0f11367f09b7a14e2b7db0"
+    },
+    {
+      "numero": "3",
+      "rotulo": "Art. 3º",
+      "capitulo": "TÍTULO I — Do Objeto e da Aplicação da Lei de Execução Penal",
+      "texto": "Ao condenado e ao internado serão assegurados todos os direitos não atingidos pela sentença ou pela lei.\n\nParágrafo único. Não haverá qualquer distinção de natureza racial, social, religiosa ou política.",
+      "hash": "3f9173269ef645872053fe4ea97167cd5a3d7281cd4516783cb5d3582d24af0b"
+    },
+    {
+      "numero": "4",
+      "rotulo": "Art. 4º",
+      "capitulo": "TÍTULO I — Do Objeto e da Aplicação da Lei de Execução Penal",
+      "texto": "O Estado deverá recorrer à cooperação da comunidade nas atividades de execução da pena e da medida de segurança.",
+      "hash": "458fff1ef30392c4a4fafcce5e842355ff8e947dd2fd24f05f9e3ca88126ac25"
+    },
+    {
+      "numero": "5",
+      "rotulo": "Art. 5º",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO I — Da Classificação",
+      "texto": "Os condenados serão classificados, segundo os seus antecedentes e personalidade, para orientar a individualização da execução penal.",
+      "hash": "dfd1ef309b7696d6e48ed3ea11a41015eb2f158ca67c46803a214172880f7ff9"
+    },
+    {
+      "numero": "6",
+      "rotulo": "Art. 6º",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO I — Da Classificação",
+      "texto": "A classificação será feita por Comissão Técnica de Classificação que elaborará o programa individualizador da pena privativa de liberdade adequada ao condenado ou preso provisório. (Redação dada pela Lei nº 10.792, de 2003)",
+      "hash": "17894d3e5e997f4aad15b398c75dd738f48b2ccc1a0871a51f4cffb3b370457c"
+    },
+    {
+      "numero": "7",
+      "rotulo": "Art. 7º",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO I — Da Classificação",
+      "texto": "A Comissão Técnica de Classificação, existente em cada estabelecimento, será presidida pelo Diretor e composta, no mínimo, por dois chefes de serviço, um psiquiatra, um psicólogo e um assistente social, quando se tratar de condenado à pena privativa de liberdade.\n\nParágrafo único. Nos demais casos a Comissão atuará junto ao Juízo da Execução e será integrada por fiscais do Serviço Social.",
+      "hash": "9d0d7abb6bca7004aff39a36a5e99a00b92c6d6b6a566315d5b0b426a70f8769"
+    },
+    {
+      "numero": "8",
+      "rotulo": "Art. 8º",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO I — Da Classificação",
+      "texto": "O condenado ao cumprimento de pena privativa de liberdade, em regime fechado, será submetido a exame criminológico para a obtenção dos elementos necessários a uma adequada classificação e com vistas à individualização da execução.\n\nParágrafo único. Ao exame de que trata este artigo poderá ser submetido o condenado ao cumprimento da pena privativa de liberdade em regime semi-aberto.",
+      "hash": "ce352a6cb9ac032aec0a7ec6ad54fc21dd95b81dac4a3527d2beb69d668796d6"
+    },
+    {
+      "numero": "9",
+      "rotulo": "Art. 9º",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO I — Da Classificação",
+      "texto": "A Comissão, no exame para a obtenção de dados reveladores da personalidade, observando a ética profissional e tendo sempre presentes peças ou informações do processo, poderá:\n\nI - entrevistar pessoas;\n\nII - requisitar, de repartições ou estabelecimentos privados, dados e informações a respeito do condenado;\n\nIII - realizar outras diligências e exames necessários.",
+      "hash": "dbd240a9acac8f3d7fbb7793a382d9dcef140cd462d99f86e3f614511a78e44b"
+    },
+    {
+      "numero": "9-A",
+      "rotulo": "Art. 9-A",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO I — Da Classificação",
+      "texto": "O condenado à pena de reclusão em regime inicial fechado será submetido obrigatoriamente à identificação do perfil genético, mediante extração de DNA (ácido desoxirribonucleico), por técnica adequada e indolor, por ocasião do ingresso no estabelecimento prisional. (Redação dada pela Lei nº 15.295, de 2025) Vigência\n\n§ 1º-A. A regulamentação deverá fazer constar garantias mínimas de proteção de dados genéticos, observando as melhores práticas da genética forense. (Incluído pela Lei nº 13.964, de 2019) (Vigência)\n\n§ 2o A autoridade policial, federal ou estadual, poderá requerer ao juiz competente, no caso de inquérito instaurado, o acesso ao banco de dados de identificação de perfil genético. (Incluído pela Lei nº 12.654, de 2012)\n\n§ 3º Deve ser viabilizado ao titular de dados genéticos o acesso aos seus dados constantes nos bancos de perfis genéticos, bem como a todos os documentos da cadeia de custódia que gerou esse dado, de maneira que possa ser contraditado pela defesa. (Incluído pela Lei nº 13.964, de 2019) (Vigência)\n\n§ 4º O condenado pelos crimes previstos no caput deste artigo que não tiver sido submetido à identificação do perfil genético por ocasião do ingresso no estabelecimento prisional deverá ser submetido ao procedimento durante o cumprimento da pena. (Incluído pela Lei nº 13.964, de 2019) (Vigência)\n\n§ 5º A amostra biológica coletada só poderá ser utilizada para o único e exclusivo fim de permitir a identificação pelo perfil genético, não estando autorizadas as práticas de fenotipagem genética. (Redação dada pela Lei nº 15.295, de 2025) Vigência\n\n§ 6º Uma vez identificado o perfil genético, a amostra biológica recolhida nos termos do caput deste artigo deverá ser correta e imediatamente descartada, guardando-se material suficiente para a eventualidade de nova perícia, nos termos do regulamento, vedada a sua utilização para qualquer outro fim. (Redação dada pela Lei nº 15.295, de 2025) Vigência\n\n§ 7º A coleta da amostra biológica será realizada por agente público treinado e respeitará os procedimentos de cadeia de custódia definidos pela legislação em vigor e complementados pelo órgão de perícia oficial de natureza criminal. (Redação dada pela Lei nº 15.295, de 2025) Vigência\n\n§ 8º Constitui falta grave a recusa do condenado em submeter-se ao procedimento de identificação do perfil genético. (Incluído pela Lei nº 13.964, de 2019) (Vigência)\n\n§ 9º A elaboração do laudo da amostra biológica coletada nos termos do § 7º será realizada por perito oficial. (Incluído pela Lei nº 15.295, de 2025) Vigência\n\n§ 10. Nos casos dos crimes hediondos e equiparados, o processamento dos vestígios biológicos coletados em locais de crime e corpos de delito e a inclusão dos respectivos perfis genéticos no banco deverão ser realizados, se possível, em até 30 (trinta) dias contados da recepção da amostra pelo laboratório de DNA. (Incluído pela Lei nº 15.295, de 2025) Vigência",
+      "hash": "4529a94eac08b4320a6ea42d5cbcaaeebe7a8f5490263522bcb32ca9173b3394"
+    },
+    {
+      "numero": "10",
+      "rotulo": "Art. 10",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO I — Disposições gerais",
+      "texto": "A assistência ao preso e ao internado é dever do Estado, objetivando prevenir o crime e orientar o retorno à convivência em sociedade. (Regulamento)\n\nParágrafo único. A assistência estende-se ao egresso.",
+      "hash": "800f5f8d7bc18aafe1814d8b770c6e191d3b11d38da7520e6d1781731ba2a052"
+    },
+    {
+      "numero": "11",
+      "rotulo": "Art. 11",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO I — Disposições gerais",
+      "texto": "A assistência será: (Regulamento)\n\nI - material;\n\nII - à saúde;\n\nIII -jurídica;\n\nIV - educacional;\n\nV - social;\n\nVI - religiosa.",
+      "hash": "374c6d2518460521f8a8330b6f5c0dd5e7a589fc1c68142054dfeb24b5fa71fe"
+    },
+    {
+      "numero": "12",
+      "rotulo": "Art. 12",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO II — Da assistência material",
+      "texto": "A assistência material ao preso e ao internado consistirá no fornecimento de alimentação, vestuário e instalações higiênicas.",
+      "hash": "a45166d143aaafccac41d24ff45ad347c4afe45893acb19b7ecfc231d9646971"
+    },
+    {
+      "numero": "13",
+      "rotulo": "Art. 13",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO II — Da assistência material",
+      "texto": "O estabelecimento disporá de instalações e serviços que atendam aos presos nas suas necessidades pessoais, além de locais destinados à venda de produtos e objetos permitidos e não fornecidos pela Administração.",
+      "hash": "1cd7e568e3c480071e4961e2af7fd5b1b02771a20e2a677993ab2a0b97b94575"
+    },
+    {
+      "numero": "14",
+      "rotulo": "Art. 14",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO III — Da assistência à saúde",
+      "texto": "A assistência à saúde do preso e do internado, de caráter preventivo e curativo, compreenderá atendimento médico, farmacêutico e odontológico.\n\n§ 1º - (Vetado).\n\n§ 2º - Quando o estabelecimento penal não estiver aparelhado para prover a assistência médica necessária, esta será prestada em outro local, mediante autorização da direção do estabelecimento.\n\n§ 3o Será assegurado acompanhamento médico à mulher, principalmente no pré-natal e no pós-parto, extensivo ao recém-nascido. (Incluído pela Lei nº 11.942, de 2009)\n\n§ 4º Será assegurado tratamento humanitário à mulher grávida durante os atos médico-hospitalares preparatórios para a realização do parto e durante o trabalho de parto, bem como à mulher no período de puerpério, cabendo ao poder público promover a assistência integral à sua saúde e à do recém-nascido. (Incluído pela Lei nº 14.326, de 2022)",
+      "hash": "17d403b7cbb4be33acd88f6ce7cd019ca5801b8c768d6a75475e96f776a4387b"
+    },
+    {
+      "numero": "15",
+      "rotulo": "Art. 15",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO IV — Da assistência jurídica",
+      "texto": "A assistência jurídica é destinada aos presos e aos internados sem recursos financeiros para constituir advogado.",
+      "hash": "3f9bfbe0b67d5f3cc82afdb7aad1671a393890fe4a1f585a30978a61d0e6ff6b"
+    },
+    {
+      "numero": "16",
+      "rotulo": "Art. 16",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO IV — Da assistência jurídica",
+      "texto": "As Unidades da Federação deverão ter serviços de assistência jurídica, integral e gratuita, pela Defensoria Pública, dentro e fora dos estabelecimentos penais. (Redação dada pela Lei nº 12.313, de 2010).\n\n§ 1o As Unidades da Federação deverão prestar auxílio estrutural, pessoal e material à Defensoria Pública, no exercício de suas funções, dentro e fora dos estabelecimentos penais. (Incluído pela Lei nº 12.313, de 2010).\n\n§ 2o Em todos os estabelecimentos penais, haverá local apropriado destinado ao atendimento pelo Defensor Público. (Incluído pela Lei nº 12.313, de 2010).\n\n§ 3o Fora dos estabelecimentos penais, serão implementados Núcleos Especializados da Defensoria Pública para a prestação de assistência jurídica integral e gratuita aos réus, sentenciados em liberdade, egressos e seus familiares, sem recursos financeiros para constituir advogado. (Incluído pela Lei nº 12.313, de 2010).",
+      "hash": "4a58f420d2f000d3850e70b974774f7381da85b3f92a38fb1019cb4e2fe76304"
+    },
+    {
+      "numero": "17",
+      "rotulo": "Art. 17",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO V — Da assistência educacional",
+      "texto": "A assistência educacional compreenderá a instrução escolar e a formação profissional do preso e do internado.",
+      "hash": "16324ac473d30dc93eec80bfb52ab695f594804fc8abb8f9de54b3112abd9c8c"
+    },
+    {
+      "numero": "18",
+      "rotulo": "Art. 18",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO V — Da assistência educacional",
+      "texto": "O ensino de primeiro grau será obrigatório, integrando-se no sistema escolar da unidade federativa.",
+      "hash": "2462660f2a97f5bd0b296e0bf4638a018c4d0d780dab9b683cc8d5f365757742"
+    },
+    {
+      "numero": "18-A",
+      "rotulo": "Art. 18-A",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO V — Da assistência educacional",
+      "texto": "O ensino médio, regular ou supletivo, com formação geral ou educação profissional de nível médio, será implantado nos presídios, em obediência ao preceito constitucional de sua universalização. (Incluído pela Lei nº 13.163, de 2015)\n\n§ 1o O ensino ministrado aos presos e presas integrar-se-á ao sistema estadual e municipal de ensino e será mantido, administrativa e financeiramente, com o apoio da União, não só com os recursos destinados à educação, mas pelo sistema estadual de justiça ou administração penitenciária. (Incluído pela Lei nº 13.163, de 2015)\n\n§ 2o Os sistemas de ensino oferecerão aos presos e às presas cursos supletivos de educação de jovens e adultos. (Incluído pela Lei nº 13.163, de 2015)\n\n§ 3o A União, os Estados, os Municípios e o Distrito Federal incluirão em seus programas de educação à distância e de utilização de novas tecnologias de ensino, o atendimento aos presos e às presas. (Incluído pela Lei nº 13.163, de 2015)",
+      "hash": "ccdb9d5e479d667878705eeb59416cb28a0131564e7d51c9fc5965d5b6260532"
+    },
+    {
+      "numero": "19",
+      "rotulo": "Art. 19",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO V — Da assistência educacional",
+      "texto": "O ensino profissional será ministrado em nível de iniciação ou de aperfeiçoamento técnico.\n\nParágrafo único. A mulher condenada terá ensino profissional adequado à sua condição.",
+      "hash": "f0040d2e9e24274084e968f448627619e0fb1d3d586768d7bc5c66f33e39bd62"
+    },
+    {
+      "numero": "20",
+      "rotulo": "Art. 20",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO V — Da assistência educacional",
+      "texto": "As atividades educacionais podem ser objeto de convênio com entidades públicas ou particulares, que instalem escolas ou ofereçam cursos especializados.",
+      "hash": "ae07d5bf6d11606055538f95e5d4ab54ee875f66a0100119e7743b9300977696"
+    },
+    {
+      "numero": "21",
+      "rotulo": "Art. 21",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO V — Da assistência educacional",
+      "texto": "Em atendimento às condições locais, dotar-se-á cada estabelecimento de uma biblioteca, para uso de todas as categorias de reclusos, provida de livros instrutivos, recreativos e didáticos.",
+      "hash": "f17c9d69390984f75ce6c17360ca0b1bf34965a435e46208f6baa0f1ddd054f8"
+    },
+    {
+      "numero": "21-A",
+      "rotulo": "Art. 21-A",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO V — Da assistência educacional",
+      "texto": "O censo penitenciário deverá apurar: (Incluído pela Lei nº 13.163, de 2015)\n\nI - o nível de escolaridade dos presos e das presas; (Incluído pela Lei nº 13.163, de 2015)\n\nII - a existência de cursos nos níveis fundamental e médio e o número de presos e presas atendidos; (Incluído pela Lei nº 13.163, de 2015)\n\nIII - a implementação de cursos profissionais em nível de iniciação ou aperfeiçoamento técnico e o número de presos e presas atendidos; (Incluído pela Lei nº 13.163, de 2015)\n\nIV - a existência de bibliotecas e as condições de seu acervo; (Incluído pela Lei nº 13.163, de 2015)\n\nV - outros dados relevantes para o aprimoramento educacional de presos e presas. (Incluído pela Lei nº 13.163, de 2015)",
+      "hash": "4d1dfad21ca115abe530c1e30128fd7156b20e46f849c95e46d939ebab460a3b"
+    },
+    {
+      "numero": "22",
+      "rotulo": "Art. 22",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO VI — Da assistência social",
+      "texto": "A assistência social tem por finalidade amparar o preso e o internado e prepará-los para o retorno à liberdade.",
+      "hash": "6f66c0e02b0353a20a73ae610f96a84a45e5c051781e664e9facc0b79bfee704"
+    },
+    {
+      "numero": "23",
+      "rotulo": "Art. 23",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO VI — Da assistência social",
+      "texto": "Incumbe ao serviço de assistência social:\n\nI - conhecer os resultados dos diagnósticos ou exames;\n\nII - relatar, por escrito, ao diretor do estabelecimento, os problemas e as dificuldades enfrentadas pelo assistido;\n\nIII - acompanhar o resultado das permissões de saídas e das saídas temporárias;\n\nIV - promover, no estabelecimento, pelos meios disponíveis, a recreação;\n\nV - promover a orientação do assistido, na fase final do cumprimento da pena, e do liberando, de modo a facilitar o seu retorno à liberdade;\n\nVI - providenciar a obtenção de documentos, dos benefícios da previdência social e do seguro por acidente no trabalho;\n\nVII - orientar e amparar, quando necessário, a família do preso, do internado e da vítima.",
+      "hash": "41879f50458b627de6e7ed7cf1799caaf3b24d982346626e32ce605dc69dca06"
+    },
+    {
+      "numero": "24",
+      "rotulo": "Art. 24",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO VII — Da assistência religiosa",
+      "texto": "A assistência religiosa, com liberdade de culto, será prestada aos presos e aos internados, permitindo-se-lhes a participação nos serviços organizados no estabelecimento penal, bem como a posse de livros de instrução religiosa.\n\n§ 1º - No estabelecimento haverá local apropriado para os cultos religiosos.\n\n§ 2º - Nenhum preso ou internado poderá ser obrigado a participar de atividade religiosa.",
+      "hash": "9249ac673e859dd8567b32776c7754da366ea5fb3be86f263a36831f5aafb04f"
+    },
+    {
+      "numero": "25",
+      "rotulo": "Art. 25",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO VIII — Da assistência ao egresso",
+      "texto": "A assistência ao egresso consiste: (Regulamento)\n\nI - na orientação e apoio para reintegrá-lo à vida em liberdade;\n\nII - na concessão, se necessário, de alojamento e alimentação, em estabelecimento adequado, pelo prazo de dois meses.\n\nParágrafo único. O prazo estabelecido no inciso II poderá ser prorrogado uma única vez, comprovado, por declaração do assistente social, o empenho na obtenção de emprego.",
+      "hash": "1d3f447da990458c52cf858006ecb93c1c86bbf9e7f668408035fc227091e250"
+    },
+    {
+      "numero": "26",
+      "rotulo": "Art. 26",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO VIII — Da assistência ao egresso",
+      "texto": "Considera-se egresso para os efeitos desta lei: (Regulamento)\n\nI - o liberado definitivo, pelo prazo de um ano a contar da saída do estabelecimento;\n\nII - o liberado condicional, durante o período de prova.",
+      "hash": "f9fe68976bd06074c2d2e9b0c0d539c025c9f23aae9b4c96b3f4b9d9e726b285"
+    },
+    {
+      "numero": "27",
+      "rotulo": "Art. 27",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO II — Da Assistência · SEÇÃO VIII — Da assistência ao egresso",
+      "texto": "O serviço de assistência social colaborará com o egresso para a obtenção de trabalho. (Regulamento)",
+      "hash": "3661f299dc6e75027e6604a9432e08e7ae94cee31159a44938ffc90407db835a"
+    },
+    {
+      "numero": "28",
+      "rotulo": "Art. 28",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO I — Disposições Gerais",
+      "texto": "O trabalho do condenado, como dever social e condição de dignidade humana, terá finalidade educativa e produtiva.\n\n§ 1º - Aplicam-se à organização e aos métodos de trabalho as precauções relativas à segurança e à higiene.\n\n§ 2º - O trabalho do preso não está sujeito ao regime da Consolidação das Leis do Trabalho.",
+      "hash": "9183638d8690de21038943a96544e14c7160150a92c576716f320b5762b5fd9e"
+    },
+    {
+      "numero": "29",
+      "rotulo": "Art. 29",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO I — Disposições Gerais",
+      "texto": "O trabalho do preso será remunerado, mediante prévia tabela, não podendo ser inferior a três quartos do salário mínimo.\n\n§ 1° - O produto da remuneração pelo trabalho deverá atender:\n\na) à indenização dos danos causados pelo crime, desde que determinados judicialmente e não reparados por outros meios;\n\nb) à assistência à família;\n\nc) a pequenas despesas pessoais;\n\nd) ao ressarcimento ao Estado das despesas realizadas com a manutenção do condenado, em proporção a ser fixada e sem prejuízo da destinação prevista nas letras anteriores.\n\n§ 2º - Ressalvadas outras aplicações legais, será depositada a parte restante para constituição do pecúlio, em caderneta de poupança, que será entregue ao condenado quando posto em liberdade.",
+      "hash": "ccf7fb397522ebb21a82e4adb171df3a411319d479cd7c027e234d36fd6ae24d"
+    },
+    {
+      "numero": "30",
+      "rotulo": "Art. 30",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO I — Disposições Gerais",
+      "texto": "As tarefas executadas como prestação de serviço à comunidade não serão remuneradas.",
+      "hash": "79cef0609259fffc67d06699cbe8400d2a23720cca11b094999973559838c084"
+    },
+    {
+      "numero": "31",
+      "rotulo": "Art. 31",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO II — Do Trabalho Interno",
+      "texto": "O condenado à pena privativa de liberdade está obrigado ao trabalho na medida de suas aptidões e capacidade.\n\nParágrafo único. Para o preso provisório, o trabalho não é obrigatório e só poderá ser executado no interior do estabelecimento.",
+      "hash": "5371bdf50e5433dc12b0b92274598e0c4b7a2b16af151d9581ea2b8384f98799"
+    },
+    {
+      "numero": "32",
+      "rotulo": "Art. 32",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO II — Do Trabalho Interno",
+      "texto": "Na atribuição do trabalho deverão ser levadas em conta a habilitação, a condição pessoal e as necessidades futuras do preso, bem como as oportunidades oferecidas pelo mercado.\n\n§ 1º - Deverá ser limitado, tanto quanto possível, o artesanato sem expressão econômica, salvo nas regiões de turismo.\n\n§ 2º - Os maiores de sessenta anos poderão solicitar ocupação adequada à sua idade.\n\n§ 3º - Os doentes ou deficientes físicos somente exercerão atividades apropriadas ao seu estado.",
+      "hash": "4f3db0a09f51e7438301e24e78a9f28c7b0f54a1976f5205b4d5f582814416b7"
+    },
+    {
+      "numero": "33",
+      "rotulo": "Art. 33",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO II — Do Trabalho Interno",
+      "texto": "A jornada normal de trabalho não será inferior a seis, nem superior a oito horas, com descanso nos domingos e feriados.\n\nParágrafo único. Poderá ser atribuído horário especial de trabalho aos presos designados para os serviços de conservação e manutenção do estabelecimento penal.",
+      "hash": "fc8b39d5d58eed79299686c713feef67802593992823f0ac1d5d6fbd377afa6f"
+    },
+    {
+      "numero": "34",
+      "rotulo": "Art. 34",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO II — Do Trabalho Interno",
+      "texto": "O trabalho poderá ser gerenciado por fundação, ou empresa pública, com autonomia administrativa, e terá por objetivo a formação profissional do condenado.\n\n§ 1o. Nessa hipótese, incumbirá à entidade gerenciadora promover e supervisionar a produção, com critérios e métodos empresariais, encarregar-se de sua comercialização, bem como suportar despesas, inclusive pagamento de remuneração adequada. (Renumerado pela Lei nº 10.792, de 2003)\n\n§ 2o Os governos federal, estadual e municipal poderão celebrar convênio com a iniciativa privada, para implantação de oficinas de trabalho referentes a setores de apoio dos presídios. (Incluído pela Lei nº 10.792, de 2003)",
+      "hash": "34540e400cacdd4eb57fd8260a4ab85925a9846317f7eafc86eb278559b4abfd"
+    },
+    {
+      "numero": "35",
+      "rotulo": "Art. 35",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO II — Do Trabalho Interno",
+      "texto": "Os órgãos da administração direta ou indireta da União, Estados, Territórios, Distrito Federal e dos Municípios adquirirão, com dispensa de concorrência pública, os bens ou produtos do trabalho prisional, sempre que não for possível ou recomendável realizar-se a venda a particulares.\n\nParágrafo único. Todas as importâncias arrecadadas com as vendas reverterão em favor da fundação ou empresa pública a que alude o artigo anterior ou, na sua falta, do estabelecimento penal.",
+      "hash": "b9cecc44468b2e553521debe3828861b346333a336f486b853dfb42956c267dd"
+    },
+    {
+      "numero": "36",
+      "rotulo": "Art. 36",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO III — Do trabalho externo",
+      "texto": "O trabalho externo será admissível para os presos em regime fechado somente em serviço ou obras públicas realizados por órgãos da administração direta ou indireta, ou entidades privadas, desde que tomadas as cautelas contra a fuga e em favor da disciplina.\n\n§ 1º - O limite máximo do número de presos será de dez por cento do total de empregados na obra.\n\n§ 2º - Caberá ao órgão da administração, à entidade ou à empresa empreiteira a remuneração desse trabalho.\n\n§ 3º - A prestação de trabalho a entidade privada depende do consentimento expresso do preso.",
+      "hash": "ce95d5d1612e1b22a6acc1f43ec847375e08fff1a0bdafa40ced559a681062dc"
+    },
+    {
+      "numero": "37",
+      "rotulo": "Art. 37",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO III — Do Trabalho · SEÇÃO III — Do trabalho externo",
+      "texto": "A prestação de trabalho externo, a ser autorizada pela direção do estabelecimento, dependerá de aptidão, disciplina e responsabilidade, além do cumprimento mínimo de um sexto da pena.\n\nParágrafo único. Revogar-se-á a autorização de trabalho externo ao preso que vier a praticar fato definido como crime, for punido por falta grave, ou tiver comportamento contrário aos requisitos estabelecidos neste artigo.",
+      "hash": "88d889c13713be5453308af5cdbeb81524b2db90da62a60d27acabb49ace9640"
+    },
+    {
+      "numero": "38",
+      "rotulo": "Art. 38",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SEÇÃO I — Dos Deveres",
+      "texto": "Cumpre ao condenado, além das obrigações legais inerentes ao seu estado, submeter-se às normas de execução da pena.",
+      "hash": "7a4a379e31d9da9b222189412b57a82db1571156d61752a8e087d0cc077a44eb"
+    },
+    {
+      "numero": "39",
+      "rotulo": "Art. 39",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SEÇÃO I — Dos Deveres",
+      "texto": "Constituem deveres do condenado:\n\nI - comportamento disciplinado e cumprimento fiel da sentença;\n\nII - obediência ao servidor e respeito a qualquer pessoa com quem deva relacionar-se;\n\nIII - urbanidade e respeito no trato com os demais condenados;\n\nIV - conduta oposta aos movimentos individuais ou coletivos de fuga ou de subversão à ordem ou à disciplina;\n\nV - execução do trabalho, das tarefas e das ordens recebidas;\n\nVI - submissão à sanção disciplinar imposta;\n\nVII - indenização à vitima ou aos seus sucessores;\n\nVIII - indenização ao Estado, quando possível, das despesas realizadas com a sua manutenção, mediante desconto proporcional da remuneração do trabalho;\n\nIX - higiene pessoal e asseio da cela ou alojamento;\n\nX - conservação dos objetos de uso pessoal.\n\nParágrafo único. Aplica-se ao preso provisório, no que couber, o disposto neste artigo.",
+      "hash": "b01f26d0ae42b7cc17419361507e3bae0cd182414c6c8ef145cc9be7a44b6c0a"
+    },
+    {
+      "numero": "40",
+      "rotulo": "Art. 40",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SEÇÃO II — Dos Direitos",
+      "texto": "Impõe-se a todas as autoridades o respeito à integridade física e moral dos condenados e dos presos provisórios.",
+      "hash": "37c15cdcdbc836d17c406aaf83dc17293b2e08ccf2ac830078b940d8a68d8075"
+    },
+    {
+      "numero": "41",
+      "rotulo": "Art. 41",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SEÇÃO II — Dos Direitos",
+      "texto": "Constituem direitos do preso:\n\nI - alimentação suficiente e vestuário;\n\nII - atribuição de trabalho e sua remuneração;\n\nIII - previdência social;\n\nIV - constituição de pecúlio;\n\nV - proporcionalidade na distribuição do tempo para o trabalho, o descanso e a recreação;\n\nVI - exercício das atividades profissionais, intelectuais, artísticas e desportivas anteriores, desde que compatíveis com a execução da pena;\n\nVII - assistência material, à saúde, jurídica, educacional, social e religiosa;\n\nVIII - proteção contra qualquer forma de sensacionalismo;\n\nIX - entrevista pessoal e reservada com o advogado;\n\nX - visita do cônjuge, da companheira, de parentes e amigos em dias determinados;\n\nXI - chamamento nominal;\n\nXII - igualdade de tratamento salvo quanto às exigências da individualização da pena;\n\nXIII - audiência especial com o diretor do estabelecimento;\n\nXIV - representação e petição a qualquer autoridade, em defesa de direito;\n\nXV - contato com o mundo exterior por meio de correspondência escrita, da leitura e de outros meios de informação que não comprometam a moral e os bons costumes.\n\nXVI – atestado de pena a cumprir, emitido anualmente, sob pena da responsabilidade da autoridade judiciária competente. (Incluído pela Lei nº 10.713, de 2003)\n\n§ 1º Os direitos previstos nos incisos V, X e XV poderão ser suspensos ou restringidos mediante ato motivado do juiz da execução penal. (Incluído pela Lei nº 14.994, de 2024)\n\n§ 2º O preso condenado por crime contra a mulher por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), não poderá usufruir do direito previsto no inciso X em relação à visita íntima ou conjugal. (Incluído pela Lei nº 14.994, de 2024)",
+      "hash": "506d4b0e218795db7c0149180a57c1944f83f60e138549190e530f121f6f9dbc"
+    },
+    {
+      "numero": "41-A",
+      "rotulo": "Art. 41-A",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SEÇÃO II — Dos Direitos",
+      "texto": "Os encontros realizados no parlatório ou por meio virtual entre presos provisórios ou condenados vinculados a organizações criminosas ultraviolentas, grupos paramilitares ou milícias privadas e os seus visitantes poderão ser monitorados por meio de captação audiovisual e gravação. (Incluído pela Lei nº 15.358, de 2026)\n\n§ 1º O monitoramento poderá ser requerido pelo delegado de polícia, pelo Ministério Público ou pela administração penitenciária. (Incluído pela Lei nº 15.358, de 2026)\n\n§ 2º A visitação e o monitoramento nos estabelecimentos penais federais de segurança máxima ficam sujeitos às regras especiais previstas na Lei nº 11.671, de 8 de maio de 2008. (Incluído pela Lei nº 15.358, de 2026)",
+      "hash": "a1e4286f251d8fd1838afc166780486449891b67d312bf802dab2385b6b114a4"
+    },
+    {
+      "numero": "41-B",
+      "rotulo": "Art. 41-B",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SEÇÃO II — Dos Direitos",
+      "texto": "Observado o disposto no § 2º do art. 41-A desta Lei, o conteúdo das comunicações monitoradas entre advogado e cliente, quando o monitoramento houver sido autorizado por razões fundadas de conluio criminoso reconhecidas judicialmente, será submetido à análise exclusiva do juízo competente para o controle da legalidade da investigação, distinto do juízo responsável pela instrução e pelo julgamento da ação penal. (Incluído pela Lei nº 15.358, de 2026)\n\n§ 1º O juízo de controle decidirá sobre a licitude, a pertinência e a necessidade da prova e sobre a sua eventual inutilização, antes de qualquer remessa ao juízo da instrução. (Incluído pela Lei nº 15.358, de 2026)\n\n§ 2º As gravações ou os registros que não interessarem à prova deverão ser inutilizados por decisão fundamentada do juízo de controle, a requerimento do Ministério Público ou da parte interessada, facultada a presença do acusado ou de seu defensor. (Incluído pela Lei nº 15.358, de 2026)\n\n§ 3º O conteúdo das comunicações indeferidas ou declaradas ilícitas não poderá ser acessado, direta ou indiretamente, pelo juízo da instrução criminal. (Incluído pela Lei nº 15.358, de 2026)",
+      "hash": "86887eb260ad4c1aa671dbedb627f81b2fa5cc687d1b51e968fa5d6dcf9ee70d"
+    },
+    {
+      "numero": "42",
+      "rotulo": "Art. 42",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SEÇÃO II — Dos Direitos",
+      "texto": "Aplica-se ao preso provisório e ao submetido à medida de segurança, no que couber, o disposto nesta Seção.",
+      "hash": "30a0d2c1aaebcdcaee66946e04fd86b46b0047c0029d3559ee41b103677ef00d"
+    },
+    {
+      "numero": "43",
+      "rotulo": "Art. 43",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SEÇÃO II — Dos Direitos",
+      "texto": "É garantida a liberdade de contratar médico de confiança pessoal do internado ou do submetido a tratamento ambulatorial, por seus familiares ou dependentes, a fim de orientar e acompanhar o tratamento.\n\nParágrafo único. As divergências entre o médico oficial e o particular serão resolvidas pelo juiz de execução.",
+      "hash": "0f07e7ae7f0ed35b5ebaf73c1bb18788bebc40bcb380366e53310859f69d272a"
+    },
+    {
+      "numero": "44",
+      "rotulo": "Art. 44",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO I — Disposições gerais",
+      "texto": "A disciplina consiste na colaboração com a ordem, na obediência às determinações das autoridades e seus agentes e no desempenho do trabalho.\n\nParágrafo único. Estão sujeitos à disciplina o condenado à pena privativa de liberdade ou restritiva de direitos e o preso provisório.",
+      "hash": "cca7da2ce887406fc994fec28a6b4be79e62d3b92c9c32e1ce0a84bc7023a105"
+    },
+    {
+      "numero": "45",
+      "rotulo": "Art. 45",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO I — Disposições gerais",
+      "texto": "Não haverá falta nem sanção disciplinar sem expressa e anterior previsão legal ou regulamentar.\n\n§ 1º - As sanções não poderão colocar em perigo a integridade física e moral do condenado.\n\n§ 2º - É vedado o emprego de cela escura.\n\n§ 3º - São vedadas as sanções coletivas.",
+      "hash": "f46bc4b0d866320199b3596b7e1241c5d603b2019845db663736475770ed8db9"
+    },
+    {
+      "numero": "46",
+      "rotulo": "Art. 46",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO I — Disposições gerais",
+      "texto": "O condenado ou denunciado, no início da execução da pena ou da prisão, será cientificado das normas disciplinares.",
+      "hash": "90a1c552b0eff4b46fdbc6bc93302230ba8556780091db92a7263024f2badf5b"
+    },
+    {
+      "numero": "47",
+      "rotulo": "Art. 47",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO I — Disposições gerais",
+      "texto": "O poder disciplinar, na execução da pena privativa de liberdade, será exercido pela autoridade administrativa conforme as disposições regulamentares.",
+      "hash": "01804879f7dfac01c5bcfd9b36836c3ec916dfe7130606a5153febf1e9af0b0d"
+    },
+    {
+      "numero": "48",
+      "rotulo": "Art. 48",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO I — Disposições gerais",
+      "texto": "Na execução das penas restritivas de direitos, o poder disciplinar será exercido pela autoridade administrativa a que estiver sujeito o condenado.\n\nParágrafo único. Nas faltas graves, a autoridade representará ao juiz da execução para os fins dos artigos 118, inciso I, 125, 127, 181, §§ 1º, letra d, e 2º desta lei.",
+      "hash": "1bd9e803cf8efb3559a0888162e06aed61e3a61a9ed21612a3d13459b48384fe"
+    },
+    {
+      "numero": "49",
+      "rotulo": "Art. 49",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO II — Das faltas disciplinares",
+      "texto": "As faltas disciplinares classificam-se em leves, médias e graves. A legislação local especificará as leves e médias, bem assim as respectivas sanções.\n\nParágrafo único. Pune-se a tentativa com a sanção correspondente à falta consumada.",
+      "hash": "813e2be0e37850fe9b1f0ce1e32caa156d6ad2eced19664b82144d721f660d0a"
+    },
+    {
+      "numero": "50",
+      "rotulo": "Art. 50",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO II — Das faltas disciplinares",
+      "texto": "Comete falta grave o condenado à pena privativa de liberdade que:\n\nI - incitar ou participar de movimento para subverter a ordem ou a disciplina;\n\nII - fugir;\n\nIII - possuir, indevidamente, instrumento capaz de ofender a integridade física de outrem;\n\nIV - provocar acidente de trabalho;\n\nV - descumprir, no regime aberto, as condições impostas;\n\nVI - inobservar os deveres previstos nos incisos II e V do artigo 39 desta Lei.\n\nVII – tiver em sua posse, utilizar ou fornecer aparelho telefônico, de rádio ou similar, que permita a comunicação com outros presos ou com o ambiente externo. (Incluído pela Lei nº 11.466, de 2007)\n\nVIII - recusar submeter-se ao procedimento de identificação do perfil genético. (Incluído pela Lei nº 13.964, de 2019)\n\nIX – se aproximar da residência ou do local de trabalho da vítima ou de seus familiares durante o cumprimento de pena em regime aberto ou semiaberto, ou ainda no gozo de qualquer benefício que lhe autorize a saída do estabelecimento penal, uma vez estabelecidas as medidas protetivas previstas nos incisos II e III do caput do art. 22 da Lei nº 11.340, de 7 de agosto de 2006 (Lei Maria da Penha), nos casos de condenação por crime de violência doméstica e familiar contra a mulher. (Incluído pela Lei nº 15.410, de 2026)\n\nParágrafo único. O disposto neste artigo aplica-se, no que couber, ao preso provisório.",
+      "hash": "fc6a8aa1d5a3e03310dae60332d39af5184a8e2d6248e2c9d4ee770179193322"
+    },
+    {
+      "numero": "51",
+      "rotulo": "Art. 51",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO II — Das faltas disciplinares",
+      "texto": "Comete falta grave o condenado à pena restritiva de direitos que:\n\nI - descumprir, injustificadamente, a restrição imposta;\n\nII - retardar, injustificadamente, o cumprimento da obrigação imposta;\n\nIII - inobservar os deveres previstos nos incisos II e V do artigo 39 desta lei.",
+      "hash": "8212744c3ecdb163a5ffebc83f5e696b2da4b2b0a14dd8ec57a5288d16f7e5cb"
+    },
+    {
+      "numero": "52",
+      "rotulo": "Art. 52",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO II — Das faltas disciplinares",
+      "texto": "A prática de fato previsto como crime doloso constitui falta grave e, quando ocasionar subversão da ordem ou disciplina internas, sujeitará o preso provisório, ou condenado, nacional ou estrangeiro, sem prejuízo da sanção penal, ao regime disciplinar diferenciado, com as seguintes características: (Redação dada pela Lei nº 13.964, de 2019)\n\nI - duração máxima de até 2 (dois) anos, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie; (Redação dada pela Lei nº 13.964, de 2019)\n\nII - recolhimento em cela individual; (Redação dada pela Lei nº 13.964, de 2019)\n\nIII - visitas quinzenais, de 2 (duas) pessoas por vez, a serem realizadas em instalações equipadas para impedir o contato físico e a passagem de objetos, por pessoa da família ou, no caso de terceiro, autorizado judicialmente, com duração de 2 (duas) horas; (Redação dada pela Lei nº 13.964, de 2019)\n\nIV - direito do preso à saída da cela por 2 (duas) horas diárias para banho de sol, em grupos de até 4 (quatro) presos, desde que não haja contato com presos do mesmo grupo criminoso; (Redação dada pela Lei nº 13.964, de 2019)\n\nV - entrevistas sempre monitoradas, exceto aquelas com seu defensor, em instalações equipadas para impedir o contato físico e a passagem de objetos, salvo expressa autorização judicial em contrário; (Incluído pela Lei nº 13.964, de 2019)\n\nVI - fiscalização do conteúdo da correspondência; (Incluído pela Lei nº 13.964, de 2019)\n\nVII - participação em audiências judiciais preferencialmente por videoconferência, garantindo-se a participação do defensor no mesmo ambiente do preso. (Incluído pela Lei nº 13.964, de 2019)\n\n§ 1º O regime disciplinar diferenciado também será aplicado aos presos provisórios ou condenados, nacionais ou estrangeiros: (Redação dada pela Lei nº 13.964, de 2019)\n\nI - que apresentem alto risco para a ordem e a segurança do estabelecimento penal ou da sociedade; (Incluído pela Lei nº 13.964, de 2019)\n\nII - sob os quais recaiam fundadas suspeitas de envolvimento ou participação, a qualquer título, em organização criminosa, associação criminosa ou milícia privada, independentemente da prática de falta grave. (Incluído pela Lei nº 13.964, de 2019)\n\nIII - (VETADO); (Incluído pela Lei nº 15.407, de 2026)\n\nIV - (VETADO). (Incluído pela Lei nº 15.407, de 2026)\n\n§ 2º (Revogado). (Redação dada pela Lei nº 13.964, de 2019)\n\n§ 3º Existindo indícios de que o preso exerce liderança em organização criminosa, associação criminosa ou milícia privada, ou que tenha atuação criminosa em 2 (dois) ou mais Estados da Federação, o regime disciplinar diferenciado será obrigatoriamente cumprido em estabelecimento prisional federal. (Incluído pela Lei nº 13.964, de 2019)\n\n§ 4º Na hipótese dos parágrafos anteriores, o regime disciplinar diferenciado poderá ser prorrogado sucessivamente, por períodos de 1 (um) ano, existindo indícios de que o preso: (Incluído pela Lei nº 13.964, de 2019)\n\nI - continua apresentando alto risco para a ordem e a segurança do estabelecimento penal de origem ou da sociedade; (Incluído pela Lei nº 13.964, de 2019)\n\nII - mantém os vínculos com organização criminosa, associação criminosa ou milícia privada, considerados também o perfil criminal e a função desempenhada por ele no grupo criminoso, a operação duradoura do grupo, a superveniência de novos processos criminais e os resultados do tratamento penitenciário. (Incluído pela Lei nº 13.964, de 2019)\n\n§ 5º Na hipótese prevista no § 3º deste artigo, o regime disciplinar diferenciado deverá contar com alta segurança interna e externa, principalmente no que diz respeito à necessidade de se evitar contato do preso com membros de sua organização criminosa, associação criminosa ou milícia privada, ou de grupos rivais. (Incluído pela Lei nº 13.964, de 2019)\n\n§ 6º A visita de que trata o inciso III do caput deste artigo será gravada em sistema de áudio ou de áudio e vídeo, com autorização judicial, e acompanhada por policial penal. (Redação dada pela Lei nº 15.358, de 2026)\n\n§ 7º Após os primeiros 6 (seis) meses de regime disciplinar diferenciado, o preso que não receber a visita de que trata o inciso III do caput deste artigo poderá, após prévio agendamento, ter contato telefônico, que será gravado, com uma pessoa da família, 2 (duas) vezes por mês e por 10 (dez) minutos. (Incluído pela Lei nº 13.964, de 2019)\n\n§ 8º Também estará sujeito ao regime disciplinar diferenciado, nos termos do caput deste artigo, o preso que, tendo cometido crime de violência doméstica e familiar contra a mulher, ameace ou pratique violência contra a vítima ou seus familiares. (Redação dada pela Lei nº 15.410, de 2026)\n\n§ 9º (VETADO). (Incluído pela Lei nº 15.407, de 2026)\n\n§ 10. Desde a data de recolhimento do preso provisório ou condenado e, presentes os pressupostos legais, o diretor do estabelecimento ou outra autoridade administrativa ou o órgão do Ministério Público poderá solicitar ao juiz sua inclusão no regime disciplinar diferenciado. (Incluído pela Lei nº 15.407, de 2026)",
+      "hash": "8c2eb90510c5aed2e6a8025cd4a1b168c5e61e9d1173b2cbc07be9cd09dd095b"
+    },
+    {
+      "numero": "53",
+      "rotulo": "Art. 53",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO III — Das Sanções e das Recompensas",
+      "texto": "Constituem sanções disciplinares:\n\nI - advertência verbal;\n\nII - repreensão;\n\nIII - suspensão ou restrição de direitos (artigo 41, parágrafo único);\n\nIV - isolamento na própria cela, ou em local adequado, nos estabelecimentos que possuam alojamento coletivo, observado o disposto no artigo 88 desta Lei.\n\nV - inclusão no regime disciplinar diferenciado. (Incluído pela Lei nº 10.792, de 2003)",
+      "hash": "a35135d51d933a04673d6a6c7809cc313421667bac6360a29884609ef64e2bd2"
+    },
+    {
+      "numero": "54",
+      "rotulo": "Art. 54",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO III — Das Sanções e das Recompensas",
+      "texto": "As sanções dos incisos I a IV do art. 53 serão aplicadas por ato motivado do diretor do estabelecimento e a do inciso V, por prévio e fundamentado despacho do juiz competente. (Redação dada pela Lei nº 10.792, de 2003)\n\n§ 1o A autorização para a inclusão do preso em regime disciplinar dependerá de requerimento circunstanciado elaborado pelo diretor do estabelecimento ou outra autoridade administrativa. (Incluído pela Lei nº 10.792, de 2003)\n\n§ 2º O juiz decidirá liminarmente sobre o pedido de inclusão de preso em regime disciplinar diferenciado e prolatará decisão final no prazo máximo de 15 (quinze) dias, após manifestação do Ministério Público e da defesa. (Redação dada pela Lei nº 15.407, de 2026)\n\n§ 3º A ausência de manifestação do Ministério Público ou da defesa não configura impedimento para a decisão do juiz competente, respeitado o prazo estabelecido no § 2º deste artigo. (Incluído pela Lei nº 15.407, de 2026)",
+      "hash": "fe313904a9a30f671ce1f22d4e09e5922a2388f41b424769efd37e1d8e644986"
+    },
+    {
+      "numero": "55",
+      "rotulo": "Art. 55",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO III — Das Sanções e das Recompensas",
+      "texto": "As recompensas têm em vista o bom comportamento reconhecido em favor do condenado, de sua colaboração com a disciplina e de sua dedicação ao trabalho.",
+      "hash": "f8207a25467dc30e2bb1a2bd330b8a86a54a341b0f637fea924d1ca10de80eaa"
+    },
+    {
+      "numero": "56",
+      "rotulo": "Art. 56",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO III — Das Sanções e das Recompensas",
+      "texto": "São recompensas:\n\nI - o elogio;\n\nII - a concessão de regalias.\n\nParágrafo único. A legislação local e os regulamentos estabelecerão a natureza e a forma de concessão de regalias.",
+      "hash": "abe138b4af736af473227911dca661d4d34a310b3b930ea8b33f5e45c960b01a"
+    },
+    {
+      "numero": "57",
+      "rotulo": "Art. 57",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO IV — Da Aplicação das Sanções",
+      "texto": "Na aplicação das sanções disciplinares, levar-se-ão em conta a natureza, os motivos, as circunstâncias e as conseqüências do fato, bem como a pessoa do faltoso e seu tempo de prisão. (Redação dada pela Lei nº 10.792, de 2003)\n\nParágrafo único. Nas faltas graves, aplicam-se as sanções previstas nos incisos III a V do art. 53 desta Lei. (Redação dada pela Lei nº 10.792, de 2003)",
+      "hash": "5899bae91d253c35e20f299a0094d4c04a9616729a042159d5ba2e4508936f42"
+    },
+    {
+      "numero": "58",
+      "rotulo": "Art. 58",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO IV — Da Aplicação das Sanções",
+      "texto": "O isolamento, a suspensão e a restrição de direitos não poderão exceder a trinta dias, ressalvada a hipótese do regime disciplinar diferenciado. (Redação dada pela Lei nº 10.792, de 2003)\n\nParágrafo único. O isolamento será sempre comunicado ao Juiz da execução.",
+      "hash": "6d263402e8c55f0097a3f85ce1a5e8c413338215f9487219eec0240366b238fb"
+    },
+    {
+      "numero": "59",
+      "rotulo": "Art. 59",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO V — Do Procedimento Disciplinar",
+      "texto": "Praticada a falta disciplinar, deverá ser instaurado o procedimento para sua apuração, conforme regulamento, assegurado o direito de defesa.\n\nParágrafo único. A decisão será motivada.",
+      "hash": "1219d76d86ea54fc9ea56a405827ca116bed9300cdc1454a3e18e4d027768164"
+    },
+    {
+      "numero": "60",
+      "rotulo": "Art. 60",
+      "capitulo": "TÍTULO II — Do Condenado e do Internado · CAPÍTULO IV — Dos Deveres, dos Direitos e da Disciplina · SUBSEÇÃO V — Do Procedimento Disciplinar",
+      "texto": "A autoridade administrativa poderá decretar o isolamento preventivo do faltoso pelo prazo de até dez dias. A inclusão do preso no regime disciplinar diferenciado, no interesse da disciplina e da averiguação do fato, dependerá de despacho do juiz competente. (Redação dada pela Lei nº 10.792, de 2003)\n\nParágrafo único. O tempo de isolamento ou inclusão preventiva no regime disciplinar diferenciado será computado no período de cumprimento da sanção disciplinar. (Redação dada pela Lei nº 10.792, de 2003)",
+      "hash": "51446e4a9787802fbb11cd6b13d76be5fa144beb39c29bb96ff2d3ae00ec9bcd"
+    },
+    {
+      "numero": "61",
+      "rotulo": "Art. 61",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO I — Disposições Gerais",
+      "texto": "São órgãos da execução penal:\n\nI - o Conselho Nacional de Política Criminal e Penitenciária;\n\nII - o Juízo da Execução;\n\nIII - o Ministério Público;\n\nIV - o Conselho Penitenciário;\n\nV - os Departamentos Penitenciários;\n\nVI - o Patronato;\n\nVII - o Conselho da Comunidade.\n\nVIII - a Defensoria Pública. (Incluído pela Lei nº 12.313, de 2010).",
+      "hash": "7ed5009ed50ae6217954c648fca615dce7f7fd8733396e51423586116ccdfe35"
+    },
+    {
+      "numero": "62",
+      "rotulo": "Art. 62",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO II — Do Conselho Nacional de Política Criminal e Penitenciária",
+      "texto": "O Conselho Nacional de Política Criminal e Penitenciária, com sede na Capital da República, é subordinado ao Ministério da Justiça.",
+      "hash": "c1a91e7d409d27572db4b8a287958f0639e59916eef1490b1a33161a123cb6a5"
+    },
+    {
+      "numero": "63",
+      "rotulo": "Art. 63",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO II — Do Conselho Nacional de Política Criminal e Penitenciária",
+      "texto": "O Conselho Nacional de Política Criminal e Penitenciária será integrado por 13 (treze) membros designados através de ato do Ministério da Justiça, dentre professores e profissionais da área do Direito Penal, Processual Penal, Penitenciário e ciências correlatas, bem como por representantes da comunidade e dos Ministérios da área social.\n\nParágrafo único. O mandato dos membros do Conselho terá duração de 2 (dois) anos, renovado 1/3 (um terço) em cada ano.",
+      "hash": "738d2553c2af4844b7ca27a46eb5ff29a4241cd5e57cfff08647e2ec6b0db133"
+    },
+    {
+      "numero": "64",
+      "rotulo": "Art. 64",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO II — Do Conselho Nacional de Política Criminal e Penitenciária",
+      "texto": "Ao Conselho Nacional de Política Criminal e Penitenciária, no exercício de suas atividades, em âmbito federal ou estadual, incumbe:\n\nI - propor diretrizes da política criminal quanto à prevenção do delito, administração da Justiça Criminal e execução das penas e das medidas de segurança;\n\nII - contribuir na elaboração de planos nacionais de desenvolvimento, sugerindo as metas e prioridades da política criminal e penitenciária;\n\nIII - promover a avaliação periódica do sistema criminal para a sua adequação às necessidades do País;\n\nIV - estimular e promover a pesquisa criminológica;\n\nV - elaborar programa nacional penitenciário de formação e aperfeiçoamento do servidor;\n\nVI - estabelecer regras sobre a arquitetura e construção de estabelecimentos penais e casas de albergados;\n\nVII - estabelecer os critérios para a elaboração da estatística criminal;\n\nVIII - inspecionar e fiscalizar os estabelecimentos penais, bem assim informar-se, mediante relatórios do Conselho Penitenciário, requisições, visitas ou outros meios, acerca do desenvolvimento da execução penal nos Estados, Territórios e Distrito Federal, propondo às autoridades dela incumbida as medidas necessárias ao seu aprimoramento;\n\nIX - representar ao Juiz da execução ou à autoridade administrativa para instauração de sindicância ou procedimento administrativo, em caso de violação das normas referentes à execução penal;\n\nX - representar à autoridade competente para a interdição, no todo ou em parte, de estabelecimento penal.",
+      "hash": "8fc04c07522d468b2e976bf05b09a6204173aead9188c13c5dc20a3da4f2d9cc"
+    },
+    {
+      "numero": "65",
+      "rotulo": "Art. 65",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO III — Do Juízo da Execução",
+      "texto": "A execução penal competirá ao Juiz indicado na lei local de organização judiciária e, na sua ausência, ao da sentença.",
+      "hash": "4d85402753b1c007d2af1cde09f9ecf9f6aa613d497a4db3b811b18b13d1e94d"
+    },
+    {
+      "numero": "66",
+      "rotulo": "Art. 66",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO III — Do Juízo da Execução",
+      "texto": "Compete ao Juiz da execução:\n\nI - aplicar aos casos julgados lei posterior que de qualquer modo favorecer o condenado;\n\nII - declarar extinta a punibilidade;\n\nIII - decidir sobre:\n\na) soma ou unificação de penas;\n\nb) progressão ou regressão nos regimes;\n\nc) detração e remição da pena;\n\nd) suspensão condicional da pena;\n\ne) livramento condicional;\n\nf) incidentes da execução.\n\nIV - autorizar saídas temporárias;\n\nV - determinar:\n\na) a forma de cumprimento da pena restritiva de direitos e fiscalizar sua execução;\n\nb) a conversão da pena restritiva de direitos e de multa em privativa de liberdade;\n\nc) a conversão da pena privativa de liberdade em restritiva de direitos;\n\nd) a aplicação da medida de segurança, bem como a substituição da pena por medida de segurança;\n\ne) a revogação da medida de segurança;\n\nf) a desinternação e o restabelecimento da situação anterior;\n\ng) o cumprimento de pena ou medida de segurança em outra comarca;\n\nh) a remoção do condenado na hipótese prevista no § 1º, do artigo 86, desta Lei.\n\ni) (VETADO); (Incluído pela Lei nº 12.258, de 2010)\n\nj) a utilização do equipamento de monitoração eletrônica pelo condenado nas hipóteses legais; (Incluído pela Lei nº 14.843, de 2024)\n\nVI - zelar pelo correto cumprimento da pena e da medida de segurança;\n\nVII - inspecionar, mensalmente, os estabelecimentos penais, tomando providências para o adequado funcionamento e promovendo, quando for o caso, a apuração de responsabilidade;\n\nVIII - interditar, no todo ou em parte, estabelecimento penal que estiver funcionando em condições inadequadas ou com infringência aos dispositivos desta Lei;\n\nIX - compor e instalar o Conselho da Comunidade.\n\nX – emitir anualmente atestado de pena a cumprir. (Incluído pela Lei nº 10.713, de 2003)",
+      "hash": "d3e82bb01442cae7637927365a7c07b7e5ca7cbaff5c69ea269f825c57faa78f"
+    },
+    {
+      "numero": "67",
+      "rotulo": "Art. 67",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO IV — Do Ministério Público",
+      "texto": "O Ministério Público fiscalizará a execução da pena e da medida de segurança, oficiando no processo executivo e nos incidentes da execução.",
+      "hash": "3feee3d602c9469aba5c6c74434a84dc7ef0efc669dce76cf91080e9bef5d095"
+    },
+    {
+      "numero": "68",
+      "rotulo": "Art. 68",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO IV — Do Ministério Público",
+      "texto": "Incumbe, ainda, ao Ministério Público:\n\nI - fiscalizar a regularidade formal das guias de recolhimento e de internamento;\n\nII - requerer:\n\na) todas as providências necessárias ao desenvolvimento do processo executivo;\n\nb) a instauração dos incidentes de excesso ou desvio de execução;\n\nc) a aplicação de medida de segurança, bem como a substituição da pena por medida de segurança;\n\nd) a revogação da medida de segurança;\n\ne) a conversão de penas, a progressão ou regressão nos regimes e a revogação da suspensão condicional da pena e do livramento condicional;\n\nf) a internação, a desinternação e o restabelecimento da situação anterior.\n\nIII - interpor recursos de decisões proferidas pela autoridade judiciária, durante a execução.\n\nParágrafo único. O órgão do Ministério Público visitará mensalmente os estabelecimentos penais, registrando a sua presença em livro próprio.",
+      "hash": "227664ec2896a55eaa21d0b2b01dcb98d823cd89e87273e48b47c6c4f597b896"
+    },
+    {
+      "numero": "69",
+      "rotulo": "Art. 69",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO V — Do Conselho Penitenciário",
+      "texto": "O Conselho Penitenciário é órgão consultivo e fiscalizador da execução da pena.\n\n§ 1º O Conselho será integrado por membros nomeados pelo Governador do Estado, do Distrito Federal e dos Territórios, dentre professores e profissionais da área do Direito Penal, Processual Penal, Penitenciário e ciências correlatas, bem como por representantes da comunidade. A legislação federal e estadual regulará o seu funcionamento.\n\n§ 2º O mandato dos membros do Conselho Penitenciário terá a duração de 4 (quatro) anos.",
+      "hash": "b0040220ab5405ab31f4361eb5906296e3380860fc658beec0979bec9b8a19f7"
+    },
+    {
+      "numero": "70",
+      "rotulo": "Art. 70",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO V — Do Conselho Penitenciário",
+      "texto": "Incumbe ao Conselho Penitenciário:\n\nI - emitir parecer sobre indulto e comutação de pena, excetuada a hipótese de pedido de indulto com base no estado de saúde do preso; (Redação dada pela Lei nº 10.792, de 2003)\n\nII - inspecionar os estabelecimentos e serviços penais;\n\nIII - apresentar, no 1º (primeiro) trimestre de cada ano, ao Conselho Nacional de Política Criminal e Penitenciária, relatório dos trabalhos efetuados no exercício anterior;\n\nIV - supervisionar os patronatos, bem como a assistência aos egressos.",
+      "hash": "06566c15b79bd249a23727d35cce77f6f119c6863cc0cf9908d67a743e36a674"
+    },
+    {
+      "numero": "71",
+      "rotulo": "Art. 71",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VI — Dos Departamentos Penitenciários · SEÇÃO I — Do Departamento Penitenciário Nacional",
+      "texto": "O Departamento Penitenciário Nacional, subordinado ao Ministério da Justiça, é órgão executivo da Política Penitenciária Nacional e de apoio administrativo e financeiro do Conselho Nacional de Política Criminal e Penitenciária.",
+      "hash": "69f9639bd8ed6e1b70149129391d7a456cb5ccd19458aa7116966c6f6eda6d44"
+    },
+    {
+      "numero": "72",
+      "rotulo": "Art. 72",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VI — Dos Departamentos Penitenciários · SEÇÃO I — Do Departamento Penitenciário Nacional",
+      "texto": "São atribuições do Departamento Penitenciário Nacional:\n\nI - acompanhar a fiel aplicação das normas de execução penal em todo o Território Nacional;\n\nII - inspecionar e fiscalizar periodicamente os estabelecimentos e serviços penais;\n\nIII - assistir tecnicamente as Unidades Federativas na implementação dos princípios e regras estabelecidos nesta Lei;\n\nIV - colaborar com as Unidades Federativas mediante convênios, na implantação de estabelecimentos e serviços penais;\n\nV - colaborar com as Unidades Federativas para a realização de cursos de formação de pessoal penitenciário e de ensino profissionalizante do condenado e do internado.\n\nVI – estabelecer, mediante convênios com as unidades federativas, o cadastro nacional das vagas existentes em estabelecimentos locais destinadas ao cumprimento de penas privativas de liberdade aplicadas pela justiça de outra unidade federativa, em especial para presos sujeitos a regime disciplinar. (Incluído pela Lei nº 10.792, de 2003)\n\nVII - acompanhar a execução da pena das mulheres beneficiadas pela progressão especial de que trata o § 3º do art. 112 desta Lei, monitorando sua integração social e a ocorrência de reincidência, específica ou não, mediante a realização de avaliações periódicas e de estatísticas criminais. (Incluído pela Lei nº 13.769, de 2018)\n\n§ 1º Incumbem também ao Departamento a coordenação e supervisão dos estabelecimentos penais e de internamento federais. (Redação dada pela Lei nº 13.769, de 2018)\n\n§ 2º Os resultados obtidos por meio do monitoramento e das avaliações periódicas previstas no inciso VII do caput deste artigo serão utilizados para, em função da efetividade da progressão especial para a ressocialização das mulheres de que trata o § 3º do art. 112 desta Lei, avaliar eventual desnecessidade do regime fechado de cumprimento de pena para essas mulheres nos casos de crimes cometidos sem violência ou grave ameaça. (Incluído pela Lei nº 13.769, de 2018)",
+      "hash": "27f7b4a7cda4c18569d3248bf8547fc492578d446493d52d8ba8c0de7f91db1d"
+    },
+    {
+      "numero": "73",
+      "rotulo": "Art. 73",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VI — Dos Departamentos Penitenciários · SEÇÃO II — Do Departamento Penitenciário Local",
+      "texto": "A legislação local poderá criar Departamento Penitenciário ou órgão similar, com as atribuições que estabelecer.",
+      "hash": "4fe2cbfd6de0d0ba503ec1c8ce0f6e8819a46af846b67d9390ba1b71cf28e9ad"
+    },
+    {
+      "numero": "74",
+      "rotulo": "Art. 74",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VI — Dos Departamentos Penitenciários · SEÇÃO II — Do Departamento Penitenciário Local",
+      "texto": "O Departamento Penitenciário local, ou órgão similar, tem por finalidade supervisionar e coordenar os estabelecimentos penais da Unidade da Federação a que pertencer.\n\nParágrafo único. Os órgãos referidos no caput deste artigo realizarão o acompanhamento de que trata o inciso VII do caput do art. 72 desta Lei e encaminharão ao Departamento Penitenciário Nacional os resultados obtidos. (Incluído pela Lei nº 13.769, de 2018)",
+      "hash": "654f572c5bf848b7f68c31efcc54ac979ce2598eec9f8ce4cd87ce00da6c003b"
+    },
+    {
+      "numero": "75",
+      "rotulo": "Art. 75",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VI — Dos Departamentos Penitenciários · SEÇÃO III — Da Direção e do Pessoal dos Estabelecimentos Penais",
+      "texto": "O ocupante do cargo de diretor de estabelecimento deverá satisfazer os seguintes requisitos:\n\nI - ser portador de diploma de nível superior de Direito, ou Psicologia, ou Ciências Sociais, ou Pedagogia, ou Serviços Sociais;\n\nII - possuir experiência administrativa na área;\n\nIII - ter idoneidade moral e reconhecida aptidão para o desempenho da função.\n\nParágrafo único. O diretor deverá residir no estabelecimento, ou nas proximidades, e dedicará tempo integral à sua função.",
+      "hash": "877ac7ac6bc56885851cd1cd7430c4d0e69c317e4aa2fa8272414e9a87c95b0a"
+    },
+    {
+      "numero": "76",
+      "rotulo": "Art. 76",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VI — Dos Departamentos Penitenciários · SEÇÃO III — Da Direção e do Pessoal dos Estabelecimentos Penais",
+      "texto": "O Quadro do Pessoal Penitenciário será organizado em diferentes categorias funcionais, segundo as necessidades do serviço, com especificação de atribuições relativas às funções de direção, chefia e assessoramento do estabelecimento e às demais funções.",
+      "hash": "9c372d1fac4f48bdfbf170ccec1437a1c84ce2cdf12cf0467617685ebae71713"
+    },
+    {
+      "numero": "77",
+      "rotulo": "Art. 77",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VI — Dos Departamentos Penitenciários · SEÇÃO III — Da Direção e do Pessoal dos Estabelecimentos Penais",
+      "texto": "A escolha do pessoal administrativo, especializado, de instrução técnica e de vigilância atenderá a vocação, preparação profissional e antecedentes pessoais do candidato.\n\n§ 1° O ingresso do pessoal penitenciário, bem como a progressão ou a ascensão funcional dependerão de cursos específicos de formação, procedendo-se à reciclagem periódica dos servidores em exercício.\n\n§ 2º No estabelecimento para mulheres somente se permitirá o trabalho de pessoal do sexo feminino, salvo quando se tratar de pessoal técnico especializado.",
+      "hash": "27ea6a00e605a0468181b48573bcee78ebf358798d78aa80db18436622980a7e"
+    },
+    {
+      "numero": "78",
+      "rotulo": "Art. 78",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VII — Do Patronato",
+      "texto": "O Patronato público ou particular destina-se a prestar assistência aos albergados e aos egressos (artigo 26).",
+      "hash": "07bb2243e182509ad746087344fd4d79a98d3446fc8a32137d4ab2082068667c"
+    },
+    {
+      "numero": "79",
+      "rotulo": "Art. 79",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VII — Do Patronato",
+      "texto": "Incumbe também ao Patronato:\n\nI - orientar os condenados à pena restritiva de direitos;\n\nII - fiscalizar o cumprimento das penas de prestação de serviço à comunidade e de limitação de fim de semana;\n\nIII - colaborar na fiscalização do cumprimento das condições da suspensão e do livramento condicional.",
+      "hash": "c49c0169421cf979169d12308adc10ca95cf9043bb165c469dc8bf2d9d61b040"
+    },
+    {
+      "numero": "80",
+      "rotulo": "Art. 80",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VIII — Do Conselho da Comunidade",
+      "texto": "Haverá, em cada comarca, um Conselho da Comunidade composto, no mínimo, por 1 (um) representante de associação comercial ou industrial, 1 (um) advogado indicado pela Seção da Ordem dos Advogados do Brasil, 1 (um) Defensor Público indicado pelo Defensor Público Geral e 1 (um) assistente social escolhido pela Delegacia Seccional do Conselho Nacional de Assistentes Sociais. (Redação dada pela Lei nº 12.313, de 2010).\n\nParágrafo único. Na falta da representação prevista neste artigo, ficará a critério do Juiz da execução a escolha dos integrantes do Conselho.",
+      "hash": "d0144eafc7dd7fdac1b19beb513f53d6f549eaf780ff3a03e24ed4c4e02b04cd"
+    },
+    {
+      "numero": "81",
+      "rotulo": "Art. 81",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO VIII — Do Conselho da Comunidade",
+      "texto": "Incumbe ao Conselho da Comunidade:\n\nI - visitar, pelo menos mensalmente, os estabelecimentos penais existentes na comarca;\n\nII - entrevistar presos;\n\nIII - apresentar relatórios mensais ao Juiz da execução e ao Conselho Penitenciário;\n\nIV - diligenciar a obtenção de recursos materiais e humanos para melhor assistência ao preso ou internado, em harmonia com a direção do estabelecimento.",
+      "hash": "73511460218e7654d0c4fac9250b652710ec4c07d5d99a696c013e974e74dad6"
+    },
+    {
+      "numero": "81-A",
+      "rotulo": "Art. 81-A",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO IX — DA DEFENSORIA PÚBLICA (Incluído pela Lei nº 12.313, de 2010)",
+      "texto": "A Defensoria Pública velará pela regular execução da pena e da medida de segurança, oficiando, no processo executivo e nos incidentes da execução, para a defesa dos necessitados em todos os graus e instâncias, de forma individual e coletiva. (Incluído pela Lei nº 12.313, de 2010).",
+      "hash": "d228be92f955983c79f29c0c0e2f43fdc8f90519f3029f897cb6eb931de117d5"
+    },
+    {
+      "numero": "81-B",
+      "rotulo": "Art. 81-B",
+      "capitulo": "TÍTULO III — Dos Órgãos da Execução Penal · CAPÍTULO IX — DA DEFENSORIA PÚBLICA (Incluído pela Lei nº 12.313, de 2010)",
+      "texto": "Incumbe, ainda, à Defensoria Pública: (Incluído pela Lei nº 12.313, de 2010).\n\nI - requerer: (Incluído pela Lei nº 12.313, de 2010).\n\na) todas as providências necessárias ao desenvolvimento do processo executivo; (Incluído pela Lei nº 12.313, de 2010).\n\nb) a aplicação aos casos julgados de lei posterior que de qualquer modo favorecer o condenado; (Incluído pela Lei nº 12.313, de 2010).\n\nc) a declaração de extinção da punibilidade; (Incluído pela Lei nº 12.313, de 2010).\n\nd) a unificação de penas; (Incluído pela Lei nº 12.313, de 2010).\n\ne) a detração e remição da pena; (Incluído pela Lei nº 12.313, de 2010).\n\nf) a instauração dos incidentes de excesso ou desvio de execução; (Incluído pela Lei nº 12.313, de 2010).\n\ng) a aplicação de medida de segurança e sua revogação, bem como a substituição da pena por medida de segurança; (Incluído pela Lei nº 12.313, de 2010).\n\nh) a conversão de penas, a progressão nos regimes, a suspensão condicional da pena, o livramento condicional, a comutação de pena e o indulto; (Incluído pela Lei nº 12.313, de 2010).\n\ni) a autorização de saídas temporárias; (Incluído pela Lei nº 12.313, de 2010).\n\nj) a internação, a desinternação e o restabelecimento da situação anterior; (Incluído pela Lei nº 12.313, de 2010).\n\nk) o cumprimento de pena ou medida de segurança em outra comarca; (Incluído pela Lei nº 12.313, de 2010).\n\nl) a remoção do condenado na hipótese prevista no § 1o do art. 86 desta Lei; (Incluído pela Lei nº 12.313, de 2010).\n\nII - requerer a emissão anual do atestado de pena a cumprir; (Incluído pela Lei nº 12.313, de 2010).\n\nIII - interpor recursos de decisões proferidas pela autoridade judiciária ou administrativa durante a execução; (Incluído pela Lei nº 12.313, de 2010).\n\nIV - representar ao Juiz da execução ou à autoridade administrativa para instauração de sindicância ou procedimento administrativo em caso de violação das normas referentes à execução penal; (Incluído pela Lei nº 12.313, de 2010).\n\nV - visitar os estabelecimentos penais, tomando providências para o adequado funcionamento, e requerer, quando for o caso, a apuração de responsabilidade; (Incluído pela Lei nº 12.313, de 2010).\n\nVI - requerer à autoridade competente a interdição, no todo ou em parte, de estabelecimento penal. (Incluído pela Lei nº 12.313, de 2010).\n\nParágrafo único. O órgão da Defensoria Pública visitará periodicamente os estabelecimentos penais, registrando a sua presença em livro próprio. (Incluído pela Lei nº 12.313, de 2010).",
+      "hash": "7456029e3cd319a35361c2bb45f66c1a443a27ce5f58fdb6a6888b04965cfb70"
+    },
+    {
+      "numero": "82",
+      "rotulo": "Art. 82",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO I — Disposições Gerais",
+      "texto": "Os estabelecimentos penais destinam-se ao condenado, ao submetido à medida de segurança, ao preso provisório e ao egresso.\n\n§ 1° A mulher e o maior de sessenta anos, separadamente, serão recolhidos a estabelecimento próprio e adequado à sua condição pessoal. (Redação dada pela Lei nº 9.460, de 1997)\n\n§ 2º - O mesmo conjunto arquitetônico poderá abrigar estabelecimentos de destinação diversa desde que devidamente isolados.",
+      "hash": "206ee3bdd01da2d124b4455d9bf41693e76c87574bf1ad43d79f1448483a1731"
+    },
+    {
+      "numero": "83",
+      "rotulo": "Art. 83",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO I — Disposições Gerais",
+      "texto": "O estabelecimento penal, conforme a sua natureza, deverá contar em suas dependências com áreas e serviços destinados a dar assistência, educação, trabalho, recreação e prática esportiva.\n\n§ 1º Haverá instalação destinada a estágio de estudantes universitários. (Renumerado pela Lei nº 9.046, de 1995)\n\n§ 2o Os estabelecimentos penais destinados a mulheres serão dotados de berçário, onde as condenadas possam cuidar de seus filhos, inclusive amamentá-los, no mínimo, até 6 (seis) meses de idade. (Redação dada pela Lei nº 11.942, de 2009)\n\n§ 3o Os estabelecimentos de que trata o § 2o deste artigo deverão possuir, exclusivamente, agentes do sexo feminino na segurança de suas dependências internas. (Incluído pela Lei nº 12.121, de 2009).\n\n§ 4o Serão instaladas salas de aulas destinadas a cursos do ensino básico e profissionalizante. (Incluído pela Lei nº 12.245, de 2010)\n\n§ 5o Haverá instalação destinada à Defensoria Pública. (Incluído pela Lei nº 12.313, de 2010).",
+      "hash": "5138e3fe8f3e80886f3a50ca327f3167ad1b02839bfcf6ebb2d5aba8823e9cd7"
+    },
+    {
+      "numero": "83-A",
+      "rotulo": "Art. 83-A",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO I — Disposições Gerais",
+      "texto": "Poderão ser objeto de execução indireta as atividades materiais acessórias, instrumentais ou complementares desenvolvidas em estabelecimentos penais, e notadamente: (Incluído pela Lei nº 13.190, de 2015).\n\nI - serviços de conservação, limpeza, informática, copeiragem, portaria, recepção, reprografia, telecomunicações, lavanderia e manutenção de prédios, instalações e equipamentos internos e externos; (Incluído pela Lei nº 13.190, de 2015).\n\nII - serviços relacionados à execução de trabalho pelo preso. (Incluído pela Lei nº 13.190, de 2015).\n\n§ 1o A execução indireta será realizada sob supervisão e fiscalização do poder público. (Incluído pela Lei nº 13.190, de 2015).\n\n§ 2o Os serviços relacionados neste artigo poderão compreender o fornecimento de materiais, equipamentos, máquinas e profissionais. (Incluído pela Lei nº 13.190, de 2015).",
+      "hash": "3d6875ae28383833412d09e0fc98bbdf495ad0b4ac0dd6e5b84f3e8deb268f70"
+    },
+    {
+      "numero": "83-B",
+      "rotulo": "Art. 83-B",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO I — Disposições Gerais",
+      "texto": "São indelegáveis as funções de direção, chefia e coordenação no âmbito do sistema penal, bem como todas as atividades que exijam o exercício do poder de polícia, e notadamente: (Incluído pela Lei nº 13.190, de 2015).\n\nI - classificação de condenados; (Incluído pela Lei nº 13.190, de 2015).\n\nII - aplicação de sanções disciplinares; (Incluído pela Lei nº 13.190, de 2015).\n\nIII - controle de rebeliões; (Incluído pela Lei nº 13.190, de 2015).\n\nIV - transporte de presos para órgãos do Poder Judiciário, hospitais e outros locais externos aos estabelecimentos penais. (Incluído pela Lei nº 13.190, de 2015).",
+      "hash": "70d31d9be81979d46cd8118fcba99223cadff5d2f7e02e42ab67f8efc7c83b3b"
+    },
+    {
+      "numero": "84",
+      "rotulo": "Art. 84",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO I — Disposições Gerais",
+      "texto": "O preso provisório ficará separado do condenado por sentença transitada em julgado.\n\n§ 1o Os presos provisórios ficarão separados de acordo com os seguintes critérios: (Redação dada pela Lei nº 13.167, de 2015)\n\nI - acusados pela prática de crimes hediondos ou equiparados; (Incluído pela Lei nº 13.167, de 2015)\n\nII - acusados pela prática de crimes cometidos com violência ou grave ameaça à pessoa; (Incluído pela Lei nº 13.167, de 2015)\n\nIII - acusados pela prática de outros crimes ou contravenções diversos dos apontados nos incisos I e II. (Incluído pela Lei nº 13.167, de 2015)\n\n§ 2° O preso que, ao tempo do fato, era funcionário da Administração da Justiça Criminal ficará em dependência separada.\n\n§ 3o Os presos condenados ficarão separados de acordo com os seguintes critérios: (Incluído pela Lei nº 13.167, de 2015)\n\nI - condenados pela prática de crimes hediondos ou equiparados; (Incluído pela Lei nº 13.167, de 2015)\n\nII - reincidentes condenados pela prática de crimes cometidos com violência ou grave ameaça à pessoa; (Incluído pela Lei nº 13.167, de 2015)\n\nIII - primários condenados pela prática de crimes cometidos com violência ou grave ameaça à pessoa; (Incluído pela Lei nº 13.167, de 2015)\n\nIV - demais condenados pela prática de outros crimes ou contravenções em situação diversa das previstas nos incisos I, II e III. (Incluído pela Lei nº 13.167, de 2015)\n\n§ 4o O preso que tiver sua integridade física, moral ou psicológica ameaçada pela convivência com os demais presos ficará segregado em local próprio. (Incluído pela Lei nº 13.167, de 2015)",
+      "hash": "c9a1091ef43988529324c51bf91ae85d77e336c8bd4d58807c300c58432fbf96"
+    },
+    {
+      "numero": "85",
+      "rotulo": "Art. 85",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO I — Disposições Gerais",
+      "texto": "O estabelecimento penal deverá ter lotação compatível com a sua estrutura e finalidade.\n\nParágrafo único. O Conselho Nacional de Política Criminal e Penitenciária determinará o limite máximo de capacidade do estabelecimento, atendendo a sua natureza e peculiaridades.",
+      "hash": "5e6e58647dce5438ec6fb57d1948461f78ced067e99060c99f3cfba4397b9d57"
+    },
+    {
+      "numero": "86",
+      "rotulo": "Art. 86",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO I — Disposições Gerais",
+      "texto": "As penas privativas de liberdade aplicadas pela Justiça de uma Unidade Federativa podem ser executadas em outra unidade, em estabelecimento local ou da União.\n\n§ 1o A União Federal poderá construir estabelecimento penal em local distante da condenação para recolher os condenados, quando a medida se justifique no interesse da segurança pública ou do próprio condenado. (Redação dada pela Lei nº 10.792, de 2003)\n\n§ 2° Conforme a natureza do estabelecimento, nele poderão trabalhar os liberados ou egressos que se dediquem a obras públicas ou ao aproveitamento de terras ociosas.\n\n§ 3º Caberá ao juiz competente, no prazo de 24 (vinte e quatro) horas, a requerimento da administração penitenciária, definir o estabelecimento prisional adequado para abrigar o preso provisório ou condenado, em atenção ao regime e aos requisitos estabelecidos. (Redação dada pela Lei nº 15.358, de 2026)\n\n§ 4º Será transferido para estabelecimento penal localizado em outra unidade federativa, inclusive da União, o condenado ou preso provisório que, tendo cometido crime de violência doméstica e familiar contra a mulher, ameace ou pratique violência contra a vítima ou seus familiares durante o cumprimento da pena. (Redação dada pela Lei nº 15.410, de 2026)\n\n§ 5º Na hipótese de risco iminente e grave à segurança, à vida ou à integridade física de detento, de servidor ou de terceiros, como nos casos de motim, rebelião ou outras situações de grave perturbação da ordem no estabelecimento prisional, a administração penitenciária poderá promover, em caráter excepcional, a transferência de presos para outros estabelecimentos prisionais e deverá comunicá-la imediatamente ao juiz competente, que decidirá, no prazo de 24 (vinte e quatro) horas, sobre os respectivos destinos. (Incluído pela Lei nº 15.358, de 2026)",
+      "hash": "f9d40414ea209f29996a564dead9681e812ac12e1dcfaae87de023ffc0c10678"
+    },
+    {
+      "numero": "87",
+      "rotulo": "Art. 87",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO II — Da Penitenciária",
+      "texto": "A penitenciária destina-se ao condenado à pena de reclusão, em regime fechado.\n\nParágrafo único. A União Federal, os Estados, o Distrito Federal e os Territórios poderão construir Penitenciárias destinadas, exclusivamente, aos presos provisórios e condenados que estejam em regime fechado, sujeitos ao regime disciplinar diferenciado, nos termos do art. 52 desta Lei. (Incluído pela Lei nº 10.792, de 2003)",
+      "hash": "e7ac184b7e33f616a675b57eda7cc603b6e0b80d614489d8b8be6f57d5dbc3b1"
+    },
+    {
+      "numero": "88",
+      "rotulo": "Art. 88",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO II — Da Penitenciária",
+      "texto": "O condenado será alojado em cela individual que conterá dormitório, aparelho sanitário e lavatório.\n\nParágrafo único. São requisitos básicos da unidade celular:\n\na) salubridade do ambiente pela concorrência dos fatores de aeração, insolação e condicionamento térmico adequado à existência humana;\n\nb) área mínima de 6,00m2 (seis metros quadrados).",
+      "hash": "c8945ee3d04d7358a5697b62f27bb51a8f2f8e7334845b36fa32231d254826a9"
+    },
+    {
+      "numero": "89",
+      "rotulo": "Art. 89",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO II — Da Penitenciária",
+      "texto": "Além dos requisitos referidos no art. 88, a penitenciária de mulheres será dotada de seção para gestante e parturiente e de creche para abrigar crianças maiores de 6 (seis) meses e menores de 7 (sete) anos, com a finalidade de assistir a criança desamparada cuja responsável estiver presa. (Redação dada pela Lei nº 11.942, de 2009)\n\nParágrafo único. São requisitos básicos da seção e da creche referidas neste artigo: (Incluído pela Lei nº 11.942, de 2009)\n\nI – atendimento por pessoal qualificado, de acordo com as diretrizes adotadas pela legislação educacional e em unidades autônomas; e (Incluído pela Lei nº 11.942, de 2009)\n\nII – horário de funcionamento que garanta a melhor assistência à criança e à sua responsável. (Incluído pela Lei nº 11.942, de 2009)",
+      "hash": "c1711ca9818b0594446628c238e2e16dcf5e6b0b9c257c347fb9c92f240a8caa"
+    },
+    {
+      "numero": "90",
+      "rotulo": "Art. 90",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO II — Da Penitenciária",
+      "texto": "A penitenciária de homens será construída, em local afastado do centro urbano, à distância que não restrinja a visitação.",
+      "hash": "56701237f78b4d0a71431da79fa632d7a0e0e9883b6c455555c577a587b92a06"
+    },
+    {
+      "numero": "91",
+      "rotulo": "Art. 91",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO III — Da Colônia Agrícola, Industrial ou Similar",
+      "texto": "A Colônia Agrícola, Industrial ou Similar destina-se ao cumprimento da pena em regime semi-aberto.",
+      "hash": "aaea9e226c3792fb156e64850388985d68465d94e17e45868e1a376ed61f9e3b"
+    },
+    {
+      "numero": "92",
+      "rotulo": "Art. 92",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO III — Da Colônia Agrícola, Industrial ou Similar",
+      "texto": "O condenado poderá ser alojado em compartimento coletivo, observados os requisitos da letra a, do parágrafo único, do artigo 88, desta Lei.\n\nParágrafo único. São também requisitos básicos das dependências coletivas:\n\na) a seleção adequada dos presos;\n\nb) o limite de capacidade máxima que atenda os objetivos de individualização da pena.",
+      "hash": "1d9244c14153947c609488843064ab3a09dee207e1d7ea61c69302bec71f2f73"
+    },
+    {
+      "numero": "93",
+      "rotulo": "Art. 93",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO IV — Da Casa do Albergado",
+      "texto": "A Casa do Albergado destina-se ao cumprimento de pena privativa de liberdade, em regime aberto, e da pena de limitação de fim de semana.",
+      "hash": "6e769b8295f9d579dfa4f5086bf7ac8bc739cc6d0c71cebdc7b7659883935ff3"
+    },
+    {
+      "numero": "94",
+      "rotulo": "Art. 94",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO IV — Da Casa do Albergado",
+      "texto": "O prédio deverá situar-se em centro urbano, separado dos demais estabelecimentos, e caracterizar-se pela ausência de obstáculos físicos contra a fuga.",
+      "hash": "69a73d69f55930a55d25858478f2d533e4ca941772e88c0ed8ef885afb490687"
+    },
+    {
+      "numero": "95",
+      "rotulo": "Art. 95",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO IV — Da Casa do Albergado",
+      "texto": "Em cada região haverá, pelo menos, uma Casa do Albergado, a qual deverá conter, além dos aposentos para acomodar os presos, local adequado para cursos e palestras.\n\nParágrafo único. O estabelecimento terá instalações para os serviços de fiscalização e orientação dos condenados.",
+      "hash": "c9032a3f206ce77290f7a5e678ec041a412e562e15437d7427bf9119d072eba5"
+    },
+    {
+      "numero": "96",
+      "rotulo": "Art. 96",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO V — Do Centro de Observação",
+      "texto": "No Centro de Observação realizar-se-ão os exames gerais e o criminológico, cujos resultados serão encaminhados à Comissão Técnica de Classificação.\n\nParágrafo único. No Centro poderão ser realizadas pesquisas criminológicas.",
+      "hash": "4559fbb246c4b0d3a6075f6dfb0f7968269c3dfa3f776510014f83ba4848227a"
+    },
+    {
+      "numero": "97",
+      "rotulo": "Art. 97",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO V — Do Centro de Observação",
+      "texto": "O Centro de Observação será instalado em unidade autônoma ou em anexo a estabelecimento penal.",
+      "hash": "019f62ff5f148ef73014eafce8f5469c6de6b3580f4971ff27d10b55a9008689"
+    },
+    {
+      "numero": "98",
+      "rotulo": "Art. 98",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO V — Do Centro de Observação",
+      "texto": "Os exames poderão ser realizados pela Comissão Técnica de Classificação, na falta do Centro de Observação.",
+      "hash": "15f47bd04e8122036f47688fd952ce87f7a20fe362e9072c6eec3ace361faefb"
+    },
+    {
+      "numero": "99",
+      "rotulo": "Art. 99",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO VI — Do Hospital de Custódia e Tratamento Psiquiátrico",
+      "texto": "O Hospital de Custódia e Tratamento Psiquiátrico destina-se aos inimputáveis e semi-imputáveis referidos no artigo 26 e seu parágrafo único do Código Penal.\n\nParágrafo único. Aplica-se ao hospital, no que couber, o disposto no parágrafo único, do artigo 88, desta Lei.",
+      "hash": "d8f74553fe3883cbb1e1e8022965eee5b2f0ea3ab60ea5742340fe77fd38482a"
+    },
+    {
+      "numero": "100",
+      "rotulo": "Art. 100",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO VI — Do Hospital de Custódia e Tratamento Psiquiátrico",
+      "texto": "O exame psiquiátrico e os demais exames necessários ao tratamento são obrigatórios para todos os internados.",
+      "hash": "c742a4fb32fa9a6a3f8c715d4bce7716e9152b4511aecd7a49100ec42e4f57cc"
+    },
+    {
+      "numero": "101",
+      "rotulo": "Art. 101",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO VI — Do Hospital de Custódia e Tratamento Psiquiátrico",
+      "texto": "O tratamento ambulatorial, previsto no artigo 97, segunda parte, do Código Penal, será realizado no Hospital de Custódia e Tratamento Psiquiátrico ou em outro local com dependência médica adequada.",
+      "hash": "bc40635212dde05c74dde57a4ddad6dfa72bb0288378acee01bcc45a9b6bb7dc"
+    },
+    {
+      "numero": "102",
+      "rotulo": "Art. 102",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO VII — Da Cadeia Pública",
+      "texto": "A cadeia pública destina-se ao recolhimento de presos provisórios.",
+      "hash": "4dee1d9385fa3e541db58e52e1cb31af83fe37e1e3c6e49cc23f3c9b7956782d"
+    },
+    {
+      "numero": "103",
+      "rotulo": "Art. 103",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO VII — Da Cadeia Pública",
+      "texto": "Cada comarca terá, pelo menos 1 (uma) cadeia pública a fim de resguardar o interesse da Administração da Justiça Criminal e a permanência do preso em local próximo ao seu meio social e familiar.",
+      "hash": "ffc7ea84d03eeb3f0136e678d383d40dea806ae5c742b24250d04ac94d1002c9"
+    },
+    {
+      "numero": "104",
+      "rotulo": "Art. 104",
+      "capitulo": "TÍTULO IV — Dos Estabelecimentos Penais · CAPÍTULO VII — Da Cadeia Pública",
+      "texto": "O estabelecimento de que trata este Capítulo será instalado próximo de centro urbano, observando-se na construção as exigências mínimas referidas no artigo 88 e seu parágrafo único desta Lei.",
+      "hash": "c0541ec9a0ded34e6b46929478655f4189efb86a26a1164220ce87ddc51654ed"
+    },
+    {
+      "numero": "105",
+      "rotulo": "Art. 105",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO I — Disposições Gerais",
+      "texto": "Transitando em julgado a sentença que aplicar pena privativa de liberdade, se o réu estiver ou vier a ser preso, o Juiz ordenará a expedição de guia de recolhimento para a execução.",
+      "hash": "fe2e16a859e0c47b567dcf26e65a8815ba3df8c1228fe4a45e75af66ebe43312"
+    },
+    {
+      "numero": "106",
+      "rotulo": "Art. 106",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO I — Disposições Gerais",
+      "texto": "A guia de recolhimento, extraída pelo escrivão, que a rubricará em todas as folhas e a assinará com o Juiz, será remetida à autoridade administrativa incumbida da execução e conterá:\n\nI - o nome do condenado;\n\nII - a sua qualificação civil e o número do registro geral no órgão oficial de identificação;\n\nIII - o inteiro teor da denúncia e da sentença condenatória, bem como certidão do trânsito em julgado;\n\nIV - a informação sobre os antecedentes e o grau de instrução;\n\nV - a data da terminação da pena;\n\nVI - outras peças do processo reputadas indispensáveis ao adequado tratamento penitenciário.\n\n§ 1º Ao Ministério Público se dará ciência da guia de recolhimento.\n\n§ 2º A guia de recolhimento será retificada sempre que sobrevier modificação quanto ao início da execução ou ao tempo de duração da pena.\n\n§ 3° Se o condenado, ao tempo do fato, era funcionário da Administração da Justiça Criminal, far-se-á, na guia, menção dessa circunstância, para fins do disposto no § 2°, do artigo 84, desta Lei.",
+      "hash": "0542ca31ca3bcfc34f7c9698cef2ea4d6977a7fd68d7204d8a0b10179f36cd44"
+    },
+    {
+      "numero": "107",
+      "rotulo": "Art. 107",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO I — Disposições Gerais",
+      "texto": "Ninguém será recolhido, para cumprimento de pena privativa de liberdade, sem a guia expedida pela autoridade judiciária.\n\n§ 1° A autoridade administrativa incumbida da execução passará recibo da guia de recolhimento para juntá-la aos autos do processo, e dará ciência dos seus termos ao condenado.\n\n§ 2º As guias de recolhimento serão registradas em livro especial, segundo a ordem cronológica do recebimento, e anexadas ao prontuário do condenado, aditando-se, no curso da execução, o cálculo das remições e de outras retificações posteriores.",
+      "hash": "46f0dc3f085df62fdf81f3796312669be236ed3caa4b7f4a0ba60c0387e20ec1"
+    },
+    {
+      "numero": "108",
+      "rotulo": "Art. 108",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO I — Disposições Gerais",
+      "texto": "O condenado a quem sobrevier doença mental será internado em Hospital de Custódia e Tratamento Psiquiátrico.",
+      "hash": "be40665ed1264f0b9b1e83ba6c217a913567ad3e10b5e0eac684f31e9888764c"
+    },
+    {
+      "numero": "109",
+      "rotulo": "Art. 109",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO I — Disposições Gerais",
+      "texto": "Cumprida ou extinta a pena, o condenado será posto em liberdade, mediante alvará do Juiz, se por outro motivo não estiver preso.",
+      "hash": "9992432bf69d79411d3401d59853b06ad3d357bb05a90a6485adb76bb4a798f7"
+    },
+    {
+      "numero": "110",
+      "rotulo": "Art. 110",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "O Juiz, na sentença, estabelecerá o regime no qual o condenado iniciará o cumprimento da pena privativa de liberdade, observado o disposto no artigo 33 e seus parágrafos do Código Penal.",
+      "hash": "7b9a944c68b23d883b9fcbdf5b5c344dd0ee18e07a9467a91de9473ae069a3bc"
+    },
+    {
+      "numero": "111",
+      "rotulo": "Art. 111",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "Quando houver condenação por mais de um crime, no mesmo processo ou em processos distintos, a determinação do regime de cumprimento será feita pelo resultado da soma ou unificação das penas, observada, quando for o caso, a detração ou remição.\n\nParágrafo único. Sobrevindo condenação no curso da execução, somar-se-á a pena ao restante da que está sendo cumprida, para determinação do regime.",
+      "hash": "ecd5ec145a8ff9400963c8c7ee4d362b0abcb3b95d1ab628d80fdb51a1e2aff2"
+    },
+    {
+      "numero": "112",
+      "rotulo": "Art. 112",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "A pena privativa de liberdade será executada de forma progressiva com a transferência para regime menos rigoroso, a ser determinada pelo juiz, quando o preso tiver cumprido ao menos 1/6 (um sexto) da pena no regime anterior e seu mérito indicar a progressão, observadas as seguintes exceções: (Redação dada pela Lei nº 15.402, de 2026)\n\nI – se o apenado for primário e for condenado pela prática de crime mediante o exercício de violência ou grave ameaça, salvo em relação aos crimes previstos no Título XII da Parte Especial do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), deverão ser cumpridos ao menos 25% (vinte e cinco por cento) da pena; (Redação dada pela Lei nº 15.402, de 2026)\n\nII – se o apenado for reincidente e for condenado pela prática de crime mediante o exercício de violência ou grave ameaça, salvo em relação aos crimes previstos no Título XII da Parte Especial do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), deverão ser cumpridos ao menos 30% (trinta por cento) da pena; (Redação dada pela Lei nº 15.402, de 2026)\n\nIII – se o apenado for reincidente em crime diverso dos crimes referidos nos incisos I e II do caput deste artigo, deverão ser cumpridos ao menos 20% (vinte por cento) da pena; (Redação dada pela Lei nº 15.402, de 2026)\n\nIV - 30% (trinta por cento) da pena, se o apenado for reincidente em crime cometido com violência à pessoa ou grave ameaça; (Incluído pela Lei nº 13.964, de 2019) (Vigência)\n\nV - 70% (setenta por cento) da pena, se o apenado for condenado pela prática de crime hediondo ou equiparado, se for primário; (Redação dada pela Lei nº 15.358, de 2026)\n\nVI - 75% (setenta e cinco por cento) da pena, se o apenado for: (Redação dada pela Lei nº 15.358, de 2026)\n\na) condenado pela prática de crime hediondo ou equiparado, com resultado morte, se for primário, vedado o livramento condicional; (Incluído pela Lei nº 13.964, de 2019) (Vigência)\n\nb) condenado por exercer o comando, individual ou coletivo, de organização criminosa ultraviolenta estruturada para a prática de crime hediondo ou equiparado, vedado o livramento condicional; (Redação dada pela Lei nº 15.358, de 2026)\n\nc) condenado pela prática do crime de constituição de milícia privada; (Incluído pela Lei nº 13.964, de 2019) (Vigência)\n\nd) condenado pela prática de feminicídio, se for primário, vedado o livramento condicional; (Incluído pela Lei nº 15.358, de 2026)\n\nVI-A - (revogado); (Redação dada pela Lei nº 15.358, de 2026)\n\nVII - 80% (oitenta por cento) da pena, se o apenado for reincidente na prática de crime hediondo ou equiparado; (Redação dada pela Lei nº 15.358, de 2026)\n\nVIII - 85% (oitenta e cinco por cento) da pena, se o apenado for reincidente em crime hediondo ou equiparado com resultado morte, vedado o livramento condicional. (Redação dada pela Lei nº 15.358, de 2026)\n\nIX – (VETADO); (Incluído pela Lei nº 15.402, de 2026)\n\nX – (VETADO). (Incluído pela Lei nº 15.402, de 2026)\n\n§ 1º Em todos os casos, o apenado somente terá direito à progressão de regime se ostentar boa conduta carcerária, comprovada pelo diretor do estabelecimento, e pelos resultados do exame criminológico, respeitadas as normas que vedam a progressão. (Redação dada pela Lei nº 14.843, de 2024)\n\n§ 2º A decisão do juiz que determinar a progressão de regime será sempre motivada e precedida de manifestação do Ministério Público e do defensor, procedimento que também será adotado na concessão de livramento condicional, indulto e comutação de penas, respeitados os prazos previstos nas normas vigentes. (Redação dada pela Lei nº 13.964, de 2019) (Vigência)\n\n§ 3º No caso de mulher gestante ou que for mãe ou responsável por crianças ou pessoas com deficiência, os requisitos para progressão de regime são, cumulativamente: (Incluído pela Lei nº 13.769, de 2018)\n\nI - não ter cometido crime com violência ou grave ameaça a pessoa; (Incluído pela Lei nº 13.769, de 2018)\n\nII - não ter cometido o crime contra seu filho ou dependente; (Incluído pela Lei nº 13.769, de 2018)\n\nIII - ter cumprido ao menos 1/8 (um oitavo) da pena no regime anterior; (Incluído pela Lei nº 13.769, de 2018)\n\nIV - ser primária e ter bom comportamento carcerário, comprovado pelo diretor do estabelecimento; (Incluído pela Lei nº 13.769, de 2018)\n\nV - não ter integrado organização criminosa. (Incluído pela Lei nº 13.769, de 2018)\n\n§ 4º O cometimento de novo crime doloso ou falta grave implicará a revogação do benefício previsto no § 3º deste artigo. (Incluído pela Lei nº 13.769, de 2018)\n\n§ 5º Não se considera hediondo ou equiparado, para os fins deste artigo, o crime de tráfico de drogas previsto no § 4º do art. 33 da Lei nº 11.343, de 23 de agosto de 2006. (Incluído pela Lei nº 13.964, de 2019)\n\n§ 6º O cometimento de falta grave durante a execução da pena privativa de liberdade interrompe o prazo para a obtenção da progressão no regime de cumprimento da pena, caso em que o reinício da contagem do requisito objetivo terá como base a pena remanescente. (Incluído pela Lei nº 13.964, de 2019)\n\n§ 7º O bom comportamento é readquirido após 1 (um) ano da ocorrência do fato, ou antes, após o cumprimento do requisito temporal exigível para a obtenção do direito. (Incluído pela Lei nº 13.964, de 2019) (Vigência)",
+      "hash": "4e8494fd852f564cd5f232b951dcc5db56d9621a05e2ae51551559bb5835927c"
+    },
+    {
+      "numero": "113",
+      "rotulo": "Art. 113",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "O ingresso do condenado em regime aberto supõe a aceitação de seu programa e das condições impostas pelo Juiz.",
+      "hash": "e5720bbf86034f05fca9d4ff6e4099f8512434e91fc188f0e1e6c40b1b4c7251"
+    },
+    {
+      "numero": "114",
+      "rotulo": "Art. 114",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "Somente poderá ingressar no regime aberto o condenado que:\n\nI - estiver trabalhando ou comprovar a possibilidade de fazê-lo imediatamente;\n\nII - apresentar, pelos seus antecedentes e pelos resultados do exame criminológico, fundados indícios de que irá ajustar-se, com autodisciplina, baixa periculosidade e senso de responsabilidade, ao novo regime. (Redação dada pela Lei nº 14.843, de 2024)\n\nParágrafo único. Poderão ser dispensadas do trabalho as pessoas referidas no artigo 117 desta Lei.",
+      "hash": "1a4442dec9d4e95bb62c8aca0b2c0041e2b4341c890a6e1e7aa429c816449b98"
+    },
+    {
+      "numero": "115",
+      "rotulo": "Art. 115",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "O juiz poderá estabelecer condições especiais para a concessão de regime aberto, entre as quais, a fiscalização por monitoramento eletrônico, sem prejuízo das seguintes condições gerais e obrigatórias: (Redação dada pela Lei nº 14.843, de 2024)\n\nI - permanecer no local que for designado, durante o repouso e nos dias de folga;\n\nII - sair para o trabalho e retornar, nos horários fixados;\n\nIII - não se ausentar da cidade onde reside, sem autorização judicial;\n\nIV - comparecer a Juízo, para informar e justificar as suas atividades, quando for determinado.",
+      "hash": "4e9e3c9d0f37b3ea93ea640cd80ca02a0732f77b22097c90b1646f17755a3e77"
+    },
+    {
+      "numero": "116",
+      "rotulo": "Art. 116",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "O Juiz poderá modificar as condições estabelecidas, de ofício, a requerimento do Ministério Público, da autoridade administrativa ou do condenado, desde que as circunstâncias assim o recomendem.",
+      "hash": "4574fc53d3057bc3a934e51991e4fa59b598e24b115c4fdd0d10a2ec837e42f1"
+    },
+    {
+      "numero": "117",
+      "rotulo": "Art. 117",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "Somente se admitirá o recolhimento do beneficiário de regime aberto em residência particular quando se tratar de:\n\nI - condenado maior de 70 (setenta) anos;\n\nII - condenado acometido de doença grave;\n\nIII - condenada com filho menor ou deficiente físico ou mental;\n\nIV - condenada gestante.",
+      "hash": "2071f5fb79fc7e53a37d3498c732e9c13b2624f7756471d2bbc99990232f2788"
+    },
+    {
+      "numero": "118",
+      "rotulo": "Art. 118",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "A execução da pena privativa de liberdade ficará sujeita à forma regressiva, com a transferência para qualquer dos regimes mais rigorosos, quando o condenado:\n\nI - praticar fato definido como crime doloso ou falta grave;\n\nII - sofrer condenação, por crime anterior, cuja pena, somada ao restante da pena em execução, torne incabível o regime (artigo 111).\n\n§ 1° O condenado será transferido do regime aberto se, além das hipóteses referidas nos incisos anteriores, frustrar os fins da execução ou não pagar, podendo, a multa cumulativamente imposta.\n\n§ 2º Nas hipóteses do inciso I e do parágrafo anterior, deverá ser ouvido previamente o condenado.",
+      "hash": "71169912cec29f269665c30b191febe41d92a15ce20f3793bcfa6b72849e24c4"
+    },
+    {
+      "numero": "119",
+      "rotulo": "Art. 119",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "A legislação local poderá estabelecer normas complementares para o cumprimento da pena privativa de liberdade em regime aberto (artigo 36, § 1º, do Código Penal).",
+      "hash": "b5ae1661ec9801c3c1ba293102e7abcc2f1b9546f4b9f0dc8a6002523bca6981"
+    },
+    {
+      "numero": "119-A",
+      "rotulo": "Art. 119-A",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO II — Dos Regimes",
+      "texto": "O condenado por crimes contra a dignidade sexual somente ingressará em regime mais benéfico de cumprimento de pena ou perceberá benefício penal que autorize a saída do estabelecimento se os resultados do exame criminológico afirmarem a existência de indícios de que não voltará a cometer crimes da mesma natureza. (Incluído pela Lei nº 15.280, de 2025)",
+      "hash": "5c38ea0ff62f61d49cd042da645353e8b772a0f77a1a64e1f2983779e3e58222"
+    },
+    {
+      "numero": "120",
+      "rotulo": "Art. 120",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SUBSEÇÃO I — Da Permissão de Saída",
+      "texto": "Os condenados que cumprem pena em regime fechado ou semi-aberto e os presos provisórios poderão obter permissão para sair do estabelecimento, mediante escolta, quando ocorrer um dos seguintes fatos:\n\nI - falecimento ou doença grave do cônjuge, companheira, ascendente, descendente ou irmão;\n\nII - necessidade de tratamento médico (parágrafo único do artigo 14).\n\nParágrafo único. A permissão de saída será concedida pelo diretor do estabelecimento onde se encontra o preso.",
+      "hash": "d4d6ea2ca8d41419ce49f8a6ce03a6d04bd2932bf9eacb8eea537ffd43bbe8ff"
+    },
+    {
+      "numero": "121",
+      "rotulo": "Art. 121",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SUBSEÇÃO I — Da Permissão de Saída",
+      "texto": "A permanência do preso fora do estabelecimento terá a duração necessária à finalidade da saída.",
+      "hash": "b0aaa3ba34eac39977bc14f0cf3f79fd155c02aea0c15c04f66a22d820bd4a46"
+    },
+    {
+      "numero": "122",
+      "rotulo": "Art. 122",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SUBSEÇÃO II — Da Saída Temporária",
+      "texto": "Os condenados que cumprem pena em regime semi-aberto poderão obter autorização para saída temporária do estabelecimento, sem vigilância direta, nos seguintes casos:\n\nI - (revogado); (Redação dada pela Lei nº 14.843, de 2024)\n\nII - freqüência a curso supletivo profissionalizante, bem como de instrução do 2º grau ou superior, na Comarca do Juízo da Execução;\n\nIII - (revogado). (Redação dada pela Lei nº 14.843, de 2024)\n\n§ 1º A ausência de vigilância direta não impede a utilização de equipamento de monitoração eletrônica pelo condenado, quando assim determinar o juiz da execução. (Redação dada pela Lei nº 13.964, de 2019)\n\n§ 2º Não terá direito à saída temporária de que trata o caput deste artigo ou a trabalho externo sem vigilância direta o condenado que cumpre pena por praticar crime hediondo ou com violência ou grave ameaça contra pessoa. (Redação dada pela Lei nº 14.843, de 2024)\n\n§ 3º Quando se tratar de frequência a curso profissionalizante ou de instrução de ensino médio ou superior, o tempo de saída será o necessário para o cumprimento das atividades discentes. (Incluído pela Lei nº 14.843, de 2024)",
+      "hash": "b07e010db73f2ee6e0cac3e07e4978148a9cd646bc3097f0d13cbf3decc15973"
+    },
+    {
+      "numero": "123",
+      "rotulo": "Art. 123",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SUBSEÇÃO II — Da Saída Temporária",
+      "texto": "A autorização será concedida por ato motivado do Juiz da execução, ouvidos o Ministério Público e a administração penitenciária e dependerá da satisfação dos seguintes requisitos:\n\nI - comportamento adequado;\n\nII - cumprimento mínimo de 1/6 (um sexto) da pena, se o condenado for primário, e 1/4 (um quarto), se reincidente;\n\nIII - compatibilidade do benefício com os objetivos da pena.",
+      "hash": "5a33d8d2d107ca8e4cceaa5eec6d79a202aaa2b23b31839477012d0d66d7f4da"
+    },
+    {
+      "numero": "124",
+      "rotulo": "Art. 124",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SUBSEÇÃO II — Da Saída Temporária",
+      "texto": "(Revogado pela Lei nº 14.843, de 2024)",
+      "hash": "ff04e698bec06c475a7c7f6d28de867b9489b0918d198b167c2ce5d6019e9888"
+    },
+    {
+      "numero": "125",
+      "rotulo": "Art. 125",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SUBSEÇÃO II — Da Saída Temporária",
+      "texto": "O benefício será automaticamente revogado quando o condenado praticar fato definido como crime doloso, for punido por falta grave, desatender as condições impostas na autorização ou revelar baixo grau de aproveitamento do curso.\n\nParágrafo único. A recuperação do direito à saída temporária dependerá da absolvição no processo penal, do cancelamento da punição disciplinar ou da demonstração do merecimento do condenado.",
+      "hash": "57d61dee0f20fcb88dc4a8bb1c01a9848a3b9817be4e0b7fa422eb6fcd99af37"
+    },
+    {
+      "numero": "126",
+      "rotulo": "Art. 126",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO IV — Da Remição",
+      "texto": "O condenado que cumpre a pena em regime fechado ou semiaberto poderá remir, por trabalho ou por estudo, parte do tempo de execução da pena. (Redação dada pela Lei nº 12.433, de 2011).\n\n§ 1o A contagem de tempo referida no caput será feita à razão de: (Redação dada pela Lei nº 12.433, de 2011)\n\nI - 1 (um) dia de pena a cada 12 (doze) horas de frequência escolar - atividade de ensino fundamental, médio, inclusive profissionalizante, ou superior, ou ainda de requalificação profissional - divididas, no mínimo, em 3 (três) dias; (Incluído pela Lei nº 12.433, de 2011)\n\nII - 1 (um) dia de pena a cada 3 (três) dias de trabalho. (Incluído pela Lei nº 12.433, de 2011)\n\n§ 2o As atividades de estudo a que se refere o § 1o deste artigo poderão ser desenvolvidas de forma presencial ou por metodologia de ensino a distância e deverão ser certificadas pelas autoridades educacionais competentes dos cursos frequentados. (Redação dada pela Lei nº 12.433, de 2011)\n\n§ 3o Para fins de cumulação dos casos de remição, as horas diárias de trabalho e de estudo serão definidas de forma a se compatibilizarem. (Redação dada pela Lei nº 12.433, de 2011)\n\n§ 4o O preso impossibilitado, por acidente, de prosseguir no trabalho ou nos estudos continuará a beneficiar-se com a remição.(Incluído pela Lei nº 12.433, de 2011)\n\n§ 5o O tempo a remir em função das horas de estudo será acrescido de 1/3 (um terço) no caso de conclusão do ensino fundamental, médio ou superior durante o cumprimento da pena, desde que certificada pelo órgão competente do sistema de educação.(Incluído pela Lei nº 12.433, de 2011)\n\n§ 6o O condenado que cumpre pena em regime aberto ou semiaberto e o que usufrui liberdade condicional poderão remir, pela frequência a curso de ensino regular ou de educação profissional, parte do tempo de execução da pena ou do período de prova, observado o disposto no inciso I do § 1o deste artigo.(Incluído pela Lei nº 12.433, de 2011)\n\n§ 7o O disposto neste artigo aplica-se às hipóteses de prisão cautelar.(Incluído pela Lei nº 12.433, de 2011)\n\n§ 8o A remição será declarada pelo juiz da execução, ouvidos o Ministério Público e a defesa. (Incluído pela Lei nº 12.433, de 2011)\n\n§ 9º O cumprimento da pena restritiva de liberdade em regime domiciliar não impede a remição da pena. (Incluído pela Lei nº 15.402, de 2026)",
+      "hash": "f8a82185d79cbe6fc5892ed0ac5d352e80cb875d6ff7bb01f746fe96824d7b0c"
+    },
+    {
+      "numero": "127",
+      "rotulo": "Art. 127",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO IV — Da Remição",
+      "texto": "Em caso de falta grave, o juiz poderá revogar até 1/3 (um terço) do tempo remido, observado o disposto no art. 57, recomeçando a contagem a partir da data da infração disciplinar. (Redação dada pela Lei nº 12.433, de 2011)",
+      "hash": "56b482a863fa400f802c1782305af39ac5aada30b3f49c18349c6ad12e7b8618"
+    },
+    {
+      "numero": "128",
+      "rotulo": "Art. 128",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO IV — Da Remição",
+      "texto": "O tempo remido será computado como pena cumprida, para todos os efeitos.(Redação dada pela Lei nº 12.433, de 2011)",
+      "hash": "49cbf79b966b8efc9f49698e8e658e1d9ccbbe6022c165b01d45a0b1f6c9f476"
+    },
+    {
+      "numero": "129",
+      "rotulo": "Art. 129",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO IV — Da Remição",
+      "texto": "A autoridade administrativa encaminhará mensalmente ao juízo da execução cópia do registro de todos os condenados que estejam trabalhando ou estudando, com informação dos dias de trabalho ou das horas de frequência escolar ou de atividades de ensino de cada um deles. (Redação dada pela Lei nº 12.433, de 2011)\n\n§ 1o O condenado autorizado a estudar fora do estabelecimento penal deverá comprovar mensalmente, por meio de declaração da respectiva unidade de ensino, a frequência e o aproveitamento escolar. (Incluído pela Lei nº 12.433, de 2011)\n\n§ 2o Ao condenado dar-se-á a relação de seus dias remidos. (Incluído pela Lei nº 12.433, de 2011)",
+      "hash": "0389d46cf19010c1fff32271e1eb86a6a20c97d8d2024b3c3cf6752a522604c4"
+    },
+    {
+      "numero": "130",
+      "rotulo": "Art. 130",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO IV — Da Remição",
+      "texto": "Constitui o crime do artigo 299 do Código Penal declarar ou atestar falsamente prestação de serviço para fim de instruir pedido de remição.",
+      "hash": "fbeced395b083ee5cdeb9a6403a50e85222e18fb159f1143f90b3eb495255b87"
+    },
+    {
+      "numero": "131",
+      "rotulo": "Art. 131",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "O livramento condicional poderá ser concedido pelo Juiz da execução, presentes os requisitos do artigo 83, incisos e parágrafo único, do Código Penal, ouvidos o Ministério Público e Conselho Penitenciário.",
+      "hash": "bf3330a7a74ae42dd3a234a022e56ca94960d11a788dc24c17c5c2098dd1b265"
+    },
+    {
+      "numero": "132",
+      "rotulo": "Art. 132",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "Deferido o pedido, o Juiz especificará as condições a que fica subordinado o livramento.\n\n§ 1º Serão sempre impostas ao liberado condicional as obrigações seguintes:\n\na) obter ocupação lícita, dentro de prazo razoável se for apto para o trabalho;\n\nb) comunicar periodicamente ao Juiz sua ocupação;\n\nc) não mudar do território da comarca do Juízo da execução, sem prévia autorização deste.\n\n§ 2° Poderão ainda ser impostas ao liberado condicional, entre outras obrigações, as seguintes:\n\na) não mudar de residência sem comunicação ao Juiz e à autoridade incumbida da observação cautelar e de proteção;\n\nb) recolher-se à habitação em hora fixada;\n\nc) não freqüentar determinados lugares.\n\nd) (VETADO) (Incluído pela Lei nº 12.258, de 2010)\n\ne) utilizar equipamento de monitoração eletrônica. (Incluído pela Lei nº 14.843, de 2024)",
+      "hash": "23f25d1ea95ff6048f93f8a9842fc61a16fe6c72f4d9177fd97b1dfbb16b8b1b"
+    },
+    {
+      "numero": "133",
+      "rotulo": "Art. 133",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "Se for permitido ao liberado residir fora da comarca do Juízo da execução, remeter-se-á cópia da sentença do livramento ao Juízo do lugar para onde ele se houver transferido e à autoridade incumbida da observação cautelar e de proteção.",
+      "hash": "510cbf332cb03243d2bddf6c202acc0f82fa014ecded68bbc5334e5995ef9a80"
+    },
+    {
+      "numero": "134",
+      "rotulo": "Art. 134",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "O liberado será advertido da obrigação de apresentar-se imediatamente às autoridades referidas no artigo anterior.",
+      "hash": "5f1e3565a772a22a83ec5998a22cc3a296466899515728240b014d47c6be30bf"
+    },
+    {
+      "numero": "135",
+      "rotulo": "Art. 135",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "Reformada a sentença denegatória do livramento, os autos baixarão ao Juízo da execução, para as providências cabíveis.",
+      "hash": "93220206533671c8e7f86c4d8cd95e639eb340a5cefb002c0371e1517497f65b"
+    },
+    {
+      "numero": "136",
+      "rotulo": "Art. 136",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "Concedido o benefício, será expedida a carta de livramento com a cópia integral da sentença em 2 (duas) vias, remetendo-se uma à autoridade administrativa incumbida da execução e outra ao Conselho Penitenciário.",
+      "hash": "e51842ea108f75679b774c4d95e4781f7e23f0c77d4682866a4ade137a20c738"
+    },
+    {
+      "numero": "137",
+      "rotulo": "Art. 137",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "A cerimônia do livramento condicional será realizada solenemente no dia marcado pelo Presidente do Conselho Penitenciário, no estabelecimento onde está sendo cumprida a pena, observando-se o seguinte:\n\nI - a sentença será lida ao liberando, na presença dos demais condenados, pelo Presidente do Conselho Penitenciário ou membro por ele designado, ou, na falta, pelo Juiz;\n\nII - a autoridade administrativa chamará a atenção do liberando para as condições impostas na sentença de livramento;\n\nIII - o liberando declarará se aceita as condições.\n\n§ 1º De tudo em livro próprio, será lavrado termo subscrito por quem presidir a cerimônia e pelo liberando, ou alguém a seu rogo, se não souber ou não puder escrever.\n\n§ 2º Cópia desse termo deverá ser remetida ao Juiz da execução.",
+      "hash": "e8ba79a05a2e1b8de503702e5cc4c2d1a166f620dcf367c323d2b0d1ca17f044"
+    },
+    {
+      "numero": "138",
+      "rotulo": "Art. 138",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "Ao sair o liberado do estabelecimento penal, ser-lhe-á entregue, além do saldo de seu pecúlio e do que lhe pertencer, uma caderneta, que exibirá à autoridade judiciária ou administrativa, sempre que lhe for exigida.\n\n§ 1º A caderneta conterá:\n\na) a identificação do liberado;\n\nb) o texto impresso do presente Capítulo;\n\nc) as condições impostas.\n\n§ 2º Na falta de caderneta, será entregue ao liberado um salvo-conduto, em que constem as condições do livramento, podendo substituir-se a ficha de identificação ou o seu retrato pela descrição dos sinais que possam identificá-lo.\n\n§ 3º Na caderneta e no salvo-conduto deverá haver espaço para consignar-se o cumprimento das condições referidas no artigo 132 desta Lei.",
+      "hash": "d367e90f8475a021907a6fca5a3ba6531f3633ef7e640c62503a0c95dd8ed674"
+    },
+    {
+      "numero": "139",
+      "rotulo": "Art. 139",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "A observação cautelar e a proteção realizadas por serviço social penitenciário, Patronato ou Conselho da Comunidade terão a finalidade de:\n\nI - fazer observar o cumprimento das condições especificadas na sentença concessiva do benefício;\n\nII - proteger o beneficiário, orientando-o na execução de suas obrigações e auxiliando-o na obtenção de atividade laborativa.\n\nParágrafo único. A entidade encarregada da observação cautelar e da proteção do liberado apresentará relatório ao Conselho Penitenciário, para efeito da representação prevista nos artigos 143 e 144 desta Lei.",
+      "hash": "f9c57cac19e7a3462a696c04365b7b5bae11375e7034db75b0842243081436ad"
+    },
+    {
+      "numero": "140",
+      "rotulo": "Art. 140",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "A revogação do livramento condicional dar-se-á nas hipóteses previstas nos artigos 86 e 87 do Código Penal.\n\nParágrafo único. Mantido o livramento condicional, na hipótese da revogação facultativa, o Juiz deverá advertir o liberado ou agravar as condições.",
+      "hash": "94949f8ca3710506334d85c55bd5430a86787b01b0686fe68a62faa5a9f0bd0f"
+    },
+    {
+      "numero": "141",
+      "rotulo": "Art. 141",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "Se a revogação for motivada por infração penal anterior à vigência do livramento, computar-se-á como tempo de cumprimento da pena o período de prova, sendo permitida, para a concessão de novo livramento, a soma do tempo das 2 (duas) penas.",
+      "hash": "f14f347e433cb5abfe37b4ea48948088f1f3fcaaa8aee850bfa3fa431e0e9c07"
+    },
+    {
+      "numero": "142",
+      "rotulo": "Art. 142",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "No caso de revogação por outro motivo, não se computará na pena o tempo em que esteve solto o liberado, e tampouco se concederá, em relação à mesma pena, novo livramento.",
+      "hash": "55e07428bc2e6aaeddf800017cc65b90ec688865a0956666b2eb4d15cb127369"
+    },
+    {
+      "numero": "143",
+      "rotulo": "Art. 143",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "A revogação será decretada a requerimento do Ministério Público, mediante representação do Conselho Penitenciário, ou, de ofício, pelo Juiz, ouvido o liberado.",
+      "hash": "590a82c28e858b0270f3272eaa64055886eabb20b44da038c0282ddfe83b80ee"
+    },
+    {
+      "numero": "144",
+      "rotulo": "Art. 144",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "O Juiz, de ofício, a requerimento do Ministério Público, da Defensoria Pública ou mediante representação do Conselho Penitenciário, e ouvido o liberado, poderá modificar as condições especificadas na sentença, devendo o respectivo ato decisório ser lido ao liberado por uma das autoridades ou funcionários indicados no inciso I do caput do art. 137 desta Lei, observado o disposto nos incisos II e III e §§ 1o e 2o do mesmo artigo. (Redação dada pela Lei nº 12.313, de 2010).",
+      "hash": "e0e4dc4a1596835e85a9c02118f8f1958d24366c073a382e4ace9eb33ef883b2"
+    },
+    {
+      "numero": "145",
+      "rotulo": "Art. 145",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "Praticada pelo liberado outra infração penal, o Juiz poderá ordenar a sua prisão, ouvidos o Conselho Penitenciário e o Ministério Público, suspendendo o curso do livramento condicional, cuja revogação, entretanto, ficará dependendo da decisão final.",
+      "hash": "73bff9b20bdcaca3acd1493a4be644f032fc533157f9299f58cbaa8988780f68"
+    },
+    {
+      "numero": "146",
+      "rotulo": "Art. 146",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO V — Do Livramento Condicional",
+      "texto": "O Juiz, de ofício, a requerimento do interessado, do Ministério Público ou mediante representação do Conselho Penitenciário, julgará extinta a pena privativa de liberdade, se expirar o prazo do livramento sem revogação.",
+      "hash": "dc98a9ad23bcb5c4ca019d321551d46f622d24cd25555d8d71153efd69a3d7e5"
+    },
+    {
+      "numero": "146-A",
+      "rotulo": "Art. 146-A",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO VI — Da Monitoração Eletrônica (Incluído pela Lei nº 12.258, de 2010)",
+      "texto": "(VETADO). (Incluído pela Lei nº 12.258, de 2010)",
+      "hash": "b764872290c138968b88b3492d9d347f6e2ff30a7379bfc5e9d559f03ff4370b"
+    },
+    {
+      "numero": "146-B",
+      "rotulo": "Art. 146-B",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO VI — Da Monitoração Eletrônica (Incluído pela Lei nº 12.258, de 2010)",
+      "texto": "O juiz poderá definir a fiscalização por meio da monitoração eletrônica quando: (Incluído pela Lei nº 12.258, de 2010)\n\nI - (VETADO); (Incluído pela Lei nº 12.258, de 2010)\n\nII - autorizar a saída temporária no regime semiaberto; (Incluído pela Lei nº 12.258, de 2010)\n\nIII - (VETADO); (Incluído pela Lei nº 12.258, de 2010)\n\nIV - determinar a prisão domiciliar; (Incluído pela Lei nº 12.258, de 2010)\n\nV - (VETADO); (Incluído pela Lei nº 12.258, de 2010)\n\nVI - aplicar pena privativa de liberdade a ser cumprida nos regimes aberto ou semiaberto, ou conceder progressão para tais regimes; (Incluído pela Lei nº 14.843, de 2024)\n\nVII - aplicar pena restritiva de direitos que estabeleça limitação de frequência a lugares específicos; (Incluído pela Lei nº 14.843, de 2024)\n\nVIII - conceder o livramento condicional. (Incluído pela Lei nº 14.843, de 2024)\n\nParágrafo único. (VETADO). (Incluído pela Lei nº 12.258, de 2010)",
+      "hash": "f56df53989e8d904d589d62bf1f30a0c7dd6bb159b2e14cec18a5b8a95b107b8"
+    },
+    {
+      "numero": "146-C",
+      "rotulo": "Art. 146-C",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO VI — Da Monitoração Eletrônica (Incluído pela Lei nº 12.258, de 2010)",
+      "texto": "O condenado será instruído acerca dos cuidados que deverá adotar com o equipamento eletrônico e dos seguintes deveres: (Incluído pela Lei nº 12.258, de 2010)\n\nI - receber visitas do servidor responsável pela monitoração eletrônica, responder aos seus contatos e cumprir suas orientações; (Incluído pela Lei nº 12.258, de 2010)\n\nII - abster-se de remover, de violar, de modificar, de danificar de qualquer forma o dispositivo de monitoração eletrônica ou de permitir que outrem o faça; (Incluído pela Lei nº 12.258, de 2010)\n\nIII - (VETADO); (Incluído pela Lei nº 12.258, de 2010)\n\nParágrafo único. A violação comprovada dos deveres previstos neste artigo poderá acarretar, a critério do juiz da execução, ouvidos o Ministério Público e a defesa: (Incluído pela Lei nº 12.258, de 2010)\n\nI - a regressão do regime; (Incluído pela Lei nº 12.258, de 2010)\n\nII - a revogação da autorização de saída temporária; (Incluído pela Lei nº 12.258, de 2010)\n\nIII - (VETADO); (Incluído pela Lei nº 12.258, de 2010)\n\nIV - (VETADO); (Incluído pela Lei nº 12.258, de 2010)\n\nV - (VETADO); (Incluído pela Lei nº 12.258, de 2010)\n\nVI - a revogação da prisão domiciliar; (Incluído pela Lei nº 12.258, de 2010)\n\nVII - advertência, por escrito, para todos os casos em que o juiz da execução decida não aplicar alguma das medidas previstas nos incisos de I a VI deste parágrafo. (Incluído pela Lei nº 12.258, de 2010)\n\nVIII - a revogação do livramento condicional; (Incluído pela Lei nº 14.843, de 2024)\n\nIX - a conversão da pena restritiva de direitos em pena privativa de liberdade. (Incluído pela Lei nº 14.843, de 2024)",
+      "hash": "e133eaca3ecda4332aab87b9f4d928add09935b89c6bdc0992d8dc44873bd889"
+    },
+    {
+      "numero": "146-D",
+      "rotulo": "Art. 146-D",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO VI — Da Monitoração Eletrônica (Incluído pela Lei nº 12.258, de 2010)",
+      "texto": "A monitoração eletrônica poderá ser revogada: (Incluído pela Lei nº 12.258, de 2010)\n\nI - quando se tornar desnecessária ou inadequada; (Incluído pela Lei nº 12.258, de 2010)\n\nII - se o acusado ou condenado violar os deveres a que estiver sujeito durante a sua vigência ou cometer falta grave. (Incluído pela Lei nº 12.258, de 2010)",
+      "hash": "a7ae5b0445acaa6c14782703516c24b34b00e18bb74e5d29f147eb5ee3d06b23"
+    },
+    {
+      "numero": "146-E",
+      "rotulo": "Art. 146-E",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO I — Das Penas Privativas de Liberdade · SEÇÃO VI — Da Monitoração Eletrônica (Incluído pela Lei nº 12.258, de 2010)",
+      "texto": "O condenado por crime contra a mulher por razões da condição do sexo feminino, nos termos do § 1º do art. 121-A do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), ou por crimes contra a dignidade sexual, ao usufruir de qualquer benefício em que ocorra a sua saída de estabelecimento penal, será fiscalizado por meio de monitoração eletrônica. (Redação dada pela Lei nº 15.280, de 2025)",
+      "hash": "dd6472efee4cb80e839685030c7b6fab59962d386d530fd869c3aaf9dba8d461"
+    },
+    {
+      "numero": "147",
+      "rotulo": "Art. 147",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO II — Das Penas Restritivas de Direitos · SEÇÃO I — Disposições Gerais",
+      "texto": "Transitada em julgado a sentença que aplicou a pena restritiva de direitos, o Juiz da execução, de ofício ou a requerimento do Ministério Público, promoverá a execução, podendo, para tanto, requisitar, quando necessário, a colaboração de entidades públicas ou solicitá-la a particulares.",
+      "hash": "91a60e585dc2b5d9a4e34ee2d7d1980983f1c9352f95ed4cea4bb2994089933d"
+    },
+    {
+      "numero": "148",
+      "rotulo": "Art. 148",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO II — Das Penas Restritivas de Direitos · SEÇÃO I — Disposições Gerais",
+      "texto": "Em qualquer fase da execução, poderá o Juiz, motivadamente, alterar, a forma de cumprimento das penas de prestação de serviços à comunidade e de limitação de fim de semana, ajustando-as às condições pessoais do condenado e às características do estabelecimento, da entidade ou do programa comunitário ou estatal.",
+      "hash": "ed7abc839ec9f759137f5fc466a10676a42ca40d85d7d9704053e846b030191f"
+    },
+    {
+      "numero": "149",
+      "rotulo": "Art. 149",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO II — Das Penas Restritivas de Direitos · SEÇÃO II — Da Prestação de Serviços à Comunidade",
+      "texto": "Caberá ao Juiz da execução:\n\nI - designar a entidade ou programa comunitário ou estatal, devidamente credenciado ou convencionado, junto ao qual o condenado deverá trabalhar gratuitamente, de acordo com as suas aptidões;\n\nII - determinar a intimação do condenado, cientificando-o da entidade, dias e horário em que deverá cumprir a pena;\n\nIII - alterar a forma de execução, a fim de ajustá-la às modificações ocorridas na jornada de trabalho.\n\n§ 1º o trabalho terá a duração de 8 (oito) horas semanais e será realizado aos sábados, domingos e feriados, ou em dias úteis, de modo a não prejudicar a jornada normal de trabalho, nos horários estabelecidos pelo Juiz.\n\n§ 2º A execução terá início a partir da data do primeiro comparecimento.",
+      "hash": "b4ed35d816f0693097e973c3a08bf128e7cd5caddecf88b987770c6b86dc892e"
+    },
+    {
+      "numero": "150",
+      "rotulo": "Art. 150",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO II — Das Penas Restritivas de Direitos · SEÇÃO II — Da Prestação de Serviços à Comunidade",
+      "texto": "A entidade beneficiada com a prestação de serviços encaminhará mensalmente, ao Juiz da execução, relatório circunstanciado das atividades do condenado, bem como, a qualquer tempo, comunicação sobre ausência ou falta disciplinar.",
+      "hash": "3e9dc93371465ccd8113e15bbec9ae473c888002a39149a6acbade661c12f1f3"
+    },
+    {
+      "numero": "151",
+      "rotulo": "Art. 151",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO II — Das Penas Restritivas de Direitos · SEÇÃO III — Da Limitação de Fim de Semana",
+      "texto": "Caberá ao Juiz da execução determinar a intimação do condenado, cientificando-o do local, dias e horário em que deverá cumprir a pena.\n\nParágrafo único. A execução terá início a partir da data do primeiro comparecimento.",
+      "hash": "caade78c466758f3d54c90a443fd2f4c71e35af95ae0a5810f30c9ed559aee26"
+    },
+    {
+      "numero": "152",
+      "rotulo": "Art. 152",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO II — Das Penas Restritivas de Direitos · SEÇÃO III — Da Limitação de Fim de Semana",
+      "texto": "Poderão ser ministrados ao condenado, durante o tempo de permanência, cursos e palestras, ou atribuídas atividades educativas.\n\nParágrafo único. Nos casos de violência doméstica e familiar contra a criança, o adolescente e a mulher e de tratamento cruel ou degradante, ou de uso de formas violentas de educação, correção ou disciplina contra a criança e o adolescente, o juiz poderá determinar o comparecimento obrigatório do agressor a programas de recuperação e reeducação. (Redação dada pela Lei nº 14.344, de 2022) Vigência",
+      "hash": "286a6da20eb9138d5dc209e5bc4388901aa4098dd92b4da8324bbd9ce08af8dc"
+    },
+    {
+      "numero": "153",
+      "rotulo": "Art. 153",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO II — Das Penas Restritivas de Direitos · SEÇÃO III — Da Limitação de Fim de Semana",
+      "texto": "O estabelecimento designado encaminhará, mensalmente, ao Juiz da execução, relatório, bem assim comunicará, a qualquer tempo, a ausência ou falta disciplinar do condenado.",
+      "hash": "e5bf3006023052861b4bea9e0374ca2e372833e9c5e3b84cce032407f09137b5"
+    },
+    {
+      "numero": "154",
+      "rotulo": "Art. 154",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO II — Das Penas Restritivas de Direitos · SEÇÃO IV — Da Interdição Temporária de Direitos",
+      "texto": "Caberá ao Juiz da execução comunicar à autoridade competente a pena aplicada, determinada a intimação do condenado.\n\n§ 1º Na hipótese de pena de interdição do artigo 47, inciso I, do Código Penal, a autoridade deverá, em 24 (vinte e quatro) horas, contadas do recebimento do ofício, baixar ato, a partir do qual a execução terá seu início.\n\n§ 2º Nas hipóteses do artigo 47, incisos II e III, do Código Penal, o Juízo da execução determinará a apreensão dos documentos, que autorizam o exercício do direito interditado.",
+      "hash": "503482014eec573e0c0dada29820d7122107ba4f48bf64ee9f9cfd7a1e3df1b6"
+    },
+    {
+      "numero": "155",
+      "rotulo": "Art. 155",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO II — Das Penas Restritivas de Direitos · SEÇÃO IV — Da Interdição Temporária de Direitos",
+      "texto": "A autoridade deverá comunicar imediatamente ao Juiz da execução o descumprimento da pena.\n\nParágrafo único. A comunicação prevista neste artigo poderá ser feita por qualquer prejudicado.",
+      "hash": "6c29135138d152cd6151d8d7d1cb99da5e9f043dc6b573fbf1b1daca989d74db"
+    },
+    {
+      "numero": "156",
+      "rotulo": "Art. 156",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO III — Da Suspensão Condicional",
+      "texto": "O Juiz poderá suspender, pelo período de 2 (dois) a 4 (quatro) anos, a execução da pena privativa de liberdade, não superior a 2 (dois) anos, na forma prevista nos artigos 77 a 82 do Código Penal.",
+      "hash": "37a54caf29b3ad81eec0ccc2f44d5667e8d8ae77f9429f24bf5027bcf45513db"
+    },
+    {
+      "numero": "157",
+      "rotulo": "Art. 157",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO III — Da Suspensão Condicional",
+      "texto": "O Juiz ou Tribunal, na sentença que aplicar pena privativa de liberdade, na situação determinada no artigo anterior, deverá pronunciar-se, motivadamente, sobre a suspensão condicional, quer a conceda, quer a denegue.",
+      "hash": "ce94946abbcaf4b24f617f6b96ceb7006c085cc28369368aca9803353acec081"
+    },
+    {
+      "numero": "158",
+      "rotulo": "Art. 158",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO III — Da Suspensão Condicional",
+      "texto": "Concedida a suspensão, o Juiz especificará as condições a que fica sujeito o condenado, pelo prazo fixado, começando este a correr da audiência prevista no artigo 160 desta Lei.\n\n§ 1° As condições serão adequadas ao fato e à situação pessoal do condenado, devendo ser incluída entre as mesmas a de prestar serviços à comunidade, ou limitação de fim de semana, salvo hipótese do artigo 78, § 2º, do Código Penal.\n\n§ 2º O Juiz poderá, a qualquer tempo, de ofício, a requerimento do Ministério Público ou mediante proposta do Conselho Penitenciário, modificar as condições e regras estabelecidas na sentença, ouvido o condenado.\n\n§ 3º A fiscalização do cumprimento das condições, reguladas nos Estados, Territórios e Distrito Federal por normas supletivas, será atribuída a serviço social penitenciário, Patronato, Conselho da Comunidade ou instituição beneficiada com a prestação de serviços, inspecionados pelo Conselho Penitenciário, pelo Ministério Público, ou ambos, devendo o Juiz da execução suprir, por ato, a falta das normas supletivas.\n\n§ 4º O beneficiário, ao comparecer periodicamente à entidade fiscalizadora, para comprovar a observância das condições a que está sujeito, comunicará, também, a sua ocupação e os salários ou proventos de que vive.\n\n§ 5º A entidade fiscalizadora deverá comunicar imediatamente ao órgão de inspeção, para os fins legais, qualquer fato capaz de acarretar a revogação do benefício, a prorrogação do prazo ou a modificação das condições.\n\n§ 6º Se for permitido ao beneficiário mudar-se, será feita comunicação ao Juiz e à entidade fiscalizadora do local da nova residência, aos quais o primeiro deverá apresentar-se imediatamente.",
+      "hash": "9b1c5735440b89cd48d9c36d170098d210a48a242fe4c0dc5739c58b6d510c96"
+    },
+    {
+      "numero": "159",
+      "rotulo": "Art. 159",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO III — Da Suspensão Condicional",
+      "texto": "Quando a suspensão condicional da pena for concedida por Tribunal, a este caberá estabelecer as condições do benefício.\n\n§ 1º De igual modo proceder-se-á quando o Tribunal modificar as condições estabelecidas na sentença recorrida.\n\n§ 2º O Tribunal, ao conceder a suspensão condicional da pena, poderá, todavia, conferir ao Juízo da execução a incumbência de estabelecer as condições do benefício, e, em qualquer caso, a de realizar a audiência admonitória.",
+      "hash": "d9d75f9962f22084a1b462ec871ff1c97417b9885f2b1d1940a420d39df5ccdc"
+    },
+    {
+      "numero": "160",
+      "rotulo": "Art. 160",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO III — Da Suspensão Condicional",
+      "texto": "Transitada em julgado a sentença condenatória, o Juiz a lerá ao condenado, em audiência, advertindo-o das conseqüências de nova infração penal e do descumprimento das condições impostas.",
+      "hash": "981c916300058e14c05521144eb580ea07e3ccf9c1fc00dc8c4e480af5da4964"
+    },
+    {
+      "numero": "161",
+      "rotulo": "Art. 161",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO III — Da Suspensão Condicional",
+      "texto": "Se, intimado pessoalmente ou por edital com prazo de 20 (vinte) dias, o réu não comparecer injustificadamente à audiência admonitória, a suspensão ficará sem efeito e será executada imediatamente a pena.",
+      "hash": "8eb68c0d0fbe2ca349f863f281ce993b82eb29bef286ed2eb0e8b9e2180f655f"
+    },
+    {
+      "numero": "162",
+      "rotulo": "Art. 162",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO III — Da Suspensão Condicional",
+      "texto": "A revogação da suspensão condicional da pena e a prorrogação do período de prova dar-se-ão na forma do artigo 81 e respectivos parágrafos do Código Penal.",
+      "hash": "5ec0113076d22b3d7170c3e56835c00cd3fd30b76f6526170d5878a36d7a6ba3"
+    },
+    {
+      "numero": "163",
+      "rotulo": "Art. 163",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO III — Da Suspensão Condicional",
+      "texto": "A sentença condenatória será registrada, com a nota de suspensão em livro especial do Juízo a que couber a execução da pena.\n\n§ 1º Revogada a suspensão ou extinta a pena, será o fato averbado à margem do registro.\n\n§ 2º O registro e a averbação serão sigilosos, salvo para efeito de informações requisitadas por órgão judiciário ou pelo Ministério Público, para instruir processo penal.",
+      "hash": "10811f5cebd72345b42c23e2ef1475a0b19195c44671a4ee59eb32afa618d0b8"
+    },
+    {
+      "numero": "164",
+      "rotulo": "Art. 164",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO IV — Da Pena de Multa",
+      "texto": "Extraída certidão da sentença condenatória com trânsito em julgado, que valerá como título executivo judicial, o Ministério Público requererá, em autos apartados, a citação do condenado para, no prazo de 10 (dez) dias, pagar o valor da multa ou nomear bens à penhora.\n\n§ 1º Decorrido o prazo sem o pagamento da multa, ou o depósito da respectiva importância, proceder-se-á à penhora de tantos bens quantos bastem para garantir a execução.\n\n§ 2º A nomeação de bens à penhora e a posterior execução seguirão o que dispuser a lei processual civil.",
+      "hash": "a0338af35da19ad819c1e43e4ce5e5d2e7132bfb7ec9dad9a2020dd2e6834bd4"
+    },
+    {
+      "numero": "165",
+      "rotulo": "Art. 165",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO IV — Da Pena de Multa",
+      "texto": "Se a penhora recair em bem imóvel, os autos apartados serão remetidos ao Juízo Cível para prosseguimento.",
+      "hash": "1bf860bdceed5d8374cbc3a0a548d9a746ba679f77ee1001812cb95ea4f7a7f6"
+    },
+    {
+      "numero": "166",
+      "rotulo": "Art. 166",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO IV — Da Pena de Multa",
+      "texto": "Recaindo a penhora em outros bens, dar-se-á prosseguimento nos termos do § 2º do artigo 164, desta Lei.",
+      "hash": "629e75ec8ec4f99e644a00f7e466fc16ca5b7bac3a22b11810b974063da91b5f"
+    },
+    {
+      "numero": "167",
+      "rotulo": "Art. 167",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO IV — Da Pena de Multa",
+      "texto": "A execução da pena de multa será suspensa quando sobrevier ao condenado doença mental (artigo 52 do Código Penal).",
+      "hash": "687fa215ab1a7612eeab38b08418ce26dcea24f2f411bf201c0656015c3a8c28"
+    },
+    {
+      "numero": "168",
+      "rotulo": "Art. 168",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO IV — Da Pena de Multa",
+      "texto": "O Juiz poderá determinar que a cobrança da multa se efetue mediante desconto no vencimento ou salário do condenado, nas hipóteses do artigo 50, § 1º, do Código Penal, observando-se o seguinte:\n\nI - o limite máximo do desconto mensal será o da quarta parte da remuneração e o mínimo o de um décimo;\n\nII - o desconto será feito mediante ordem do Juiz a quem de direito;\n\nIII - o responsável pelo desconto será intimado a recolher mensalmente, até o dia fixado pelo Juiz, a importância determinada.",
+      "hash": "8870088adb83a3626f8453cb715c49f68d749cd6d999938dc3c1493b9a812538"
+    },
+    {
+      "numero": "169",
+      "rotulo": "Art. 169",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO IV — Da Pena de Multa",
+      "texto": "Até o término do prazo a que se refere o artigo 164 desta Lei, poderá o condenado requerer ao Juiz o pagamento da multa em prestações mensais, iguais e sucessivas.\n\n§ 1° O Juiz, antes de decidir, poderá determinar diligências para verificar a real situação econômica do condenado e, ouvido o Ministério Público, fixará o número de prestações.\n\n§ 2º Se o condenado for impontual ou se melhorar de situação econômica, o Juiz, de ofício ou a requerimento do Ministério Público, revogará o benefício executando-se a multa, na forma prevista neste Capítulo, ou prosseguindo-se na execução já iniciada.",
+      "hash": "7766d885a63679ea8b86dfa18fc5b638b657e1818217b2b3ed48122e08bdbd41"
+    },
+    {
+      "numero": "170",
+      "rotulo": "Art. 170",
+      "capitulo": "TÍTULO V — Da Execução das Penas em Espécie · CAPÍTULO IV — Da Pena de Multa",
+      "texto": "Quando a pena de multa for aplicada cumulativamente com pena privativa da liberdade, enquanto esta estiver sendo executada, poderá aquela ser cobrada mediante desconto na remuneração do condenado (artigo 168).\n\n§ 1º Se o condenado cumprir a pena privativa de liberdade ou obtiver livramento condicional, sem haver resgatado a multa, far-se-á a cobrança nos termos deste Capítulo.\n\n§ 2º Aplicar-se-á o disposto no parágrafo anterior aos casos em que for concedida a suspensão condicional da pena.",
+      "hash": "1fe9046f0ceddb5d982c64ee8a5c7bf3ca93b47d987c1d00e7266b0392f90994"
+    },
+    {
+      "numero": "171",
+      "rotulo": "Art. 171",
+      "capitulo": "TÍTULO VI — Da Execução das Medidas de Segurança · CAPÍTULO I — Disposições Gerais",
+      "texto": "Transitada em julgado a sentença que aplicar medida de segurança, será ordenada a expedição de guia para a execução.",
+      "hash": "755c8c901bb6f0b34542c8fb9a6d1f78352665c73d0b5a38e3579ad5a1203c7a"
+    },
+    {
+      "numero": "172",
+      "rotulo": "Art. 172",
+      "capitulo": "TÍTULO VI — Da Execução das Medidas de Segurança · CAPÍTULO I — Disposições Gerais",
+      "texto": "Ninguém será internado em Hospital de Custódia e Tratamento Psiquiátrico, ou submetido a tratamento ambulatorial, para cumprimento de medida de segurança, sem a guia expedida pela autoridade judiciária.",
+      "hash": "3c86ab6fd09857fb2a43809c5506db551525c0c740ed77fd9a5b2e528b76337f"
+    },
+    {
+      "numero": "173",
+      "rotulo": "Art. 173",
+      "capitulo": "TÍTULO VI — Da Execução das Medidas de Segurança · CAPÍTULO I — Disposições Gerais",
+      "texto": "A guia de internamento ou de tratamento ambulatorial, extraída pelo escrivão, que a rubricará em todas as folhas e a subscreverá com o Juiz, será remetida à autoridade administrativa incumbida da execução e conterá:\n\nI - a qualificação do agente e o número do registro geral do órgão oficial de identificação;\n\nII - o inteiro teor da denúncia e da sentença que tiver aplicado a medida de segurança, bem como a certidão do trânsito em julgado;\n\nIII - a data em que terminará o prazo mínimo de internação, ou do tratamento ambulatorial;\n\nIV - outras peças do processo reputadas indispensáveis ao adequado tratamento ou internamento.\n\n§ 1° Ao Ministério Público será dada ciência da guia de recolhimento e de sujeição a tratamento.\n\n§ 2° A guia será retificada sempre que sobrevier modificações quanto ao prazo de execução.",
+      "hash": "873a260d1ffaf2502e2e61f32c4a12137547e2564789789ee12dd059b5d3aea3"
+    },
+    {
+      "numero": "174",
+      "rotulo": "Art. 174",
+      "capitulo": "TÍTULO VI — Da Execução das Medidas de Segurança · CAPÍTULO I — Disposições Gerais",
+      "texto": "Aplicar-se-á, na execução da medida de segurança, naquilo que couber, o disposto nos artigos 8° e 9° desta Lei.",
+      "hash": "6342cbc1a7be6b59fa7f1a0ce80c20207055dd0c031520e2f27ed66fec5186a0"
+    },
+    {
+      "numero": "175",
+      "rotulo": "Art. 175",
+      "capitulo": "TÍTULO VI — Da Execução das Medidas de Segurança · CAPÍTULO II — Da Cessação da Periculosidade",
+      "texto": "A cessação da periculosidade será averiguada no fim do prazo mínimo de duração da medida de segurança, pelo exame das condições pessoais do agente, observando-se o seguinte:\n\nI - a autoridade administrativa, até 1 (um) mês antes de expirar o prazo de duração mínima da medida, remeterá ao Juiz minucioso relatório que o habilite a resolver sobre a revogação ou permanência da medida;\n\nII - o relatório será instruído com o laudo psiquiátrico;\n\nIII - juntado aos autos o relatório ou realizadas as diligências, serão ouvidos, sucessivamente, o Ministério Público e o curador ou defensor, no prazo de 3 (três) dias para cada um;\n\nIV - o Juiz nomeará curador ou defensor para o agente que não o tiver;\n\nV - o Juiz, de ofício ou a requerimento de qualquer das partes, poderá determinar novas diligências, ainda que expirado o prazo de duração mínima da medida de segurança;\n\nVI - ouvidas as partes ou realizadas as diligências a que se refere o inciso anterior, o Juiz proferirá a sua decisão, no prazo de 5 (cinco) dias.",
+      "hash": "3fbae1532d2708fdc3de47a53e16d4e79090a5a2dd59f4f4e23738ea3155a573"
+    },
+    {
+      "numero": "176",
+      "rotulo": "Art. 176",
+      "capitulo": "TÍTULO VI — Da Execução das Medidas de Segurança · CAPÍTULO II — Da Cessação da Periculosidade",
+      "texto": "Em qualquer tempo, ainda no decorrer do prazo mínimo de duração da medida de segurança, poderá o Juiz da execução, diante de requerimento fundamentado do Ministério Público ou do interessado, seu procurador ou defensor, ordenar o exame para que se verifique a cessação da periculosidade, procedendo-se nos termos do artigo anterior.",
+      "hash": "361556f75887ac406f503dd13b898fe935baf336ee5621942ce93ce6a94fc477"
+    },
+    {
+      "numero": "177",
+      "rotulo": "Art. 177",
+      "capitulo": "TÍTULO VI — Da Execução das Medidas de Segurança · CAPÍTULO II — Da Cessação da Periculosidade",
+      "texto": "Nos exames sucessivos para verificar-se a cessação da periculosidade, observar-se-á, no que lhes for aplicável, o disposto no artigo anterior.",
+      "hash": "59ae8c883459a1ed6cddfc955acaabba6a4bf5c2c79db107d37b7fcd0ed4c5cb"
+    },
+    {
+      "numero": "178",
+      "rotulo": "Art. 178",
+      "capitulo": "TÍTULO VI — Da Execução das Medidas de Segurança · CAPÍTULO II — Da Cessação da Periculosidade",
+      "texto": "Nas hipóteses de desinternação ou de liberação (artigo 97, § 3º, do Código Penal), aplicar-se-á o disposto nos artigos 132 e 133 desta Lei.",
+      "hash": "12f3d064fb7c2994db2fc71404e7dbb191c3dfeaabe9e9e2994e4a0d8a0ec074"
+    },
+    {
+      "numero": "179",
+      "rotulo": "Art. 179",
+      "capitulo": "TÍTULO VI — Da Execução das Medidas de Segurança · CAPÍTULO II — Da Cessação da Periculosidade",
+      "texto": "Transitada em julgado a sentença, o Juiz expedirá ordem para a desinternação ou a liberação.",
+      "hash": "d40d4aa8639ad2492c2ab69b10255c68b4d92191b2817844326800af6b5d5c31"
+    },
+    {
+      "numero": "180",
+      "rotulo": "Art. 180",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO I — Das Conversões",
+      "texto": "A pena privativa de liberdade, não superior a 2 (dois) anos, poderá ser convertida em restritiva de direitos, desde que:\n\nI - o condenado a esteja cumprindo em regime aberto;\n\nII - tenha sido cumprido pelo menos 1/4 (um quarto) da pena;\n\nIII - os antecedentes e a personalidade do condenado indiquem ser a conversão recomendável.",
+      "hash": "8e7fdd4324957338a9eaa3b976a22603e8c10b1aa869473c335c7bef993c7b94"
+    },
+    {
+      "numero": "181",
+      "rotulo": "Art. 181",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO I — Das Conversões",
+      "texto": "A pena restritiva de direitos será convertida em privativa de liberdade nas hipóteses e na forma do artigo 45 e seus incisos do Código Penal.\n\n§ 1º A pena de prestação de serviços à comunidade será convertida quando o condenado:\n\na) não for encontrado por estar em lugar incerto e não sabido, ou desatender a intimação por edital;\n\nb) não comparecer, injustificadamente, à entidade ou programa em que deva prestar serviço;\n\nc) recusar-se, injustificadamente, a prestar o serviço que lhe foi imposto;\n\nd) praticar falta grave;\n\ne) sofrer condenação por outro crime à pena privativa de liberdade, cuja execução não tenha sido suspensa.\n\n§ 2º A pena de limitação de fim de semana será convertida quando o condenado não comparecer ao estabelecimento designado para o cumprimento da pena, recusar-se a exercer a atividade determinada pelo Juiz ou se ocorrer qualquer das hipóteses das letras \"a\", \"d\" e \"e\" do parágrafo anterior.\n\n§ 3º A pena de interdição temporária de direitos será convertida quando o condenado exercer, injustificadamente, o direito interditado ou se ocorrer qualquer das hipóteses das letras \"a\" e \"e\", do § 1º, deste artigo.",
+      "hash": "4332d239a9476ea7bce746360f01d04818f27421e18025ed3dee73e0776d3ab6"
+    },
+    {
+      "numero": "182",
+      "rotulo": "Art. 182",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO I — Das Conversões",
+      "texto": "(Revogado pela Lei nº 9.268, de 1996)",
+      "hash": "ddb60c490bf69f1b1a8ab00963be72e30c6e534a0c99645094a2650e3830567f"
+    },
+    {
+      "numero": "183",
+      "rotulo": "Art. 183",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO I — Das Conversões",
+      "texto": "Quando, no curso da execução da pena privativa de liberdade, sobrevier doença mental ou perturbação da saúde mental, o Juiz, de ofício, a requerimento do Ministério Público, da Defensoria Pública ou da autoridade administrativa, poderá determinar a substituição da pena por medida de segurança. (Redação dada pela Lei nº 12.313, de 2010).",
+      "hash": "bda22014035231c90fcbe64f3ca498f94337cd0eb5b5f939d9744b68596304d8"
+    },
+    {
+      "numero": "184",
+      "rotulo": "Art. 184",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO I — Das Conversões",
+      "texto": "O tratamento ambulatorial poderá ser convertido em internação se o agente revelar incompatibilidade com a medida.\n\nParágrafo único. Nesta hipótese, o prazo mínimo de internação será de 1 (um) ano.",
+      "hash": "6d65622b5f766a7c7a011dfe6b33788196cdfb4013002fa3ed52ddb3260516e0"
+    },
+    {
+      "numero": "185",
+      "rotulo": "Art. 185",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO II — Do Excesso ou Desvio",
+      "texto": "Haverá excesso ou desvio de execução sempre que algum ato for praticado além dos limites fixados na sentença, em normas legais ou regulamentares.",
+      "hash": "5f5accccab69a06f80eaa4e3468e1c22855f2271d6f3b63521b8b9d9a6dba46f"
+    },
+    {
+      "numero": "186",
+      "rotulo": "Art. 186",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO II — Do Excesso ou Desvio",
+      "texto": "Podem suscitar o incidente de excesso ou desvio de execução:\n\nI - o Ministério Público;\n\nII - o Conselho Penitenciário;\n\nIII - o sentenciado;\n\nIV - qualquer dos demais órgãos da execução penal.",
+      "hash": "2378137980c871a2a22975f4fd0bf585a8956f1a67ea646a41c02d18e4670311"
+    },
+    {
+      "numero": "187",
+      "rotulo": "Art. 187",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO III — Da Anistia e do Indulto",
+      "texto": "Concedida a anistia, o Juiz, de ofício, a requerimento do interessado ou do Ministério Público, por proposta da autoridade administrativa ou do Conselho Penitenciário, declarará extinta a punibilidade.",
+      "hash": "84b6b455ab7cf22334011f501926d0b34fa971d0c8395035ccca27a7c41f7975"
+    },
+    {
+      "numero": "188",
+      "rotulo": "Art. 188",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO III — Da Anistia e do Indulto",
+      "texto": "O indulto individual poderá ser provocado por petição do condenado, por iniciativa do Ministério Público, do Conselho Penitenciário, ou da autoridade administrativa.",
+      "hash": "9b90263f28b88a75658830cddfdb74a336a5f938681ee1f8b094c1dff4ed5454"
+    },
+    {
+      "numero": "189",
+      "rotulo": "Art. 189",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO III — Da Anistia e do Indulto",
+      "texto": "A petição do indulto, acompanhada dos documentos que a instruírem, será entregue ao Conselho Penitenciário, para a elaboração de parecer e posterior encaminhamento ao Ministério da Justiça.",
+      "hash": "c3aa83e23d225315fcd05f37b2c7a318cb65857eb67e912e663eeba9a84b371d"
+    },
+    {
+      "numero": "190",
+      "rotulo": "Art. 190",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO III — Da Anistia e do Indulto",
+      "texto": "O Conselho Penitenciário, à vista dos autos do processo e do prontuário, promoverá as diligências que entender necessárias e fará, em relatório, a narração do ilícito penal e dos fundamentos da sentença condenatória, a exposição dos antecedentes do condenado e do procedimento deste depois da prisão, emitindo seu parecer sobre o mérito do pedido e esclarecendo qualquer formalidade ou circunstâncias omitidas na petição.",
+      "hash": "53c9e767d814ab7ec5ae54bfad6e689316033cfc7fdb4c2b210f703336e0da5c"
+    },
+    {
+      "numero": "191",
+      "rotulo": "Art. 191",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO III — Da Anistia e do Indulto",
+      "texto": "Processada no Ministério da Justiça com documentos e o relatório do Conselho Penitenciário, a petição será submetida a despacho do Presidente da República, a quem serão presentes os autos do processo ou a certidão de qualquer de suas peças, se ele o determinar.",
+      "hash": "95e2aea2fb600de6b9fb6f2fef4f8a6bf679debd67d9c66e10851871cf2e65c4"
+    },
+    {
+      "numero": "192",
+      "rotulo": "Art. 192",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO III — Da Anistia e do Indulto",
+      "texto": "Concedido o indulto e anexada aos autos cópia do decreto, o Juiz declarará extinta a pena ou ajustará a execução aos termos do decreto, no caso de comutação.",
+      "hash": "21397e33f4ab16f8026427791c478257540bf6ed2df958af85cd7eac6d2bdce0"
+    },
+    {
+      "numero": "193",
+      "rotulo": "Art. 193",
+      "capitulo": "TÍTULO VII — Dos Incidentes de Execução · CAPÍTULO III — Da Anistia e do Indulto",
+      "texto": "Se o sentenciado for beneficiado por indulto coletivo, o Juiz, de ofício, a requerimento do interessado, do Ministério Público, ou por iniciativa do Conselho Penitenciário ou da autoridade administrativa, providenciará de acordo com o disposto no artigo anterior.",
+      "hash": "14884a7618d27e67f0bea176df05ebda47790be9f50be94b54b427a6f78df59b"
+    },
+    {
+      "numero": "194",
+      "rotulo": "Art. 194",
+      "capitulo": "TÍTULO VIII — Do Procedimento Judicial",
+      "texto": "O procedimento correspondente às situações previstas nesta Lei será judicial, desenvolvendo-se perante o Juízo da execução.",
+      "hash": "a9d51b0d1fd8d6c701dd32756cc752108e44606c57b939faaef73701f2113f9d"
+    },
+    {
+      "numero": "195",
+      "rotulo": "Art. 195",
+      "capitulo": "TÍTULO VIII — Do Procedimento Judicial",
+      "texto": "O procedimento judicial iniciar-se-á de ofício, a requerimento do Ministério Público, do interessado, de quem o represente, de seu cônjuge, parente ou descendente, mediante proposta do Conselho Penitenciário, ou, ainda, da autoridade administrativa.",
+      "hash": "7ca977b7b9037b91fd0c4cce29c0a3fc5f782b7b83273354a64180433f9aa2e7"
+    },
+    {
+      "numero": "196",
+      "rotulo": "Art. 196",
+      "capitulo": "TÍTULO VIII — Do Procedimento Judicial",
+      "texto": "A portaria ou petição será autuada ouvindo-se, em 3 (três) dias, o condenado e o Ministério Público, quando não figurem como requerentes da medida.\n\n§ 1º Sendo desnecessária a produção de prova, o Juiz decidirá de plano, em igual prazo.\n\n§ 2º Entendendo indispensável a realização de prova pericial ou oral, o Juiz a ordenará, decidindo após a produção daquela ou na audiência designada.",
+      "hash": "a0332f5b9c5c80e95be7e8a154ce47d81e0d949739881fda56d93b447c39ae49"
+    },
+    {
+      "numero": "197",
+      "rotulo": "Art. 197",
+      "capitulo": "TÍTULO VIII — Do Procedimento Judicial",
+      "texto": "Das decisões proferidas pelo Juiz caberá recurso de agravo, sem efeito suspensivo.",
+      "hash": "04cc922cfe537175a6698e152e0408b6abcdd21e8423784409f642da2b2db3df"
+    },
+    {
+      "numero": "198",
+      "rotulo": "Art. 198",
+      "capitulo": "TÍTULO IX — Das Disposições Finais e Transitórias",
+      "texto": "É defesa ao integrante dos órgãos da execução penal, e ao servidor, a divulgação de ocorrência que perturbe a segurança e a disciplina dos estabelecimentos, bem como exponha o preso à inconveniente notoriedade, durante o cumprimento da pena.",
+      "hash": "de2285aa17bf3482c11da6d692f40ad62879e68d3ad853b08a9d25d561aa1aaa"
+    },
+    {
+      "numero": "199",
+      "rotulo": "Art. 199",
+      "capitulo": "TÍTULO IX — Das Disposições Finais e Transitórias",
+      "texto": "O emprego de algemas será disciplinado por decreto federal. (Regulamento)",
+      "hash": "81cab81e4edffa2696e09a69b63df3f4961faf74e1e7f2ac5c5d0beb088e05fc"
+    },
+    {
+      "numero": "200",
+      "rotulo": "Art. 200",
+      "capitulo": "TÍTULO IX — Das Disposições Finais e Transitórias",
+      "texto": "O condenado por crime político não está obrigado ao trabalho.",
+      "hash": "b429b88e468d904d4557927b8c90ff617589fbc9ede5a491715d0cd3a2fd7407"
+    },
+    {
+      "numero": "201",
+      "rotulo": "Art. 201",
+      "capitulo": "TÍTULO IX — Das Disposições Finais e Transitórias",
+      "texto": "Na falta de estabelecimento adequado, o cumprimento da prisão civil e da prisão administrativa se efetivará em seção especial da Cadeia Pública.",
+      "hash": "f8f852b93fcc22ea99b078ff5f7c6a64581e6b056c34145b811e72cae7967966"
+    },
+    {
+      "numero": "202",
+      "rotulo": "Art. 202",
+      "capitulo": "TÍTULO IX — Das Disposições Finais e Transitórias",
+      "texto": "Cumprida ou extinta a pena, não constarão da folha corrida, atestados ou certidões fornecidas por autoridade policial ou por auxiliares da Justiça, qualquer notícia ou referência à condenação, salvo para instruir processo pela prática de nova infração penal ou outros casos expressos em lei.",
+      "hash": "b7da510e72a00c5ed73925ef5f59558777c0db8924ae736696169ab3c666be05"
+    },
+    {
+      "numero": "203",
+      "rotulo": "Art. 203",
+      "capitulo": "TÍTULO IX — Das Disposições Finais e Transitórias",
+      "texto": "No prazo de 6 (seis) meses, a contar da publicação desta Lei, serão editadas as normas complementares ou regulamentares, necessárias à eficácia dos dispositivos não auto-aplicáveis.\n\n§ 1º Dentro do mesmo prazo deverão as Unidades Federativas, em convênio com o Ministério da Justiça, projetar a adaptação, construção e equipamento de estabelecimentos e serviços penais previstos nesta Lei.\n\n§ 2º Também, no mesmo prazo, deverá ser providenciada a aquisição ou desapropriação de prédios para instalação de casas de albergados.\n\n§ 3º O prazo a que se refere o caput deste artigo poderá ser ampliado, por ato do Conselho Nacional de Política Criminal e Penitenciária, mediante justificada solicitação, instruída com os projetos de reforma ou de construção de estabelecimentos.\n\n§ 4º O descumprimento injustificado dos deveres estabelecidos para as Unidades Federativas implicará na suspensão de qualquer ajuda financeira a elas destinada pela União, para atender às despesas de execução das penas e medidas de segurança.",
+      "hash": "fbf0ba7eda4a826cba71107d8f0dcd2bd274745ea60053b46d0697eaeb98230b"
+    },
+    {
+      "numero": "204",
+      "rotulo": "Art. 204",
+      "capitulo": "TÍTULO IX — Das Disposições Finais e Transitórias",
+      "texto": "Esta Lei entra em vigor concomitantemente com a lei de reforma da Parte Geral do Código Penal, revogadas as disposições em contrário, especialmente a Lei nº 3.274, de 2 de outubro de 1957.",
+      "hash": "3062911962a01792817f58353ffc2d7188c06a1919f2b7e814d486611bf78a94"
+    }
+  ]
+}
