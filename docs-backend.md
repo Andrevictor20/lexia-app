@@ -41,7 +41,11 @@ ligação para conta de verdade: `ENDPOINT_SYNC` em
 (direção do Baú) com login Google ou código por e-mail — exige
 decisão/conta do Andre, sem senha guardada no app.
 
-## 5. Pipeline agendado (em andamento)
+## 5. Pipeline agendado (feito)
 
-GitHub Actions no repo coleta, confere e commita `data/` quando
-mudar; o app pega na próxima abertura pela etapa 1.
+`.github/workflows/atualizar-leis.yml`: todo dia às 03:00
+(Fortaleza) e sob demanda (Actions > Atualizar leis > Run
+workflow), roda os testes do pipeline, coleta do Planalto e
+commita `data/` só se o pacote mudar; quarentena falha o job sem
+commitar. O app pega na próxima abertura pela etapa 1. Para
+desligar: Settings > Actions > Disable.
