@@ -1,10 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cores, fontes, raios, sombraFlutuante } from "../tema/tokens";
 import { Icone } from "./Icones";
 import { AnelFoco, Entrada, Folha, PopAoMudar, Toque } from "./motion";
 import { pacote } from "../dados/pacote";
+import { BarraReacaoAffect } from "./affect";
+import { ENDPOINT_IA } from "../logica/ia.ts";
 import { responder, type RespostaIA } from "../logica/ia.ts";
 import type { AbrirArtigo } from "../logica/navegacao";
 
@@ -42,9 +45,25 @@ export function Spark({
   const [focado, setFocado] = useState(false);
   const [pergunta, setPergunta] = useState("");
   const [enviadas, setEnviadas] = useState<{ pergunta: string; resposta: RespostaIA | null }[]>([]);
-  const enviar = (textoBruto?: string) => {
+  // Consentimento de IA externa (Apple 5.1.2(i) / Play User Data):
+  // nada vai a provedor terceiro antes da permissão explícita.
+  const [consentimento, setConsentimento] = useState<null | "permitiu" | "so-aparelho">(null);
+  const [pedindoConsentimento, setPedindoConsentimento] = useState<string | null>(null);
+  const [reacoes, setReacoes] = useState<Record<number, string>>({});
+  const [fonteAcesa, setFonteAcesa] = useState<string | null>(null);
+  useEffect(() => {
+    AsyncStorage.getItem("lexia:consentimento-ia").then((v) => {
+      if (v === "permitiu" || v === "so-aparelho") setConsentimento(v);
+    }).catch(() => {});
+  }, []);
+  const enviar = (textoBruto?: string, consentiuAgora?: boolean | "local") => {
     const texto = (textoBruto ?? pergunta).trim();
     if (!texto) return;
+    if (ENDPOINT_IA && consentimento === null && !consentiuAgora) {
+      setPedindoConsentimento(texto);
+      return;
+    }
+    setPedindoConsentimento(null);
     const posicao = enviadas.length;
     setEnviadas((antes) => [...antes, { pergunta: texto, resposta: null }]);
     setPergunta("");
@@ -54,6 +73,7 @@ export function Spark({
       contexto.leiId != null && contexto.indice != null
         ? { leiId: contexto.leiId, indice: contexto.indice }
         : null,
+      consentiuAgora === "local" || consentimento === "so-aparelho" ? "" : undefined,
     ).then((resposta) =>
       setEnviadas((antes) =>
         antes.map((m, i) => (i === posicao ? { ...m, resposta } : m)),
@@ -69,7 +89,7 @@ export function Spark({
         onPress={aoAbrir}
         accessibilityRole="button"
         accessibilityLabel="Perguntar à IA sobre esta tela"
-        style={[estilos.botao, { bottom: insets.bottom + (sobreOverlay ? 20 : 94) }]}
+        style={[estilos.botao, { bottom: insets.bottom + (sobreOverlay ? 20 : 96) }]}
       >
         <Icone nome="spark" tamanho={25} cor="#fff" />
       </Toque>
@@ -147,10 +167,16 @@ export function Spark({
                             accessibilityRole="button"
                             accessibilityLabel={`Abrir fonte ${fonte.apelido} ${fonte.rotulo}`}
                             onPress={() => {
-                              aoFechar();
-                              abrirArtigo?.(fonte.leiId, fonte.indice);
+                              // Cited Answer: a fonte acende antes de abrir,
+                              // para o olho ligar resposta e artigo exato.
+                              setFonteAcesa(`${fonte.leiId}:${fonte.indice}`);
+                              setTimeout(() => {
+                                aoFechar();
+                                abrirArtigo?.(fonte.leiId, fonte.indice);
+                              }, 380);
                             }}
-                            style={estilos.fonteChip}
+                            style={[estilos.fonteChip,
+                              fonteAcesa === `${fonte.leiId}:${fonte.indice}` && estilos.fonteChipAcesa]}
                           >
                             <Text style={estilos.fonteChipTexto}>
                               {fonte.sigla || fonte.apelido} · {fonte.rotulo}
@@ -159,10 +185,62 @@ export function Spark({
                         ))}
                       </View>
                     )}
+                    <View style={{ marginTop: 12 }}>
+                      <BarraReacaoAffect itens={[
+                        { id: "util", rotulo: "Útil", ativo: reacoes[i] === "util",
+                          aoTocar: () => setReacoes((r) => ({ ...r, [i]: "util" })) },
+                        { id: "nao-ajudou", rotulo: "Não ajudou", ativo: reacoes[i] === "nao-ajudou",
+                          aoTocar: () => setReacoes((r) => ({ ...r, [i]: "nao-ajudou" })) },
+                        { id: "denunciar", rotulo: reacoes[i] === "denunciar" ? "Denunciada" : "Denunciar",
+                          ativo: reacoes[i] === "denunciar",
+                          aoTocar: () => {
+                            setReacoes((r) => ({ ...r, [i]: "denunciar" }));
+                            AsyncStorage.getItem("lexia:denuncias-ia").then((v) => {
+                              const lista = v ? JSON.parse(v) : [];
+                              lista.push({ pergunta: mensagem.pergunta, quando: new Date().toISOString() });
+                              return AsyncStorage.setItem("lexia:denuncias-ia", JSON.stringify(lista.slice(-50)));
+                            }).catch(() => {});
+                          } },
+                      ]} />
+                      {reacoes[i] === "denunciar" && (
+                        <Text style={estilos.denunciaNota} accessibilityLiveRegion="polite">
+                          Denúncia registrada neste aparelho para revisão da resposta. A fonte
+                          oficial continua sendo o texto da lei citado acima.
+                        </Text>
+                      )}
+                    </View>
                   </View>
                 )}
               </Entrada>
             ))}
+
+            {pedindoConsentimento !== null && (
+              <View style={estilos.consentimento} accessibilityLiveRegion="polite">
+                <Text style={estilos.consentimentoTitulo}>Antes de perguntar à IA externa</Text>
+                <Text style={estilos.consentimentoTexto}>
+                  Perguntas de análise podem ser enviadas a um provedor de IA terceiro, só com a
+                  pergunta minimizada (sem e-mail, documento, telefone ou segredo) e trechos de
+                  lei pública. Sem permissão, a Lexia responde só no aparelho, a partir do texto
+                  da lei. Você pode mudar isso depois em Privacidade, na tela Plano.
+                </Text>
+                <Toque escala={0.97} accessibilityRole="button" style={estilos.consentimentoBotao}
+                  onPress={() => {
+                    setConsentimento("permitiu");
+                    AsyncStorage.setItem("lexia:consentimento-ia", "permitiu").catch(() => {});
+                    enviar(pedindoConsentimento, true);
+                  }}>
+                  <Text style={estilos.consentimentoBotaoTexto}>Permitir e perguntar</Text>
+                </Toque>
+                <Toque escala={0.97} accessibilityRole="button" style={estilos.consentimentoClaro}
+                  onPress={() => {
+                    setConsentimento("so-aparelho");
+                    AsyncStorage.setItem("lexia:consentimento-ia", "so-aparelho").catch(() => {});
+                    enviar(pedindoConsentimento, "local");
+                  }}>
+                  <Text style={estilos.consentimentoClaroTexto}>Responder só no aparelho</Text>
+                </Toque>
+              </View>
+            )}
 
             <View style={estilos.compositor}>
               <View style={estilos.campoCaixa}>
@@ -198,7 +276,8 @@ export function Spark({
 
             <Text style={estilos.cota}>
               Fase de teste: sem limite e sem trava de plano. Situação simples responde
-              no aparelho; análise usa a IA com fonte, e qualquer falha volta ao local.
+              no aparelho; análise usa a IA com fonte, com a sua permissão, e qualquer
+              falha volta ao local. Informação de estudo, não aconselhamento jurídico.
             </Text>
           </ScrollView>
         </>
@@ -215,8 +294,8 @@ const estilos = StyleSheet.create({
     borderWidth: 1, borderColor: "rgba(255,255,255,0.4)", ...sombraFlutuante,
   },
   fechar: {
-    position: "absolute", top: 12, right: 12, zIndex: 2, width: 44, height: 44, borderRadius: 22,
-    borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
+    position: "absolute", top: 12, right: 12, zIndex: 2, width: 48, height: 48, borderRadius: 24,
+    borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.superficie,
     alignItems: "center", justifyContent: "center",
   },
   cabeca: { flexDirection: "row", alignItems: "center", gap: 10, paddingRight: 52 },
@@ -238,7 +317,7 @@ const estilos = StyleSheet.create({
   sugestoes: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 },
   sugestao: {
     minHeight: 44, justifyContent: "center", paddingHorizontal: 14, paddingVertical: 8,
-    borderRadius: raios.pilula, backgroundColor: cores.vidroForte,
+    borderRadius: raios.pilula, backgroundColor: cores.superficie,
     borderWidth: 1, borderColor: "rgba(112,71,232,0.55)",
   },
   sugestaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, lineHeight: 18, color: cores.ia },
@@ -254,13 +333,13 @@ const estilos = StyleSheet.create({
   msgRespostaCabeca: { fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.4, textTransform: "uppercase", color: cores.ia },
   msgRespostaTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta, marginTop: 6 },
   fontes: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
-  fonteChip: { minHeight: 40, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula, backgroundColor: cores.superficie, borderWidth: 1, borderColor: "rgba(112,71,232,0.45)" },
+  fonteChip: { minHeight: 48, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula, backgroundColor: cores.superficie, borderWidth: 1, borderColor: "rgba(112,71,232,0.45)" },
   fonteChipTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.ia },
   compositor: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16 },
   campoCaixa: { flex: 1, minWidth: 0, position: "relative" },
   campo: {
     minHeight: 52, includeFontPadding: false, borderRadius: raios.pilula, paddingHorizontal: 16,
-    borderWidth: 1.5, borderColor: cores.linha, backgroundColor: cores.vidro,
+    borderWidth: 1.5, borderColor: cores.linha, backgroundColor: cores.superficie,
     fontFamily: fontes.interface, fontSize: 16, color: cores.tinta,
   },
   enviar: {
@@ -268,5 +347,23 @@ const estilos = StyleSheet.create({
     alignItems: "center", justifyContent: "center",
     borderWidth: 1, borderColor: "rgba(255,255,255,0.4)",
   },
+  fonteChipAcesa: { backgroundColor: cores.marca, borderColor: cores.dourado },
+  denunciaNota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 8 },
+  consentimento: {
+    marginTop: 16, padding: 16, borderRadius: raios.medio,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: "rgba(112,71,232,0.45)",
+  },
+  consentimentoTitulo: { fontFamily: fontes.interfaceForte, fontSize: 15, color: cores.tinta },
+  consentimentoTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 6 },
+  consentimentoBotao: {
+    minHeight: 52, alignItems: "center", justifyContent: "center", marginTop: 14,
+    borderRadius: raios.medio, backgroundColor: cores.ia,
+  },
+  consentimentoBotaoTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: "#fff" },
+  consentimentoClaro: {
+    minHeight: 52, alignItems: "center", justifyContent: "center", marginTop: 8,
+    borderRadius: raios.medio, borderWidth: 1, borderColor: cores.linha,
+  },
+  consentimentoClaroTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
   cota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 10, marginHorizontal: 2 },
 });

@@ -506,6 +506,6 @@ const estilos = StyleSheet.create({
   depoisCaixa: { backgroundColor: cores.verdeFundo, borderRadius: raios.medio, padding: 12 },
   mudancaRotulo: { fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.7, textTransform: "uppercase", color: cores.tinta2 },
   mudancaTexto: { fontFamily: fontes.lei, fontSize: 14, lineHeight: 20, color: cores.tinta, marginTop: 4 },
-  verArtigo: { alignSelf: "flex-start", minHeight: 36, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula, backgroundColor: cores.superficie2 },
+  verArtigo: { alignSelf: "flex-start", minHeight: 48, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula, backgroundColor: cores.superficie2 },
   verArtigoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.marinho },
 });

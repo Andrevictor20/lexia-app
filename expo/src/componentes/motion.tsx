@@ -203,6 +203,27 @@ export function AnelFoco({ focado, cor = cores.marinho, raio = raios.pilula }: {
 // velocidade (flick fecha mesmo curto; lento e curto volta com mola
 // herdando a velocidade). Fechar pelo véu/X acelera a saída (65–75%
 // da entrada). Conteúdo entra em stagger curto após o pouso.
+// Registro das folhas abertas (0.5.0): o BackHandler do App consulta
+// o topo antes de desempilhar a navegação, então o voltar do Android
+// fecha a folha interna (sumário, Aa, discursiva, aviso, spark)
+// antes da tela. O Modal também chama onRequestClose no back; o
+// registro é a garantia quando o evento chega ao JS primeiro.
+const folhasAbertas: { id: string; fechar: () => void }[] = [];
+export function fecharFolhaDoTopo(): boolean {
+  const topo = folhasAbertas[folhasAbertas.length - 1];
+  if (!topo) return false;
+  topo.fechar();
+  return true;
+}
+export function registrarFolha(id: string, fechar: () => void) {
+  const entrada = { id, fechar };
+  folhasAbertas.push(entrada);
+  return () => {
+    const i = folhasAbertas.indexOf(entrada);
+    if (i >= 0) folhasAbertas.splice(i, 1);
+  };
+}
+
 export function Folha({
   aberta,
   aoFechar,
@@ -254,6 +275,14 @@ export function Folha({
       toValue: 0, duration: reduzido ? 110 : 190, useNativeDriver: true,
     }).start(({ finished }) => { if (finished) concluirFecho(); });
   };
+
+  const idFolha = React.useId();
+  const fecharRef = useRef<() => void>(() => {});
+  fecharRef.current = () => fecharAnimado();
+  useEffect(() => {
+    if (!aberta) return;
+    return registrarFolha(idFolha, () => fecharRef.current());
+  }, [aberta, idFolha]);
 
   const gesto = useRef(
     PanResponder.create({
@@ -319,7 +348,7 @@ export function Folha({
 const estilos = StyleSheet.create({
   veu: { flex: 1, backgroundColor: "rgba(7,19,38,0.42)" },
   folha: {
-    backgroundColor: cores.vidroForte,
+    backgroundColor: cores.superficie,
     borderTopLeftRadius: raios.folha, borderTopRightRadius: raios.folha,
     borderTopWidth: 1, borderTopColor: cores.vidroLuz,
     paddingHorizontal: 20, paddingTop: 12, ...sombraFlutuante,

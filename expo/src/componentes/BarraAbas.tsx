@@ -98,7 +98,7 @@ const estilos = StyleSheet.create({
   envelope: { position: "absolute", left: 12, right: 12 },
   barra: {
     flexDirection: "row", padding: 6, borderRadius: raios.pilula,
-    backgroundColor: cores.vidroForte, borderWidth: 1, borderColor: cores.vidroBorda, borderTopColor: cores.vidroLuz,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.vidroBorda, borderTopColor: cores.vidroLuz,
     ...sombraFlutuante,
   },
   indicador: {

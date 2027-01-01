@@ -351,8 +351,10 @@ export function EstadoVazio({
 
 export const estilosComuns = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  rolagem: { paddingHorizontal: espacos.margem, paddingBottom: 196 },
-  rolagemOverlay: { paddingHorizontal: espacos.margem, paddingBottom: 132 },
+  // Respiro final maior que barra de abas + spark somados: o último
+  // item rola para cima dos flutuantes, nunca fica coberto (0.5.0).
+  rolagem: { paddingHorizontal: espacos.margem, paddingBottom: 232 },
+  rolagemOverlay: { paddingHorizontal: espacos.margem, paddingBottom: 148 },
 });
 
 const estilos = StyleSheet.create({
@@ -362,20 +364,20 @@ const estilos = StyleSheet.create({
   appbar: {
     minHeight: 65, flexDirection: "row", alignItems: "center", justifyContent: "space-between",
     gap: 12, paddingHorizontal: espacos.margem, paddingVertical: 8,
-    backgroundColor: cores.vidroForte,
-    borderBottomWidth: 1, borderBottomColor: cores.vidroBorda,
+    backgroundColor: cores.superficie,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   wordmark: { fontFamily: fontes.interfaceForte, fontSize: 24, letterSpacing: -0.7, color: cores.tinta },
   wordmarkIa: { color: cores.douradoTinta },
   nomeTela: { fontFamily: fontes.interfaceForte, fontSize: 26, letterSpacing: -0.8, color: cores.tinta },
   plusTag: {
-    minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula,
+    minHeight: 48, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula,
     backgroundColor: "rgba(184,145,47,0.14)", borderWidth: 1, borderColor: "rgba(184,145,47,0.38)",
   },
   plusTagTexto: { fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.6, color: cores.douradoTinta },
   appbarAcoes: { flexDirection: "row", alignItems: "center", gap: 8 },
   entrarTag: {
-    minHeight: 44, justifyContent: "center", paddingHorizontal: 16, borderRadius: raios.pilula,
+    minHeight: 48, justifyContent: "center", paddingHorizontal: 16, borderRadius: raios.pilula,
     backgroundColor: cores.marinho,
   },
   entrarTagTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, color: "#f2f5fb" },
@@ -389,8 +391,8 @@ const estilos = StyleSheet.create({
   secTitulo: { fontFamily: fontes.interfaceForte, fontSize: 18, letterSpacing: -0.4, color: cores.tinta },
   secMeta: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta2, textAlign: "right", flexShrink: 1 },
   grupo: {
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
-    borderRadius: raios.cartao, paddingHorizontal: 18, borderTopColor: cores.vidroLuz, ...sombraCartao,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
+    borderRadius: raios.cartao, paddingHorizontal: 18, ...sombraCartao,
   },
   medidor: { height: 5, borderRadius: 99, backgroundColor: cores.vidroTrilha, overflow: "hidden" },
   medidorPreenchimento: { height: "100%", width: "100%", borderRadius: 99, transformOrigin: "left center" },
@@ -401,10 +403,10 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.vidroTrilha, borderWidth: 1, borderColor: cores.vidroBorda,
     borderRadius: 24,
   },
-  segmento: { flex: 1, minHeight: 44, alignItems: "center", justifyContent: "center", borderRadius: 20, paddingVertical: 6, paddingHorizontal: 4 },
+  segmento: { flex: 1, minHeight: 48, alignItems: "center", justifyContent: "center", borderRadius: 20, paddingVertical: 6, paddingHorizontal: 4 },
   segmentoIndicador: {
     position: "absolute", top: 4, bottom: 4, left: 4, borderRadius: 20,
-    backgroundColor: cores.vidroForte, borderWidth: 1, borderColor: cores.vidroBorda,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
   },
   segmentoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta2, textAlign: "center" },
   segmentoTextoAtivo: { color: cores.tinta },
@@ -433,7 +435,7 @@ const estilos = StyleSheet.create({
   linhaLeiData: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta2 },
   vazio: {
     paddingVertical: 24, paddingHorizontal: 20, borderRadius: raios.cartao,
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
     borderStyle: "dashed", ...sombraCartao,
   },
   vazioTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta, marginBottom: 4 },

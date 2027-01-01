@@ -19,6 +19,7 @@ import { Entrada, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { Fundo, Marca, estilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
+import { BotaoPrivacidade } from "../componentes/Conformidade";
 
 export function Login({
   voltar,
@@ -141,8 +142,10 @@ export function Login({
           </Toque>
           <Text style={estilos.fino}>
             Nesta fase nada é cobrado. A sincronização mescla sem apagar
-            nada deste aparelho.
+            nada deste aparelho. A Lexia mostra a lei oficial para estudo;
+            não é aconselhamento jurídico.
           </Text>
+          <BotaoPrivacidade />
         </Entrada>
       </ScrollView>
     </View>
@@ -153,7 +156,7 @@ const estilos = StyleSheet.create({
   rolagem: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 36 },
   topo: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48 },
   voltar: {
-    width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center",
+    width: 48, height: 48, borderRadius: 21, alignItems: "center", justifyContent: "center",
     borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.superficie,
   },
   marca: {

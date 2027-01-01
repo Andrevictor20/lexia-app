@@ -28,6 +28,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
   const [codigo, setCodigo] = React.useState("");
   const [aguardandoCodigo, setAguardandoCodigo] = React.useState<null | "entrada" | "cadastro">(null);
   const [recado, setRecado] = React.useState("");
+  const [confirmarExclusao, setConfirmarExclusao] = React.useState(false);
   const [ocupado, setOcupado] = React.useState(false);
   const [foco, setFoco] = React.useState<"email" | "codigo" | null>(null);
   const [statusOtp, setStatusOtp] = React.useState<StatusOtp>("idle");
@@ -170,6 +171,35 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
           onPress={async () => { await signOut(); setRecado("Saiu da conta. Os dados deste aparelho continuam aqui."); }}>
           <Text style={estilos.botaoClaroTexto}>Sair da conta</Text>
         </Toque>
+        {confirmarExclusao ? (<>
+          <Text style={estilos.texto}>
+            Excluir apaga a conta e os dados sincronizados de forma definitiva — não é desativar.
+            Os dados que estão só neste aparelho continuam aqui até você apagá-los.
+          </Text>
+          <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoPerigo]}
+            accessibilityLabel="Confirmar exclusão definitiva da conta"
+            onPress={async () => {
+              try {
+                await user?.delete();
+                setConfirmarExclusao(false);
+                setRecado("Conta excluída. Você continua usando a Lexia sem conta, com tudo liberado neste aparelho.");
+              } catch {
+                setRecado("Não consegui excluir agora. Confira a internet e tente de novo; nada foi alterado.");
+              }
+            }}>
+            <Text style={estilos.botaoPerigoTexto}>Excluir minha conta definitivamente</Text>
+          </Toque>
+          <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoClaro]}
+            onPress={() => setConfirmarExclusao(false)}>
+            <Text style={estilos.botaoClaroTexto}>Manter minha conta</Text>
+          </Toque>
+        </>) : (
+          <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoClaro]}
+            accessibilityLabel="Excluir minha conta"
+            onPress={() => setConfirmarExclusao(true)}>
+            <Text style={[estilos.botaoClaroTexto, { color: cores.vermelho }]}>Excluir minha conta</Text>
+          </Toque>
+        )}
       </>) : (<>
         <Toque escala={0.97} accessibilityRole="button"
           accessibilityLabel="Entrar com Google"
@@ -275,4 +305,9 @@ const estilos = StyleSheet.create({
     borderRadius: raios.medio, borderWidth: 1, borderColor: cores.vidroBorda,
   },
   botaoClaroTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta },
+  botaoPerigo: {
+    marginTop: 12, minHeight: 52, alignItems: "center", justifyContent: "center",
+    paddingHorizontal: 16, borderRadius: raios.medio, backgroundColor: cores.vermelho,
+  },
+  botaoPerigoTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: "#fff", textAlign: "center" },
 });

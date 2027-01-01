@@ -29,11 +29,13 @@ export const cores = {
   vermelhoFundo: "#f9e9e6",
   marca: "#ffe45c", // --hl, marca-texto atrás da palavra
   marcaSuave: "#fff3b0",
-  // Atmospheric Glass bem levinho (0.1.3): translucidez leve simulada,
-  // sem BlurView e SEM elevation em nenhuma superfície translúcida —
-  // elevation através do translúcido era o retângulo branco da 0.1.1.
-  vidro: "rgba(255,255,255,0.84)",
-  vidroForte: "rgba(255,255,255,0.96)",
+  // Superfície opaca única (0.5.0, ataque do verificador da 0.4.0):
+  // a translucidez simulada deixava o texto de trás vazar na folha do
+  // spark, na busca e nos cartões sobre o fundo. Calma tipo Things 3:
+  // branco opaco, borda fina, sombra contida, sem glow (P3) e sem
+  // elevation sobre translúcido (retângulo branco da 0.1.1).
+  vidro: "#ffffff",
+  vidroForte: "#ffffff",
   vidroBorda: "rgba(11,30,58,0.10)",
   vidroLuz: "rgba(255,255,255,0.85)", // borda de luz no topo do vidro
   vidroTrilha: "#e8edf5",

@@ -643,7 +643,7 @@ const estilos = StyleSheet.create({
   },
   botaoBuscarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#f2f5fb" },
   semResultado: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.vermelho, marginTop: 10 },
-  rolagem: { paddingHorizontal: 16, paddingBottom: 108 },
+  rolagem: { paddingHorizontal: 16, paddingBottom: 152 },
   cabecaLei: { paddingTop: 20, paddingBottom: 4 },
   sigla: {
     fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.8,

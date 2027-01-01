@@ -11,6 +11,7 @@ import {
   Fundo, Marca, SecHead, Segmentos, estilosComuns,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
+import { BotaoPrivacidade } from "../componentes/Conformidade";
 
 // Tela do plano (protótipo Plus) como vitrine honesta da fase de teste
 // (decisão do Andre, 2027-01-01): tudo liberado, nada trancado atrás do
@@ -18,9 +19,9 @@ import { Icone } from "../componentes/Icones";
 // depois — períodos, Pix ainda não ligado, tabela Free × Plus e o aviso
 // discreto de IA só aqui e no spark.
 const PERIODOS = [
-  { id: "1", nome: "1 mês", detalhe: "R$ 14,90", valor: "R$ 14,90", por: "/mês no Pix" },
-  { id: "3", nome: "3 meses", detalhe: "R$ 39,90", valor: "R$ 39,90", por: "por 3 meses no Pix" },
-  { id: "6", nome: "6 meses", detalhe: "R$ 69,90", valor: "R$ 69,90", por: "por 6 meses no Pix" },
+  { id: "1", nome: "1 mês", detalhe: "R$ 14,90", valor: "R$ 14,90", por: "/mês" },
+  { id: "3", nome: "3 meses", detalhe: "R$ 39,90", valor: "R$ 39,90", por: "por 3 meses" },
+  { id: "6", nome: "6 meses", detalhe: "R$ 69,90", valor: "R$ 69,90", por: "por 6 meses" },
 ] as const;
 
 const COMPARACAO: { recurso: string; free: string; plus: string }[] = [
@@ -121,12 +122,12 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
           accessibilityRole="button"
           style={[estilos.pix]}     >
           <Icone nome="pix" tamanho={19} cor="#f2f5fb" />
-          <Text style={estilos.pixTexto}>Pagar com Pix</Text>
+          <Text style={estilos.pixTexto}>Plus ainda não está à venda</Text>
         </Toque>
         <Text style={estilos.fino}>
-          Valores ilustrativos — nesta fase nada é cobrado.{"\n"}
-          Quando ligar: Pix por período, <Text style={estilos.finoForte}>sem renovação automática</Text>.
-          Acabou o período, acabou.
+          Valores ilustrativos — nesta fase nada é cobrado e nada está à venda.{"\n"}
+          Quando o Plus existir, a compra de bem digital dentro da loja usa o sistema
+          da própria loja, <Text style={estilos.finoForte}>sem renovação automática</Text> escondida.
         </Text>
 
         <SecHead titulo="Free × Plus" meta="como deve ficar depois" />
@@ -232,15 +233,27 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
           </Toque>
           {recadoConta ? <Text style={estilos.testeTexto}>{recadoConta}</Text> : null}
         </View>
+
+        <SecHead titulo="Privacidade e seus dados" />
+        <View style={estilos.teste}>
+          <Text style={estilos.testeTitulo}>Sem conta, nada sai do aparelho</Text>
+          <Text style={estilos.testeTexto}>
+            A Lexia pede só internet. A IA pede permissão antes de enviar qualquer pergunta
+            a um provedor externo, e você pode denunciar uma resposta na folha da IA.
+            Excluir a conta fica logo acima, quando você está logado. A Lexia mostra a lei
+            oficial para estudo; não é aconselhamento jurídico.
+          </Text>
+          <BotaoPrivacidade rotulo="Ler privacidade, termos e aviso jurídico" />
+        </View>
       </ScrollView>
 
       <Folha aberta={aviso !== null} aoFechar={() => setAviso(null)}>
           <Text style={estilos.folhaTitulo}>
-            {aviso === "pix" ? "Pagamento ainda não ligado" : "Nada para cancelar nesta fase"}
+            {aviso === "pix" ? "Plus ainda não está à venda" : "Nada para cancelar nesta fase"}
           </Text>
           <Text style={estilos.folhaTexto}>
             {aviso === "pix"
-              ? `O Pix de ${atual.valor} (${atual.nome.toLowerCase()}) entra quando a cobrança for ligada — nesta fase de teste tudo está liberado sem pagar, nenhum valor é cobrado e não há renovação automática. Valores ilustrativos.`
+              ? `Nesta fase de teste tudo está liberado sem pagar e nenhum valor é cobrado. Quando o Plus existir, bem digital vendido dentro da App Store ou da Play Store usa a compra da própria loja — a Lexia não vende por fora dentro do app. Valores ilustrativos.`
               : "Nesta fase de teste não há Plus ativo nem cobrança: tudo está liberado e não há nada para cancelar. Quando o Plus existir, o cancelamento fica aqui, em 2 toques, sem letra miúda."}
           </Text>
           <Toque escala={0.97}
@@ -272,7 +285,7 @@ const estilos = StyleSheet.create({
     borderBottomWidth: 1, borderBottomColor: cores.vidroBorda,
   },
   voltar: {
-    width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center",
+    width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center",
     borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
   },
   migalha: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta, flex: 1 },

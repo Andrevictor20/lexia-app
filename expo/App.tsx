@@ -2,7 +2,7 @@
 // substituindo Flutter). Entrada única App.tsx sem expo-router: navegação
 // por abas é estado simples, menos dependência para o MVP.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { BackHandler, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { ClerkProvider, useAuth } from "@clerk/clerk-expo";
 import * as SecureStore from "expo-secure-store";
 import * as WebBrowser from "expo-web-browser";
@@ -17,7 +17,12 @@ import { leiPorId, pacote } from "./src/dados/pacote";
 import { carregarAtualizacaoSalva, conferirAtualizacao } from "./src/dados/atualizacaoApp";
 import type { RegistroAtualizacao } from "./src/logica/atualizacao.ts";
 import type { ItemGuardado, Lei } from "./src/dados/tipos";
-import type { Aba } from "./src/logica/navegacao";
+import {
+  abrirLeitor as navAbrirLeitor, abrirLoginFolha, abrirPlano as navAbrirPlano,
+  abrirSpark as navAbrirSpark, entrarNoApp, fecharItem, navInicial, temNaPilha,
+  trocarAba, voltar as navVoltar, type Aba, type EstadoNav,
+} from "./src/logica/navegacao";
+import { fecharFolhaDoTopo } from "./src/componentes/motion";
 import { BarraAbas } from "./src/componentes/BarraAbas";
 import { Spark, type ContextoSpark } from "./src/componentes/Spark";
 import { Inicio } from "./src/telas/Inicio";
@@ -128,16 +133,23 @@ function LexiaApp({ sessao }: {
     return () => clearTimeout(t);
   }, []);
   const podeRenderizar = fontesProntas || !!erroFonte || tempoEsgotado;
-  const [aba, setAba] = useState<Aba>("inicio");
-  const [leiAberta, setLeiAberta] = useState<Lei | null>(null);
+  // Pilha explícita (0.5.0): aba, leitor/plano/login-folha/spark são
+  // itens de uma pilha pura testável (logica/navegacao.ts), não
+  // booleanos soltos — era por isso que o voltar saía do app.
+  const [nav, setNav] = useState<EstadoNav>(navInicial);
+  const navRef = useRef(nav);
+  navRef.current = nav;
+  const aba = nav.aba;
+  const itemLeitor = nav.pilha.find((i) => i.tipo === "leitor");
+  const leiAberta: Lei | null = itemLeitor?.tipo === "leitor" ? leiPorId(itemLeitor.leiId) ?? null : null;
   const [indiceAlvo, setIndiceAlvo] = useState<number | undefined>(undefined);
   const [termos, setTermos] = useState<string[]>([]);
   const [salvos, setSalvos] = useState<ItemGuardado[]>([]);
   const [lidos, setLidos] = useState<ItemGuardado[]>([]);
   const [ultima, setUltima] = useState<ItemGuardado | null>(null);
   const [revisados, setRevisados] = useState<Record<string, string[]>>({});
-  const [planoAberto, setPlanoAberto] = useState(false);
-  const [loginAberto, setLoginAberto] = useState(false);
+  const planoAberto = temNaPilha(nav, "plano");
+  const loginAberto = temNaPilha(nav, "login-folha");
   const [entrouSemConta, setEntrouSemConta] = useState(false);
   const [esperaSessaoEsgotada, setEsperaSessaoEsgotada] = useState(false);
   useEffect(() => {
@@ -152,7 +164,25 @@ function LexiaApp({ sessao }: {
     esperaEsgotada: esperaSessaoEsgotada,
   });
   const mostrarLogin = loginAberto || telaEntrada === "login";
-  const [sparkAberto, setSparkAberto] = useState(false);
+  const sparkAberto = temNaPilha(nav, "spark");
+  // Raiz da pilha acompanha a decisão de entrada: login de entrada é
+  // raiz (voltar sai, nativo); dentro do app, a raiz é o Início.
+  useEffect(() => {
+    if (telaEntrada === "app") setNav((n) => (n.raiz === "app" ? n : entrarNoApp(n)));
+  }, [telaEntrada]);
+  // Voltar do Android (botão e gesto do sistema): folha interna do
+  // topo > spark/tela empilhada > aba anterior/Início > sair na raiz
+  // (retorna false, sem confirmação inventada). Predictive back com
+  // animação exige SDK novo; aqui o gesto fecha na ordem certa.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (fecharFolhaDoTopo()) return true;
+      const r = navVoltar(navRef.current);
+      if (r.consumiu) setNav(r.estado);
+      return r.consumiu;
+    });
+    return () => sub.remove();
+  }, []);
   const [sparkRotulo, setSparkRotulo] = useState<string | null>(null);
   const [registroAtualizacao, setRegistroAtualizacao] = useState<RegistroAtualizacao | null>(null);
   const [, setPacoteVersao] = useState(pacote.manifest.versao);
@@ -233,27 +263,29 @@ function LexiaApp({ sessao }: {
   const abrirArtigo = useCallback((leiId: string, indice?: number, termosBusca: string[] = []) => {
     const lei = leiPorId(leiId);
     if (!lei) return;
-    setLeiAberta(lei);
     setIndiceAlvo(indice);
     setTermos(termosBusca);
+    setNav((n) => navAbrirLeitor(n, leiId, indice));
   }, []);
   // Continuidade espacial: a tela nova entra do lado da aba de destino
   // em relação à atual; detalhe (leitor/plano) avança em profundidade.
   const ORDEM: Aba[] = ["inicio", "leis", "estudar", "salvos"];
   const [direcao, setDirecao] = useState<-1 | 0 | 1>(0);
   const abaRef = useRef<Aba>("inicio");
+  useEffect(() => { abaRef.current = aba; }, [aba]);
   const irPara = useCallback((destino: Aba) => {
     const de = ORDEM.indexOf(abaRef.current);
     const para = ORDEM.indexOf(destino);
     setDirecao(para === de ? 0 : para > de ? 1 : -1);
     abaRef.current = destino;
-    setLeiAberta(null);
-    setPlanoAberto(false);
-    setLoginAberto(false);
-    setAba(destino);
+    setNav((n) => trocarAba(n, destino));
   }, []);
-  const abrirPlano = useCallback(() => setPlanoAberto(true), []);
-  const abrirLogin = useCallback(() => setLoginAberto(true), []);
+  const abrirPlano = useCallback(() => setNav((n) => navAbrirPlano(n)), []);
+  const abrirLogin = useCallback(() => setNav((n) => abrirLoginFolha(n)), []);
+  const voltarUma = useCallback(() => {
+    const r = navVoltar(navRef.current);
+    if (r.consumiu) setNav(r.estado);
+  }, []);
   const pacoteAtual = useCallback(async (): Promise<PacoteSync> => {
     const [hist, cart, perfil] = await AsyncStorage.multiGet([
       "lexia:estudo-historico", "lexia:estudo-cartoes", "lexia:perfil",
@@ -275,7 +307,7 @@ function LexiaApp({ sessao }: {
   }, []);
   const perguntarIA = useCallback((rotulo: string) => {
     setSparkRotulo(rotulo);
-    setSparkAberto(true);
+    setNav((n) => navAbrirSpark(n));
   }, []);
 
   const revisoesPendentes = useMemo(() => {
@@ -351,15 +383,15 @@ function LexiaApp({ sessao }: {
         <TelaAnimada chave={mostrarLogin ? "login" : planoAberto ? "plano" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto || mostrarLogin}>
         {mostrarLogin ? (
           <Login
-            voltar={loginAberto ? () => setLoginAberto(false) : undefined}
-            continuarSemConta={() => { setEntrouSemConta(true); setLoginAberto(false); }}
+            voltar={loginAberto ? voltarUma : undefined}
+            continuarSemConta={() => { setEntrouSemConta(true); setNav((n) => entrarNoApp(n)); }}
             aoEntrar={() => { if (!loginAberto) { setEntrouSemConta(true); } }}
             pacoteAtual={pacoteAtual}
             aplicarSync={aplicarSync}
           />
         ) : planoAberto ? (
           <Plano
-            voltar={() => setPlanoAberto(false)}
+            voltar={voltarUma}
             salvos={salvos}
             lidos={lidos}
             revisados={revisados}
@@ -373,7 +405,7 @@ function LexiaApp({ sessao }: {
             estaSalvo={estaSalvo}
             alternarSalvo={alternarSalvo}
             registrarLeitura={registrarLeitura}
-            voltar={() => irPara("leis")}
+            voltar={voltarUma}
             aoPerguntarIA={perguntarIA}
           />
         ) : aba === "inicio" ? (
@@ -409,9 +441,9 @@ function LexiaApp({ sessao }: {
           aberta={sparkAberto}
           aoAbrir={() => {
             setSparkRotulo(null);
-            setSparkAberto(true);
+            setNav((n) => navAbrirSpark(n));
           }}
-          aoFechar={() => setSparkAberto(false)}
+          aoFechar={() => setNav((n) => fecharItem(n, "spark"))}
           sobreOverlay={!!leiAberta || planoAberto}
           abrirArtigo={abrirArtigo}
         />)}

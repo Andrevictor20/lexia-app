@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { AnelFoco, Entrada, Toque } from "../componentes/motion";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Entrada, Toque } from "../componentes/motion";
+import { CampoTextoAffect } from "../componentes/affect";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { artigoGuardado, leiPorId } from "../dados/pacote";
 import type { ItemGuardado } from "../dados/tipos";
@@ -28,7 +29,6 @@ export function Salvos({
 }) {
   const [consulta, setConsulta] = useState("");
   const [segmento, setSegmento] = useState<Segmento>("artigos");
-  const [focado, setFocado] = useState(false);
 
   const filtrados = useMemo(() => {
     const q = normalizar(consulta).trim();
@@ -47,23 +47,20 @@ export function Salvos({
       <Cabecalho nome="Salvos" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagem} keyboardShouldPersistTaps="handled" removeClippedSubviews>
         <Entrada indice={0}>
-        <View style={estilos.busca}>
-          <Icone nome="busca" tamanho={19} cor={focado ? cores.marinho : cores.tinta2} />
-          <TextInput
-            style={estilos.campo}
-            onFocus={() => setFocado(true)}
-            onBlur={() => setFocado(false)}
+        <Text style={estilos.resumo}>
+          {salvos.length === 0
+            ? "Sua biblioteca pessoal, offline."
+            : `${salvos.length} ${salvos.length === 1 ? "artigo guardado" : "artigos guardados"} neste aparelho, offline.`}
+        </Text>
+        <View style={{ marginTop: 14 }}>
+          <CampoTextoAffect
+            rotuloAcessivel="Buscar nos salvos"
             value={consulta}
             onChangeText={setConsulta}
+            aoLimpar={() => setConsulta("")}
             placeholder="Buscar nos seus salvos…"
-            placeholderTextColor={cores.tinta3}
-            underlineColorAndroid="transparent"
-            cursorColor={cores.marinho}
-            selectionColor="rgba(11,36,71,0.25)"
             returnKeyType="search"
-            accessibilityLabel="Buscar nos salvos"
           />
-          <AnelFoco focado={focado} />
         </View>
         </Entrada>
 
@@ -151,9 +148,10 @@ export function Salvos({
 }
 
 const estilos = StyleSheet.create({
+  resumo: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 22, color: cores.tinta2, marginTop: 18 },
   busca: {
     position: "relative", flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16,
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
     borderRadius: raios.pilula, paddingHorizontal: 14, ...sombraCartao,
   },
   campo: { flex: 1, minWidth: 0, minHeight: 52, paddingLeft: 6, paddingRight: 8, includeFontPadding: false, fontFamily: fontes.interface, fontSize: 16, color: cores.tinta, backgroundColor: "transparent" },
@@ -165,6 +163,6 @@ const estilos = StyleSheet.create({
   },
   titulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta, marginTop: 3 },
   trecho: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 4 },
-  remover: { minHeight: 44, minWidth: 64, alignItems: "flex-end", justifyContent: "center", marginRight: -8, paddingHorizontal: 8 },
+  remover: { minHeight: 48, minWidth: 64, alignItems: "flex-end", justifyContent: "center", marginRight: -8, paddingHorizontal: 8 },
   removerTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.vermelho },
 });

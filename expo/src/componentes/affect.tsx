@@ -142,7 +142,7 @@ const estilos = StyleSheet.create({
     color: cores.tinta,
   },
   limpar: {
-    width: 32, height: 32, borderRadius: 16, alignItems: "center",
+    width: 48, height: 48, borderRadius: 24, alignItems: "center",
     justifyContent: "center", backgroundColor: cores.superficie2,
   },
   limparTexto: { fontFamily: fontes.interfaceForte, fontSize: 18, color: cores.tinta2 },
@@ -151,7 +151,7 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
   },
   reacaoItem: {
-    flex: 1, minHeight: 44, borderRadius: raios.pilula, alignItems: "center",
+    flex: 1, minHeight: 48, borderRadius: raios.pilula, alignItems: "center",
     justifyContent: "center", paddingHorizontal: 10,
   },
   reacaoItemAtivo: { backgroundColor: cores.marinho },

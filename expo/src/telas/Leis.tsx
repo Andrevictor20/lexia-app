@@ -57,25 +57,30 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
         </View>
         </Entrada>
 
-        <View style={estilos.categorias}>
+        <SecHead titulo="Áreas" meta="toque para filtrar" />
+        <Grupo>
           {AREAS.map((a, i) => {
             const ativa = a === area;
+            const total = a === "Todas" ? leisLista.length
+              : leisLista.filter((l) => metaLei(l).area === a).length;
             return (
-              <Entrada key={a} indice={i} style={estilos.categoriaCaixa}>
-              <Toque escala={0.97}
+              <Toque key={a} escala={0.99} opacidade={0.82}
                 onPress={() => setArea(a)}
                 accessibilityRole="button"
                 accessibilityState={{ selected: ativa }}
-                style={[estilos.categoria,
-                  ativa && estilos.categoriaAtiva]}           >
-                <PopAoMudar chave={ativa}>
-                <Text style={[estilos.categoriaTexto, ativa && estilos.categoriaTextoAtivo]}>{a}</Text>
-                </PopAoMudar>
+                accessibilityLabel={`Filtrar por ${a}, ${total} ${total === 1 ? "lei" : "leis"}`}
+                style={[estilos.areaLinha, i < AREAS.length - 1 && estilos.areaDivisor]}>
+                <View style={[estilos.areaMarca, ativa && estilos.areaMarcaAtiva]}>
+                  {ativa ? <Text style={estilos.areaCheck}>✓</Text> : null}
+                </View>
+                <Text style={[estilos.areaNome, ativa && estilos.areaNomeAtivo]}>{a}</Text>
+                <Text style={estilos.areaTotal}>
+                  {total > 0 ? `${total} ${total === 1 ? "lei" : "leis"}` : "chega em atualização"}
+                </Text>
               </Toque>
-              </Entrada>
             );
           })}
-        </View>
+        </Grupo>
 
         <SecHead
           titulo={area === "Todas" ? "No pacote" : area}
@@ -110,7 +115,7 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
 const estilos = StyleSheet.create({
   armazenamento: {
     marginTop: 20, padding: 16, borderRadius: raios.cartao,
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha, ...sombraCartao,
   },
   armazenamentoLinha: { flexDirection: "row", alignItems: "flex-end", gap: 12 },
   armazenamentoNumero: {
@@ -128,7 +133,7 @@ const estilos = StyleSheet.create({
     // (Constitucional, Administrativo) em largura de celular.
     flex: 1, minHeight: 52, alignItems: "center", justifyContent: "center",
     paddingHorizontal: 4, paddingVertical: 8, borderRadius: raios.pilula,
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha, ...sombraCartao,
   },
   categoriaAtiva: { backgroundColor: cores.marinho, borderColor: "rgba(255,255,255,0.24)" },
   categoriaTexto: {
@@ -136,4 +141,15 @@ const estilos = StyleSheet.create({
     letterSpacing: -0.2, color: cores.tinta2, textAlign: "center",
   },
   categoriaTextoAtivo: { color: "#f2f5fb" },
+  areaLinha: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingVertical: 8 },
+  areaDivisor: { borderBottomWidth: 1, borderBottomColor: cores.linha },
+  areaMarca: {
+    width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center",
+    borderWidth: 1.5, borderColor: cores.linha, backgroundColor: cores.superficie,
+  },
+  areaMarcaAtiva: { backgroundColor: cores.marinho, borderColor: cores.marinho },
+  areaCheck: { fontFamily: fontes.interfaceForte, fontSize: 13, color: "#fff" },
+  areaNome: { flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 15, color: cores.tinta2 },
+  areaNomeAtivo: { fontFamily: fontes.interfaceNegrito, color: cores.tinta },
+  areaTotal: { fontFamily: fontes.interface, fontSize: 13, color: cores.tinta3 },
 });

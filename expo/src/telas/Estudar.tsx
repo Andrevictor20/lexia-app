@@ -9,7 +9,7 @@ import type { ItemGuardado } from "../dados/tipos";
 import { trecho } from "../logica/busca";
 import type { Aba, AbrirArtigo } from "../logica/navegacao";
 import {
-  Cabecalho, EstadoVazio, Fundo, Grupo, Medidor, SecHead, TelaAnimada, estilosComuns, metaLei,
+  Cabecalho, EstadoVazio, Fundo, Grupo, Medidor, SecHead, Segmentos, TelaAnimada, estilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -258,24 +258,11 @@ export function Estudar({
           verdade. Nesta fase de teste, tudo que existe está liberado.
         </Text>
 
-        <View style={estilos.objetivos}>
-          {OBJETIVOS.map((o) => {
-            const ativo = o.id === objetivo;
-            return (
-              <Toque escala={0.97}
-                key={o.id}
-                onPress={() => setObjetivo(o.id)}
-                accessibilityRole="button"
-                accessibilityState={{ selected: ativo }}
-                style={[estilos.objetivo,
-                  ativo && estilos.objetivoAtivo]}           >
-                <PopAoMudar chave={ativo}>
-                <Text style={[estilos.objetivoTexto, ativo && estilos.objetivoTextoAtivo]}>{o.nome}</Text>
-                </PopAoMudar>
-              </Toque>
-            );
-          })}
-        </View>
+        <Segmentos
+          valor={objetivo}
+          aoTrocar={setObjetivo}
+          opcoes={OBJETIVOS.map((o) => ({ id: o.id, nome: o.nome }))}
+        />
 
         <SecHead titulo="Hoje, numa fila só" meta="revisão + trilha + questões" />
         <Grupo>
