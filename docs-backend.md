@@ -21,10 +21,11 @@ chave, offline) + resposta extrativa só com trecho real e fonte
 clicável; sem artigo correspondente, admite que não encontrou.
 Ponto de ligação generativa: `ENDPOINT_IA` em
 `expo/src/logica/ia.ts`. Contrato: POST `{pergunta, contexto,
-fontes:[{leiId, rotulo, texto}]}` → `{resposta}`. O backend fino
-recomendado é um Cloudflare Worker gratuito guardando a chave do
-provedor que o Andre escolher (a chave nunca vai no app). Sem
-endpoint, o app responde local e diz isso na folha.
+fontes:[{leiId, rotulo, texto}]}` → `{resposta}`. O intermediário
+é a Edge Function `ia` do Supabase guardando a chave do freeai.com
+como segredo (decisão do Andre em 2027-01-01, sem Cloudflare; ver
+etapa 10; a chave nunca vai no app). Sem endpoint, o app responde
+local e diz isso na folha.
 
 ## 3. Estudo (feito)
 
@@ -58,8 +59,9 @@ corretamente citando [CDC · Art. 49] (7 dias, devolução imediata).
 No app: pergunta minimizada (e-mail/CPF/telefone removidos), só lei
 pública vai ao provedor, resposta externa só é aceita com citação
 validada contra as fontes enviadas, fallback local em qualquer falha.
-Produção: publicar `backend/worker-ia.js` como Cloudflare Worker
-gratuito com o secret FREEAI_API_KEY e apontar ENDPOINT_IA para ele.
+Produção: publicar a Edge Function `supabase/functions/ia` com o
+segredo FREEAI_API_KEY e apontar ENDPOINT_IA para ela (etapa 10; o
+caminho Cloudflare Worker foi aposentado).
 
 Supabase ligado de verdade (2027-01-01): projeto `lexia` na
 organização do Andre, região sa-east-1 (São Paulo), schema
@@ -129,8 +131,32 @@ e-mail + Continuar sem conta, tudo liberado sem conta); IA local com
 casamento por palavra inteira/radical longo, limiar de relevância e
 saudação respondendo curto sem citar artigo, com testes de regressão.
 O schema novo do Clerk foi rodado no Supabase em 2027-01-01 com
-sucesso. Worker da IA generativa pronto para publicar
-(`backend/wrangler.toml` + `backend/README-publicar-worker.md`):
-falta o login do Andre no Cloudflare; a chave FreeAI entra como
-segredo do Worker, nunca no app/repo, e sem endpoint o spark segue
-local honesto com fonte.
+sucesso. Na época o intermediário da IA estava pronto como
+Cloudflare Worker; logo depois o Andre trocou para o Supabase
+mesmo, sem Cloudflare (etapa 10).
+
+## 10. IA generativa no Supabase, sem Cloudflare (2027-01-01)
+
+Decisão do Andre: "Usa o Supabase mesmo, sem Cloudflare" — uma
+conta a menos para operar, reaproveitando o projeto `lexia` já
+ligado. O intermediário virou Edge Function em
+`supabase/functions/ia/index.ts`, mesmo contrato POST
+`{pergunta, contexto, fontes}` → `{resposta}`, chave do freeai.com
+lida do segredo `FREEAI_API_KEY` (Edge Functions > Secrets), nunca
+no app/repo. Validação de citação e fallback local no app
+inalterados; o app manda a chave publicável no cabeçalho `apikey`,
+que a função exige. `verify_jwt` desligado em
+`supabase/config.toml` porque o spark funciona sem conta nesta
+fase — ressalva: quem tiver a URL e a chave publicável consome
+cota do freeai.com; fechar antes de divulgar. O caminho Cloudflare
+(`backend/worker-ia.js`, `backend/wrangler.toml`,
+`backend/README-publicar-worker.md`) ficou aposentado e nomeado
+como substituído.
+
+Falta só o painel: cadastrar o segredo `FREEAI_API_KEY` e publicar
+a função `ia` no projeto lexia (passo exato em
+`supabase/README-publicar-ia.md`). Só depois disso
+`EXPO_PUBLIC_ENDPOINT_IA` recebe a URL
+`https://gnfmfydyrtmhgxmvafim.supabase.co/functions/v1/ia` e sai o
+próximo APK; até lá o endpoint fica vazio e o spark segue local
+honesto com fonte.

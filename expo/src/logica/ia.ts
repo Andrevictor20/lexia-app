@@ -5,19 +5,27 @@
 // Arquitetura gratuita e honesta: recuperação local no aparelho
 // (sem custo, sem chave, offline) + resposta extrativa montada só
 // com trechos reais da lei. O ponto de ligação para IA generativa
-// externa é ENDPOINT_IA abaixo: quando o Andre escolher provedor e
-// chave, um backend fino (ex.: Cloudflare Worker gratuito guardando
-// a chave) recebe {pergunta, contexto, fontes} e devolve {resposta};
+// externa é ENDPOINT_IA abaixo: a Edge Function `ia` do Supabase
+// (supabase/functions/ia, decisão do Andre em 2027-01-01: Supabase
+// mesmo, sem Cloudflare) guarda a chave do freeai.com como segredo,
+// recebe {pergunta, contexto, fontes} e devolve {resposta};
 // o app valida que as fontes citadas existem no pacote e cai para a
 // resposta local se o endpoint falhar. Sem endpoint, nada finge IA
 // generativa: a folha diz "resposta local a partir do texto da lei".
 import type { Pacote } from "../dados/tipos.ts";
 import { normalizar, trecho } from "./busca.ts";
 
-// Endereço do intermediário publicado (Cloudflare Worker), quando
-// existir: variável pública do Expo, sem chave. Vazio = só local.
+// Endereço da Edge Function publicada
+// (https://<projeto>.supabase.co/functions/v1/ia), quando existir:
+// variável pública do Expo, sem chave. Só entra depois da função
+// publicada e do segredo cadastrado. Vazio = só local.
 export const ENDPOINT_IA =
   (typeof process !== "undefined" && process.env?.EXPO_PUBLIC_ENDPOINT_IA) || "";
+
+// Chave publicável do Supabase, pública por desenho: a função a exige
+// no cabeçalho apikey. Referência estática, como o Expo embute.
+const CHAVE_PUBLICA_SUPABASE =
+  (typeof process !== "undefined" && process.env?.EXPO_PUBLIC_SUPABASE_ANON_KEY) || "";
 
 export interface FonteIA {
   leiId: string;
@@ -250,10 +258,10 @@ export function validarCitacoes(texto: string, fontes: FonteIA[]): boolean {
 }
 
 // Ponto de ligação da IA generativa externa (ver cabeçalho). Sem
-// endpoint configurado, responde local. Com endpoint (intermediário
-// que guarda a chave, ex.: Cloudflare Worker — nunca a chave no app),
-// manda pergunta minimizada + fontes e só aceita resposta com
-// citação validada; qualquer falha cai para o local.
+// endpoint configurado, responde local. Com endpoint (Edge Function
+// do Supabase guardando a chave — nunca a chave no app), manda
+// pergunta minimizada + fontes e só aceita resposta com citação
+// validada; qualquer falha cai para o local.
 export async function responder(
   dados: Pacote,
   pergunta: string,
@@ -267,7 +275,8 @@ export async function responder(
     const t = setTimeout(() => controle.abort(), 15000);
     const resposta = await fetch(endpoint, {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: { "content-type": "application/json",
+                 ...(CHAVE_PUBLICA_SUPABASE ? { apikey: CHAVE_PUBLICA_SUPABASE } : {}) },
       signal: controle.signal,
       body: JSON.stringify({
         pergunta: minimizarPergunta(pergunta),

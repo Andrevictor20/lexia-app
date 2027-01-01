@@ -1,0 +1,12 @@
+# Configuração do projeto Supabase da Lexia (só o que difere do padrão).
+# A função `ia` é o intermediário da IA generativa (freeai.com com a
+# chave em Edge Functions > Secrets > FREEAI_API_KEY). Decisão do
+# Andre em 2027-01-01: Supabase mesmo, sem Cloudflare.
+
+[functions.ia]
+# O spark funciona sem conta nesta fase de teste (tudo liberado), então
+# não há JWT de usuário para verificar. A função exige a chave
+# publicável do app no cabeçalho apikey; quem tiver a URL e a chave
+# pública consegue chamar e consome cota do freeai.com — aceitável no
+# teste, fechar (login ou limite) antes de divulgar o app.
+verify_jwt = false
