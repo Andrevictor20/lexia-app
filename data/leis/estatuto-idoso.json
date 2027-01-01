@@ -1,0 +1,844 @@
+{
+  "id": "estatuto-idoso",
+  "titulo": "Lei nº 10.741, de 1º de outubro de 2003",
+  "apelido": "Estatuto da Pessoa Idosa",
+  "sigla": "EI",
+  "categoria": "Social",
+  "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741compilado.htm",
+  "conferido_em": "2027-01-01",
+  "artigos": [
+    {
+      "numero": "1",
+      "rotulo": "Art. 1º",
+      "capitulo": "TÍTULO I — Disposições Preliminares",
+      "texto": "É instituído o Estatuto da Pessoa Idosa, destinado a regular os direitos assegurados às pessoas com idade igual ou superior a 60 (sessenta) anos. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "29db6b33e8ffae1f3043e8e2f4d9125ea087dcfa5d7bf58df8c9d3729ce2d1a7"
+    },
+    {
+      "numero": "2",
+      "rotulo": "Art. 2º",
+      "capitulo": "TÍTULO I — Disposições Preliminares",
+      "texto": "A pessoa idosa goza de todos os direitos fundamentais inerentes à pessoa humana, sem prejuízo da proteção integral de que trata esta Lei, assegurando-se-lhe, por lei ou por outros meios, todas as oportunidades e facilidades, para preservação de sua saúde física e mental e seu aperfeiçoamento moral, intelectual, espiritual e social, em condições de liberdade e dignidade. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "8d0a3b297c32c4bd118c255aa0788749a8f0ad289338d2a0fda181d300d6a7f8"
+    },
+    {
+      "numero": "3",
+      "rotulo": "Art. 3º",
+      "capitulo": "TÍTULO I — Disposições Preliminares",
+      "texto": "É obrigação da família, da comunidade, da sociedade e do poder público assegurar à pessoa idosa, com absoluta prioridade, a efetivação do direito à vida, à saúde, à alimentação, à educação, à cultura, ao esporte, ao lazer, ao trabalho, à cidadania, à liberdade, à dignidade, ao respeito e à convivência familiar e comunitária. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1º A garantia de prioridade compreende: (Redação dada pela Lei nº 13.466, de 2017)\n\nI – atendimento preferencial imediato e individualizado junto aos órgãos públicos e privados prestadores de serviços à população;\n\nII – preferência na formulação e na execução de políticas sociais públicas específicas;\n\nIII – destinação privilegiada de recursos públicos nas áreas relacionadas com a proteção à pessoa idosa; (Redação dada pela Lei nº 14.423, de 2022)\n\nIV – viabilização de formas alternativas de participação, ocupação e convívio da pessoa idosa com as demais gerações; (Redação dada pela Lei nº 14.423, de 2022)\n\nV – priorização do atendimento da pessoa idosa por sua própria família, em detrimento do atendimento asilar, exceto dos que não a possuam ou careçam de condições de manutenção da própria sobrevivência; (Redação dada pela Lei nº 14.423, de 2022)\n\nVI – capacitação e reciclagem dos recursos humanos nas áreas de geriatria e gerontologia e na prestação de serviços às pessoas idosas; (Redação dada pela Lei nº 14.423, de 2022)\n\nVII – estabelecimento de mecanismos que favoreçam a divulgação de informações de caráter educativo sobre os aspectos biopsicossociais de envelhecimento;\n\nVIII – garantia de acesso à rede de serviços de saúde e de assistência social locais.\n\nIX – prioridade no recebimento da restituição do Imposto de Renda. (Incluído pela Lei nº 11.765, de 2008).\n\n§ 2º Entre as pessoas idosas, é assegurada prioridade especial aos maiores de 80 (oitenta) anos, atendendo-se suas necessidades sempre preferencialmente em relação às demais pessoas idosas. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "9827a8e8a2fc9e063664bd4ccf13f58e663a192e5f3c50fc620e95cb7bf08782"
+    },
+    {
+      "numero": "4",
+      "rotulo": "Art. 4º",
+      "capitulo": "TÍTULO I — Disposições Preliminares",
+      "texto": "Nenhuma pessoa idosa será objeto de qualquer tipo de negligência, discriminação, violência, crueldade ou opressão, e todo atentado aos seus direitos, por ação ou omissão, será punido na forma da lei. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1º É dever de todos prevenir a ameaça ou violação aos direitos da pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 2o As obrigações previstas nesta Lei não excluem da prevenção outras decorrentes dos princípios por ela adotados.",
+      "hash": "0c0b838bcc7d3ee8882c24ab32a92c4d49e07855ac04ee4b674709603ed3e73a"
+    },
+    {
+      "numero": "5",
+      "rotulo": "Art. 5º",
+      "capitulo": "TÍTULO I — Disposições Preliminares",
+      "texto": "A inobservância das normas de prevenção importará em responsabilidade à pessoa física ou jurídica nos termos da lei.",
+      "hash": "73beeaaabfad1d8fa28c962a4002471fe607cc9bca9b642be2da27bd74dd2825"
+    },
+    {
+      "numero": "6",
+      "rotulo": "Art. 6º",
+      "capitulo": "TÍTULO I — Disposições Preliminares",
+      "texto": "Todo cidadão tem o dever de comunicar à autoridade competente qualquer forma de violação a esta Lei que tenha testemunhado ou de que tenha conhecimento.",
+      "hash": "dcd2477b76eb4f56a3528016b3cfca2e92854956f5325b8e6a0f7749fec24f4d"
+    },
+    {
+      "numero": "7",
+      "rotulo": "Art. 7º",
+      "capitulo": "TÍTULO I — Disposições Preliminares",
+      "texto": "Os Conselhos Nacional, Estaduais, do Distrito Federal e Municipais da Pessoa Idosa, previstos na Lei nº 8.842, de 4 de janeiro de 1994, zelarão pelo cumprimento dos direitos da pessoa idosa, definidos nesta Lei. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "2c8ba1608af40b1c64966205850aadb4364757fdad307626c84740651aedfa6b"
+    },
+    {
+      "numero": "8",
+      "rotulo": "Art. 8º",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO I — Do Direito à Vida",
+      "texto": "O envelhecimento é um direito personalíssimo e a sua proteção um direito social, nos termos desta Lei e da legislação vigente.",
+      "hash": "7b53f43d8ce2dba457b5c67b0561eaed168ef567f215f915d6b56a0e8d26c3a2"
+    },
+    {
+      "numero": "9",
+      "rotulo": "Art. 9º",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO I — Do Direito à Vida",
+      "texto": "É obrigação do Estado, garantir à pessoa idosa a proteção à vida e à saúde, mediante efetivação de políticas sociais públicas que permitam um envelhecimento saudável e em condições de dignidade.",
+      "hash": "cb0976e901fa4ca1ed860561527b47076a0ba9e17f2389f5d526f3a47f0ff81b"
+    },
+    {
+      "numero": "10",
+      "rotulo": "Art. 10",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO II — Do Direito à Liberdade, ao Respeito e à Dignidade",
+      "texto": "É obrigação do Estado e da sociedade assegurar à pessoa idosa a liberdade, o respeito e a dignidade, como pessoa humana e sujeito de direitos civis, políticos, individuais e sociais, garantidos na Constituição e nas leis. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1o O direito à liberdade compreende, entre outros, os seguintes aspectos:\n\nI – faculdade de ir, vir e estar nos logradouros públicos e espaços comunitários, ressalvadas as restrições legais;\n\nII – opinião e expressão;\n\nIII – crença e culto religioso;\n\nIV – prática de esportes e de diversões;\n\nV – participação na vida familiar e comunitária;\n\nVI – participação na vida política, na forma da lei;\n\nVII – faculdade de buscar refúgio, auxílio e orientação.\n\n§ 2o O direito ao respeito consiste na inviolabilidade da integridade física, psíquica e moral, abrangendo a preservação da imagem, da identidade, da autonomia, de valores, idéias e crenças, dos espaços e dos objetos pessoais.\n\n§ 3º É dever de todos zelar pela dignidade da pessoa idosa, colocando-a a salvo de qualquer tratamento desumano, violento, aterrorizante, vexatório ou constrangedor. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "9b02516affe78db1e03776da0b5fab0714113d5ef70d083400aeb57ebacc5515"
+    },
+    {
+      "numero": "11",
+      "rotulo": "Art. 11",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO III — Dos Alimentos",
+      "texto": "Os alimentos serão prestados à pessoa idosa na forma da lei civil. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "a6925bffa51163e87456e1dc91c6d3898aea30002a1227c494c876f3459ac8df"
+    },
+    {
+      "numero": "12",
+      "rotulo": "Art. 12",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO III — Dos Alimentos",
+      "texto": "A obrigação alimentar é solidária, podendo a pessoa idosa optar entre os prestadores. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "5eec943907159bc136aee3714fdc2dc8fe332f08e170113cae12196c5641e04a"
+    },
+    {
+      "numero": "13",
+      "rotulo": "Art. 13",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO III — Dos Alimentos",
+      "texto": "As transações relativas a alimentos poderão ser celebradas perante o Promotor de Justiça ou Defensor Público, que as referendará, e passarão a ter efeito de título executivo extrajudicial nos termos da lei processual civil. (Redação dada pela Lei nº 11.737, de 2008)",
+      "hash": "581fedb0625db0b2a57c88d5849a0a3b6d6f1724d3976a253ac53df0cfbbf9ae"
+    },
+    {
+      "numero": "14",
+      "rotulo": "Art. 14",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO III — Dos Alimentos",
+      "texto": "Se a pessoa idosa ou seus familiares não possuírem condições econômicas de prover o seu sustento, impõe-se ao poder público esse provimento, no âmbito da assistência social. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "dcca2f255c516a77b5ff381fbdd3dcfd6187f717d6b134f11f88d1b845a40c8f"
+    },
+    {
+      "numero": "15",
+      "rotulo": "Art. 15",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO IV — Do Direito à Saúde",
+      "texto": "É assegurada a atenção integral à saúde da pessoa idosa, por intermédio do Sistema Único de Saúde (SUS), garantindo-lhe o acesso universal e igualitário, em conjunto articulado e contínuo das ações e serviços, para a prevenção, promoção, proteção e recuperação da saúde, incluindo a atenção especial às doenças que afetam preferencialmente as pessoas idosas. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1º A prevenção e a manutenção da saúde da pessoa idosa serão efetivadas por meio de: (Redação dada pela Lei nº 14.423, de 2022)\n\nI – cadastramento da população idosa em base territorial;\n\nII – atendimento geriátrico e gerontológico em ambulatórios;\n\nIII – unidades geriátricas de referência, com pessoal especializado nas áreas de geriatria e gerontologia social;\n\nIV – atendimento domiciliar, incluindo a internação, para a população que dele necessitar e esteja impossibilitada de se locomover, inclusive para as pessoas idosas abrigadas e acolhidas por instituições públicas, filantrópicas ou sem fins lucrativos e eventualmente conveniadas com o poder público, nos meios urbano e rural; (Redação dada pela Lei nº 14.423, de 2022)\n\nV – reabilitação orientada pela geriatria e gerontologia, para redução das seqüelas decorrentes do agravo da saúde.\n\n§ 2º Incumbe ao poder público fornecer às pessoas idosas, gratuitamente, medicamentos, especialmente os de uso continuado, assim como próteses, órteses e outros recursos relativos ao tratamento, habilitação ou reabilitação. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 3º É vedada a discriminação da pessoa idosa nos planos de saúde pela cobrança de valores diferenciados em razão da idade. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 4º As pessoas idosas com deficiência ou com limitação incapacitante terão atendimento especializado, nos termos da lei. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 5º É vedado exigir o comparecimento da pessoa idosa enferma perante os órgãos públicos, hipótese na qual será admitido o seguinte procedimento: (Redação dada pela Lei nº 14.423, de 2022)\n\nI - quando de interesse do poder público, o agente promoverá o contato necessário com a pessoa idosa em sua residência; ou (Redação dada pela Lei nº 14.423, de 2022)\n\nII - quando de interesse da própria pessoa idosa, esta se fará representar por procurador legalmente constituído. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 6º É assegurado à pessoa idosa enferma o atendimento domiciliar pela perícia médica do Instituto Nacional do Seguro Social (INSS), pelo serviço público de saúde ou pelo serviço privado de saúde, contratado ou conveniado, que integre o SUS, para expedição do laudo de saúde necessário ao exercício de seus direitos sociais e de isenção tributária. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 7º Em todo atendimento de saúde, os maiores de 80 (oitenta) anos terão preferência especial sobre as demais pessoas idosas, exceto em caso de emergência. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "3653f86a7e0d1fd4b85ce29527db51c0c8d923fc8f0776280517ff72d53c236a"
+    },
+    {
+      "numero": "16",
+      "rotulo": "Art. 16",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO IV — Do Direito à Saúde",
+      "texto": "À pessoa idosa internada ou em observação é assegurado o direito a acompanhante, devendo o órgão de saúde proporcionar as condições adequadas para a sua permanência em tempo integral, segundo o critério médico. (Redação dada pela Lei nº 14.423, de 2022)\n\nParágrafo único. Caberá ao profissional de saúde responsável pelo tratamento conceder autorização para o acompanhamento da pessoa idosa ou, no caso de impossibilidade, justificá-la por escrito. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "05c98555cf998cf7f8402d07139aa1d8513e632154383a786b94bd457db406f2"
+    },
+    {
+      "numero": "17",
+      "rotulo": "Art. 17",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO IV — Do Direito à Saúde",
+      "texto": "À pessoa idosa que esteja no domínio de suas faculdades mentais é assegurado o direito de optar pelo tratamento de saúde que lhe for reputado mais favorável. (Redação dada pela Lei nº 14.423, de 2022)\n\nParágrafo único. Não estando a pessoa idosa em condições de proceder à opção, esta será feita: (Redação dada pela Lei nº 14.423, de 2022)\n\nI – pelo curador, quando a pessoa idosa for interditada; (Redação dada pela Lei nº 14.423, de 2022)\n\nII – pelos familiares, quando a pessoa idosa não tiver curador ou este não puder ser contactado em tempo hábil; (Redação dada pela Lei nº 14.423, de 2022)\n\nIII – pelo médico, quando ocorrer iminente risco de vida e não houver tempo hábil para consulta a curador ou familiar;\n\nIV – pelo próprio médico, quando não houver curador ou familiar conhecido, caso em que deverá comunicar o fato ao Ministério Público.",
+      "hash": "a587fd89b84d77683d0a72064dba38fb645d62edfbc88acc71fae770b77844a7"
+    },
+    {
+      "numero": "18",
+      "rotulo": "Art. 18",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO IV — Do Direito à Saúde",
+      "texto": "As instituições de saúde devem atender aos critérios mínimos para o atendimento às necessidades da pessoa idosa, promovendo o treinamento e a capacitação dos profissionais, assim como orientação a cuidadores familiares e grupos de autoajuda. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "d0daac70fc8bb93b45d66b608d2424dca2489bdc1b21748d5177dbbb7890d0da"
+    },
+    {
+      "numero": "19",
+      "rotulo": "Art. 19",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO IV — Do Direito à Saúde",
+      "texto": "Os casos de suspeita ou confirmação de violência praticada contra pessoas idosas serão objeto de notificação compulsória pelos serviços de saúde públicos e privados à autoridade sanitária, bem como serão obrigatoriamente comunicados por eles a quaisquer dos seguintes órgãos: (Redação dada pela Lei nº 14.423, de 2022)\n\nI – autoridade policial;\n\nII – Ministério Público;\n\nIII – Conselho Municipal da Pessoa Idosa; (Redação dada pela Lei nº 14.423, de 2022)\n\nIV – Conselho Estadual da Pessoa Idosa; (Redação dada pela Lei nº 14.423, de 2022)\n\nV – Conselho Nacional da Pessoa Idosa. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1º Para os efeitos desta Lei, considera-se violência contra a pessoa idosa qualquer ação ou omissão praticada em local público ou privado que lhe cause morte, dano ou sofrimento físico ou psicológico. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 2o Aplica-se, no que couber, à notificação compulsória prevista no caput deste artigo, o disposto na Lei no 6.259, de 30 de outubro de 1975. (Incluído pela Lei nº 12.461, de 2011)",
+      "hash": "f4e79507334cb200a966023b233126941a4e3ac4a09f1d2ff467cd873e6ff1f0"
+    },
+    {
+      "numero": "20",
+      "rotulo": "Art. 20",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO V — Da Educação, Cultura, Esporte e Lazer",
+      "texto": "A pessoa idosa tem direito a educação, cultura, esporte, lazer, diversões, espetáculos, produtos e serviços que respeitem sua peculiar condição de idade. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "a9be5f783bf4119c38d5bdbc4471a6dbe6ab7cd7cf14d89ff62dadc9a5d3bb6c"
+    },
+    {
+      "numero": "21",
+      "rotulo": "Art. 21",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO V — Da Educação, Cultura, Esporte e Lazer",
+      "texto": "O poder público criará oportunidades de acesso da pessoa idosa à educação, adequando currículos, metodologias e material didático aos programas educacionais a ela destinados. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1º Os cursos especiais para pessoas idosas incluirão conteúdo relativo às técnicas de comunicação, computação e demais avanços tecnológicos, para sua integração à vida moderna. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 2º As pessoas idosas participarão das comemorações de caráter cívico ou cultural, para transmissão de conhecimentos e vivências às demais gerações, no sentido da preservação da memória e da identidade culturais. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "f46f866742d8df9de9b31bf92c061b926f35bbab580f21f7cb71f0690b5478ad"
+    },
+    {
+      "numero": "22",
+      "rotulo": "Art. 22",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO V — Da Educação, Cultura, Esporte e Lazer",
+      "texto": "Nos currículos mínimos dos diversos níveis de ensino formal serão inseridos conteúdos voltados ao processo de envelhecimento, ao respeito e à valorização da pessoa idosa, de forma a eliminar o preconceito e a produzir conhecimentos sobre a matéria. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "e5daa652e9cfb4c0521ce95659388352f0fa088d34bed364857025239fa8fd0c"
+    },
+    {
+      "numero": "23",
+      "rotulo": "Art. 23",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO V — Da Educação, Cultura, Esporte e Lazer",
+      "texto": "A participação das pessoas idosas em atividades culturais e de lazer será proporcionada mediante descontos de pelo menos 50% (cinquenta por cento) nos ingressos para eventos artísticos, culturais, esportivos e de lazer, bem como o acesso preferencial aos respectivos locais. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "d08ed94bd74800160878af95ad55298fb1aca13904aefa24d0aeb1f4ff57cbed"
+    },
+    {
+      "numero": "24",
+      "rotulo": "Art. 24",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO V — Da Educação, Cultura, Esporte e Lazer",
+      "texto": "Os meios de comunicação manterão espaços ou horários especiais voltados às pessoas idosas, com finalidade informativa, educativa, artística e cultural, e ao público sobre o processo de envelhecimento. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "451d302551cca863969343a5bf4dc52f8cdf1b08fb058f5bae4fe5991854e1d7"
+    },
+    {
+      "numero": "25",
+      "rotulo": "Art. 25",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO V — Da Educação, Cultura, Esporte e Lazer",
+      "texto": "As instituições de educação superior ofertarão às pessoas idosas, na perspectiva da educação ao longo da vida, cursos e programas de extensão, presenciais ou a distância, constituídos por atividades formais e não formais. (Redação dada pela lei nº 13.535, de 2017)\n\nParágrafo único. O poder público apoiará a criação de universidade aberta para as pessoas idosas e incentivará a publicação de livros e periódicos, de conteúdo e padrão editorial adequados à pessoa idosa, que facilitem a leitura, considerada a natural redução da capacidade visual. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "de8dc7504d53a39be3f01e0f68248df384f24efd381cb8d1a56dcdeaa37da464"
+    },
+    {
+      "numero": "26",
+      "rotulo": "Art. 26",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VI — Da Profissionalização e do Trabalho",
+      "texto": "A pessoa idosa tem direito ao exercício de atividade profissional, respeitadas suas condições físicas, intelectuais e psíquicas. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "c72b399eba246cdc733a9b27966c728645209c646cd080959455f65308de1295"
+    },
+    {
+      "numero": "27",
+      "rotulo": "Art. 27",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VI — Da Profissionalização e do Trabalho",
+      "texto": "Na admissão da pessoa idosa em qualquer trabalho ou emprego, são vedadas a discriminação e a fixação de limite máximo de idade, inclusive para concursos, ressalvados os casos em que a natureza do cargo o exigir. (Redação dada pela Lei nº 14.423, de 2022)\n\nParágrafo único. O primeiro critério de desempate em concurso público será a idade, dando-se preferência ao de idade mais elevada.",
+      "hash": "b92702a056a791ee3726ba9da9221fcb4d5a44b79a7d284ad4ec861026f60dd4"
+    },
+    {
+      "numero": "28",
+      "rotulo": "Art. 28",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VI — Da Profissionalização e do Trabalho",
+      "texto": "O Poder Público criará e estimulará programas de:\n\nI – profissionalização especializada para as pessoas idosas, aproveitando seus potenciais e habilidades para atividades regulares e remuneradas; (Redação dada pela Lei nº 14.423, de 2022)\n\nII – preparação dos trabalhadores para a aposentadoria, com antecedência mínima de 1 (um) ano, por meio de estímulo a novos projetos sociais, conforme seus interesses, e de esclarecimento sobre os direitos sociais e de cidadania;\n\nIII – estímulo às empresas privadas para admissão de pessoas idosas ao trabalho. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "a63a3e74a39651babfc4fd1f2ec229cbb69813d9b1d935d9200440228af9f2dc"
+    },
+    {
+      "numero": "29",
+      "rotulo": "Art. 29",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VII — Da Previdência Social",
+      "texto": "Os benefícios de aposentadoria e pensão do Regime Geral da Previdência Social observarão, na sua concessão, critérios de cálculo que preservem o valor real dos salários sobre os quais incidiram contribuição, nos termos da legislação vigente.\n\nParágrafo único. Os valores dos benefícios em manutenção serão reajustados na mesma data de reajuste do salário-mínimo, pro rata, de acordo com suas respectivas datas de início ou do seu último reajustamento, com base em percentual definido em regulamento, observados os critérios estabelecidos pela Lei no 8.213, de 24 de julho de 1991.",
+      "hash": "9f1c84c1332d3832fadd6d90a32da5d4f3242c17194a4063cf02586ba1feef10"
+    },
+    {
+      "numero": "30",
+      "rotulo": "Art. 30",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VII — Da Previdência Social",
+      "texto": "A perda da condição de segurado não será considerada para a concessão da aposentadoria por idade, desde que a pessoa conte com, no mínimo, o tempo de contribuição correspondente ao exigido para efeito de carência na data de requerimento do benefício.\n\nParágrafo único. O cálculo do valor do benefício previsto no caput observará o disposto no caput e § 2o do art. 3o da Lei no 9.876, de 26 de novembro de 1999, ou, não havendo salários-de-contribuição recolhidos a partir da competência de julho de 1994, o disposto no art. 35 da Lei no 8.213, de 1991.",
+      "hash": "726cf9d37d97d51e209ee58ce2c2058987e3603ef6e18402e42bd32c9bd66018"
+    },
+    {
+      "numero": "31",
+      "rotulo": "Art. 31",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VII — Da Previdência Social",
+      "texto": "O pagamento de parcelas relativas a benefícios, efetuado com atraso por responsabilidade da Previdência Social, será atualizado pelo mesmo índice utilizado para os reajustamentos dos benefícios do Regime Geral de Previdência Social, verificado no período compreendido entre o mês que deveria ter sido pago e o mês do efetivo pagamento.",
+      "hash": "4ff9cba55de1786dfdfd66417da1e218705f064a4a0b868490d990a2e74b9338"
+    },
+    {
+      "numero": "32",
+      "rotulo": "Art. 32",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VII — Da Previdência Social",
+      "texto": "O Dia Mundial do Trabalho, 1o de Maio, é a data-base dos aposentados e pensionistas.",
+      "hash": "b3edfc4417f89e3145373e38d426320d0dfbf561a4e9352f602971ddf48ff434"
+    },
+    {
+      "numero": "33",
+      "rotulo": "Art. 33",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VIII — Da Assistência Social",
+      "texto": "A assistência social às pessoas idosas será prestada, de forma articulada, conforme os princípios e diretrizes previstos na Lei Orgânica da Assistência Social (Loas), na Política Nacional da Pessoa Idosa, no SUS e nas demais normas pertinentes (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "eed7f9aa9b3856d3a0665fead975a66b8d3c9edc215ae048ef92fe3cbb703021"
+    },
+    {
+      "numero": "34",
+      "rotulo": "Art. 34",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VIII — Da Assistência Social",
+      "texto": "Às pessoas idosas, a partir de 65 (sessenta e cinco) anos, que não possuam meios para prover sua subsistência, nem de tê-la provida por sua família, é assegurado o benefício mensal de 1 (um) salário mínimo, nos termos da Loas. (Vide Decreto nº 6.214, de 2007) (Redação dada pela Lei nº 14.423, de 2022)\n\nParágrafo único. O benefício já concedido a qualquer membro da família nos termos do caput não será computado para os fins do cálculo da renda familiar per capita a que se refere a Loas.",
+      "hash": "7a50d6ee448539f1789d9fa975baf16d722998bd52d9688955f07ab4222b132a"
+    },
+    {
+      "numero": "35",
+      "rotulo": "Art. 35",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VIII — Da Assistência Social",
+      "texto": "Todas as entidades de longa permanência, ou casa-lar, são obrigadas a firmar contrato de prestação de serviços com a pessoa idosa abrigada.\n\n§ 1º No caso de entidade filantrópica, ou casa-lar, é facultada a cobrança de participação da pessoa idosa no custeio da entidade. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 2º O Conselho Municipal da Pessoa Idosa ou o Conselho Municipal da Assistência Social estabelecerá a forma de participação prevista no § 1º deste artigo, que não poderá exceder a 70% (setenta por cento) de qualquer benefício previdenciário ou de assistência social percebido pela pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 3o Se a pessoa idosa for incapaz, caberá a seu representante legal firmar o contrato a que se refere o caput deste artigo.",
+      "hash": "e30e9587fa2b002bf1865db589129900fef4292bb92dc3fdbede13981a59926f"
+    },
+    {
+      "numero": "36",
+      "rotulo": "Art. 36",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO VIII — Da Assistência Social",
+      "texto": "O acolhimento de pessoas idosas em situação de risco social, por adulto ou núcleo familiar, caracteriza a dependência econômica, para os efeitos legais. (Vigência) (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "cf455e2686dda4545d025098e96a1538f3b703f70054de0394e79b24d09445b9"
+    },
+    {
+      "numero": "37",
+      "rotulo": "Art. 37",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO IX — Da Habitação",
+      "texto": "A pessoa idosa tem direito a moradia digna, no seio da família natural ou substituta, ou desacompanhada de seus familiares, quando assim o desejar, ou, ainda, em instituição pública ou privada. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1o A assistência integral na modalidade de entidade de longa permanência será prestada quando verificada inexistência de grupo familiar, casa-lar, abandono ou carência de recursos financeiros próprios ou da família.\n\n§ 2º Toda instituição dedicada ao atendimento à pessoa idosa fica obrigada a manter identificação externa visível, sob pena de interdição, além de atender toda a legislação pertinente. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 3º As instituições que abrigarem pessoas idosas são obrigadas a manter padrões de habitação compatíveis com as necessidades delas, bem como provê-las com alimentação regular e higiene indispensáveis às normas sanitárias e com estas condizentes, sob as penas da lei. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "5e0d3c8700ec256113669f367c521266216292f95259e639588a7b58e9b2aa09"
+    },
+    {
+      "numero": "38",
+      "rotulo": "Art. 38",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO IX — Da Habitação",
+      "texto": "Nos programas habitacionais, públicos ou subsidiados com recursos públicos, a pessoa idosa goza de prioridade na aquisição de imóvel para moradia própria, observado o seguinte: (Redação dada pela Lei nº 14.423, de 2022)\n\nI - reserva de pelo menos 3% (três por cento) das unidades habitacionais residenciais para atendimento às pessoas idosas; (Redação dada pela Lei nº 14.423, de 2022)\n\nII – implantação de equipamentos urbanos comunitários voltados à pessoa idosa; (Redação dada pela Lei nº 14.423, de 2022)\n\nIII – eliminação de barreiras arquitetônicas e urbanísticas, para garantia de acessibilidade à pessoa idosa; (Redação dada pela Lei nº 14.423, de 2022)\n\nIV – critérios de financiamento compatíveis com os rendimentos de aposentadoria e pensão.\n\nParágrafo único. As unidades residenciais reservadas para atendimento a pessoas idosas devem situar-se, preferencialmente, no pavimento térreo. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "f45bc35025e871a67296b4ec8c803722eea3dcc79bad629bf6f4dca0b3691588"
+    },
+    {
+      "numero": "39",
+      "rotulo": "Art. 39",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO X — Do Transporte",
+      "texto": "Aos maiores de 65 (sessenta e cinco) anos fica assegurada a gratuidade dos transportes coletivos públicos urbanos e semi-urbanos, exceto nos serviços seletivos e especiais, quando prestados paralelamente aos serviços regulares.\n\n§ 1º Para ter acesso à gratuidade, basta que a pessoa idosa apresente qualquer documento pessoal que faça prova de sua idade. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 2º Nos veículos de transporte coletivo de que trata este artigo, serão reservados 10% (dez por cento) dos assentos para as pessoas idosas, devidamente identificados com a placa de reservado preferencialmente para pessoas idosas. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 3o No caso das pessoas compreendidas na faixa etária entre 60 (sessenta) e 65 (sessenta e cinco) anos, ficará a critério da legislação local dispor sobre as condições para exercício da gratuidade nos meios de transporte previstos no caput deste artigo.",
+      "hash": "e5c4ded0cffc9fb1d812cb929648fc4bb8baee018ba1feafc202e445c1baa492"
+    },
+    {
+      "numero": "40",
+      "rotulo": "Art. 40",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO X — Do Transporte",
+      "texto": "No sistema de transporte coletivo interestadual observar-se-á, nos termos da legislação específica: (Regulamento) (Vide Decreto nº 5.934, de 2006)\n\nI – a reserva de 2 (duas) vagas gratuitas por veículo para pessoas idosas com renda igual ou inferior a 2 (dois) salários mínimos; (Redação dada pela Lei nº 14.423, de 2022)\n\nII – desconto de 50% (cinquenta por cento), no mínimo, no valor das passagens, para as pessoas idosas que excederem as vagas gratuitas, com renda igual ou inferior a 2 (dois) salários mínimos. (Redação dada pela Lei nº 14.423, de 2022)\n\nParágrafo único. Caberá aos órgãos competentes definir os mecanismos e os critérios para o exercício dos direitos previstos nos incisos I e II.",
+      "hash": "88346c7649cf0923ffb1bb4367a51c42576356133813e04b1b7eb420d4f842a5"
+    },
+    {
+      "numero": "41",
+      "rotulo": "Art. 41",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO X — Do Transporte",
+      "texto": "É assegurada a reserva para as pessoas idosas, nos termos da lei local, de 5% (cinco por cento) das vagas nos estacionamentos públicos e privados, as quais deverão ser posicionadas de forma a garantir a melhor comodidade à pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "5abd526b95e79872b593290deb5701cca61456a807dd357648037fba0a6471cf"
+    },
+    {
+      "numero": "42",
+      "rotulo": "Art. 42",
+      "capitulo": "TÍTULO II — Dos Direitos Fundamentais · CAPÍTULO X — Do Transporte",
+      "texto": "São asseguradas a prioridade e a segurança da pessoa idosa nos procedimentos de embarque e desembarque nos veículos do sistema de transporte coletivo. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "ebcced91b6c27ee3bb819e1a4788d4c2fd17ed29da956ee57002dbb6c7bc94f0"
+    },
+    {
+      "numero": "43",
+      "rotulo": "Art. 43",
+      "capitulo": "TÍTULO III — Das Medidas de Proteção · CAPÍTULO I — Das Disposições Gerais",
+      "texto": "As medidas de proteção à pessoa idosa são aplicáveis sempre que os direitos reconhecidos nesta Lei forem ameaçados ou violados: (Redação dada pela Lei nº 14.423, de 2022)\n\nI – por ação ou omissão da sociedade ou do Estado;\n\nII – por falta, omissão ou abuso da família, curador ou entidade de atendimento;\n\nIII – em razão de sua condição pessoal.",
+      "hash": "c5b609ef7d28b42266f365c737095fbeefa086a051340b27a32791c292f180ef"
+    },
+    {
+      "numero": "44",
+      "rotulo": "Art. 44",
+      "capitulo": "TÍTULO III — Das Medidas de Proteção · CAPÍTULO II — Das Medidas Específicas de Proteção",
+      "texto": "As medidas de proteção à pessoa idosa previstas nesta Lei poderão ser aplicadas, isolada ou cumulativamente, e levarão em conta os fins sociais a que se destinam e o fortalecimento dos vínculos familiares e comunitários. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "5ea523a83ac5ce81d87e4bfa65183afc3373610ad44d02d4228fadba6f76eccf"
+    },
+    {
+      "numero": "45",
+      "rotulo": "Art. 45",
+      "capitulo": "TÍTULO III — Das Medidas de Proteção · CAPÍTULO II — Das Medidas Específicas de Proteção",
+      "texto": "Verificada qualquer das hipóteses previstas no art. 43, o Ministério Público ou o Poder Judiciário, a requerimento daquele, poderá determinar, dentre outras, as seguintes medidas:\n\nI – encaminhamento à família ou curador, mediante termo de responsabilidade;\n\nII – orientação, apoio e acompanhamento temporários;\n\nIII – requisição para tratamento de sua saúde, em regime ambulatorial, hospitalar ou domiciliar;\n\nIV – inclusão em programa oficial ou comunitário de auxílio, orientação e tratamento a usuários dependentes de drogas lícitas ou ilícitas, à própria pessoa idosa ou à pessoa de sua convivência que lhe cause perturbação; (Redação dada pela Lei nº 14.423, de 2022)\n\nV – abrigo em entidade;\n\nV – abrigo em entidade;\n\nVI – abrigo temporário.",
+      "hash": "f487684a7e13b34f139099598511e739b882b55664ac02ef752c201edd53b01b"
+    },
+    {
+      "numero": "46",
+      "rotulo": "Art. 46",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO I — Disposições Gerais",
+      "texto": "A política de atendimento à pessoa idosa far-se-á por meio do conjunto articulado de ações governamentais e não governamentais da União, dos Estados, do Distrito Federal e dos Municípios. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "93fa984f7579c53630d196d6313c4063df63b79c798146c2e2ad0ce86e7ec69b"
+    },
+    {
+      "numero": "46-A",
+      "rotulo": "Art. 46-A",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO I — Disposições Gerais",
+      "texto": "A investigação do desaparecimento de pessoa idosa será realizada imediatamente após notificação aos órgãos competentes, que deverão comunicar o fato aos portos, aeroportos, Polícia Rodoviária e companhias de transporte interestaduais e internacionais, fornecendo-lhes todos os dados necessários à identificação da pessoa idosa desaparecida. (Incluído pela Lei nº 15.619, de 2026)\n\nParágrafo único. A notificação de que trata o caput deste artigo deverá ser repassada também às empresas de telefonia móvel, que enviarão alerta imediato e gratuito aos usuários da região do desaparecimento, nos termos da Lei nº 13.812, de 16 de março de 2019. (Incluído pela Lei nº 15.619, de 2026)",
+      "hash": "bc33cfd8738ef503fbdad28fba1544d9b29f70dce4f78281aa2043e987cc796c"
+    },
+    {
+      "numero": "47",
+      "rotulo": "Art. 47",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO I — Disposições Gerais",
+      "texto": "São linhas de ação da política de atendimento:\n\nI – políticas sociais básicas, previstas na Lei no 8.842, de 4 de janeiro de 1994;\n\nII – políticas e programas de assistência social, em caráter supletivo, para aqueles que necessitarem;\n\nIII – serviços especiais de prevenção e atendimento às vítimas de negligência, maus-tratos, exploração, abuso, crueldade e opressão;\n\nIV – serviço de identificação e localização de parentes ou responsáveis por pessoas idosas abandonados em hospitais e instituições de longa permanência; (Redação dada pela Lei nº 14.423, de 2022)\n\nV – proteção jurídico-social por entidades de defesa dos direitos das pessoas idosas; (Redação dada pela Lei nº 14.423, de 2022)\n\nVI – mobilização da opinião pública no sentido da participação dos diversos segmentos da sociedade no atendimento da pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "6cb697eaa53dded7139b64c30c1494cda29e81dc8d3b15ccd8e5d874209fe23a"
+    },
+    {
+      "numero": "48",
+      "rotulo": "Art. 48",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO II — Das Entidades de Atendimento ao Idoso",
+      "texto": "As entidades de atendimento são responsáveis pela manutenção das próprias unidades, observadas as normas de planejamento e execução emanadas do órgão competente da Política Nacional da Pessoa Idosa, conforme a Lei nº 8.842, de 4 de janeiro de 1994. (Redação dada pela Lei nº 14.423, de 2022)\n\nParágrafo único. As entidades governamentais e não governamentais de assistência à pessoa idosa ficam sujeitas à inscrição de seus programas perante o órgão competente da Vigilância Sanitária e o Conselho Municipal da Pessoa Idosa e, em sua falta, perante o Conselho Estadual ou Nacional da Pessoa Idosa, especificando os regimes de atendimento, observados os seguintes requisitos: (Redação dada pela Lei nº 14.423, de 2022)\n\nI – oferecer instalações físicas em condições adequadas de habitabilidade, higiene, salubridade e segurança;\n\nII – apresentar objetivos estatutários e plano de trabalho compatíveis com os princípios desta Lei;\n\nIII – estar regularmente constituída;\n\nIV – demonstrar a idoneidade de seus dirigentes.",
+      "hash": "2216baa441b3e87241a328f2b1b218d16a86e13afd06fde36185b3a28354753d"
+    },
+    {
+      "numero": "49",
+      "rotulo": "Art. 49",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO II — Das Entidades de Atendimento ao Idoso",
+      "texto": "As entidades que desenvolvam programas de institucionalização de longa permanência adotarão os seguintes princípios:\n\nI – preservação dos vínculos familiares;\n\nII – atendimento personalizado e em pequenos grupos;\n\nIII – manutenção da pessoa idosa na mesma instituição, salvo em caso de força maior; (Redação dada pela Lei nº 14.423, de 2022)\n\nIV – participação da pessoa idosa nas atividades comunitárias, de caráter interno e externo; (Redação dada pela Lei nº 14.423, de 2022)\n\nV – observância dos direitos e garantias das pessoas idosas; (Redação dada pela Lei nº 14.423, de 2022)\n\nVI – preservação da identidade da pessoa idosa e oferecimento de ambiente de respeito e dignidade. (Redação dada pela Lei nº 14.423, de 2022)\n\nParágrafo único. O dirigente de instituição prestadora de atendimento à pessoa idosa responderá civil e criminalmente pelos atos que praticar em detrimento da pessoa idosa, sem prejuízo das sanções administrativas. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "bf450befe4a81db132ccce67367c85d8039f9480f51c8eb72803bf50ab046a9d"
+    },
+    {
+      "numero": "50",
+      "rotulo": "Art. 50",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO II — Das Entidades de Atendimento ao Idoso",
+      "texto": "Constituem obrigações das entidades de atendimento:\n\nI – celebrar contrato escrito de prestação de serviço com a pessoa idosa, especificando o tipo de atendimento, as obrigações da entidade e prestações decorrentes do contrato, com os respectivos preços, se for o caso; (Redação dada pela Lei nº 14.423, de 2022)\n\nII – observar os direitos e as garantias de que são titulares as pessoas idosas; (Redação dada pela Lei nº 14.423, de 2022)\n\nIII – fornecer vestuário adequado, se for pública, e alimentação suficiente;\n\nIV – oferecer instalações físicas em condições adequadas de habitabilidade;\n\nV – oferecer atendimento personalizado;\n\nVI – diligenciar no sentido da preservação dos vínculos familiares;\n\nVII – oferecer acomodações apropriadas para recebimento de visitas;\n\nVIII – proporcionar cuidados à saúde, conforme a necessidade da pessoa idosa; (Redação dada pela Lei nº 14.423, de 2022)\n\nIX – promover atividades educacionais, esportivas, culturais e de lazer;\n\nX – propiciar assistência religiosa àqueles que desejarem, de acordo com suas crenças;\n\nXI – proceder a estudo social e pessoal de cada caso;\n\nXII – comunicar à autoridade competente de saúde toda ocorrência de pessoa idosa com doenças infectocontagiosas; (Redação dada pela Lei nº 14.423, de 2022)\n\nXIII – providenciar ou solicitar que o Ministério Público requisite os documentos necessários ao exercício da cidadania àqueles que não os tiverem, na forma da lei;\n\nXIV – fornecer comprovante de depósito dos bens móveis que receberem das pessoas idosas; (Redação dada pela Lei nº 14.423, de 2022)\n\nXV – manter arquivo de anotações no qual constem data e circunstâncias do atendimento, nome da pessoa idosa, responsável, parentes, endereços, cidade, relação de seus pertences, bem como o valor de contribuições, e suas alterações, se houver, e demais dados que possibilitem sua identificação e a individualização do atendimento; (Redação dada pela Lei nº 14.423, de 2022)\n\nXVI – comunicar ao Ministério Público, para as providências cabíveis, a situação de abandono moral ou material por parte dos familiares;\n\nXVII – manter no quadro de pessoal profissionais com formação específica.",
+      "hash": "df08db36a088d19234c2a09bd0b62c38accf0f492f03cdf2cb65b0de97bc8427"
+    },
+    {
+      "numero": "51",
+      "rotulo": "Art. 51",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO II — Das Entidades de Atendimento ao Idoso",
+      "texto": "As instituições filantrópicas ou sem fins lucrativos prestadoras de serviço às pessoas idosas terão direito à assistência judiciária gratuita. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "4abda88d7f9aa2da1565551247dd415ca43e5f6600d1345b8f3da571717edb9b"
+    },
+    {
+      "numero": "52",
+      "rotulo": "Art. 52",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO III — Da Fiscalização das Entidades de Atendimento",
+      "texto": "As entidades governamentais e não governamentais de atendimento à pessoa idosa serão fiscalizadas pelos Conselhos da Pessoa Idosa, Ministério Público, Vigilância Sanitária e outros previstos em lei. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "6f7a113556aca799cf365075e77ee0d5d7536441b662e0c6091e6aa4d23743c7"
+    },
+    {
+      "numero": "53",
+      "rotulo": "Art. 53",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO III — Da Fiscalização das Entidades de Atendimento",
+      "texto": "O art. 7o da Lei no 8.842, de 1994, passa a vigorar com a seguinte redação:\n\n\"Art. 7o Compete aos Conselhos de que trata o art. 6o desta Lei a supervisão, o acompanhamento, a fiscalização e a avaliação da política nacional do idoso, no âmbito das respectivas instâncias político-administrativas.\" (NR)",
+      "hash": "4c407f0ed5944ea791acb905ccb0771445608f6177ae4994e0f9a3fd7e10eef9"
+    },
+    {
+      "numero": "54",
+      "rotulo": "Art. 54",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO III — Da Fiscalização das Entidades de Atendimento",
+      "texto": "Será dada publicidade das prestações de contas dos recursos públicos e privados recebidos pelas entidades de atendimento.",
+      "hash": "0dece1a04957a56678cc278ff18f639f02162aab71974207ec35349dc626616a"
+    },
+    {
+      "numero": "55",
+      "rotulo": "Art. 55",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO III — Da Fiscalização das Entidades de Atendimento",
+      "texto": "As entidades de atendimento que descumprirem as determinações desta Lei ficarão sujeitas, sem prejuízo da responsabilidade civil e criminal de seus dirigentes ou prepostos, às seguintes penalidades, observado o devido processo legal:\n\nI – as entidades governamentais:\n\na) advertência;\n\nb) afastamento provisório de seus dirigentes;\n\nc) afastamento definitivo de seus dirigentes;\n\nd) fechamento de unidade ou interdição de programa;\n\nII – as entidades não-governamentais:\n\na) advertência;\n\nb) multa;\n\nc) suspensão parcial ou total do repasse de verbas públicas;\n\nd) interdição de unidade ou suspensão de programa;\n\ne) proibição de atendimento a pessoas idosas a bem do interesse público. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1º Havendo danos às pessoas idosas abrigadas ou qualquer tipo de fraude em relação ao programa, caberá o afastamento provisório dos dirigentes ou a interdição da unidade e a suspensão do programa. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 2o A suspensão parcial ou total do repasse de verbas públicas ocorrerá quando verificada a má aplicação ou desvio de finalidade dos recursos.\n\n§ 3º Na ocorrência de infração por entidade de atendimento que coloque em risco os direitos assegurados nesta Lei, será o fato comunicado ao Ministério Público, para as providências cabíveis, inclusive para promover a suspensão das atividades ou dissolução da entidade, com a proibição de atendimento a pessoas idosas a bem do interesse público, sem prejuízo das providências a serem tomadas pela Vigilância Sanitária. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 4º Na aplicação das penalidades, serão consideradas a natureza e a gravidade da infração cometida, os danos que dela provierem para a pessoa idosa, as circunstâncias agravantes ou atenuantes e os antecedentes da entidade. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "766ee32afaf3dac4d26f43e57036c835e2f65b7cee153c9e8f13dca63913e3f4"
+    },
+    {
+      "numero": "56",
+      "rotulo": "Art. 56",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO IV — Das Infrações Administrativas",
+      "texto": "Deixar a entidade de atendimento de cumprir as determinações do art. 50 desta Lei:\n\nPena – multa de R$ 500,00 (quinhentos reais) a R$ 3.000,00 (três mil reais), se o fato não for caracterizado como crime, podendo haver a interdição do estabelecimento até que sejam cumpridas as exigências legais.\n\nParágrafo único. No caso de interdição do estabelecimento de longa permanência, as pessoas idosas abrigadas serão transferidas para outra instituição, a expensas do estabelecimento interditado, enquanto durar a interdição. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "a3d760000eff7ad223fdb9de01a5c60fe4d0b7160ba58f9a4b764efde0700b92"
+    },
+    {
+      "numero": "57",
+      "rotulo": "Art. 57",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO IV — Das Infrações Administrativas",
+      "texto": "Deixar o profissional de saúde ou o responsável por estabelecimento de saúde ou instituição de longa permanência de comunicar à autoridade competente os casos de crimes contra pessoa idosa de que tiver conhecimento: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – multa de R$ 500,00 (quinhentos reais) a R$ 3.000,00 (três mil reais), aplicada em dobro no caso de reincidência.",
+      "hash": "c99bc85e42057fe25a9418e7e8081b8e698e3cc6c21fb1eb894c89062ed4af18"
+    },
+    {
+      "numero": "58",
+      "rotulo": "Art. 58",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO IV — Das Infrações Administrativas",
+      "texto": "Deixar de cumprir as determinações desta Lei sobre a prioridade no atendimento à pessoa idosa: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – multa de R$ 500,00 (quinhentos reais) a R$ 1.000,00 (mil reais) e multa civil a ser estipulada pelo juiz, conforme o dano sofrido pela pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "09fe0d1f04b1b7d4e3d18944df47d7b83833d6238860707921b2b70be65cc44c"
+    },
+    {
+      "numero": "59",
+      "rotulo": "Art. 59",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO V — Da Apuração Administrativa de Infração às Normas de Proteção à Pessoa Idosa (Redação dada pela Lei nº 14.423, de 2022)",
+      "texto": "Os valores monetários expressos no Capítulo IV serão atualizados anualmente, na forma da lei.",
+      "hash": "d9c912824bee3ed7bd749696f930d33d7910b1d327a0dc2046efccc51da43008"
+    },
+    {
+      "numero": "60",
+      "rotulo": "Art. 60",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO V — Da Apuração Administrativa de Infração às Normas de Proteção à Pessoa Idosa (Redação dada pela Lei nº 14.423, de 2022)",
+      "texto": "O procedimento para a imposição de penalidade administrativa por infração às normas de proteção à pessoa idosa terá início com requisição do Ministério Público ou auto de infração elaborado por servidor efetivo e assinado, se possível, por 2 (duas) testemunhas. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1o No procedimento iniciado com o auto de infração poderão ser usadas fórmulas impressas, especificando-se a natureza e as circunstâncias da infração.\n\n§ 2o Sempre que possível, à verificação da infração seguir-se-á a lavratura do auto, ou este será lavrado dentro de 24 (vinte e quatro) horas, por motivo justificado.",
+      "hash": "556f6895a7f39097d2581488d08310d05d437d5c32f7e2b22e2e862fa37614f7"
+    },
+    {
+      "numero": "61",
+      "rotulo": "Art. 61",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO V — Da Apuração Administrativa de Infração às Normas de Proteção à Pessoa Idosa (Redação dada pela Lei nº 14.423, de 2022)",
+      "texto": "O autuado terá prazo de 10 (dez) dias para a apresentação da defesa, contado da data da intimação, que será feita:\n\nI – pelo autuante, no instrumento de autuação, quando for lavrado na presença do infrator;\n\nII – por via postal, com aviso de recebimento.",
+      "hash": "fa11b42e23253e6c3cffdf667b63bad6bbe0286fd0e98cb849c6dd1b13a9899c"
+    },
+    {
+      "numero": "62",
+      "rotulo": "Art. 62",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO V — Da Apuração Administrativa de Infração às Normas de Proteção à Pessoa Idosa (Redação dada pela Lei nº 14.423, de 2022)",
+      "texto": "Havendo risco para a vida ou à saúde da pessoa idosa, a autoridade competente aplicará à entidade de atendimento as sanções regulamentares, sem prejuízo da iniciativa e das providências que vierem a ser adotadas pelo Ministério Público ou pelas demais instituições legitimadas para a fiscalização. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "7ad6bf300cbfb4cce38bed1f1aa55905c80afd904ec44364d094b657078986e9"
+    },
+    {
+      "numero": "63",
+      "rotulo": "Art. 63",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO V — Da Apuração Administrativa de Infração às Normas de Proteção à Pessoa Idosa (Redação dada pela Lei nº 14.423, de 2022)",
+      "texto": "Nos casos em que não houver risco para a vida ou a saúde da pessoa idosa abrigada, a autoridade competente aplicará à entidade de atendimento as sanções regulamentares, sem prejuízo da iniciativa e das providências que vierem a ser adotadas pelo Ministério Público ou pelas demais instituições legitimadas para a fiscalização.",
+      "hash": "5a2bf7c4ece89d8b9941196cb64608a35fdcab02384ed70b08b231a9748de555"
+    },
+    {
+      "numero": "64",
+      "rotulo": "Art. 64",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO VI — Da Apuração Judicial de Irregularidades em Entidade de Atendimento",
+      "texto": "Aplicam-se, subsidiariamente, ao procedimento administrativo de que trata este Capítulo as disposições das Leis nos 6.437, de 20 de agosto de 1977, e 9.784, de 29 de janeiro de 1999.",
+      "hash": "821d678c72651dc85b85ff7633cef55eeac883730429c8e68daa4ddc3db22fd4"
+    },
+    {
+      "numero": "65",
+      "rotulo": "Art. 65",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO VI — Da Apuração Judicial de Irregularidades em Entidade de Atendimento",
+      "texto": "O procedimento de apuração de irregularidade em entidade governamental e não governamental de atendimento à pessoa idosa terá início mediante petição fundamentada de pessoa interessada ou iniciativa do Ministério Público. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "73efd5f4705a8f987bb55ca9209e523bb71bc9fa73611ba33f909a8668f3d1da"
+    },
+    {
+      "numero": "66",
+      "rotulo": "Art. 66",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO VI — Da Apuração Judicial de Irregularidades em Entidade de Atendimento",
+      "texto": "Havendo motivo grave, poderá a autoridade judiciária, ouvido o Ministério Público, decretar liminarmente o afastamento provisório do dirigente da entidade ou outras medidas que julgar adequadas, para evitar lesão aos direitos da pessoa idosa, mediante decisão fundamentada. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "23f84e9a983e631ded15cbebde6775e68f68cf12c112ef4baeaef39f104455ff"
+    },
+    {
+      "numero": "67",
+      "rotulo": "Art. 67",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO VI — Da Apuração Judicial de Irregularidades em Entidade de Atendimento",
+      "texto": "O dirigente da entidade será citado para, no prazo de 10 (dez) dias, oferecer resposta escrita, podendo juntar documentos e indicar as provas a produzir.",
+      "hash": "260fd1daa983e61db6d58dc01618d3ceddcc3c888dcc6c1ebb15ec30cd161005"
+    },
+    {
+      "numero": "68",
+      "rotulo": "Art. 68",
+      "capitulo": "TÍTULO IV — Da Política de Atendimento ao Idoso · CAPÍTULO VI — Da Apuração Judicial de Irregularidades em Entidade de Atendimento",
+      "texto": "Apresentada a defesa, o juiz procederá na conformidade do art. 69 ou, se necessário, designará audiência de instrução e julgamento, deliberando sobre a necessidade de produção de outras provas.\n\n§ 1o Salvo manifestação em audiência, as partes e o Ministério Público terão 5 (cinco) dias para oferecer alegações finais, decidindo a autoridade judiciária em igual prazo.\n\n§ 2o Em se tratando de afastamento provisório ou definitivo de dirigente de entidade governamental, a autoridade judiciária oficiará a autoridade administrativa imediatamente superior ao afastado, fixando-lhe prazo de 24 (vinte e quatro) horas para proceder à substituição.\n\n§ 3o Antes de aplicar qualquer das medidas, a autoridade judiciária poderá fixar prazo para a remoção das irregularidades verificadas. Satisfeitas as exigências, o processo será extinto, sem julgamento do mérito.\n\n§ 4o A multa e a advertência serão impostas ao dirigente da entidade ou ao responsável pelo programa de atendimento.",
+      "hash": "bfba9f681d2a4a11712bfb509f3826b9e397e7c397a86805a3713fb6dcbb5139"
+    },
+    {
+      "numero": "69",
+      "rotulo": "Art. 69",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO I — Disposições Gerais",
+      "texto": "Aplica-se, subsidiariamente, às disposições deste Capítulo, o procedimento sumário previsto no Código de Processo Civil, naquilo que não contrarie os prazos previstos nesta Lei.",
+      "hash": "485a48ef6c262ce85f9ee824e86c197982a62888bc367abeffb9d47b5849223b"
+    },
+    {
+      "numero": "70",
+      "rotulo": "Art. 70",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO I — Disposições Gerais",
+      "texto": "O poder público poderá criar varas especializadas e exclusivas da pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "25ee40a9cde0c679991937be452d16da6f0a9f11859f512fc53374d72f2856e3"
+    },
+    {
+      "numero": "71",
+      "rotulo": "Art. 71",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO I — Disposições Gerais",
+      "texto": "É assegurada prioridade na tramitação dos processos e procedimentos e na execução dos atos e diligências judiciais em que figure como parte ou interveniente pessoa com idade igual ou superior a 60 (sessenta) anos, em qualquer instância.\n\n§ 1o O interessado na obtenção da prioridade a que alude este artigo, fazendo prova de sua idade, requererá o benefício à autoridade judiciária competente para decidir o feito, que determinará as providências a serem cumpridas, anotando-se essa circunstância em local visível nos autos do processo.\n\n§ 2o A prioridade não cessará com a morte do beneficiado, estendendo-se em favor do cônjuge supérstite, companheiro ou companheira, com união estável, maior de 60 (sessenta) anos.\n\n§ 3o A prioridade se estende aos processos e procedimentos na Administração Pública, empresas prestadoras de serviços públicos e instituições financeiras, ao atendimento preferencial junto à Defensoria Publica da União, dos Estados e do Distrito Federal em relação aos Serviços de Assistência Judiciária.\n\n§ 4º Para o atendimento prioritário, será garantido à pessoa idosa o fácil acesso aos assentos e caixas, identificados com a destinação a pessoas idosas em local visível e caracteres legíveis. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 5º Dentre os processos de pessoas idosas, dar-se-á prioridade especial aos das maiores de 80 (oitenta) anos. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "b218a763a14d7df9cb30226f2b1a1ef350a4886477300de3a1543d6e2a8634f7"
+    },
+    {
+      "numero": "72",
+      "rotulo": "Art. 72",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO II — Do Ministério Público",
+      "texto": "(VETADO)",
+      "hash": "dfc231a0813baf496dcecfb562d6c4b844c45ba97c67b07f997b5c6331871e20"
+    },
+    {
+      "numero": "73",
+      "rotulo": "Art. 73",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO II — Do Ministério Público",
+      "texto": "As funções do Ministério Público, previstas nesta Lei, serão exercidas nos termos da respectiva Lei Orgânica.",
+      "hash": "8c20f693938cec97ca688fa91267adb847b6a3706cbe16f6636b2c237b18922a"
+    },
+    {
+      "numero": "74",
+      "rotulo": "Art. 74",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO II — Do Ministério Público",
+      "texto": "Compete ao Ministério Público:\n\nI – instaurar o inquérito civil e a ação civil pública para a proteção dos direitos e interesses difusos ou coletivos, individuais indisponíveis e individuais homogêneos da pessoa idosa; (Redação dada pela Lei nº 14.423, de 2022)\n\nII – promover e acompanhar as ações de alimentos, de interdição total ou parcial, de designação de curador especial, em circunstâncias que justifiquem a medida e oficiar em todos os feitos em que se discutam os direitos das pessoas idosas em condições de risco; (Redação dada pela Lei nº 14.423, de 2022)\n\nIII – atuar como substituto processual da pessoa idosa em situação de risco, conforme o disposto no art. 43 desta Lei; (Redação dada pela Lei nº 14.423, de 2022)\n\nIV – promover a revogação de instrumento procuratório da pessoa idosa, nas hipóteses previstas no art. 43 desta Lei, quando necessário ou o interesse público justificar; (Redação dada pela Lei nº 14.423, de 2022)\n\nV – instaurar procedimento administrativo e, para instruí-lo:\n\na) expedir notificações, colher depoimentos ou esclarecimentos e, em caso de não comparecimento injustificado da pessoa notificada, requisitar condução coercitiva, inclusive pela Polícia Civil ou Militar;\n\nb) requisitar informações, exames, perícias e documentos de autoridades municipais, estaduais e federais, da administração direta e indireta, bem como promover inspeções e diligências investigatórias;\n\nc) requisitar informações e documentos particulares de instituições privadas;\n\nVI – instaurar sindicâncias, requisitar diligências investigatórias e a instauração de inquérito policial, para a apuração de ilícitos ou infrações às normas de proteção à pessoa idosa; (Redação dada pela Lei nº 14.423, de 2022)\n\nVII – zelar pelo efetivo respeito aos direitos e garantias legais assegurados à pessoa idosa, promovendo as medidas judiciais e extrajudiciais cabíveis; (Redação dada pela Lei nº 14.423, de 2022)\n\nVIII – inspecionar as entidades públicas e particulares de atendimento e os programas de que trata esta Lei, adotando de pronto as medidas administrativas ou judiciais necessárias à remoção de irregularidades porventura verificadas;\n\nIX – requisitar força policial, bem como a colaboração dos serviços de saúde, educacionais e de assistência social, públicos, para o desempenho de suas atribuições;\n\nX – referendar transações envolvendo interesses e direitos das pessoas idosas previstos nesta Lei. (Redação dada pela Lei nº 14.423, de 2022)\n\n§ 1o A legitimação do Ministério Público para as ações cíveis previstas neste artigo não impede a de terceiros, nas mesmas hipóteses, segundo dispuser a lei.\n\n§ 2o As atribuições constantes deste artigo não excluem outras, desde que compatíveis com a finalidade e atribuições do Ministério Público.\n\n§ 3º O representante do Ministério Público, no exercício de suas funções, terá livre acesso a toda entidade de atendimento à pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "16b765d45f03d7a86fbfdacb3825a9c8bda690c21728c1f62b5cf62515debb4d"
+    },
+    {
+      "numero": "75",
+      "rotulo": "Art. 75",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO II — Do Ministério Público",
+      "texto": "Nos processos e procedimentos em que não for parte, atuará obrigatoriamente o Ministério Público na defesa dos direitos e interesses de que cuida esta Lei, hipóteses em que terá vista dos autos depois das partes, podendo juntar documentos, requerer diligências e produção de outras provas, usando os recursos cabíveis.",
+      "hash": "00c9168e3819af2621cba6dfeebb273c9e734904b9b4e767a79d6a85b61affae"
+    },
+    {
+      "numero": "76",
+      "rotulo": "Art. 76",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO II — Do Ministério Público",
+      "texto": "A intimação do Ministério Público, em qualquer caso, será feita pessoalmente.",
+      "hash": "803ad64745dead20ea0d456cbb105135d4d7ef7ee744da6fdf602779740fae8d"
+    },
+    {
+      "numero": "77",
+      "rotulo": "Art. 77",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO II — Do Ministério Público",
+      "texto": "A falta de intervenção do Ministério Público acarreta a nulidade do feito, que será declarada de ofício pelo juiz ou a requerimento de qualquer interessado.",
+      "hash": "5e0efc17450a2ea7769f000a785eee1cf662d5bf69cba696d0a805d74e99d807"
+    },
+    {
+      "numero": "78",
+      "rotulo": "Art. 78",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "As manifestações processuais do representante do Ministério Público deverão ser fundamentadas.",
+      "hash": "45a5b495824718a4e17708eeb3c3db0ac26ad1f9c09051d75c45ee843de29855"
+    },
+    {
+      "numero": "79",
+      "rotulo": "Art. 79",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Regem-se pelas disposições desta Lei as ações de responsabilidade por ofensa aos direitos assegurados à pessoa idosa, referentes à omissão ou ao oferecimento insatisfatório de: (Redação dada pela Lei nº 14.423, de 2022)\n\nI – acesso às ações e serviços de saúde;\n\nII – atendimento especializado à pessoa idosa com deficiência ou com limitação incapacitante; (Redação dada pela Lei nº 14.423, de 2022)\n\nIII – atendimento especializado à pessoa idosa com doença infectocontagiosa; (Redação dada pela Lei nº 14.423, de 2022)\n\nIV – serviço de assistência social visando ao amparo da pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)\n\nParágrafo único. As hipóteses previstas neste artigo não excluem da proteção judicial outros interesses difusos, coletivos, individuais indisponíveis ou homogêneos, próprios da pessoa idosa, protegidos em lei. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "d0066893db3329c570c9be49c1bae8efa4e34815bbf11560c6684d3163371861"
+    },
+    {
+      "numero": "80",
+      "rotulo": "Art. 80",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "As ações previstas neste Capítulo serão propostas no foro do domicílio da pessoa idosa, cujo juízo terá competência absoluta para processar a causa, ressalvadas as competências da Justiça Federal e a competência originária dos Tribunais Superiores. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "90b02130e6d1cd1c90ba51b851db7ea8b6590d431207db6780c81936320281e1"
+    },
+    {
+      "numero": "81",
+      "rotulo": "Art. 81",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Para as ações cíveis fundadas em interesses difusos, coletivos, individuais indisponíveis ou homogêneos, consideram-se legitimados, concorrentemente:\n\nI – o Ministério Público;\n\nII – a União, os Estados, o Distrito Federal e os Municípios;\n\nIII – a Ordem dos Advogados do Brasil;\n\nIV – as associações legalmente constituídas há pelo menos 1 (um) ano e que incluam entre os fins institucionais a defesa dos interesses e direitos da pessoa idosa, dispensada a autorização da assembléia, se houver prévia autorização estatutária.\n\n§ 1o Admitir-se-á litisconsórcio facultativo entre os Ministérios Públicos da União e dos Estados na defesa dos interesses e direitos de que cuida esta Lei.\n\n§ 2o Em caso de desistência ou abandono da ação por associação legitimada, o Ministério Público ou outro legitimado deverá assumir a titularidade ativa.",
+      "hash": "9ee4bffcfb290c34ec230ad7143ad5cb1dff7c3b6eda249dc3a2bbed9e32f84a"
+    },
+    {
+      "numero": "82",
+      "rotulo": "Art. 82",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Para defesa dos interesses e direitos protegidos por esta Lei, são admissíveis todas as espécies de ação pertinentes.\n\nParágrafo único. Contra atos ilegais ou abusivos de autoridade pública ou agente de pessoa jurídica no exercício de atribuições de Poder Público, que lesem direito líquido e certo previsto nesta Lei, caberá ação mandamental, que se regerá pelas normas da lei do mandado de segurança.",
+      "hash": "e11e09fb89d4d0575d82c59cf10502f0b4054815e5c2f619a35eab8cc0958807"
+    },
+    {
+      "numero": "83",
+      "rotulo": "Art. 83",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Na ação que tenha por objeto o cumprimento de obrigação de fazer ou não-fazer, o juiz concederá a tutela específica da obrigação ou determinará providências que assegurem o resultado prático equivalente ao adimplemento.\n\n§ 1o Sendo relevante o fundamento da demanda e havendo justificado receio de ineficácia do provimento final, é lícito ao juiz conceder a tutela liminarmente ou após justificação prévia, na forma do art. 273 do Código de Processo Civil.\n\n§ 2o O juiz poderá, na hipótese do § 1o ou na sentença, impor multa diária ao réu, independentemente do pedido do autor, se for suficiente ou compatível com a obrigação, fixando prazo razoável para o cumprimento do preceito.\n\n§ 3o A multa só será exigível do réu após o trânsito em julgado da sentença favorável ao autor, mas será devida desde o dia em que se houver configurado.",
+      "hash": "3403c4265bfa1f203df441c285cf84e233507d06933f080cac526b3e922ab24b"
+    },
+    {
+      "numero": "84",
+      "rotulo": "Art. 84",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Os valores das multas previstas nesta Lei reverterão ao Fundo da Pessoa Idosa, onde houver, ou na falta deste, ao Fundo Municipal de Assistência Social, ficando vinculados ao atendimento à pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)\n\nParágrafo único. As multas não recolhidas até 30 (trinta) dias após o trânsito em julgado da decisão serão exigidas por meio de execução promovida pelo Ministério Público, nos mesmos autos, facultada igual iniciativa aos demais legitimados em caso de inércia daquele.",
+      "hash": "a3b90ec9788b451c11ff8a677564e340467c197d8d3e86d3815e5167b0494c60"
+    },
+    {
+      "numero": "85",
+      "rotulo": "Art. 85",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "O juiz poderá conferir efeito suspensivo aos recursos, para evitar dano irreparável à parte.",
+      "hash": "ceee7debabfd55b23f096bf562936d03a7caaae9d81616ae82972a93b8cf4e2d"
+    },
+    {
+      "numero": "86",
+      "rotulo": "Art. 86",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Transitada em julgado a sentença que impuser condenação ao Poder Público, o juiz determinará a remessa de peças à autoridade competente, para apuração da responsabilidade civil e administrativa do agente a que se atribua a ação ou omissão.",
+      "hash": "f213a42fa27b9262c23949f84120d93ef8fd9c23cf2e4f05a1d492aa1d5345fd"
+    },
+    {
+      "numero": "87",
+      "rotulo": "Art. 87",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Decorridos 60 (sessenta) dias do trânsito em julgado da sentença condenatória favorável à pessoa idosa sem que o autor lhe promova a execução, deverá fazê-lo o Ministério Público, facultada igual iniciativa aos demais legitimados, como assistentes ou assumindo o polo ativo, em caso de inércia desse órgão. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "3fefd7c28af669d2e51d0657480a7d940a2fb444db60f8a26ba70a1fce8184ad"
+    },
+    {
+      "numero": "88",
+      "rotulo": "Art. 88",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Nas ações de que trata este Capítulo, não haverá adiantamento de custas, emolumentos, honorários periciais e quaisquer outras despesas.\n\nParágrafo único. Não se imporá sucumbência ao Ministério Público.",
+      "hash": "e99583b6e48cf4c883198e1692150c07632dceee388ac57f37023bd4f1328cb8"
+    },
+    {
+      "numero": "89",
+      "rotulo": "Art. 89",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Qualquer pessoa poderá, e o servidor deverá, provocar a iniciativa do Ministério Público, prestando-lhe informações sobre os fatos que constituam objeto de ação civil e indicando-lhe os elementos de convicção.",
+      "hash": "10e04488891afd5b6b2028d8b6e1cb8df825dbd422e748d664a68ec85e2af7e3"
+    },
+    {
+      "numero": "90",
+      "rotulo": "Art. 90",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Os agentes públicos em geral, os juízes e tribunais, no exercício de suas funções, quando tiverem conhecimento de fatos que possam configurar crime de ação pública contra a pessoa idosa ou ensejar a propositura de ação para sua defesa, devem encaminhar as peças pertinentes ao Ministério Público, para as providências cabíveis. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "4d343494fcda23f755146206add595370b6b77d03f4f0d4c69747301b277ffa3"
+    },
+    {
+      "numero": "91",
+      "rotulo": "Art. 91",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "Para instruir a petição inicial, o interessado poderá requerer às autoridades competentes as certidões e informações que julgar necessárias, que serão fornecidas no prazo de 10 (dez) dias.",
+      "hash": "38458f1e9ae2ceeefa0bf36c99a463ffc8491b47ae3e80f4bfec3604e0090571"
+    },
+    {
+      "numero": "92",
+      "rotulo": "Art. 92",
+      "capitulo": "TÍTULO V — Do Acesso à Justiça · CAPÍTULO III — Da Proteção Judicial dos Interesses Difusos, Coletivos e Individuais Indisponíveis ou Homogêneos",
+      "texto": "O Ministério Público poderá instaurar sob sua presidência, inquérito civil, ou requisitar, de qualquer pessoa, organismo público ou particular, certidões, informações, exames ou perícias, no prazo que assinalar, o qual não poderá ser inferior a 10 (dez) dias.\n\n§ 1o Se o órgão do Ministério Público, esgotadas todas as diligências, se convencer da inexistência de fundamento para a propositura da ação civil ou de peças informativas, determinará o seu arquivamento, fazendo-o fundamentadamente.\n\n§ 2o Os autos do inquérito civil ou as peças de informação arquivados serão remetidos, sob pena de se incorrer em falta grave, no prazo de 3 (três) dias, ao Conselho Superior do Ministério Público ou à Câmara de Coordenação e Revisão do Ministério Público.\n\n§ 3o Até que seja homologado ou rejeitado o arquivamento, pelo Conselho Superior do Ministério Público ou por Câmara de Coordenação e Revisão do Ministério Público, as associações legitimadas poderão apresentar razões escritas ou documentos, que serão juntados ou anexados às peças de informação.\n\n§ 4o Deixando o Conselho Superior ou a Câmara de Coordenação e Revisão do Ministério Público de homologar a promoção de arquivamento, será designado outro membro do Ministério Público para o ajuizamento da ação.",
+      "hash": "77f73e182f308d8e80aa44413c014e49e903df772024e84ae49682b3fd8f696b"
+    },
+    {
+      "numero": "93",
+      "rotulo": "Art. 93",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO I — Disposições Gerais",
+      "texto": "Aplicam-se subsidiariamente, no que couber, as disposições da Lei no 7.347, de 24 de julho de 1985.",
+      "hash": "3f8a991a309af7085527cfdc697c20dff53f4afa351eac44bd591767b2714ae5"
+    },
+    {
+      "numero": "94",
+      "rotulo": "Art. 94",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO I — Disposições Gerais",
+      "texto": "Aos crimes previstos nesta Lei aplicam-se, no que couber, as disposições do Decreto-Lei nº 2.848, de 7 de dezembro de 1940 (Código Penal), e do Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal). (Redação dada pela Lei nº 15.163, de 2025)\n\nParágrafo único. Aos crimes previstos nesta Lei e aos crimes praticados com violência contra a pessoa idosa, independentemente da pena prevista, não se aplica a Lei nº 9.099, de 26 de setembro de 1995. (Incluído pela Lei nº 15.163, de 2025)",
+      "hash": "b1409ab2e09d633353610ced83cd0f5d3831142d12bbb1e8da1a063f80958ea7"
+    },
+    {
+      "numero": "95",
+      "rotulo": "Art. 95",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Os crimes definidos nesta Lei são de ação penal pública incondicionada, não se lhes aplicando os arts. 181 e 182 do Código Penal.",
+      "hash": "2b9a5f729586fbf0cd840fe3af1f8a3922b87bb11204b0bf281bf4ee19f5a5aa"
+    },
+    {
+      "numero": "96",
+      "rotulo": "Art. 96",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Discriminar pessoa idosa, impedindo ou dificultando seu acesso a operações bancárias, aos meios de transporte, ao direito de contratar ou por qualquer outro meio ou instrumento necessário ao exercício da cidadania, por motivo de idade:\n\nPena – reclusão de 6 (seis) meses a 1 (um) ano e multa.\n\n§ 1o Na mesma pena incorre quem desdenhar, humilhar, menosprezar ou discriminar pessoa idosa, por qualquer motivo.\n\n§ 2o A pena será aumentada de 1/3 (um terço) se a vítima se encontrar sob os cuidados ou responsabilidade do agente.\n\n§ 3º Não constitui crime a negativa de crédito motivada por superendividamento da pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "a3edc186247645dce4f4b56eca7ccb7c170ae11c800a5c2bdcdf2bcce38a098a"
+    },
+    {
+      "numero": "97",
+      "rotulo": "Art. 97",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Deixar de prestar assistência à pessoa idosa, quando possível fazê-lo sem risco pessoal, em situação de iminente perigo, ou recusar, retardar ou dificultar sua assistência à saúde, sem justa causa, ou não pedir, nesses casos, o socorro de autoridade pública: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – detenção de 6 (seis) meses a 1 (um) ano e multa.\n\nParágrafo único. A pena é aumentada de metade, se da omissão resulta lesão corporal de natureza grave, e triplicada, se resulta a morte.",
+      "hash": "be38e33bac932d9d7d733bcd3000086b46c865207ae33c5307e2ad9173af57a1"
+    },
+    {
+      "numero": "98",
+      "rotulo": "Art. 98",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Abandonar a pessoa idosa em hospitais, casas de saúde, entidades de longa permanência, ou congêneres, ou não prover suas necessidades básicas, quando obrigado por lei ou mandado: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – detenção de 6 (seis) meses a 3 (três) anos e multa.",
+      "hash": "e37eb1348c809a8ecb750182745525579352f945d12100672ff8163f06cf6d1b"
+    },
+    {
+      "numero": "99",
+      "rotulo": "Art. 99",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Expor a perigo a integridade e a saúde, física ou psíquica, da pessoa idosa, submetendo-a a condições desumanas ou degradantes ou privando-a de alimentos e cuidados indispensáveis, quando obrigado a fazê-lo, ou sujeitando-a a trabalho excessivo ou inadequado: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena - reclusão, de 2 (dois) a 5 (cinco) anos. (Redação dada pela Lei nº 15.163, de 2025)\n\n§ 1o Se do fato resulta lesão corporal de natureza grave:\n\nPena - reclusão, de 3 (três) a 7 (sete) anos. (Redação dada pela Lei nº 15.163, de 2025)\n\n§ 2o Se resulta a morte:\n\nPena - reclusão, de 8 (oito) a 14 (quatorze) anos. (Redação dada pela Lei nº 15.163, de 2025)",
+      "hash": "c5ba4fb7f65954eb753e6e4da1ddcb18c306fa2552c4ef7dce61503d1a7d266b"
+    },
+    {
+      "numero": "100",
+      "rotulo": "Art. 100",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Constitui crime punível com reclusão de 6 (seis) meses a 1 (um) ano e multa:\n\nI – obstar o acesso de alguém a qualquer cargo público por motivo de idade;\n\nII – negar a alguém, por motivo de idade, emprego ou trabalho;\n\nIII – recusar, retardar ou dificultar atendimento ou deixar de prestar assistência à saúde, sem justa causa, a pessoa idosa;\n\nIV – deixar de cumprir, retardar ou frustrar, sem justo motivo, a execução de ordem judicial expedida na ação civil a que alude esta Lei;\n\nV – recusar, retardar ou omitir dados técnicos indispensáveis à propositura da ação civil objeto desta Lei, quando requisitados pelo Ministério Público.",
+      "hash": "84af4cafa2c18f0526d34ca106bc66afc26f23ca34274633a5c617ac5b369af7"
+    },
+    {
+      "numero": "101",
+      "rotulo": "Art. 101",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Deixar de cumprir, retardar ou frustrar, sem justo motivo, a execução de ordem judicial expedida nas ações em que for parte ou interveniente a pessoa idosa: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – detenção de 6 (seis) meses a 1 (um) ano e multa.",
+      "hash": "5c5124308ec3dd8b9d45f2d6fcc5933caff1af78edcea9d06cb61a150c8d1e3a"
+    },
+    {
+      "numero": "102",
+      "rotulo": "Art. 102",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Apropriar-se de ou desviar bens, proventos, pensão ou qualquer outro rendimento da pessoa idosa, dando-lhes aplicação diversa da de sua finalidade: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – reclusão de 1 (um) a 4 (quatro) anos e multa.",
+      "hash": "6b095cf5dd44c16bf9ba8a2340d1d211eb5c8545447947197b4743d7aa6912d7"
+    },
+    {
+      "numero": "103",
+      "rotulo": "Art. 103",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Negar o acolhimento ou a permanência da pessoa idosa, como abrigada, por recusa desta em outorgar procuração à entidade de atendimento: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – detenção de 6 (seis) meses a 1 (um) ano e multa.",
+      "hash": "0142804580ebbd4e4ffb1de3119007542f2849d5406da8c0767493147aaace79"
+    },
+    {
+      "numero": "104",
+      "rotulo": "Art. 104",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Reter o cartão magnético de conta bancária relativa a benefícios, proventos ou pensão da pessoa idosa, bem como qualquer outro documento com objetivo de assegurar recebimento ou ressarcimento de dívida: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – detenção de 6 (seis) meses a 2 (dois) anos e multa.",
+      "hash": "c9c0258b56cb03134bd686c808e1479b499359e44261c2d372c7ce671183591e"
+    },
+    {
+      "numero": "105",
+      "rotulo": "Art. 105",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Exibir ou veicular, por qualquer meio de comunicação, informações ou imagens depreciativas ou injuriosas à pessoa idosa: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – detenção de 1 (um) a 3 (três) anos e multa.",
+      "hash": "ceae8be8ebfb28a8288ab96603722dd0840bee84a35221c3f261ddc351b4cc60"
+    },
+    {
+      "numero": "106",
+      "rotulo": "Art. 106",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Induzir pessoa idosa sem discernimento de seus atos a outorgar procuração para fins de administração de bens ou deles dispor livremente:\n\nPena – reclusão de 2 (dois) a 4 (quatro) anos.",
+      "hash": "987961176cd55621fa1fa610342543c6425b80f971c069332a5bfbdb04f24086"
+    },
+    {
+      "numero": "107",
+      "rotulo": "Art. 107",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Coagir, de qualquer modo, a pessoa idosa a doar, contratar, testar ou outorgar procuração: (Redação dada pela Lei nº 14.423, de 2022)\n\nPena – reclusão de 2 (dois) a 5 (cinco) anos.",
+      "hash": "267fbb160e5cf0afe0b802b1cb76d336d363306bf17e5ac345f258cec990dc4d"
+    },
+    {
+      "numero": "108",
+      "rotulo": "Art. 108",
+      "capitulo": "TÍTULO VI — Dos Crimes · CAPÍTULO II — Dos Crimes em Espécie",
+      "texto": "Lavrar ato notarial que envolva pessoa idosa sem discernimento de seus atos, sem a devida representação legal:\n\nPena – reclusão de 2 (dois) a 4 (quatro) anos.",
+      "hash": "22f3d6029e3b6fe27ffb1abf3ba59f8d6e2e379671c7abd18a2ce7234b65a530"
+    },
+    {
+      "numero": "109",
+      "rotulo": "Art. 109",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "Impedir ou embaraçar ato do representante do Ministério Público ou de qualquer outro agente fiscalizador:\n\nPena – reclusão de 6 (seis) meses a 1 (um) ano e multa.",
+      "hash": "459a4799bec25a71bfa59c643508adef6b47e204c180bd2248413f61b4f0b38f"
+    },
+    {
+      "numero": "110",
+      "rotulo": "Art. 110",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "O Decreto-Lei no 2.848, de 7 de dezembro de 1940, Código Penal, passa a vigorar com as seguintes alterações:\n\n\"Art. 61. ............................................................................\n\n............................................................................\n\nII - ............................................................................\n\n............................................................................\n\nh) contra criança, maior de 60 (sessenta) anos, enfermo ou mulher grávida;\n\n.............................................................................\" (NR)\n\n\"Art. 121. ............................................................................\n\n............................................................................\n\n§ 4o No homicídio culposo, a pena é aumentada de 1/3 (um terço), se o crime resulta de inobservância de regra técnica de profissão, arte ou ofício, ou se o agente deixa de prestar imediato socorro à vítima, não procura diminuir as conseqüências do seu ato, ou foge para evitar prisão em flagrante. Sendo doloso o homicídio, a pena é aumentada de 1/3 (um terço) se o crime é praticado contra pessoa menor de 14 (quatorze) ou maior de 60 (sessenta) anos.\n\n.............................................................................\" (NR)\n\n\"Art. 133. ............................................................................\n\n............................................................................\n\n§ 3o ............................................................................\n\n............................................................................\n\nIII – se a vítima é maior de 60 (sessenta) anos.\" (NR)\n\n\"Art. 140. ............................................................................\n\n............................................................................\n\n§ 3o Se a injúria consiste na utilização de elementos referentes a raça, cor, etnia, religião, origem ou a condição de pessoa idosa ou portadora de deficiência:\n\n............................................................................ (NR)\n\n\"Art. 141. ............................................................................\n\n............................................................................\n\nIV – contra pessoa maior de 60 (sessenta) anos ou portadora de deficiência, exceto no caso de injúria.\n\n.............................................................................\" (NR)\n\n\"Art. 148. ............................................................................\n\n............................................................................\n\n§ 1o............................................................................\n\nI – se a vítima é ascendente, descendente, cônjuge do agente ou maior de 60 (sessenta) anos.\n\n............................................................................\" (NR)\n\n\"Art. 159............................................................................\n\n............................................................................\n\n§ 1o Se o seqüestro dura mais de 24 (vinte e quatro) horas, se o seqüestrado é menor de 18 (dezoito) ou maior de 60 (sessenta) anos, ou se o crime é cometido por bando ou quadrilha.\n\n............................................................................\" (NR)\n\n\"Art. 183............................................................................\n\n............................................................................\n\nIII – se o crime é praticado contra pessoa com idade igual ou superior a 60 (sessenta) anos.\" (NR)\n\n\"Art. 244. Deixar, sem justa causa, de prover a subsistência do cônjuge, ou de filho menor de 18 (dezoito) anos ou inapto para o trabalho, ou de ascendente inválido ou maior de 60 (sessenta) anos, não lhes proporcionando os recursos necessários ou faltando ao pagamento de pensão alimentícia judicialmente acordada, fixada ou majorada; deixar, sem justa causa, de socorrer descendente ou ascendente, gravemente enfermo:\n\n............................................................................\" (NR)",
+      "hash": "42d28027831740b0c9e4c3fe516d163bb4939e44805cd3a5a18acfa7e7562728"
+    },
+    {
+      "numero": "111",
+      "rotulo": "Art. 111",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "O O art. 21 do Decreto-Lei no 3.688, de 3 de outubro de 1941, Lei das Contravenções Penais, passa a vigorar acrescido do seguinte parágrafo único:\n\n\"Art. 21............................................................................\n\n............................................................................\n\nParágrafo único. Aumenta-se a pena de 1/3 (um terço) até a metade se a vítima é maior de 60 (sessenta) anos.\" (NR)",
+      "hash": "9349783d5c59e0140ee58cc38c4dd6c6e46103f39cac5dca3c6eec58ec986a89"
+    },
+    {
+      "numero": "112",
+      "rotulo": "Art. 112",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "O inciso II do § 4o do art. 1o da Lei no 9.455, de 7 de abril de 1997, passa a vigorar com a seguinte redação:\n\n\"Art. 1o ............................................................................\n\n............................................................................\n\n§ 4o ............................................................................\n\nII – se o crime é cometido contra criança, gestante, portador de deficiência, adolescente ou maior de 60 (sessenta) anos;\n\n............................................................................\" (NR)",
+      "hash": "70e8e3090f4dccfa4d61d5482e957e3e73c8dcfdaeec3bc2406141b2d78ee08b"
+    },
+    {
+      "numero": "113",
+      "rotulo": "Art. 113",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "O inciso III do art. 18 da Lei no 6.368, de 21 de outubro de 1976, passa a vigorar com a seguinte redação:\n\n\"Art. 18............................................................................\n\n............................................................................\n\nIII – se qualquer deles decorrer de associação ou visar a menores de 21 (vinte e um) anos ou a pessoa com idade igual ou superior a 60 (sessenta) anos ou a quem tenha, por qualquer causa, diminuída ou suprimida a capacidade de discernimento ou de autodeterminação:\n\n............................................................................\" (NR)",
+      "hash": "e13864672ee20505d5b4f4cb95871bd7760dc891fd4c2654e1e0444a828b911a"
+    },
+    {
+      "numero": "114",
+      "rotulo": "Art. 114",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "O art 1º da Lei no 10.048, de 8 de novembro de 2000, passa a vigorar com a seguinte redação:\n\n\"Art. 1o As pessoas portadoras de deficiência, os idosos com idade igual ou superior a 60 (sessenta) anos, as gestantes, as lactantes e as pessoas acompanhadas por crianças de colo terão atendimento prioritário, nos termos desta Lei.\" (NR)",
+      "hash": "056bb78c4c7d8e87c69ff96a0e426a2295117210434a194f60d1d4158e6d7549"
+    },
+    {
+      "numero": "115",
+      "rotulo": "Art. 115",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "O Orçamento da Seguridade Social destinará ao Fundo Nacional de Assistência Social, até que o Fundo Nacional da Pessoa Idosa seja criado, os recursos necessários, em cada exercício financeiro, para aplicação em programas e ações relativos à pessoa idosa. (Redação dada pela Lei nº 14.423, de 2022)",
+      "hash": "8cc74fa261b0f73eb625d6520ae45a353514573005d1ea5f379b1e469d1184e8"
+    },
+    {
+      "numero": "116",
+      "rotulo": "Art. 116",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "Serão incluídos nos censos demográficos dados relativos à população idosa do País.",
+      "hash": "24a64150dac66c33c384c08b752deceb90bee2365c00a99049e43f45cb77c315"
+    },
+    {
+      "numero": "117",
+      "rotulo": "Art. 117",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "O Poder Executivo encaminhará ao Congresso Nacional projeto de lei revendo os critérios de concessão do Benefício de Prestação Continuada previsto na Lei Orgânica da Assistência Social, de forma a garantir que o acesso ao direito seja condizente com o estágio de desenvolvimento sócio-econômico alcançado pelo País.",
+      "hash": "986be9360a278d8b2aea983a58ac149b7547227e0bee7ab75182a6fd583c95fe"
+    },
+    {
+      "numero": "118",
+      "rotulo": "Art. 118",
+      "capitulo": "TÍTULO VII — Disposições Finais e Transitórias",
+      "texto": "Esta Lei entra em vigor decorridos 90 (noventa) dias da sua publicação, ressalvado o disposto no caput do art. 36, que vigorará a partir de 1o de janeiro de 2004.",
+      "hash": "e21f58bd00cda8ee0f7c78b7420b230f0a4d1147ea30b985b13ad53fedb51ff4"
+    }
+  ]
+}
