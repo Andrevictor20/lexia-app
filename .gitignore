@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+*.apk
+*.aab
+*.keystore
+.env
+.env.*
+__pycache__/
+data/quarentena/
+.DS_Store

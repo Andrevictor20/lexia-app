@@ -1,0 +1,27 @@
+{
+  "versao": "2026.12.31-1",
+  "gerado_em": "2026-12-31T21:08:44-03:00",
+  "fonte": "Planalto (planalto.gov.br)",
+  "leis": [
+    {
+      "id": "constituicao-federal",
+      "titulo": "Constituição da República Federativa do Brasil de 1988",
+      "apelido": "Constituição Federal",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
+      "conferido_em": "2026-12-31",
+      "artigos": 421,
+      "hash": "02c7e7301493ee1e723019a36311c2bc14b91cf3cef7a7a6da991f5d42625df4",
+      "arquivo": "leis/constituicao-federal.json"
+    },
+    {
+      "id": "cdc",
+      "titulo": "Lei nº 8.078, de 11 de setembro de 1990",
+      "apelido": "Código de Defesa do Consumidor",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+      "conferido_em": "2026-12-31",
+      "artigos": 130,
+      "hash": "38ec354ac2ad3fe8b07274146dd446709b1cc5ed93a1bf055442aa6647b5843b",
+      "arquivo": "leis/cdc.json"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"expo":{"android":{"package":"br.com.lexia.app"},"ios":{"bundleIdentifier":"br.com.lexia.app","supportsTablet":true},"name":"Lexia","orientation":"portrait","plugins":["expo-font"],"scheme":"lexia","slug":"lexia","splash":{"backgroundColor":"#fbfbfa"},"userInterfaceStyle":"light","version":"0.1.0"}}
