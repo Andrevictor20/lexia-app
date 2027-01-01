@@ -77,7 +77,44 @@ nem criar usuário falso; o app pede o código com create_user=true.
 Antes do primeiro login real, conferir no painel (Authentication >
 Email Templates) se o e-mail traz o código de 6 dígitos
 ({{ .Token }}), e não só o link mágico.
-Google segue desativado: exige credenciais OAuth externas (client ID
-e secret no Google Cloud + redirect no Supabase), decisão/ação do
-Andre quando quiser. A tela Plano mostra a conta pelo Supabase com
-código por e-mail quando a configuração pública está presente.
+Google pelo Supabase segue desativado (exigiria Google Cloud); o
+login com Google entrou pelo Clerk na etapa 8 abaixo, por decisão
+do Andre.
+
+## 8. Conta pelo Clerk, Google pronto (feito, 2027-01-01)
+
+Decisão do Andre: login com Google por serviço pronto, sem operar no
+Google Cloud. Aplicação Clerk `Lexia` criada (instância development,
+domínio `eminent-gnat-7273.clerk.accounts.dev`), Google ativado com
+credenciais prontas do Clerk e e-mail por código ativado. Chave
+publicável de desenvolvimento configurada como variável pública do
+Expo (`expo/.env` local, `expo/.env.example` e `env` dos perfis em
+`expo/eas.json`; é pública por desenho).
+
+No app: `ClerkProvider` com sessão persistida no cofre do aparelho
+(expo-secure-store; na web, o Clerk guarda no navegador), tela Plano
+com **Entrar com Google** e **código por e-mail** (conta nova cai no
+cadastro com o mesmo código), sair da conta e **Sincronizar agora**.
+A sincronização usa o token do Clerk como autenticação de terceiros
+no Supabase (integração ativada no painel, domínio do Clerk acima) e
+mescla sem apagar o local. Sem conta, tudo segue local-first e tudo
+liberado nesta fase.
+
+Schema: `supabase/schema.sql` foi atualizado para o Clerk —
+`usuario_id` texto (id `user_...`) e políticas RLS comparando com o
+`sub` do token. **Falta rodar esse schema novo no SQL Editor do
+projeto lexia** (idempotente): em 2027-01-01 a tabela ao vivo ainda
+estava no formato antigo (uuid), provado por escrita anônima com id
+de texto recusada com 22P02. Sem rodar, o login funciona mas a
+sincronização falha sem apagar nada local.
+
+Provas sem criar usuário nem usar e-mail do Andre: JWKS do Clerk
+200 com 1 chave; export web embutiu chave publicável e os botões
+Entrar com Google / Receber código por e-mail / Sincronizar agora;
+leitura anônima no Supabase 200 vazia. O que só o primeiro login
+real do Andre prova: Google de ponta a ponta no aparelho, código
+por e-mail chegando, sessão persistindo ao reabrir e sincronização
+gravando/lendo a linha dele (depois do schema novo rodado).
+Instância development é para teste; produção pede instância
+production do Clerk com domínio próprio e credenciais Google
+próprias quando o app for publicar.

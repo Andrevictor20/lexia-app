@@ -3,7 +3,8 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import type { ItemGuardado } from "../dados/tipos";
 import { exportarCodigo, lerCodigo, mesclar, type PacoteSync } from "../logica/conta";
-import { configSupabase, pedirCodigoEmail, confirmarCodigoEmail, sincronizar } from "../logica/supabase";
+import { chaveClerk } from "../logica/clerk";
+import { ContaClerk } from "./ContaClerk";
 import { Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import {
@@ -51,15 +52,9 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
   const [perfil, setPerfil] = React.useState("");
   const [codigo, setCodigo] = React.useState("");
   const [recadoConta, setRecadoConta] = React.useState("");
-  const supa = configSupabase();
-  const [email, setEmail] = React.useState("");
-  const [codigoEmail, setCodigoEmail] = React.useState("");
-  const [sessao, setSessao] = React.useState<{ token: string; usuarioId: string } | null>(null);
+  const clerkLigado = chaveClerk() !== null;
   React.useEffect(() => {
     AsyncStorage.getItem("lexia:perfil").then((v) => { if (v) setPerfil(v); }).catch(() => {});
-    AsyncStorage.getItem("lexia:sessao-supabase").then((v) => {
-      if (v) { try { setSessao(JSON.parse(v)); } catch { /* sessão inválida: entra de novo */ } }
-    }).catch(() => {});
   }, []);
   const pacoteAtual = async (): Promise<PacoteSync> => {
     const [hist, cart] = await AsyncStorage.multiGet(["lexia:estudo-historico", "lexia:estudo-cartoes"]);
@@ -188,42 +183,9 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
           <Text style={estilos.testeTexto}>
             Salvos, lidos, revisões e estudo ficam neste aparelho. Para trocar de aparelho,
             gere o código de sincronização aqui e cole no outro: a importação mescla sem apagar
-            nada. Conta de verdade {supa ? "pelo Supabase, código por e-mail abaixo" : "entra quando o projeto Supabase for criado e configurado"}.
+            nada. Conta de verdade {clerkLigado ? "pelo Clerk: Google ou código por e-mail abaixo, sincronizando no Supabase" : "entra quando a chave do Clerk for configurada"}.
           </Text>
-          {supa ? (<>
-            <TextInput style={estilos.campoConta} value={email} onChangeText={setEmail}
-              placeholder="Seu e-mail para entrar" placeholderTextColor={cores.tinta3}
-              underlineColorAndroid="transparent" keyboardType="email-address"
-              autoCapitalize="none" accessibilityLabel="E-mail da conta" />
-            <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoConta]}
-              onPress={async () => setRecadoConta(await pedirCodigoEmail(supa, email.trim())
-                ? "Código enviado. Confira seu e-mail e cole abaixo." : "Não consegui enviar o código. Confira o e-mail.")}>
-              <Text style={estilos.botaoContaTexto}>Receber código por e-mail</Text>
-            </Toque>
-            <TextInput style={estilos.campoConta} value={codigoEmail} onChangeText={setCodigoEmail}
-              placeholder="Código recebido por e-mail" placeholderTextColor={cores.tinta3}
-              underlineColorAndroid="transparent" keyboardType="number-pad"
-              accessibilityLabel="Código recebido por e-mail" />
-            <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoConta]}
-              onPress={async () => {
-                let s = sessao;
-                if (!s) {
-                  s = await confirmarCodigoEmail(supa, email.trim(), codigoEmail.trim());
-                  if (!s) { setRecadoConta("Código inválido ou vencido. Nada foi alterado."); return; }
-                  setSessao(s);
-                  AsyncStorage.setItem("lexia:sessao-supabase", JSON.stringify(s)).catch(() => {});
-                }
-                const final = await sincronizar(supa, s.token, s.usuarioId, await pacoteAtual());
-                if (final) { aplicarSync(final); setRecadoConta("Conta ligada e dados sincronizados."); }
-                else {
-                  setSessao(null);
-                  AsyncStorage.removeItem("lexia:sessao-supabase").catch(() => {});
-                  setRecadoConta("Sessão vencida ou sincronização falhou. Peça um código novo e entre de novo; seus dados locais estão intactos.");
-                }
-              }}>
-              <Text style={estilos.botaoContaTexto}>{sessao ? "Sincronizar de novo" : "Entrar e sincronizar"}</Text>
-            </Toque>
-          </>) : null}
+          {clerkLigado ? <ContaClerk pacoteAtual={pacoteAtual} aplicarSync={aplicarSync} /> : null}
           <TextInput
             style={estilos.campoConta}
             value={perfil}

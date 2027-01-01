@@ -1,9 +1,11 @@
-// Conta e sincronização via Supabase (etapa 6, decisão do Andre:
-// mais rápido de ligar). Sem SDK novo: Auth + PostgREST por fetch.
-// Configuração vem de variáveis públicas do Expo (URL do projeto e
-// chave pública anon — ela é pública por desenho; quem protege os
-// dados é o RLS de supabase/schema.sql). Sem configuração, o app
-// segue local-first e nada finge conta.
+// Sincronização via Supabase (etapa 6/8). Quem faz o login é o Clerk
+// (Google pronto + código por e-mail, decisão do Andre em 2027-01-01,
+// sem operar no Google Cloud); o Supabase aceita o token do Clerk como
+// autenticação de terceiros e o RLS de supabase/schema.sql garante que
+// cada usuário só enxerga a própria linha (usuario_id = sub do token,
+// texto no formato user_...). Sem SDK: PostgREST por fetch, chave
+// publishable pública no cabeçalho apikey e token do Clerk no
+// Authorization. Sem configuração, o app segue local-first.
 import type { PacoteSync } from "./conta.ts";
 import { mesclar } from "./conta.ts";
 
@@ -27,31 +29,6 @@ function cabecalhos(cfg: ConfigSupabase, token?: string) {
            ...(token ? { authorization: `Bearer ${token}` } : {}) };
 }
 
-// Código por e-mail: pede o código, depois confirma e recebe a sessão.
-export async function pedirCodigoEmail(cfg: ConfigSupabase, email: string): Promise<boolean> {
-  const r = await fetch(`${cfg.url}/auth/v1/otp`, { method: "POST",
-    headers: cabecalhos(cfg), body: JSON.stringify({ email, create_user: true }) });
-  return r.ok;
-}
-
-export async function confirmarCodigoEmail(
-  cfg: ConfigSupabase, email: string, codigo: string,
-): Promise<{ token: string; usuarioId: string } | null> {
-  const r = await fetch(`${cfg.url}/auth/v1/verify`, { method: "POST",
-    headers: cabecalhos(cfg),
-    body: JSON.stringify({ type: "email", email, token: codigo }) });
-  if (!r.ok) return null;
-  const corpo = await r.json().catch(() => null);
-  return corpo?.access_token && corpo?.user?.id
-    ? { token: corpo.access_token, usuarioId: corpo.user.id } : null;
-}
-
-// Login Google: URL de autorização (abre no navegador do aparelho e
-// volta pelo redirect configurado no painel do Supabase).
-export function urlLoginGoogle(cfg: ConfigSupabase, redirect: string): string {
-  return `${cfg.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirect)}`;
-}
-
 // Sincroniza o pacote: baixa o remoto, mescla sem apagar o local e
 // sobe o mesclado. Devolve o pacote final ou null em qualquer falha.
 export async function sincronizar(
@@ -59,7 +36,7 @@ export async function sincronizar(
 ): Promise<PacoteSync | null> {
   try {
     const busca = await fetch(
-      `${cfg.url}/rest/v1/sincronizacao?usuario_id=eq.${usuarioId}&select=pacote`,
+      `${cfg.url}/rest/v1/sincronizacao?usuario_id=eq.${encodeURIComponent(usuarioId)}&select=pacote`,
       { headers: cabecalhos(cfg, token) });
     if (!busca.ok) return null;
     const linhas = await busca.json().catch(() => []);

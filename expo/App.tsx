@@ -2,7 +2,11 @@
 // substituindo Flutter). Entrada única App.tsx sem expo-router: navegação
 // por abas é estado simples, menos dependência para o MVP.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { ClerkProvider } from "@clerk/clerk-expo";
+import * as SecureStore from "expo-secure-store";
+import * as WebBrowser from "expo-web-browser";
+import { chaveClerk } from "./src/logica/clerk";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -65,12 +69,28 @@ class ProtecaoInicio extends React.Component<
   }
 }
 
+// Fecha a volta do login OAuth (Google) no navegador do aparelho.
+WebBrowser.maybeCompleteAuthSession();
+
+// Sessão do Clerk persistida: cofre do aparelho no nativo; na prova
+// web, o próprio Clerk guarda no navegador.
+const cacheToken = Platform.OS === "web" ? undefined : {
+  getToken: (chave: string) => SecureStore.getItemAsync(chave).catch(() => null),
+  saveToken: (chave: string, valor: string) =>
+    SecureStore.setItemAsync(chave, valor).catch(() => {}),
+};
+
 export default function App() {
-  return (
+  const chave = chaveClerk();
+  const app = (
     <ProtecaoInicio>
       <LexiaApp />
     </ProtecaoInicio>
   );
+  // Sem chave do Clerk, o app abre local-first do mesmo jeito.
+  return chave ? (
+    <ClerkProvider publishableKey={chave} tokenCache={cacheToken}>{app}</ClerkProvider>
+  ) : app;
 }
 
 function LexiaApp() {
@@ -278,6 +298,13 @@ function LexiaApp() {
               setSalvos(m.salvos); gravar("salvos", m.salvos);
               setLidos(m.lidos); gravar("lidos", m.lidos);
               setRevisados(m.revisados); gravar("revisados", m.revisados);
+              // Estudo e perfil do pacote mesclado também gravam no
+              // aparelho (verificador, 2027-01-01: sem isso, o sync
+              // dizia sincronizado mas o estudo do outro aparelho
+              // nunca aparecia aqui).
+              gravar("estudo-historico", m.historico);
+              gravar("estudo-cartoes", m.cartoes);
+              if (m.perfil) AsyncStorage.setItem("lexia:perfil", m.perfil).catch(() => {});
             }}
           />
         ) : leiAberta ? (
