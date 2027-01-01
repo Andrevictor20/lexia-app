@@ -1,4 +1,5 @@
 {
+  "schema": 1,
   "versao": "2027.01.01-1",
   "gerado_em": "2027-01-01T01:17:33-03:00",
   "fonte": "Planalto (planalto.gov.br)",
@@ -327,5 +328,6 @@
       "hash": "cf856092c83f8774e67ef8663c5f7831ed41ac1b98a161adfded67214ef6a0c6",
       "arquivo": "leis/previdencia.json"
     }
-  ]
+  ],
+  "total_artigos": 9324
 }
