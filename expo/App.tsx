@@ -26,6 +26,8 @@ import { Estudar } from "./src/telas/Estudar";
 import { Salvos } from "./src/telas/Salvos";
 import { Leitor } from "./src/telas/Leitor";
 import { Plano } from "./src/telas/Plano";
+import { Login } from "./src/telas/Login";
+import type { PacoteSync } from "./src/logica/conta";
 
 async function ler<T>(chave: string, padrao: T): Promise<T> {
   try {
@@ -123,6 +125,7 @@ function LexiaApp() {
   const [ultima, setUltima] = useState<ItemGuardado | null>(null);
   const [revisados, setRevisados] = useState<Record<string, string[]>>({});
   const [planoAberto, setPlanoAberto] = useState(false);
+  const [loginAberto, setLoginAberto] = useState(false);
   const [sparkAberto, setSparkAberto] = useState(false);
   const [sparkRotulo, setSparkRotulo] = useState<string | null>(null);
   const [registroAtualizacao, setRegistroAtualizacao] = useState<RegistroAtualizacao | null>(null);
@@ -220,9 +223,30 @@ function LexiaApp() {
     abaRef.current = destino;
     setLeiAberta(null);
     setPlanoAberto(false);
+    setLoginAberto(false);
     setAba(destino);
   }, []);
   const abrirPlano = useCallback(() => setPlanoAberto(true), []);
+  const abrirLogin = useCallback(() => setLoginAberto(true), []);
+  const pacoteAtual = useCallback(async (): Promise<PacoteSync> => {
+    const [hist, cart, perfil] = await AsyncStorage.multiGet([
+      "lexia:estudo-historico", "lexia:estudo-cartoes", "lexia:perfil",
+    ]);
+    return {
+      schema: 1, perfil: perfil[1] ?? "", exportadoEm: new Date().toISOString(),
+      salvos, lidos, revisados,
+      historico: hist[1] ? JSON.parse(hist[1]) : [],
+      cartoes: cart[1] ? JSON.parse(cart[1]) : [],
+    };
+  }, [salvos, lidos, revisados]);
+  const aplicarSync = useCallback((m: PacoteSync) => {
+    setSalvos(m.salvos); gravar("salvos", m.salvos);
+    setLidos(m.lidos); gravar("lidos", m.lidos);
+    setRevisados(m.revisados); gravar("revisados", m.revisados);
+    gravar("estudo-historico", m.historico);
+    gravar("estudo-cartoes", m.cartoes);
+    if (m.perfil) AsyncStorage.setItem("lexia:perfil", m.perfil).catch(() => {});
+  }, []);
   const perguntarIA = useCallback((rotulo: string) => {
     setSparkRotulo(rotulo);
     setSparkAberto(true);
@@ -287,25 +311,16 @@ function LexiaApp() {
     <SafeAreaProvider>
       <SafeAreaView style={estilos.tela} edges={["top"]}>
         <StatusBar style="dark" />
-        <TelaAnimada chave={planoAberto ? "plano" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto}>
-        {planoAberto ? (
+        <TelaAnimada chave={loginAberto ? "login" : planoAberto ? "plano" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto || loginAberto}>
+        {loginAberto ? (
+          <Login voltar={() => setLoginAberto(false)} pacoteAtual={pacoteAtual} aplicarSync={aplicarSync} />
+        ) : planoAberto ? (
           <Plano
             voltar={() => setPlanoAberto(false)}
             salvos={salvos}
             lidos={lidos}
             revisados={revisados}
-            aplicarSync={(m) => {
-              setSalvos(m.salvos); gravar("salvos", m.salvos);
-              setLidos(m.lidos); gravar("lidos", m.lidos);
-              setRevisados(m.revisados); gravar("revisados", m.revisados);
-              // Estudo e perfil do pacote mesclado também gravam no
-              // aparelho (verificador, 2027-01-01: sem isso, o sync
-              // dizia sincronizado mas o estudo do outro aparelho
-              // nunca aparecia aqui).
-              gravar("estudo-historico", m.historico);
-              gravar("estudo-cartoes", m.cartoes);
-              if (m.perfil) AsyncStorage.setItem("lexia:perfil", m.perfil).catch(() => {});
-            }}
+            aplicarSync={aplicarSync}
           />
         ) : leiAberta ? (
           <Leitor
@@ -326,6 +341,7 @@ function LexiaApp() {
             abrirArtigo={abrirArtigo}
             irPara={irPara}
             abrirPlano={abrirPlano}
+            abrirLogin={abrirLogin}
             registroAtualizacao={registroAtualizacao}
           />
         ) : aba === "leis" ? (
@@ -352,10 +368,10 @@ function LexiaApp() {
             setSparkAberto(true);
           }}
           aoFechar={() => setSparkAberto(false)}
-          sobreOverlay={!!leiAberta || planoAberto}
+          sobreOverlay={!!leiAberta || planoAberto || loginAberto}
           abrirArtigo={abrirArtigo}
         />
-        {!leiAberta && !planoAberto && (
+        {!leiAberta && !planoAberto && !loginAberto && (
           <BarraAbas ativa={aba} aoTrocar={irPara} revisoesPendentes={revisoesPendentes} />
         )}
       </SafeAreaView>

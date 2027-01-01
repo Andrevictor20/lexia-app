@@ -112,7 +112,23 @@ export function ContaClerk({ pacoteAtual, aplicarSync }: {
     } finally { setOcupado(false); }
   };
 
-  if (!isLoaded) return <Text style={estilos.texto}>Carregando conta…</Text>;
+  // Sem rede, o Clerk nunca carrega: depois de 8s, saída honesta em
+  // vez de "Carregando conta…" para sempre (prova web, 2027-01-01).
+  const [demorou, setDemorou] = React.useState(false);
+  React.useEffect(() => {
+    if (isLoaded) return;
+    const t = setTimeout(() => setDemorou(true), 8000);
+    return () => clearTimeout(t);
+  }, [isLoaded]);
+  if (!isLoaded) {
+    return (
+      <Text style={estilos.texto}>
+        {demorou
+          ? "Não consegui carregar a conta. Confira a internet e tente de novo — sem conta, tudo segue liberado neste aparelho."
+          : "Carregando conta…"}
+      </Text>
+    );
+  }
 
   return (
     <View>

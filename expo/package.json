@@ -38,5 +38,5 @@
     "test": "node --test src/logica/busca.test.ts src/logica/atualizacao.test.ts src/logica/ia.test.ts src/componentes/motion.test.ts src/logica/estudo.test.ts src/logica/conta.test.ts src/logica/supabase.test.ts src/logica/clerk.test.ts",
     "typecheck": "tsc --noEmit"
   },
-  "version": "0.2.1"
+  "version": "0.3.1"
 }

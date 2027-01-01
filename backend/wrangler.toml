@@ -1,0 +1,7 @@
+# Intermediário da IA generativa da Lexia (Cloudflare Worker gratuito).
+# A chave do freeai.com NÃO fica aqui: entra como segredo
+# (wrangler secret put FREEAI_API_KEY) e nunca vai no app/repo.
+name = "lexia-ia"
+main = "worker-ia.js"
+compatibility_date = "2026-12-31"
+workers_dev = true

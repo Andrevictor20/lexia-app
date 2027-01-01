@@ -23,10 +23,12 @@ export function Cabecalho({
   nome,
   marca,
   aoAbrirPlano,
+  aoAbrirLogin,
 }: {
   nome?: string;
   marca?: boolean;
   aoAbrirPlano?: () => void;
+  aoAbrirLogin?: () => void;
 }) {
   return (
     <View style={estilos.appbar}>
@@ -37,19 +39,34 @@ export function Cabecalho({
       ) : (
         <Text style={estilos.nomeTela}>{nome}</Text>
       )}
-      {aoAbrirPlano && (
-        // Fase de teste (decisão do Andre, 2027-01-01): tudo liberado,
-        // nada trancado atrás do Plus. O selo diz o estado real (P5) e
-        // leva à vitrine do plano, sem fingir cobrança.
-        <Toque
-          onPress={aoAbrirPlano}
-          accessibilityRole="button"
-          accessibilityLabel="Fase de teste, tudo liberado. Ver o plano"
-          style={estilos.plusTag}
-        >
-          <Text style={estilos.plusTagTexto}>TESTE · TUDO LIBERADO</Text>
-        </Toque>
-      )}
+      <View style={estilos.appbarAcoes}>
+        {aoAbrirPlano && (
+          // Fase de teste (decisão do Andre, 2027-01-01): tudo liberado,
+          // nada trancado atrás do Plus. O selo diz o estado real (P5) e
+          // leva à vitrine do plano, sem fingir cobrança.
+          <Toque
+            onPress={aoAbrirPlano}
+            accessibilityRole="button"
+            accessibilityLabel="Fase de teste, tudo liberado. Ver o plano"
+            style={estilos.plusTag}
+          >
+            <Text style={estilos.plusTagTexto}>TESTE · TUDO LIBERADO</Text>
+          </Toque>
+        )}
+        {aoAbrirLogin && (
+          // Login achável em 1 toque (teste no aparelho, 2027-01-01:
+          // "faltou a tela de login pra eu testar"). Conta é opcional:
+          // sem ela, tudo segue liberado no aparelho.
+          <Toque
+            onPress={aoAbrirLogin}
+            accessibilityRole="button"
+            accessibilityLabel="Entrar na conta"
+            style={estilos.entrarTag}
+          >
+            <Text style={estilos.entrarTagTexto}>Entrar</Text>
+          </Toque>
+        )}
+      </View>
     </View>
   );
 }
@@ -359,6 +376,12 @@ const estilos = StyleSheet.create({
     backgroundColor: "rgba(184,145,47,0.14)", borderWidth: 1, borderColor: "rgba(184,145,47,0.38)",
   },
   plusTagTexto: { fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.6, color: cores.douradoTinta },
+  appbarAcoes: { flexDirection: "row", alignItems: "center", gap: 8 },
+  entrarTag: {
+    minHeight: 44, justifyContent: "center", paddingHorizontal: 16, borderRadius: raios.pilula,
+    backgroundColor: cores.marinho,
+  },
+  entrarTagTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, color: "#f2f5fb" },
   marcaCaixa: { position: "relative", paddingHorizontal: 3, marginHorizontal: -3 },
   marcaFaixa: { position: "absolute", left: 0, right: 0, bottom: 3, height: "58%", backgroundColor: cores.marca, transformOrigin: "left center" },
   marcaPalavra: { fontFamily: fontes.interfaceForte, fontSize: 34, lineHeight: 38, letterSpacing: -1.1, color: cores.tinta },

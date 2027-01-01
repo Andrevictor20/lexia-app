@@ -118,3 +118,19 @@ gravando/lendo a linha dele (depois do schema novo rodado).
 Instância development é para teste; produção pede instância
 production do Clerk com domínio próprio e credenciais Google
 próprias quando o app for publicar.
+
+## 9. Correção do teste no aparelho — 0.3.1 (2027-01-01)
+
+Andre testou a 0.3.0 e apontou: faltava tela de login achável e a IA
+citou artigo aleatório para "Ola" (CF Art. 187, porque "ola" casa
+dentro de "agrícola"). Correções: botão **Entrar** no cabeçalho do
+Início abrindo tela de login própria (Google pelo Clerk + código por
+e-mail + Continuar sem conta, tudo liberado sem conta); IA local com
+casamento por palavra inteira/radical longo, limiar de relevância e
+saudação respondendo curto sem citar artigo, com testes de regressão.
+O schema novo do Clerk foi rodado no Supabase em 2027-01-01 com
+sucesso. Worker da IA generativa pronto para publicar
+(`backend/wrangler.toml` + `backend/README-publicar-worker.md`):
+falta o login do Andre no Cloudflare; a chave FreeAI entra como
+segredo do Worker, nunca no app/repo, e sem endpoint o spark segue
+local honesto com fonte.

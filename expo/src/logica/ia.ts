@@ -14,7 +14,10 @@
 import type { Pacote } from "../dados/tipos.ts";
 import { normalizar, trecho } from "./busca.ts";
 
-export const ENDPOINT_IA = "";
+// Endereço do intermediário publicado (Cloudflare Worker), quando
+// existir: variável pública do Expo, sem chave. Vazio = só local.
+export const ENDPOINT_IA =
+  (typeof process !== "undefined" && process.env?.EXPO_PUBLIC_ENDPOINT_IA) || "";
 
 export interface FonteIA {
   leiId: string;
@@ -36,14 +39,29 @@ const PARADAS = new Set(
   "a o e de da do das dos em no na nos nas um uma uns umas que qual quais como quando onde quem por pelo pela para com sem se ao aos à às é são foi ser ter tem meu minha seu sua isso esse essa este esta posso pode devo deve quero saber sobre artigo art lei".split(" "),
 );
 
+// Conversa sem conteúdo jurídico (defeito do aparelho, 2027-01-01:
+// "Ola" casou dentro de "agrícola" e citou CF Art. 187). Saudação e
+// pedido vago não viram termo de busca nem ganham artigo aleatório.
+const CONVERSA = new Set(
+  "ola oi opa eai bom boa dia tarde noite obrigado obrigada valeu ajuda ajudame coisa coisas preciso precisava queria gostaria favor porfavor tudo bem voce vc ai aqui agora hoje".split(" "),
+);
+
+const SAUDACAO = /^(ola|oi|opa|eai|bom dia|boa tarde|boa noite|tudo bem)\b/;
+
+export function ehSaudacao(pergunta: string): boolean {
+  const limpa = normalizar(pergunta).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  return SAUDACAO.test(limpa) && limpa.split(" ").length <= 4;
+}
+
 // Situações do dia a dia -> termos que a lei realmente usa.
 const SINONIMOS: Record<string, string[]> = {
   devolver: ["desistir", "arrependimento"],
   devolucao: ["desistir", "arrependimento"],
   arrependi: ["desistir", "arrependimento"],
   online: ["fora do estabelecimento", "telefone", "domicilio"],
-  demitido: ["rescisao", "verbas", "aviso previo"],
-  demissao: ["rescisao", "verbas"],
+  demitido: ["rescisao", "verbas rescisorias", "aviso previo"],
+  demissao: ["rescisao", "verbas rescisorias"],
+  verbas: ["verbas rescisorias", "rescisao"],
   cobranca: ["cobranca", "indevida"],
   indevida: ["indevida", "repeticao"],
   voo: ["transporte", "atraso"],
@@ -69,7 +87,7 @@ export function termosDaPergunta(pergunta: string): string[] {
   const base = normalizar(pergunta)
     .replace(/[^a-z0-9 ]/g, " ")
     .split(/\s+/)
-    .filter((t) => t.length > 2 && !PARADAS.has(t));
+    .filter((t) => t.length > 2 && !PARADAS.has(t) && !CONVERSA.has(t));
   const termos = new Set<string>(base);
   for (const t of base) {
     for (const [chave, extras] of Object.entries(SINONIMOS)) {
@@ -84,6 +102,28 @@ export interface ContextoArtigo {
   indice: number;
 }
 
+// Palavras inteiras do texto normalizado. Casamento é por palavra
+// (ou radical longo), nunca por pedaço: "ola" dentro de "agricola"
+// não é relevância (defeito do aparelho, 2027-01-01).
+function palavras(textoNorm: string): Set<string> {
+  return new Set(textoNorm.replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(Boolean));
+}
+
+function casaTermo(palavrasTexto: Set<string>, textoNorm: string, termo: string): boolean {
+  if (termo.includes(" ")) return textoNorm.includes(termo);
+  if (palavrasTexto.has(termo)) return true;
+  // Radical só para termo longo: "desistir" casa "desistencia",
+  // "cobranca" casa "cobrancas"; termo curto exige palavra exata.
+  if (termo.length < 6) return false;
+  for (const p of palavrasTexto) if (p.startsWith(termo)) return true;
+  return false;
+}
+
+// Limiar de relevância: abaixo dele, nenhum artigo é citado. Um
+// termo exato longo basta ("educacao", "ferias"); termo curto ou
+// casamento fraco precisa de companhia (capítulo/título/outro termo).
+export const LIMIAR_RELEVANCIA = 5;
+
 // Recuperação por relevância: termo no texto, frase, capítulo e
 // título da lei pontuam; artigo do contexto (leitor) ganha impulso.
 export function recuperar(
@@ -97,24 +137,29 @@ export function recuperar(
   const resultados: (FonteIA & { pontos: number })[] = [];
   for (const lei of Object.values(dados.leis)) {
     const tituloNorm = normalizar(`${lei.titulo} ${lei.apelido ?? ""} ${lei.sigla ?? ""} ${lei.categoria ?? ""}`);
+    const palavrasTitulo = palavras(tituloNorm);
     lei.artigos.forEach((art, indice) => {
       const textoNorm = normalizar(art.texto);
+      const palavrasTexto = palavras(textoNorm);
       const capituloNorm = normalizar(art.capitulo || "");
+      const palavrasCapitulo = palavras(capituloNorm);
       let pontos = 0;
       let casados = 0;
       for (const termo of termos) {
-        if (textoNorm.includes(termo)) {
-          pontos += termo.includes(" ") ? 6 : 3;
+        if (casaTermo(palavrasTexto, textoNorm, termo)) {
+          pontos += termo.includes(" ") ? 6 : termo.length >= 5 ? 5 : 3;
           casados++;
         }
-        if (capituloNorm.includes(termo)) pontos += 2;
-        if (tituloNorm.includes(termo)) pontos += 1;
+        if (casaTermo(palavrasCapitulo, capituloNorm, termo)) pontos += 2;
+        if (casaTermo(palavrasTitulo, tituloNorm, termo)) pontos += 1;
       }
-      if (contexto && contexto.leiId === lei.id && contexto.indice === indice) pontos += 8;
-      // Exige pelo menos um termo de verdade no texto (ou o contexto),
-      // para não responder com artigo só pelo título da lei.
-      if (pontos < 3 || (casados === 0 && !(contexto?.leiId === lei.id && contexto?.indice === indice)))
-        return;
+      const ehContexto = contexto?.leiId === lei.id && contexto?.indice === indice;
+      if (ehContexto) pontos += 8;
+      // Sem casamento de verdade no texto, ou abaixo do limiar, o
+      // artigo não entra: melhor admitir que não achou do que citar
+      // artigo aleatório com cara de resposta.
+      if (casados === 0 && !ehContexto) return;
+      if (pontos < LIMIAR_RELEVANCIA && !ehContexto) return;
       resultados.push({
         leiId: lei.id,
         apelido: lei.apelido || lei.titulo,
@@ -143,6 +188,15 @@ export function responderLocal(
   pergunta: string,
   contexto?: ContextoArtigo | null,
 ): RespostaIA {
+  if (ehSaudacao(pergunta) && !contexto) {
+    return {
+      encontrou: false,
+      texto:
+        "Olá! Eu respondo a partir das leis do pacote, citando o artigo exato. Pergunte uma situação — por exemplo: “comprei online, posso devolver?” ou “cobrança indevida devolve em dobro?”.",
+      fontes: [],
+      modo: "local",
+    };
+  }
   const fontes = recuperar(dados, pergunta, contexto);
   if (!fontes.length) {
     return {

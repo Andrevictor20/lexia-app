@@ -20,6 +20,7 @@ const dados = {
       sigla: "CF", categoria: "Constitucional", fonte_url: "", conferido_em: "",
       artigos: [
         { numero: "6", rotulo: "Art. 6º", capitulo: "Direitos Sociais", texto: "São direitos sociais a educação, a saúde, a alimentação, o trabalho e a moradia.", hash: "" },
+        { numero: "187", rotulo: "Art. 187", capitulo: "Política Agrícola", texto: "A política agrícola será planejada e executada na forma da lei, com a participação efetiva do setor de produção, envolvendo produtores e trabalhadores rurais.", hash: "" },
       ],
     },
   },
@@ -49,6 +50,37 @@ test("sem artigo no pacote, admite e não inventa", () => {
   assert.equal(r.encontrou, false);
   assert.equal(r.fontes.length, 0);
   assert.match(r.texto, /Não encontrei/);
+});
+
+// Regressão do aparelho (2027-01-01): "Ola" citou CF Art. 187
+// (política agrícola) porque "ola" casa dentro de "agricola".
+test("saudação não cita artigo aleatório", () => {
+  for (const p of ["Ola", "Olá!", "oi", "bom dia"]) {
+    const r = responderLocal(dados as never, p);
+    assert.equal(r.encontrou, false, p);
+    assert.equal(r.fontes.length, 0, p);
+    assert.doesNotMatch(r.texto, /Art\. 187|agrícola/);
+  }
+  assert.match(responderLocal(dados as never, "Ola").texto, /Pergunte uma situação/);
+});
+
+test("pergunta vaga sem relação jurídica não cita artigo", () => {
+  for (const p of ["me ajuda com uma coisa", "preciso de ajuda", "o que voce faz?"]) {
+    const r = responderLocal(dados as never, p);
+    assert.equal(r.encontrou, false, p);
+    assert.equal(r.fontes.length, 0, p);
+  }
+});
+
+test("pedaço de palavra não é relevância", () => {
+  // "ola" está dentro de "agricola", mas não é a palavra "ola".
+  assert.equal(recuperar(dados as never, "ola").length, 0);
+});
+
+test("termo jurídico único e longo continua encontrando", () => {
+  const r = responderLocal(dados as never, "educação é direito?");
+  assert.equal(r.encontrou, true);
+  assert.equal(r.fontes[0].rotulo, "Art. 6º");
 });
 
 test("contexto do leitor impulsiona o artigo aberto", () => {

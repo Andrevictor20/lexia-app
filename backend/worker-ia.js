@@ -8,6 +8,8 @@ export default {
     const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     if (req.method !== "POST") return new Response("POST", { status: 405, headers: cors });
+    if (!env.FREEAI_API_KEY)
+      return Response.json({ erro: "segredo não configurado" }, { status: 503, headers: cors });
     const { pergunta, fontes } = await req.json().catch(() => ({}));
     if (!pergunta || !Array.isArray(fontes) || !fontes.length)
       return Response.json({ erro: "pergunta e fontes obrigatórias" }, { status: 400 });
