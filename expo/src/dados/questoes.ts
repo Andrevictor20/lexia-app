@@ -3,6 +3,8 @@ import { QUESTOES_REAIS_LOTE2 } from "./questoes-reais-lote2.ts";
 import { QUESTOES_AUTORAIS_NOVAS } from "./questoes-autorais.ts";
 import { QUESTOES_REAIS_LOTE3 } from "./questoes-reais-lote3.ts";
 import { QUESTOES_AUTORAIS_LOTE3 } from "./questoes-autorais-lote3.ts";
+import { QUESTOES_REAIS_LOTE4 } from "./questoes-reais-lote4.ts";
+import { QUESTOES_AUTORAIS_LOTE4 } from "./questoes-autorais-lote4.ts";
 // Banco de questões da Lexia: AUTORAIS (escritas para o app, em
 // questoes-autorais.ts) + 701 REAIS de prova oficial pública
 // (questoes-reais.ts: Cebraspe PGE/PR 2024, PGE/PI 2025, PGE/ES
@@ -130,11 +132,14 @@ const QUESTOES_AUTORAIS_ORIGINAIS: Questao[] = [
 // Lote 3 (2027-01-02): +196 reais FGV OAB 40º/41º/42º e +80
 // autorais das leis novas (EAOAB/LGPD/Inquilinato/Eleitoral).
 // Banco: 925 questões (701 reais + 224 autorais). Coleta continua
+// Lote 4 (2027-01-02): +192 reais FGV OAB 37º/38º/39º e +80
+// autorais áreas fracas. Banco: 1.197 (893 reais + 304 autorais).
 // em lotes rumo a 5-20 mil, sem QAPI: só oficial e autoral.
-export const QUESTOES_REAIS: Questao[] = [...QUESTOES_REAIS_LOTE1, ...QUESTOES_REAIS_LOTE2, ...QUESTOES_REAIS_LOTE3];
+export const QUESTOES_REAIS: Questao[] = [...QUESTOES_REAIS_LOTE1, ...QUESTOES_REAIS_LOTE2, ...QUESTOES_REAIS_LOTE3, ...QUESTOES_REAIS_LOTE4];
 export const QUESTOES_AUTORAIS: Questao[] = [
   ...QUESTOES_AUTORAIS_ORIGINAIS,
   ...QUESTOES_AUTORAIS_NOVAS,
   ...QUESTOES_AUTORAIS_LOTE3,
+  ...QUESTOES_AUTORAIS_LOTE4,
 ];
 export const QUESTOES: Questao[] = [...QUESTOES_AUTORAIS, ...QUESTOES_REAIS];
