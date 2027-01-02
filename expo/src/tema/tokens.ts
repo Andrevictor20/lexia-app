@@ -4,7 +4,25 @@
 // mudou/atenção, vermelho erro), vidro claro só em componente/flutuante,
 // sem glow/gradiente decorativo (P3), um efeito forte por tela (P8:
 // marca-texto atrás da palavra-chave).
-export const cores = {
+//
+// Tema claro/escuro (2027-01-02): duas paletas com as MESMAS chaves
+// semânticas; quem consome é o hook useTema/useTemaEstilos
+// (src/tema/Tema.tsx), nunca a paleta fixa. O escuro não é inversão
+// automática nem dark decorativo: fundo marinho profundo chapado,
+// superfícies um degrau acima separadas por borda fina (sem glow),
+// tinta suave para leitura longa e cada par texto/fundo conferido
+// por contraste WCAG em src/tema/tema.test.ts (mínimo 4,5:1).
+//
+// Papéis que não podem ser confundidos:
+// - marinho: texto/ícone/borda de destaque sobre fundo/superfície.
+// - acao + sobreAcao: botão principal (no escuro inverte: fundo claro,
+//   texto marinho — continua óbvio sem brilhar).
+// - heroi + sobreMarinho: cartão marinho de destaque (identidade do
+//   Perfil, preço do Plus), marinho nos dois temas.
+// - ia: texto/ícone de IA; iaForte + sobreIa: botão/FAB de IA.
+// - verde/ambar/vermelho: texto semântico; *Forte: preenchimento com
+//   texto/ícone branco por cima (letra certa, contador, perigo).
+export const paletaClara = {
   fundo: "#f4f6fa", // --paper
   fundoTopo: "#f7f9fd",
   superficie: "#ffffff",
@@ -12,21 +30,30 @@ export const cores = {
   tinta: "#0b1e3a", // --ink
   marinho: "#0b2447", // --navy
   marinhoFundo: "#071831", // --navy-deep
+  heroi: "#0b2447",
   tinta2: "#46576f", // --muted
   tinta3: "#5f7089", // --faint
   linha: "#e1e7f1",
   acao: "#0b2447",
+  sobreAcao: "#f2f5fb",
   ia: "#7047e8", // --violet, só IA
   iaFundo: "#efeaff",
+  iaForte: "#7047e8",
+  sobreIa: "#ffffff",
   dourado: "#b8912f", // --gold, Plus/marcador
   douradoClaro: "#e7d3a8",
   douradoTinta: "#7a5c1d",
-  verde: "#1e7d4f", // vigente/sucesso
+  // Verde/âmbar um tom mais fechados que o protótipo (2027-01-02):
+  // o selo pequeno ficava em 4,25–4,49:1; agora passa de 4,5:1.
+  verde: "#1c7349", // vigente/sucesso
   verdeFundo: "#e7f3ec",
-  ambar: "#96690f", // mudou/atenção
+  verdeForte: "#1e7d4f",
+  ambar: "#8a5f0c", // mudou/atenção
   ambarFundo: "#f8efdb",
+  ambarForte: "#96690f",
   vermelho: "#b3372f",
   vermelhoFundo: "#f9e9e6",
+  vermelhoForte: "#b3372f",
   marca: "#ffe45c", // --hl, marca-texto atrás da palavra
   marcaSuave: "#fff3b0",
   // Superfície opaca única (0.5.0, ataque do verificador da 0.4.0):
@@ -41,7 +68,77 @@ export const cores = {
   vidroTrilha: "#e8edf5",
   sobreMarinho: "#eef1f7",
   sobreMarinho2: "#a9bcd9",
+  // Bordas semânticas suaves (wash, não linha cheia): no escuro a
+  // cor semântica clareia para texto e a borda cheia viraria neon.
+  verdeBorda: "rgba(30,125,79,0.28)",
+  ambarBorda: "rgba(150,105,15,0.55)",
+  vermelhoBorda: "rgba(179,55,47,0.35)",
+  iaBorda: "rgba(112,71,232,0.34)",
+  selecao: "rgba(11,36,71,0.25)", // seleção de texto nos campos
+  veu: "rgba(7,19,38,0.42)", // véu atrás de folha/modal
+  alca: "rgba(11,36,71,0.26)", // alça de arrastar da folha
 } as const;
+
+export type Paleta = { readonly [K in keyof typeof paletaClara]: string };
+
+// Escuro de leitura longa: papel marinho profundo (o mesmo do leitor
+// escuro, #0a1424), tinta que não é branco puro (não cansa nem
+// vibra), superfícies planas um degrau acima com borda fina. Sem
+// glow, sem gradiente, sem neon: cor semântica clareia só o
+// suficiente para passar no contraste sobre o fundo escuro.
+export const paletaEscura: Paleta = {
+  fundo: "#0a1424",
+  fundoTopo: "#0d1930",
+  superficie: "#13223c",
+  superficie2: "#1c2f4f",
+  tinta: "#eef1f7",
+  marinho: "#a8c2ea",
+  marinhoFundo: "#071831",
+  heroi: "#16335f",
+  tinta2: "#b9c7dc",
+  tinta3: "#9db0cc",
+  linha: "#2a3f63",
+  acao: "#dbe7fa",
+  sobreAcao: "#0b2447",
+  ia: "#c0a8ff",
+  iaFundo: "#2a2145",
+  iaForte: "#6d45e0",
+  sobreIa: "#ffffff",
+  dourado: "#c9a13b",
+  douradoClaro: "#e7d3a8",
+  douradoTinta: "#e8c97a",
+  verde: "#5fce8f",
+  verdeFundo: "#123324",
+  verdeForte: "#1e7d4f",
+  ambar: "#e8b84b",
+  ambarFundo: "#3a2c10",
+  ambarForte: "#96690f",
+  vermelho: "#ff9d94",
+  vermelhoFundo: "#3d1a17",
+  vermelhoForte: "#b3372f",
+  // Marca-texto no escuro vira âmbar fechado: a tinta clara continua
+  // legível por cima (5,35:1) sem faixa amarela acesa na tela.
+  marca: "#7a5f10",
+  marcaSuave: "#3d3112",
+  vidro: "#16263f",
+  vidroForte: "#1a2c4a",
+  vidroBorda: "rgba(190,210,240,0.16)",
+  vidroLuz: "rgba(255,255,255,0.10)",
+  vidroTrilha: "#22365a",
+  sobreMarinho: "#eef1f7",
+  sobreMarinho2: "#b9c7dc",
+  verdeBorda: "rgba(95,206,143,0.35)",
+  ambarBorda: "rgba(232,184,75,0.45)",
+  vermelhoBorda: "rgba(255,157,148,0.40)",
+  iaBorda: "rgba(192,168,255,0.40)",
+  selecao: "rgba(168,194,234,0.35)",
+  veu: "rgba(2,6,14,0.62)",
+  alca: "rgba(190,210,240,0.35)",
+};
+
+// Compatibilidade: paleta clara fixa. Componente NÃO usa isto —
+// usa useTema()/useTemaEstilos, senão o escuro não chega na tela.
+export const cores = paletaClara;
 
 export const fontes = {
   // Inter em tudo; Source Serif 4 só no texto oficial da lei.

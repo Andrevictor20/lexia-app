@@ -52,6 +52,12 @@ export interface RespostaHistorico {
   ref: string;
   acertou: boolean;
   quando: string;
+  // Campos da 0.8.0 (quiz adaptativo), opcionais para o histórico
+  // antigo continuar válido: assunto = id de ASSUNTOS (adaptativo.ts)
+  // ou assunto próprio; banca/tipo = ids de BancaId/TipoQuestao.
+  assunto?: string;
+  banca?: string;
+  tipo?: string;
 }
 
 export function pontosFracos(historico: RespostaHistorico[]) {
@@ -81,6 +87,59 @@ export function questoesDoSimulado<T>(banco: T[], dia = hojeISO(), quantas = 10)
     [copia[i], copia[j]] = [copia[j], copia[i]];
   }
   return copia.slice(0, quantas);
+}
+
+// Encerramento do simulado (M16, fila refs-lexia): tela final de
+// conquista com resumo REAL — placar, tempo, ritmo, resultado por
+// área e próximo passo concreto (rever o artigo do primeiro erro).
+// Princípio do encerramento com resumo (Pico-Fim); visual e texto
+// próprios, nenhum dado inventado: só respostas e cronômetro reais.
+export interface ResumoSimulado {
+  acertos: number;
+  total: number;
+  erros: number;
+  pct: number; // 0..100
+  tempo: string; // mm:ss
+  segundosPorQuestao: number;
+  porArea: { area: string; acertos: number; total: number }[];
+  // Primeiro erro, para o botão "rever artigo"; null se gabaritou.
+  rever: { ref: string; leiId: string; numero: string; area: string } | null;
+}
+
+export function resumoSimulado(
+  questoes: { area: string; ref: string; leiId: string; numero: string }[],
+  respostas: boolean[],
+  segundos: number,
+): ResumoSimulado {
+  const total = questoes.length;
+  const acertos = respostas.slice(0, total).filter(Boolean).length;
+  const seg = Math.max(0, Math.floor(segundos));
+  const areas = new Map<string, { area: string; acertos: number; total: number }>();
+  questoes.forEach((q, i) => {
+    const a = areas.get(q.area) ?? { area: q.area, acertos: 0, total: 0 };
+    a.total += 1;
+    if (respostas[i]) a.acertos += 1;
+    areas.set(q.area, a);
+  });
+  // Área com mais erro primeiro (é onde o próximo passo mira);
+  // empate: mais questões, depois ordem alfabética estável.
+  const porArea = [...areas.values()].sort((x, y) =>
+    (y.total - y.acertos) - (x.total - x.acertos) ||
+    y.total - x.total ||
+    x.area.localeCompare(y.area));
+  const iErro = questoes.findIndex((_, i) => !respostas[i]);
+  return {
+    acertos,
+    total,
+    erros: total - acertos,
+    pct: total ? Math.round((acertos / total) * 100) : 0,
+    tempo: `${String(Math.floor(seg / 60)).padStart(2, "0")}:${String(seg % 60).padStart(2, "0")}`,
+    segundosPorQuestao: total ? Math.round(seg / total) : 0,
+    porArea,
+    rever: iErro >= 0
+      ? { ref: questoes[iErro].ref, leiId: questoes[iErro].leiId, numero: questoes[iErro].numero, area: questoes[iErro].area }
+      : null,
+  };
 }
 
 export interface TemaDiscursiva {

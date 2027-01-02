@@ -2,10 +2,10 @@
   "expo": {
     "name": "Lexia",
     "slug": "lexia",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "scheme": "lexia",
     "splash": {
       "image": "./assets/splash-icon.png",
@@ -18,7 +18,7 @@
     },
     "android": {
       "package": "br.com.lexia.app",
-      "versionCode": 143,
+      "versionCode": 150,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0b2447"

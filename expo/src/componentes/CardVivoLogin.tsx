@@ -30,7 +30,9 @@ import { leisLista } from "../dados/pacote";
 import { Entrada, NumeroContando, animarMola, molas, useMovimentoReduzido } from "./motion";
 import { Marca } from "./comuns";
 import { Icone } from "./Icones";
-import { cores, fontes } from "../tema/tokens";
+import { fontes } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 
 const ROTULOS = [
   "1 · COMECE PELA SITUAÇÃO",
@@ -40,6 +42,7 @@ const ROTULOS = [
 ];
 
 export function CardVivoLogin() {
+  const { estilos } = useTemaEstilos(criarEstilos);
   const reduzido = useMovimentoReduzido();
   const [estado, setEstado] = useState<EstadoCenas>(() => estadoInicialCenas(reduzido));
   const estadoRef = useRef(estado);
@@ -249,6 +252,7 @@ function Cena({ indice, ativa, totalArtigos }: {
   ativa: boolean;
   totalArtigos: number;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const chave = ativa ? "ativa" : "parada";
   if (indice === 0) {
     return (
@@ -258,7 +262,7 @@ function Cena({ indice, ativa, totalArtigos }: {
         <View style={estilos.tituloLinha}>
           <Text style={estilos.titulo}>sem</Text>
           {/* O único marca-texto da tela (P8). */}
-          <Marca tamanho={33} cor="#0b1e3a">labirinto.</Marca>
+          <Marca tamanho={33} cor={cores.tinta}>labirinto.</Marca>
         </View>
         <View key={chave}>
           <Entrada indice={0} distancia={10}>
@@ -414,7 +418,7 @@ function Cena({ indice, ativa, totalArtigos }: {
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   card: {
     marginTop: 14, minHeight: 432, overflow: "hidden",
     paddingTop: 16, paddingBottom: 48,
@@ -439,7 +443,7 @@ const estilos = StyleSheet.create({
   },
   segmentoPreenchimento: {
     height: "100%", width: "100%", borderRadius: 2,
-    backgroundColor: cores.marca, transformOrigin: "left center",
+    backgroundColor: cores.dourado, transformOrigin: "left center",
   },
   trilha: { flexDirection: "row" },
   cena: { paddingHorizontal: 24, paddingTop: 10 },
@@ -467,7 +471,7 @@ const estilos = StyleSheet.create({
   provaTopo: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   provaSigla: {
     fontFamily: fontes.interfaceNegrito, fontSize: 11, letterSpacing: 0.8,
-    color: cores.marca,
+    color: cores.douradoClaro,
   },
   provaFonte: { fontFamily: fontes.interfaceMedia, fontSize: 11, color: cores.sobreMarinho2 },
   provaTexto: {
@@ -489,7 +493,7 @@ const estilos = StyleSheet.create({
   fonteChip: {
     marginTop: 12, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 6,
     paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999,
-    backgroundColor: cores.verdeFundo, borderWidth: 1, borderColor: "rgba(30,125,79,0.30)",
+    backgroundColor: cores.verdeFundo, borderWidth: 1, borderColor: cores.verdeBorda,
   },
   fonteChipTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 11.5, color: cores.verde },
   revisaoMini: {
@@ -508,7 +512,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 12, paddingVertical: 9, borderRadius: 999,
     borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.fundo,
   },
-  revisaoOpcaoCerta: { borderColor: "rgba(30,125,79,0.45)", backgroundColor: cores.verdeFundo },
+  revisaoOpcaoCerta: { borderColor: cores.verdeBorda, backgroundColor: cores.verdeFundo },
   revisaoOpcaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 12.5, color: cores.tinta },
   revisaoOpcaoApagada: { color: cores.tinta3 },
   medidorTrilha: {
@@ -516,7 +520,7 @@ const estilos = StyleSheet.create({
     overflow: "hidden",
   },
   medidorPreenchimento: {
-    height: "100%", width: "62%", borderRadius: 99, backgroundColor: cores.verde,
+    height: "100%", width: "62%", borderRadius: 99, backgroundColor: cores.verdeForte,
   },
   trechoLei: {
     fontFamily: fontes.lei, fontSize: 13.5, lineHeight: 19,

@@ -1,12 +1,14 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { DeslizaAoTrocar, Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
-import { cores, fontes } from "../tema/tokens";
+import { fontes } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import { leisLista, pacote } from "../dados/pacote";
 import type { AbrirArtigo } from "../logica/navegacao";
 import {
   Cabecalho, EstadoVazio, Fundo, Grupo, LinhaLei, Prova, SecHead,
-  TituloTela, estilosComuns, metaLei,
+  TituloTela, useEstilosComuns, metaLei,
 } from "../componentes/comuns";
 
 // Leis (protótipo): cartão de armazenamento offline, categorias em grade
@@ -25,6 +27,8 @@ export function Leis({ abrirArtigo, aoMudarArea }: {
   // Área selecionada alimenta o contexto do spark nesta tela.
   aoMudarArea?: (area: string) => void;
 }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const [area, setArea] = useState("Todas");
   useEffect(() => { aoMudarArea?.(area); }, [area, aoMudarArea]);
   const lista = leisLista.filter((l) => area === "Todas" || metaLei(l).area === area);
@@ -127,7 +131,7 @@ export function Leis({ abrirArtigo, aoMudarArea }: {
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   grupoPlano: { borderRadius: 16, shadowOpacity: 0, elevation: 0 },
   armazenamento: {
     marginTop: 16, paddingVertical: 14,

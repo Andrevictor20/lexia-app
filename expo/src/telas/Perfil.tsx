@@ -13,8 +13,11 @@ import { chaveClerk } from "../logica/clerk";
 import type { Aba } from "../logica/navegacao";
 import { ContaClerk } from "./ContaClerk";
 import { AcendeAoMudar, CheckPop, Entrada, NumeroContando, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
-import { cores, fontes, raios, sombraCartao, tabular } from "../tema/tokens";
-import { Fundo, Grupo, SecHead, estilosComuns } from "../componentes/comuns";
+import { fontes, raios, sombraCartao, tabular } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTema, useTemaEstilos } from "../tema/Tema";
+import { OPCOES_TEMA } from "../tema/tema";
+import { Fundo, Grupo, SecHead, Segmentos, useEstilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 import { BotaoPrivacidade, ControleConsentimentoIA } from "../componentes/Conformidade";
 import { BancoQuestoesOffline } from "../componentes/BancoQuestoesOffline";
@@ -110,7 +113,10 @@ function PerfilLocal({
     | { estado: "sem-conta" }
     | { estado: "logado"; nome: string; email: string };
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const clerkLigado = chaveClerk() !== null;
+  const { escolha: escolhaTema, esquema: esquemaTema, definirEscolha } = useTema();
   const [nomeLocal, setNomeLocal] = React.useState("");
   const [codigo, setCodigo] = React.useState("");
   const [recado, setRecado] = React.useState("");
@@ -226,6 +232,20 @@ function PerfilLocal({
           ))}
         </Grupo>
 
+        <SecHead
+          titulo="Aparência"
+          meta={escolhaTema === "sistema" ? `agora: ${esquemaTema}` : undefined}
+        />
+        <Segmentos
+          opcoes={OPCOES_TEMA}
+          valor={escolhaTema}
+          aoTrocar={definirEscolha}
+        />
+        <Text style={[estilos.cartaoTexto, { marginTop: 8 }]}>
+          Sistema segue o tema do aparelho. A escolha fica guardada
+          aqui e o leitor acompanha, salvo tema fixado no Aa.
+        </Text>
+
         <SecHead titulo="Sua conta" />
         <View style={estilos.cartao}>
           <Text style={estilos.cartaoTexto}>
@@ -339,7 +359,7 @@ function PerfilLocal({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   topbar: {
     flexDirection: "row", alignItems: "center", gap: 12, minHeight: 64,
     paddingHorizontal: 20, paddingVertical: 8,
@@ -353,7 +373,7 @@ const estilos = StyleSheet.create({
   migalha: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta, flex: 1 },
   identidade: {
     flexDirection: "row", gap: 16, alignItems: "center", marginTop: 20,
-    padding: 20, borderRadius: raios.grande, backgroundColor: cores.marinho,
+    padding: 20, borderRadius: raios.grande, backgroundColor: cores.heroi,
     ...sombraCartao,
   },
   avatar: {
@@ -361,7 +381,7 @@ const estilos = StyleSheet.create({
     backgroundColor: "rgba(247,242,230,0.12)",
     borderWidth: 1, borderColor: "rgba(247,242,230,0.28)",
   },
-  avatarTexto: { fontFamily: fontes.interfaceForte, fontSize: 26, color: cores.marca },
+  avatarTexto: { fontFamily: fontes.interfaceForte, fontSize: 26, color: cores.douradoClaro },
   nome: { fontFamily: fontes.interfaceForte, fontSize: 22, letterSpacing: -0.5, color: "#f7f2e6" },
   detalhe: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.sobreMarinho2, marginTop: 3 },
   estadoLinha: { flexDirection: "row", alignItems: "center", gap: 7, marginTop: 10 },
@@ -393,9 +413,9 @@ const estilos = StyleSheet.create({
   },
   botao: {
     marginTop: 12, minHeight: 52, alignItems: "center", justifyContent: "center",
-    borderRadius: raios.medio, backgroundColor: cores.marinho,
+    borderRadius: raios.medio, backgroundColor: cores.acao,
   },
-  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#f2f5fb" },
+  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.sobreAcao },
   plano: {
     flexDirection: "row", gap: 16, alignItems: "center", minHeight: 84, padding: 20,
     borderRadius: raios.grande, backgroundColor: cores.marcaSuave,

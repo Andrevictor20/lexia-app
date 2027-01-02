@@ -3,7 +3,9 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "@clerk/expo";
-import { cores, fontes, sombraFlutuante } from "../tema/tokens";
+import { fontes, sombraFlutuante } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import { Icone } from "./Icones";
 import { AcendeAoMudar, AnelFoco, Entrada, Folha, PensandoIA, PopAoMudar, Toque, useMovimentoReduzido } from "./motion";
 import { pacote } from "../dados/pacote";
@@ -46,6 +48,7 @@ export function Spark({
   sobreOverlay?: boolean;
   abrirArtigo?: AbrirArtigo;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const insets = useSafeAreaInsets();
   const reduzido = useMovimentoReduzido();
   const { getToken } = useAuth();
@@ -395,7 +398,7 @@ export function Spark({
                 placeholderTextColor={cores.tinta3}
                 underlineColorAndroid="transparent"
                 cursorColor={cores.marinho}
-                selectionColor="rgba(11,36,71,0.25)"
+                selectionColor={cores.selecao}
                 returnKeyType="send"
                 accessibilityLabel="Perguntar à IA"
               />
@@ -424,10 +427,10 @@ export function Spark({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   botao: {
     position: "absolute", right: 16, width: 52, height: 52, borderRadius: 26,
-    backgroundColor: cores.ia, alignItems: "center", justifyContent: "center",
+    backgroundColor: cores.iaForte, alignItems: "center", justifyContent: "center",
     borderWidth: 1, borderColor: "rgba(255,255,255,0.4)", ...sombraFlutuante,
   },
   folhaCorpo: { flex: 1, minHeight: 0 },
@@ -502,7 +505,7 @@ const estilos = StyleSheet.create({
     fontFamily: fontes.interface, fontSize: 16, color: cores.tinta,
   },
   enviar: {
-    width: 52, height: 52, borderRadius: 14, backgroundColor: cores.ia,
+    width: 52, height: 52, borderRadius: 14, backgroundColor: cores.iaForte,
     alignItems: "center", justifyContent: "center",
   },
   denunciaNota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 8 },
@@ -514,7 +517,7 @@ const estilos = StyleSheet.create({
   consentimentoTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 6 },
   consentimentoBotao: {
     minHeight: 52, alignItems: "center", justifyContent: "center", marginTop: 14,
-    borderRadius: 14, backgroundColor: cores.ia,
+    borderRadius: 14, backgroundColor: cores.iaForte,
   },
   consentimentoBotaoTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: "#fff" },
   consentimentoClaro: {

@@ -20,8 +20,10 @@ import type { PacoteSync } from "../logica/conta";
 import { chaveClerk } from "../logica/clerk";
 import { ContaClerk } from "./ContaClerk";
 import { Entrada, Toque } from "../componentes/motion";
-import { cores, fontes, sombraCartao } from "../tema/tokens";
-import { Fundo, estilosComuns } from "../componentes/comuns";
+import { fontes, sombraCartao } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
+import { Fundo, useEstilosComuns } from "../componentes/comuns";
 import { CardVivoLogin } from "../componentes/CardVivoLogin";
 import { Icone } from "../componentes/Icones";
 import { BotaoPrivacidade } from "../componentes/Conformidade";
@@ -37,6 +39,8 @@ export function Login({
   pacoteAtual: () => Promise<PacoteSync>;
   aplicarSync: (m: PacoteSync) => void;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const clerkLigado = chaveClerk() !== null;
   return (
     <View style={estilosComuns.tela}>
@@ -100,7 +104,7 @@ export function Login({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   rolagem: { paddingHorizontal: 20, paddingTop: 14, paddingBottom: 36 },
   topo: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48 },
   voltar: {

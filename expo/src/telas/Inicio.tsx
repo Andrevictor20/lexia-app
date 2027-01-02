@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { AnelFoco, DeslizaAoTrocar, Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
-import { cores, fontes, raios } from "../tema/tokens";
+import { fontes, raios } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import { artigoGuardado, dataBR, leiPorId, leisLista, pacote } from "../dados/pacote";
 import type { ItemGuardado } from "../dados/tipos";
 import { analisarConsulta, buscar, fatiarDestaque } from "../logica/busca";
@@ -9,7 +11,7 @@ import type { Aba, AbrirArtigo } from "../logica/navegacao";
 import type { RegistroAtualizacao } from "../logica/atualizacao.ts";
 import {
   Cabecalho, EstadoVazio, Fundo, Grupo, LinhaLei, Marca, Medidor, SecHead,
-  Selo, estilosComuns, metaLei,
+  Selo, useEstilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 import { FatoVerificavel } from "../componentes/refs";
@@ -82,6 +84,8 @@ export function Inicio({
   // Situação digitada alimenta o contexto do spark nesta tela.
   aoMudarSituacao?: (situacao: string) => void;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const [consulta, setConsulta] = useState("");
   const [escopo, setEscopo] = useState<"tudo" | "salvos">("tudo");
   const [focado, setFocado] = useState(false);
@@ -141,7 +145,7 @@ export function Inicio({
             placeholderTextColor={cores.tinta3}
             underlineColorAndroid="transparent"
             cursorColor={cores.marinho}
-            selectionColor="rgba(11,36,71,0.25)"
+            selectionColor={cores.selecao}
             returnKeyType="search"
             accessibilityLabel="Buscar na legislação"
           />
@@ -444,7 +448,7 @@ export function Inicio({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   tituloCaixa: { marginTop: 20 },
   tituloLinha: { flexDirection: "row", alignItems: "flex-end" },
   titulo: {
@@ -468,10 +472,10 @@ const estilos = StyleSheet.create({
   divisorTopo: { borderTopWidth: 1, borderTopColor: cores.linha },
   campo: { flex: 1, minWidth: 0, minHeight: 48, paddingLeft: 6, paddingRight: 8, includeFontPadding: false, fontFamily: fontes.interface, fontSize: 16, color: cores.tinta, backgroundColor: "transparent" },
   botaoBuscar: {
-    height: 48, paddingHorizontal: 18, borderRadius: 10, backgroundColor: cores.marinho,
+    height: 48, paddingHorizontal: 18, borderRadius: 10, backgroundColor: cores.acao,
     alignItems: "center", justifyContent: "center",
   },
-  botaoBuscarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#f2f5fb" },
+  botaoBuscarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.sobreAcao },
   divisor: { borderBottomWidth: 1, borderBottomColor: cores.linha },
   resultado: { paddingVertical: 16, minHeight: 64 },
   ref: {

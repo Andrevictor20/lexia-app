@@ -2,9 +2,11 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Modal, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Entrada, Toque } from "./motion";
-import { Fundo, Grupo, Medidor, SecHead, TelaAnimada, estilosComuns } from "./comuns";
+import { Fundo, Grupo, Medidor, SecHead, TelaAnimada, useEstilosComuns } from "./comuns";
 import { Icone } from "./Icones";
-import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
+import { fontes, raios, sombraCartao } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import { leiPorId, pacote } from "../dados/pacote";
 import { DISCURSIVAS, type QuestaoDiscursiva } from "../dados/discursivas";
 import {
@@ -71,6 +73,8 @@ export function Discursivas({
   abrirArtigo: AbrirArtigo;
   obterToken?: () => Promise<string | null>;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const [questao, setQuestao] = useState<QuestaoDiscursiva | null>(null);
   const [resposta, setResposta] = useState("");
   const [correcao, setCorrecao] = useState<CorrecaoDiscursiva | null>(null);
@@ -305,7 +309,7 @@ export function Discursivas({
                   placeholderTextColor={cores.tinta3}
                   underlineColorAndroid="transparent"
                   cursorColor={cores.marinho}
-                  selectionColor="rgba(11,36,71,0.25)"
+                  selectionColor={cores.selecao}
                   multiline
                   textAlignVertical="top"
                   accessibilityLabel="Resposta discursiva"
@@ -457,7 +461,7 @@ export function Discursivas({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   topbar: {
     flexDirection: "row", alignItems: "center", gap: 12,
     paddingHorizontal: 20, paddingTop: 14, paddingBottom: 6,
@@ -528,10 +532,10 @@ const estilos = StyleSheet.create({
     fontVariant: ["tabular-nums"],
   },
   botaoMarinho: {
-    backgroundColor: cores.marinho, borderRadius: raios.pilula,
+    backgroundColor: cores.acao, borderRadius: raios.pilula,
     paddingVertical: 15, alignItems: "center", marginTop: 18,
   },
-  botaoMarinhoTexto: { fontFamily: fontes.interfaceForte, fontSize: 16, color: "#fff" },
+  botaoMarinhoTexto: { fontFamily: fontes.interfaceForte, fontSize: 16, color: cores.sobreAcao },
   resultado: {
     backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
     borderRadius: raios.cartao, padding: 16, marginTop: 18, ...sombraCartao,
@@ -566,12 +570,12 @@ const estilos = StyleSheet.create({
     borderColor: cores.linha, backgroundColor: cores.superficie,
     alignItems: "center", justifyContent: "center",
   },
-  marcaCaixaAtiva: { backgroundColor: cores.ia, borderColor: cores.ia },
+  marcaCaixaAtiva: { backgroundColor: cores.iaForte, borderColor: cores.iaForte },
   consentimentoTexto: {
     fontFamily: fontes.interfaceMedia, fontSize: 14, lineHeight: 19, color: cores.tinta,
   },
   botaoIa: {
-    backgroundColor: cores.ia, borderRadius: raios.pilula,
+    backgroundColor: cores.iaForte, borderRadius: raios.pilula,
     paddingVertical: 14, alignItems: "center", marginTop: 14,
   },
   botaoIaTexto: { fontFamily: fontes.interfaceForte, fontSize: 15, color: "#fff" },

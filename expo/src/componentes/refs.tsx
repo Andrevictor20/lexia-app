@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { DeslizaAoTrocar, PopAoMudar, Toque } from "./motion";
-import { cores, fontes } from "../tema/tokens";
+import { fontes } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import type { TermoGlossario } from "../logica/glossario";
 
 // Componentes das refs novas (2027-01-02), por princípio, desenho
@@ -17,6 +19,7 @@ import type { TermoGlossario } from "../logica/glossario";
 //   anuncia com gradiente (Robin/EUDI descartados no fundo).
 
 export function PalavraDificil({ termos }: { termos: TermoGlossario[] }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   const [aberto, setAberto] = useState<string | null>(null);
   if (!termos.length) return null;
   const atual = termos.find((t) => t.termo === aberto);
@@ -60,6 +63,7 @@ export function PalavraDificil({ termos }: { termos: TermoGlossario[] }) {
 }
 
 export function FatoVerificavel({ fatos }: { fatos: string[] }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   if (!fatos.length) return null;
   return (
     <View
@@ -74,7 +78,7 @@ export function FatoVerificavel({ fatos }: { fatos: string[] }) {
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   caixa: { marginTop: 14 },
   rotulo: {
     fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta3,
@@ -90,7 +94,7 @@ const estilos = StyleSheet.create({
   termoTexto: {
     fontFamily: fontes.interfaceMedia, fontSize: 14, color: cores.tinta,
   },
-  termoTextoAtivo: { fontFamily: fontes.interfaceNegrito, color: cores.marinho },
+  termoTextoAtivo: { fontFamily: fontes.interfaceNegrito, color: cores.tinta },
   explicacao: {
     marginTop: 10, paddingVertical: 10, paddingHorizontal: 12,
     borderLeftWidth: 3, borderLeftColor: cores.marca,

@@ -3,13 +3,15 @@ import {
   Modal, ScrollView, StyleSheet, Text, TextInput, View,
 } from "react-native";
 import { AcendeAoMudar, CheckPop, DeslizaAoTrocar, Entrada, NumeroContando, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
-import { cores, fontes, raios } from "../tema/tokens";
+import { fontes, raios } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import { artigoGuardado, leiPorId, leisLista } from "../dados/pacote";
 import type { ItemGuardado } from "../dados/tipos";
 import { normalizar, trecho } from "../logica/busca";
 import type { Aba, AbrirArtigo } from "../logica/navegacao";
 import {
-  Cabecalho, EstadoVazio, Fundo, Grupo, Medidor, SecHead, TelaAnimada, estilosComuns, metaLei,
+  Cabecalho, EstadoVazio, Fundo, Grupo, Medidor, SecHead, TelaAnimada, useEstilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 import { Discursivas } from "../componentes/Discursivas";
@@ -19,7 +21,7 @@ import { QUESTOES, type Questao } from "../dados/questoes";
 import { carregarBancoQuestoes } from "../logica/questoes-offline";
 import {
   TEMAS_DISCURSIVA, corrigirDiscursiva, embaralharAlternativas, hojeISO, pontosFracos,
-  questoesDoSimulado, revisarCartao, vencidos,
+  questoesDoSimulado, resumoSimulado, revisarCartao, vencidos,
   type CartaoRevisao, type RespostaHistorico, type TemaDiscursiva,
 } from "../logica/estudo";
 import {
@@ -97,6 +99,7 @@ function AjudaLocal({
   numero: string;
   abrirArtigo: AbrirArtigo;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const [aberta, setAberta] = useState(false);
   if (!aberta) {
     return (
@@ -143,6 +146,7 @@ function FeedbackQuestao({
   questao: Questao;
   abrirArtigo: AbrirArtigo;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   return (
     <Entrada distancia={10} variante={acertou ? "escala" : "revela"}>
       <AcendeAoMudar chave={acertou ? "certo" : "errado"} cor={acertou ? cores.verdeFundo : cores.vermelhoFundo}>
@@ -200,6 +204,7 @@ function CartaoQuestao({
   modo?: "multipla" | "certo-errado";
   rotuloHonesto?: string;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const [escolha, setEscolha] = useState<number | null>(null);
   const [julgamento, setJulgamento] = useState<boolean | null>(null);
   const exibida = useMemo(
@@ -346,6 +351,7 @@ function OpcaoLinha({
   aoTocar: () => void;
   ultima?: boolean;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   return (
     <Toque escala={0.99} opacidade={0.85}
       onPress={aoTocar}
@@ -356,7 +362,7 @@ function OpcaoLinha({
       <View style={[estilos.marcaCaixa, ativo && estilos.marcaCaixaAtiva]}>
         {ativo && (
           <PopAoMudar chave={ativo}>
-            <Icone nome="check" tamanho={14} cor="#fff" espessura={2.8} />
+            <Icone nome="check" tamanho={14} cor={cores.sobreAcao} espessura={2.8} />
           </PopAoMudar>
         )}
       </View>
@@ -370,6 +376,7 @@ function OpcaoLinha({
 
 // Barra horizontal de acerto (estatísticas, unslopping: cor só semântica).
 function BarraAcerto({ rotulo, total, acertos, taxa }: { rotulo: string; total: number; acertos: number; taxa: number }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const pct = pctDe(taxa);
   const cor = pct >= 70 ? cores.verde : pct >= 40 ? cores.ambar : cores.vermelho;
   return (
@@ -394,6 +401,7 @@ function CartaoDiscursiva({
   abrirArtigo: AbrirArtigo;
   aoCorrigir?: (acertou: boolean) => void;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const [resposta, setResposta] = useState("");
   const [correcao, setCorrecao] = useState<ReturnType<typeof corrigirDiscursiva> | null>(null);
   const area = leiPorId(tema.leiId) ? metaLei(leiPorId(tema.leiId)!).area : "";
@@ -418,7 +426,7 @@ function CartaoDiscursiva({
         placeholderTextColor={cores.tinta3}
         underlineColorAndroid="transparent"
         cursorColor={cores.marinho}
-        selectionColor="rgba(11,36,71,0.25)"
+        selectionColor={cores.selecao}
         multiline
         accessibilityLabel="Resposta discursiva"
       />
@@ -505,6 +513,8 @@ function QuizSessao({
   aoConcluir: (respostas: RespostaSessao[]) => void;
   aoAjustarAssuntos: () => void;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const [indice, setIndice] = useState(0);
   const [respostas, setRespostas] = useState<RespostaSessao[]>([]);
   const [respondida, setRespondida] = useState(false);
@@ -732,6 +742,8 @@ export function Estudar({
   irPara: (a: Aba) => void;
   abrirPlano: () => void;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const [config, setConfig] = useState<ConfigEstudo>(CONFIG_PADRAO);
   const [configAberta, setConfigAberta] = useState(false);
   const [buscaAssunto, setBuscaAssunto] = useState("");
@@ -977,7 +989,7 @@ export function Estudar({
           </View>
           <View style={[estilos.numeroBloco, estilos.numeroDivisor]}>
             <PopAoMudar chave={pendentes}>
-              <NumeroContando valor={pendentes} style={[estilos.numero, pendentes > 0 && { color: "#b97d10" }]} />
+              <NumeroContando valor={pendentes} style={[estilos.numero, pendentes > 0 && { color: cores.ambar }]} />
             </PopAoMudar>
             <Text style={estilos.numeroRotulo}>revisões hoje</Text>
           </View>
@@ -1145,7 +1157,7 @@ export function Estudar({
                   placeholderTextColor={cores.tinta3}
                   underlineColorAndroid="transparent"
                   cursorColor={cores.marinho}
-                  selectionColor="rgba(11,36,71,0.25)"
+                  selectionColor={cores.selecao}
                   accessibilityLabel="Buscar assunto"
                 />
                 <Grupo style={estilos.grupoPlano}>
@@ -1173,7 +1185,7 @@ export function Estudar({
                         key={nome}
                         style={[estilos.opcaoLinha, i < config.assuntosProprios.length - 1 && estilos.divisor]}>
                         <View style={[estilos.marcaCaixa, estilos.marcaCaixaAtiva]}>
-                          <Icone nome="check" tamanho={14} cor="#fff" espessura={2.8} />
+                          <Icone nome="check" tamanho={14} cor={cores.sobreAcao} espessura={2.8} />
                         </View>
                         <Text style={[estilos.opcaoTitulo, { flex: 1 }]}>{nome}</Text>
                         <Toque escala={0.97}
@@ -1199,7 +1211,7 @@ export function Estudar({
                     placeholderTextColor={cores.tinta3}
                     underlineColorAndroid="transparent"
                     cursorColor={cores.marinho}
-                    selectionColor="rgba(11,36,71,0.25)"
+                    selectionColor={cores.selecao}
                     accessibilityLabel="Novo assunto próprio"
                     onSubmitEditing={adicionarAssuntoProprio}
                   />
@@ -1684,6 +1696,8 @@ function Simulado({
   aoResponderQuestao: (q: Questao, acertou: boolean) => void;
   aoTerminar: (respostas: boolean[]) => void;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const questoes = useMemo(() => {
     const pool = filtrarPorAssuntos(banco, config.assuntos) as Questao[];
     return questoesDoSimulado(pool);
@@ -1789,20 +1803,58 @@ function Simulado({
                   </View>
                 ) : (
                   <View>
-                    <Entrada indice={0} variante="escala">
-                      <View style={estilos.feedbackCabeca}>
-                        <CheckPop tamanho={26} />
-                        <Text style={estilos.conquistaRotulo}>Simulado concluído</Text>
-                      </View>
-                      <Text style={estilos.placar}>
-                        {acertos}/{questoes.length}
-                      </Text>
-                    </Entrada>
-                    <Text style={estilos.placarTexto}>
-                      {acertos === questoes.length
-                        ? "Tudo certo neste simulado."
-                        : "Erros viraram pontos fracos, logo abaixo no Estudar."}
-                    </Text>
+                    {/* M16 (fila refs-lexia): encerramento dedicado com
+                        resumo real — placar, tempo/ritmo, resultado por
+                        área e próximo passo tocável. Princípio Pico-Fim,
+                        visual próprio; nada de banner que some. */}
+                    {(() => {
+                      const resumo = resumoSimulado(questoes, respostas, segundos);
+                      return (
+                        <>
+                          <Entrada indice={0} variante="escala">
+                            <View style={estilos.feedbackCabeca}>
+                              <CheckPop tamanho={26} />
+                              <Text style={estilos.conquistaRotulo}>Simulado concluído</Text>
+                            </View>
+                            <Text style={estilos.placar}>
+                              {resumo.acertos}/{resumo.total}
+                            </Text>
+                          </Entrada>
+                          <Text style={estilos.placarTexto}>
+                            {resumo.erros === 0
+                              ? "Tudo certo neste simulado."
+                              : `${resumo.pct}% de acerto. Erros viraram pontos fracos no Estudar.`}
+                          </Text>
+                          <Text style={estilos.quizExplicacao}>
+                            Tempo {resumo.tempo} · {resumo.segundosPorQuestao}s por questão
+                          </Text>
+                          <SecHead titulo="Resultado por área" />
+                          <Grupo style={estilos.grupoPlano}>
+                            {resumo.porArea.map((a, i) => (
+                              <Entrada key={a.area} indice={i} variante="lado" distancia={10}>
+                                <View style={[estilos.resultadoLinha, i < resumo.porArea.length - 1 && estilos.divisor]}>
+                                  <Text style={[estilos.mapaArea, { flex: 1 }]}>{a.area}</Text>
+                                  <Text style={[estilos.resultadoValor, a.acertos === a.total ? { color: cores.verde } : { color: cores.ambar }]}>
+                                    {a.acertos}/{a.total}
+                                  </Text>
+                                </View>
+                              </Entrada>
+                            ))}
+                          </Grupo>
+                          {resumo.rever && (
+                            <Toque escala={0.97}
+                              onPress={() => abrirArtigo(resumo.rever!.leiId, indiceDoNumero(resumo.rever!.leiId, resumo.rever!.numero))}
+                              accessibilityRole="button"
+                              accessibilityLabel={`Próximo passo: rever ${resumo.rever.ref}`}
+                              style={[estilos.botaoMarinhoGrande]}>
+                              <Text style={estilos.botaoMarinhoTexto}>
+                                Próximo passo · rever {resumo.rever.ref}
+                              </Text>
+                            </Toque>
+                          )}
+                        </>
+                      );
+                    })()}
                     <Toque escala={0.97}
                       onPress={fechar}
                       accessibilityRole="button"
@@ -1820,7 +1872,7 @@ function Simulado({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   tituloPagina: {
     fontFamily: fontes.interfaceForte, fontSize: 30, letterSpacing: -0.9,
     color: cores.tinta, marginTop: 20,
@@ -1848,8 +1900,8 @@ const estilos = StyleSheet.create({
     width: 28, height: 28, borderRadius: 14, marginTop: 1, alignItems: "center", justifyContent: "center",
     borderWidth: 1.5, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
   },
-  noFeito: { backgroundColor: cores.verde, borderColor: cores.verde },
-  noAgora: { borderColor: "rgba(150,105,15,0.55)", backgroundColor: "rgba(150,105,15,0.12)" },
+  noFeito: { backgroundColor: cores.verdeForte, borderColor: cores.verdeForte },
+  noAgora: { borderColor: cores.ambarBorda, backgroundColor: cores.ambarFundo },
   noTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, color: cores.tinta2 },
   filaTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   filaMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 2 },
@@ -1860,13 +1912,13 @@ const estilos = StyleSheet.create({
   },
   botaoMarinho: {
     alignSelf: "flex-start", minHeight: 48, justifyContent: "center", marginTop: 12,
-    paddingHorizontal: 18, borderRadius: 14, backgroundColor: cores.marinho,
+    paddingHorizontal: 18, borderRadius: 14, backgroundColor: cores.acao,
   },
   botaoMarinhoGrande: {
     minHeight: 52, justifyContent: "center", alignItems: "center", marginTop: 20,
-    borderRadius: raios.medio, backgroundColor: cores.marinho,
+    borderRadius: raios.medio, backgroundColor: cores.acao,
   },
-  botaoMarinhoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: "#f2f5fb" },
+  botaoMarinhoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.sobreAcao },
   mapaLinha: { flexDirection: "row", alignItems: "flex-start", gap: 12, paddingVertical: 12, minHeight: 60 },
   mapaArea: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   mapaMeta: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 17, color: cores.tinta2, marginTop: 2 },
@@ -1897,8 +1949,8 @@ const estilos = StyleSheet.create({
     width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center",
     borderWidth: 1.5, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
   },
-  letraCerta: { backgroundColor: cores.verde, borderColor: cores.verde },
-  letraErrada: { backgroundColor: cores.vermelho, borderColor: cores.vermelho },
+  letraCerta: { backgroundColor: cores.verdeForte, borderColor: cores.verdeForte },
+  letraErrada: { backgroundColor: cores.vermelhoForte, borderColor: cores.vermelhoForte },
   letraTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, color: cores.tinta2 },
   alternativaTexto: { flex: 1, fontFamily: fontes.interface, fontSize: 15, lineHeight: 22, color: cores.tinta },
   ceLinha: { flexDirection: "row", gap: 12, marginTop: 4 },
@@ -1911,8 +1963,8 @@ const estilos = StyleSheet.create({
   ceErrada: { borderColor: cores.vermelho, backgroundColor: cores.vermelhoFundo },
   ceTexto: { fontFamily: fontes.interfaceForte, fontSize: 17, color: cores.tinta },
   feedback: { marginTop: 16, borderRadius: raios.medio, padding: 16, borderWidth: 1 },
-  feedbackOk: { backgroundColor: "rgba(30,125,79,0.11)", borderColor: "rgba(30,125,79,0.28)" },
-  feedbackErro: { backgroundColor: "rgba(179,55,47,0.09)", borderColor: "rgba(179,55,47,0.26)" },
+  feedbackOk: { backgroundColor: cores.verdeFundo, borderColor: cores.verdeBorda },
+  feedbackErro: { backgroundColor: cores.vermelhoFundo, borderColor: cores.vermelhoBorda },
   feedbackCabeca: { flexDirection: "row", alignItems: "center", gap: 8 },
   feedbackErroSelo: {
     width: 24, height: 24, borderRadius: 12, backgroundColor: cores.vermelhoFundo,
@@ -1959,7 +2011,7 @@ const estilos = StyleSheet.create({
     borderTopWidth: 1, borderTopColor: cores.linha,
     borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
-  linhaDiscursiva: { borderColor: "rgba(112,71,232,0.34)" },
+  linhaDiscursiva: { borderColor: cores.iaBorda },
   linhaAcaoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   linhaAcaoMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 2 },
   simuladoCta: {
@@ -1995,7 +2047,7 @@ const estilos = StyleSheet.create({
   },
   botaoVioleta: {
     minHeight: 52, justifyContent: "center", alignItems: "center", marginTop: 16,
-    borderRadius: raios.medio, backgroundColor: cores.ia,
+    borderRadius: raios.medio, backgroundColor: cores.iaForte,
   },
   botaoVioletaTexto: { fontFamily: fontes.interfaceForte, fontSize: 15, color: "#fff" },
   topbar: {
@@ -2055,7 +2107,7 @@ const estilos = StyleSheet.create({
     width: 26, height: 26, borderRadius: 8, marginTop: 1, alignItems: "center", justifyContent: "center",
     borderWidth: 1.5, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
   },
-  marcaCaixaAtiva: { backgroundColor: cores.marinho, borderColor: cores.marinho },
+  marcaCaixaAtiva: { backgroundColor: cores.acao, borderColor: cores.acao },
   opcaoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   opcaoSub: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 17, color: cores.tinta2, marginTop: 2 },
   buscaAssunto: {
@@ -2095,7 +2147,7 @@ const estilos = StyleSheet.create({
     width: 22, borderRadius: 6, backgroundColor: cores.superficie2,
     justifyContent: "flex-end", overflow: "hidden",
   },
-  graficoBarraAcertos: { width: "100%", backgroundColor: cores.verde },
+  graficoBarraAcertos: { width: "100%", backgroundColor: cores.verdeForte },
   graficoDia: { fontFamily: fontes.interfaceMedia, fontSize: 11, color: cores.tinta3, marginTop: 6, marginBottom: 8 },
   barraAcerto: { marginTop: 12 },
   barraAcertoTopo: { flexDirection: "row", gap: 12, alignItems: "center", marginBottom: 6 },

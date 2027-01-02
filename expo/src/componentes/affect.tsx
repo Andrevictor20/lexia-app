@@ -10,7 +10,9 @@ import {
 } from "react-native";
 import { AnelFoco, DeslizaAoTrocar, PopAoMudar, Toque } from "./motion";
 import { Icone } from "./Icones";
-import { cores, fontes } from "../tema/tokens";
+import { fontes } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 
 export function BotaoAffect({
   rotulo,
@@ -25,6 +27,7 @@ export function BotaoAffect({
   ocupado?: boolean;
   style?: ViewStyle;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   return (
     <Toque
       escala={0.97}
@@ -40,7 +43,7 @@ export function BotaoAffect({
       ]}
     >
       {ocupado ? (
-        <ActivityIndicator size="small" color={variante === "principal" ? "#f2f5fb" : cores.marinho} />
+        <ActivityIndicator size="small" color={variante === "principal" ? cores.sobreAcao : cores.marinho} />
       ) : null}
       <DeslizaAoTrocar chave={ocupado ? "ocupado" : "pronto"}>
         <Text
@@ -61,6 +64,7 @@ export function CampoTextoAffect({
   aoLimpar,
   ...props
 }: TextInputProps & { rotuloAcessivel: string; aoLimpar?: () => void }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const [focado, setFocado] = React.useState(false);
   const temTexto = typeof props.value === "string" && props.value.length > 0;
   return (
@@ -73,7 +77,7 @@ export function CampoTextoAffect({
         placeholderTextColor={cores.tinta3}
         underlineColorAndroid="transparent"
         cursorColor={cores.marinho}
-        selectionColor="rgba(11,36,71,0.25)"
+        selectionColor={cores.selecao}
         accessibilityLabel={rotuloAcessivel}
         style={estilos.campo}
       />
@@ -105,6 +109,7 @@ export function BarraReacaoAffect({
     aoTocar: () => void;
   }[];
 }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   return (
     <View style={estilos.reacao}>
       {itens.map((item) => (
@@ -128,17 +133,17 @@ export function BarraReacaoAffect({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   botao: {
     minHeight: 52, paddingHorizontal: 20, borderRadius: 14, flexDirection: "row", gap: 10,
     alignItems: "center", justifyContent: "center",
-    backgroundColor: cores.marinho,
+    backgroundColor: cores.acao,
   },
   botaoContorno: {
     backgroundColor: "transparent", borderWidth: 1, borderColor: cores.tinta,
   },
   botaoFantasma: { backgroundColor: cores.superficie2 },
-  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: "#f2f5fb" },
+  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.sobreAcao },
   botaoTextoEscuro: { color: cores.tinta },
   campoCaixa: {
     position: "relative", minHeight: 56, flexDirection: "row", gap: 10,

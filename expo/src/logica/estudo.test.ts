@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  TEMAS_DISCURSIVA, corrigirDiscursiva, embaralharAlternativas, pontosFracos, questoesDoSimulado,
+  TEMAS_DISCURSIVA, corrigirDiscursiva, embaralharAlternativas, pontosFracos, questoesDoSimulado, resumoSimulado,
   revisarCartao, vencidos,
 } from "./estudo.ts";
 import { QUESTOES, QUESTOES_AUTORAIS, QUESTOES_REAIS } from "../dados/questoes.ts";
@@ -95,4 +95,33 @@ test("alternativas embaralhadas corrigem o viés de gabarito", () => {
     assert.ok(Math.abs(obtido - esperado) < 0.03,
       `letra ${letra} fora do equilíbrio: obtido ${obtido.toFixed(3)} esperado ${esperado.toFixed(3)} (${letras})`);
   }
+});
+
+test("resumo do simulado (M16): placar, tempo, área e próximo passo reais", () => {
+  const qs = [
+    { area: "Consumidor", ref: "CDC · Art. 49", leiId: "cdc", numero: "49" },
+    { area: "Penal", ref: "CP · Art. 155", leiId: "cp", numero: "155" },
+    { area: "Consumidor", ref: "CDC · Art. 42", leiId: "cdc", numero: "42" },
+    { area: "Penal", ref: "CP · Art. 157", leiId: "cp", numero: "157" },
+  ];
+  const r = resumoSimulado(qs, [true, false, false, true], 222);
+  assert.equal(r.acertos, 2); assert.equal(r.total, 4); assert.equal(r.erros, 2);
+  assert.equal(r.pct, 50); assert.equal(r.tempo, "03:42");
+  assert.equal(r.segundosPorQuestao, 56); // 222/4 arredondado
+  // empate de erros (1x1): ordem alfabética estável
+  assert.deepEqual(r.porArea, [
+    { area: "Consumidor", acertos: 1, total: 2 },
+    { area: "Penal", acertos: 1, total: 2 },
+  ]);
+  // próximo passo = primeiro erro, com artigo real para rever
+  assert.deepEqual(r.rever, { ref: "CP · Art. 155", leiId: "cp", numero: "155", area: "Penal" });
+  // gabarito: sem próximo passo de revisão; área pior vem primeiro
+  const g = resumoSimulado(qs, [true, true, true, true], 60);
+  assert.equal(g.pct, 100); assert.equal(g.rever, null); assert.equal(g.tempo, "01:00");
+  const pior = resumoSimulado(qs, [true, false, true, false], 0);
+  assert.equal(pior.porArea[0].area, "Penal"); // 2 erros antes de 0
+  assert.equal(pior.tempo, "00:00");
+  // vazio não inventa número
+  const v = resumoSimulado([], [], 90);
+  assert.deepEqual([v.acertos, v.total, v.pct, v.segundosPorQuestao, v.rever], [0, 0, 0, 0, null]);
 });

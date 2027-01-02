@@ -2,13 +2,15 @@ import React, { useMemo, useRef, useState } from "react";
 import { Animated, ScrollView, StyleSheet, Text, View } from "react-native";
 import { DeslizaAoTrocar, Entrada, PopAoMudar, Toque, useMovimentoReduzido } from "../componentes/motion";
 import { CampoTextoAffect } from "../componentes/affect";
-import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
+import { fontes, raios, sombraCartao } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import { artigoGuardado, leiPorId } from "../dados/pacote";
 import type { ItemGuardado } from "../dados/tipos";
 import { normalizar, trecho } from "../logica/busca";
 import type { Aba, AbrirArtigo } from "../logica/navegacao";
 import {
-  Cabecalho, EstadoVazio, Fundo, Grupo, TituloTela, estilosComuns, metaLei,
+  Cabecalho, EstadoVazio, Fundo, Grupo, TituloTela, useEstilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 
@@ -27,6 +29,8 @@ export function Salvos({
   abrirArtigo: AbrirArtigo;
   irPara: (a: Aba) => void;
 }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const [consulta, setConsulta] = useState("");
   const [segmento, setSegmento] = useState<Segmento>("artigos");
 
@@ -229,7 +233,7 @@ function LinhaRemovivel({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   grupoPlano: { borderRadius: 16, shadowOpacity: 0, elevation: 0 },
   segmentos: { flexDirection: "row", gap: 24, marginTop: 4, borderBottomWidth: 1, borderBottomColor: cores.linha },
   segmento: {
@@ -268,9 +272,9 @@ const estilos = StyleSheet.create({
   proximoAcoes: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 20, marginTop: 14 },
   proximoBotao: {
     minHeight: 52, justifyContent: "center",
-    paddingHorizontal: 18, borderRadius: 14, backgroundColor: cores.marinho,
+    paddingHorizontal: 18, borderRadius: 14, backgroundColor: cores.acao,
   },
-  proximoBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#f2f5fb" },
+  proximoBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.sobreAcao },
   proximoBotaoClaro: { minHeight: 52, justifyContent: "center", paddingHorizontal: 2 },
   proximoBotaoClaroTexto: {
     fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.marinho,

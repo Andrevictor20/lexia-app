@@ -6,7 +6,9 @@ import React, { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Folha, Toque } from "./motion";
-import { cores, fontes, raios } from "../tema/tokens";
+import { fontes, raios } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import {
   gravarConsentimento, lerConsentimento, rotuloConsentimento,
   type ConsentimentoIA,
@@ -45,6 +47,7 @@ const SECOES: { titulo: string; texto: string }[] = [
 // Grava na mesma chave que o spark relê ao abrir, então a mudança
 // vale já na próxima pergunta, sem reiniciar o app.
 export function ControleConsentimentoIA() {
+  const { estilos } = useTemaEstilos(criarEstilos);
   const [consentimento, setConsentimento] =
     useState<ConsentimentoIA | null>(null);
   const [carregou, setCarregou] = useState(false);
@@ -98,6 +101,7 @@ export function ControleConsentimentoIA() {
 }
 
 export function BotaoPrivacidade({ rotulo = "Privacidade e termos" }: { rotulo?: string }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   const [aberta, setAberta] = useState(false);
   return (
     <>
@@ -127,7 +131,7 @@ export function BotaoPrivacidade({ rotulo = "Privacidade e termos" }: { rotulo?:
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   botao: { minHeight: 48, alignItems: "center", justifyContent: "center", paddingHorizontal: 16 },
   botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.marinho, textDecorationLine: "underline" },
   titulo: { fontFamily: fontes.interfaceForte, fontSize: 22, letterSpacing: -0.5, color: cores.tinta },
@@ -152,7 +156,7 @@ const estilos = StyleSheet.create({
   controleBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta, textAlign: "center" },
   fechar: {
     minHeight: 52, alignItems: "center", justifyContent: "center", marginTop: 22,
-    borderRadius: raios.medio, backgroundColor: cores.marinho,
+    borderRadius: raios.medio, backgroundColor: cores.acao,
   },
-  fecharTexto: { fontFamily: fontes.interfaceForte, fontSize: 15, color: "#f2f5fb" },
+  fecharTexto: { fontFamily: fontes.interfaceForte, fontSize: 15, color: cores.sobreAcao },
 });

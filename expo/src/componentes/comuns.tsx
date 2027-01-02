@@ -1,7 +1,9 @@
 import React from "react";
 import { Animated, StyleSheet, Text, View, type ViewStyle } from "react-native";
 import { Entrada, PopAoMudar, Toque, animarMola, molas, useEsticaLiquida, useMovimentoReduzido } from "./motion";
-import { cores, espacos, fontes, raios, sombraCartao } from "../tema/tokens";
+import { espacos, fontes, raios, sombraCartao } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTema, useTemaEstilos } from "../tema/Tema";
 import { dataBR, ehExemplo, pacote } from "../dados/pacote";
 import type { Lei } from "../dados/tipos";
 import { Icone } from "./Icones";
@@ -15,6 +17,7 @@ import { BotaoAffect } from "./affect";
 export const pressionado = { transform: [{ scale: 0.97 }] } as const;
 
 export function Fundo() {
+  const { cores } = useTemaEstilos(criarEstilos);
   // Fundo chapado do fallback opaco do protótipo: os halos sólidos
   // desenhavam arco duro no topo no aparelho (prints 31/12/2026).
   return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: cores.fundo }]} />;
@@ -31,6 +34,7 @@ export function Cabecalho({
   aoAbrirPerfil?: () => void;
   perfilRotulo?: string;
 }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   return (
     <View style={estilos.appbar}>
       {marca ? (
@@ -65,6 +69,7 @@ export function Cabecalho({
 // Herói de tela (P8): título forte + linha de contexto curta, o mesmo
 // ritmo em Leis/Estudar/Salvos/Perfil — fim da hierarquia inconsistente.
 export function TituloTela({ titulo, contexto }: { titulo: string; contexto?: string }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   return (
     <Entrada indice={0}>
       <Text style={estilos.tituloTela}>{titulo}</Text>
@@ -76,6 +81,7 @@ export function TituloTela({ titulo, contexto }: { titulo: string; contexto?: st
 // Palavra com marca-texto amarelo atrás (faixa centrada na altura-x no
 // protótipo; em RN o fundo do texto inline aproxima o efeito).
 export function Marca({ children, tamanho = 34, cor }: { children: string; tamanho?: number; cor?: string }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   // Faixa baixa atrás da palavra (0,72em do protótipo), não bloco cheio.
   // O marca-texto "passa" da esquerda para a direita ao entrar (P8: o
   // efeito forte da tela), com spring.suave e origem na esquerda.
@@ -112,6 +118,7 @@ export function Marca({ children, tamanho = 34, cor }: { children: string; taman
 }
 
 export function SecHead({ titulo, meta }: { titulo: string; meta?: string }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   return (
     <View style={estilos.secHead}>
       <Text style={estilos.secTitulo}>{titulo}</Text>
@@ -121,18 +128,21 @@ export function SecHead({ titulo, meta }: { titulo: string; meta?: string }) {
 }
 
 export function Grupo({ children, style }: { children: React.ReactNode; style?: ViewStyle }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   return <View style={[estilos.grupo, style]}>{children}</View>;
 }
 
 export function Medidor({
   pct,
-  cor = cores.marinho,
+  cor,
   trilha,
 }: {
   pct: number;
   cor?: string;
   trilha?: string;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const corPreenchimento = cor ?? cores.marinho;
   // Preenchimento cresce com spring.suave via scaleX (driver nativo),
   // origem na esquerda; muda de valor retomando da posição atual (P1).
   const reduzido = useMovimentoReduzido();
@@ -157,7 +167,7 @@ export function Medidor({
       <Animated.View
         style={[
           estilos.medidorPreenchimento,
-          { backgroundColor: cor, transform: [{ scaleX: progresso }] },
+          { backgroundColor: corPreenchimento, transform: [{ scaleX: progresso }] },
         ]}
       />
       {largura > 0 && alvo > 0 ? (
@@ -167,8 +177,8 @@ export function Medidor({
           pointerEvents="none"
           style={{
             position: "absolute", top: -2, left: -4, width: 9, height: 9,
-            borderRadius: 5, backgroundColor: cor,
-            borderWidth: 1.5, borderColor: "#ffffff",
+            borderRadius: 5, backgroundColor: corPreenchimento,
+            borderWidth: 1.5, borderColor: cores.superficie,
             transform: [{
               translateX: progresso.interpolate({
                 inputRange: [0, 1], outputRange: [0, largura],
@@ -188,6 +198,7 @@ export function Selo({
   texto: string;
   tom: "ambar" | "verde" | "dourado" | "vermelho";
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const mapa = {
     ambar: [cores.ambarFundo, cores.ambar],
     verde: [cores.verdeFundo, cores.verde],
@@ -214,6 +225,7 @@ export function Segmentos<T extends string>({
   valor: T;
   aoTrocar: (v: T) => void;
 }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   const reduzido = useMovimentoReduzido();
   const [largura, setLargura] = React.useState(0);
   const indice = Math.max(0, opcoes.findIndex((o) => o.id === valor));
@@ -266,6 +278,7 @@ export function Segmentos<T extends string>({
 }
 
 export function Prova({ lei }: { lei?: Lei }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   return (
     <View style={estilos.prova}>
       <Icone nome="selo" tamanho={20} cor={cores.verde} />
@@ -326,6 +339,7 @@ export function metaLei(lei: Lei): { sigla: string; area: string } {
 }
 
 export function LinhaLei({ lei, aoTocar, ultima }: { lei: Lei; aoTocar: () => void; ultima?: boolean }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   const { sigla } = metaLei(lei);
   return (
     <Toque
@@ -368,6 +382,7 @@ export function EstadoVazio({
   icone?: string;
   passos?: string[];
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   return (
     <Entrada variante="escala">
     <View style={estilos.vazio}>
@@ -400,7 +415,7 @@ export function EstadoVazio({
   );
 }
 
-export const estilosComuns = StyleSheet.create({
+const criarEstilosComuns = (cores: Paleta) => StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
   // Respiro final maior que barra de abas + spark somados: o último
   // item rola para cima dos flutuantes, nunca fica coberto (0.5.0).
@@ -408,7 +423,13 @@ export const estilosComuns = StyleSheet.create({
   rolagemOverlay: { paddingHorizontal: espacos.margem, paddingBottom: 148 },
 });
 
-const estilos = StyleSheet.create({
+// Tela/rolagem comuns já no tema vigente (claro/escuro).
+export function useEstilosComuns() {
+  const { cores } = useTema();
+  return React.useMemo(() => criarEstilosComuns(cores), [cores]);
+}
+
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   halo: { position: "absolute", width: 340, height: 340, borderRadius: 170, opacity: 0.5 },
   haloDourado: { top: -190, right: -120, backgroundColor: "rgba(184,145,47,0.14)" },
   haloMarinho: { top: -210, left: -150, backgroundColor: "rgba(11,36,71,0.10)" },
@@ -428,9 +449,9 @@ const estilos = StyleSheet.create({
   },
   perfilAvatar: {
     width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center",
-    backgroundColor: cores.marinho,
+    backgroundColor: cores.heroi,
   },
-  perfilAvatarTexto: { fontFamily: fontes.lei, fontSize: 18, color: cores.marca },
+  perfilAvatarTexto: { fontFamily: fontes.lei, fontSize: 18, color: cores.douradoClaro },
   perfilTagTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
   tituloTela: {
     fontFamily: fontes.interfaceForte, fontSize: 30, lineHeight: 35,
@@ -455,7 +476,7 @@ const estilos = StyleSheet.create({
   },
   medidor: { height: 5, borderRadius: 99, backgroundColor: cores.vidroTrilha },
   medidorPreenchimento: { height: "100%", width: "100%", borderRadius: 99, transformOrigin: "left center" },
-  selo: { alignSelf: "flex-start", paddingHorizontal: 8, paddingVertical: 3, borderRadius: raios.pilula, borderWidth: 1, borderColor: "rgba(11,30,58,0.14)" },
+  selo: { alignSelf: "flex-start", paddingHorizontal: 8, paddingVertical: 3, borderRadius: raios.pilula, borderWidth: 1, borderColor: cores.vidroBorda },
   seloTexto: { fontFamily: fontes.interfaceForte, fontSize: 11 },
   segmentos: {
     flexDirection: "row", gap: 4, padding: 4, marginTop: 12,
@@ -473,7 +494,7 @@ const estilos = StyleSheet.create({
   segmentoDetalheAtivo: { color: cores.douradoTinta },
   prova: {
     flexDirection: "row", gap: 12, padding: 14, marginTop: 16, borderRadius: raios.medio,
-    backgroundColor: "rgba(30,125,79,0.09)", borderWidth: 1, borderColor: "rgba(30,125,79,0.26)",
+    backgroundColor: cores.verdeFundo, borderWidth: 1, borderColor: cores.verdeBorda,
   },
   provaTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta },
   provaTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 2 },
@@ -510,9 +531,9 @@ const estilos = StyleSheet.create({
   vazioPassoTexto: { flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 13, lineHeight: 18, color: cores.tinta },
   botaoMarinho: {
     alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginTop: 12,
-    paddingHorizontal: 16, borderRadius: raios.pilula, backgroundColor: cores.marinho,
+    paddingHorizontal: 16, borderRadius: raios.pilula, backgroundColor: cores.acao,
   },
-  botaoMarinhoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: "#f2f5fb" },
+  botaoMarinhoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.sobreAcao },
 });
 
 // Transição de tela com continuidade espacial (P1/P2): aba vizinha

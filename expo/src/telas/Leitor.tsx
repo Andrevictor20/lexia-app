@@ -4,7 +4,13 @@ import {
   type ViewToken,
 } from "react-native";
 import { AcendeAoMudar, AnelFoco, DeslizaAoTrocar, Entrada, Folha, PopAoMudar, PulsoAlvo, TremeFirme, Toque } from "../componentes/motion";
-import { cores, fontes, raios } from "../tema/tokens";
+import { fontes, raios } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
+import {
+  CHAVE_TEMA_LEITURA, TEMAS_LEITURA, resolverTemaLeitura,
+  validarEscolhaLeitura, type EscolhaLeitura,
+} from "../tema/tema";
 import type { Artigo, Lei } from "../dados/tipos";
 import { analisarConsulta, fatiarDestaque, normalizar } from "../logica/busca";
 import { Prova, Selo, metaLei } from "../componentes/comuns";
@@ -17,12 +23,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 // Aa, cabeçalho da lei com prova de atualização, artigos em sequência
 // com texto oficial em Source Serif 4 (Inter no resto), ações Salvar /
 // Perguntar à IA e camadas 01–03. Busca no texto pousa no artigo.
-type TemaLeitura = "claro" | "sepia" | "escuro";
-const TEMAS: Record<TemaLeitura, { papel: string; tinta: string; tinta2: string; linha: string; barra: string }> = {
-  claro: { papel: "#fcfdff", tinta: cores.tinta, tinta2: cores.tinta2, linha: cores.linha, barra: "rgba(255,255,255,0.72)" },
-  sepia: { papel: "#f6efdd", tinta: "#2c2416", tinta2: "#6f6249", linha: "#e3d7ba", barra: "rgba(255,250,240,0.8)" },
-  escuro: { papel: "#0a1424", tinta: "#eef1f7", tinta2: "#9fb0c9", linha: "#22365a", barra: "rgba(16,31,56,0.85)" },
-};
+// Papel da leitura vem de tema/tema.ts: segue o tema do app por
+// padrão (automático) e o Aa pode fixar claro/sépia/escuro.
 
 export function Leitor({
   lei,
@@ -48,6 +50,7 @@ export function Leitor({
   // Artigo visível na rolagem: contexto do spark flutuante.
   aoMudarArtigoVisivel?: (leiId: string, indice: number) => void;
 }) {
+  const { cores, estilos, esquema } = useTemaEstilos(criarEstilos);
   const lista = useRef<FlatList<Artigo>>(null);
   const [sumarioAberto, setSumarioAberto] = useState(false);
   const [aaAberto, setAaAberto] = useState(false);
@@ -58,7 +61,12 @@ export function Leitor({
   const [capituloAtual, setCapituloAtual] = useState(lei.artigos[indiceAlvo ?? 0]?.capitulo ?? "");
   const [camadaAberta, setCamadaAberta] = useState<string | null>(null);
   const [tamanho, setTamanho] = useState(18);
-  const [tema, setTema] = useState<TemaLeitura>("claro");
+  const [escolhaTema, setEscolhaTema] = useState<EscolhaLeitura>("automatico");
+  const tema = resolverTemaLeitura(escolhaTema, esquema);
+  const definirTema = (e: EscolhaLeitura) => {
+    setEscolhaTema(e);
+    AsyncStorage.setItem(CHAVE_TEMA_LEITURA, e).catch(() => {});
+  };
   const [serifada, setSerifada] = useState(true);
   const [focado, setFocado] = useState(false);
   // Grifo e nota por artigo, locais neste aparelho (qualidade 0.4.0):
@@ -67,9 +75,10 @@ export function Leitor({
   const [notas, setNotas] = useState<Record<string, string>>({});
   const [notaAberta, setNotaAberta] = useState<string | null>(null);
   useEffect(() => {
-    AsyncStorage.multiGet(["lexia:grifos", "lexia:notas"]).then((pares) => {
+    AsyncStorage.multiGet(["lexia:grifos", "lexia:notas", CHAVE_TEMA_LEITURA]).then((pares) => {
       try { setGrifos(JSON.parse(pares[0][1] ?? "{}")); } catch {}
       try { setNotas(JSON.parse(pares[1][1] ?? "{}")); } catch {}
+      setEscolhaTema(validarEscolhaLeitura(pares[2][1]));
     }).catch(() => {});
   }, []);
   const alternarGrifo = (chave: string) => {
@@ -105,7 +114,7 @@ export function Leitor({
   const janelaRef = useRef(janela);
   const usuarioRolou = useRef(false);
   janelaRef.current = janela;
-  const paleta = TEMAS[tema];
+  const paleta = TEMAS_LEITURA[tema];
   const { sigla } = metaLei(lei);
 
   useEffect(() => {
@@ -281,7 +290,7 @@ export function Leitor({
               placeholderTextColor={cores.tinta3}
             underlineColorAndroid="transparent"
             cursorColor={cores.marinho}
-            selectionColor="rgba(11,36,71,0.25)"
+            selectionColor={cores.selecao}
               returnKeyType="search"
               accessibilityLabel="Buscar no texto"
               autoFocus
@@ -384,12 +393,12 @@ export function Leitor({
               style={[
                 estilos.artigo,
                 { borderBottomColor: paleta.linha },
-                ehAlvo && estilos.artigoAlvo,
+                ehAlvo && [estilos.artigoAlvo, { backgroundColor: paleta.alvo }],
               ]}
             >
               {ehAlvo && <PulsoAlvo />}
               <View style={estilos.artRef}>
-                <Text style={estilos.ref}>
+                <Text style={[estilos.ref, { color: paleta.dourado }]}>
                   {sigla === "CF" ? "CF/88" : sigla} · {rotulo}
                 </Text>
                 <Selo texto="Vigente" tom="verde" />
@@ -406,12 +415,12 @@ export function Leitor({
                     fontSize: tamanho,
                     lineHeight: Math.round(tamanho * 1.65),
                     fontFamily: serifada ? fontes.lei : fontes.interface,
-                    backgroundColor: grifos[`${lei.id}:${indice}`] ? cores.marcaSuave : undefined,
+                    backgroundColor: grifos[`${lei.id}:${indice}`] ? paleta.grifo : undefined,
                   },
                 ]}
               >
                 {fatiarDestaque(art.texto, termosLocais).map((p, i) => (
-                  <Text key={i} style={p.destaque ? estilos.destaque : undefined}>{p.texto}</Text>
+                  <Text key={i} style={p.destaque ? [estilos.destaque, { backgroundColor: paleta.destaque }] : undefined}>{p.texto}</Text>
                 ))}
               </Text>
 
@@ -421,7 +430,7 @@ export function Leitor({
                 {/* Salvar: pop contido no marcador + wash dourado que
                     acende e apaga + rótulo viajando Salvar→Salvo.
                     Confirma sem toast e sem atrasar a leitura. */}
-                <AcendeAoMudar chave={salvo} cor={cores.marcaSuave} raio={999}>
+                <AcendeAoMudar chave={salvo} cor={paleta.grifo} raio={999}>
                 <Toque escala={0.97}
                   onPress={() => alternarSalvo(lei.id, indice)}
                   accessibilityRole="button"
@@ -433,12 +442,12 @@ export function Leitor({
                   <Icone
                     nome="salvos"
                     tamanho={16}
-                    cor={salvo ? cores.douradoTinta : paleta.tinta}
+                    cor={salvo ? paleta.dourado : paleta.tinta}
                     preenchido={salvo}
                   />
                   </PopAoMudar>
                   <DeslizaAoTrocar chave={salvo ? "salvo" : "salvar"}>
-                    <Text style={[estilos.acaoTexto, { color: salvo ? cores.douradoTinta : paleta.tinta }]}>
+                    <Text style={[estilos.acaoTexto, { color: salvo ? paleta.dourado : paleta.tinta }]}>
                       {salvo ? "Salvo" : "Salvar"}
                     </Text>
                   </DeslizaAoTrocar>
@@ -448,8 +457,8 @@ export function Leitor({
                   onPress={() => aoPerguntarIA(lei.id, indice)}
                   accessibilityRole="button"
                   style={[estilos.acao, estilos.acaoIa]}             >
-                  <Icone nome="spark" tamanho={15} cor={cores.ia} />
-                  <Text style={[estilos.acaoTexto, { color: cores.ia }]}>Perguntar à IA</Text>
+                  <Icone nome="spark" tamanho={15} cor={paleta.ia} />
+                  <Text style={[estilos.acaoTexto, { color: paleta.ia }]}>Perguntar à IA</Text>
                 </Toque>
                 <Toque escala={0.97}
                   onPress={() => alternarGrifo(`${lei.id}:${indice}`)}
@@ -499,7 +508,7 @@ export function Leitor({
                         accessibilityRole="button"
                         accessibilityState={{ expanded: aberta }}
                         style={[estilos.camadaCabeca]}                   >
-                        <Text style={estilos.camadaNumero}>{camada.n}</Text>
+                        <Text style={[estilos.camadaNumero, { color: paleta.dourado }]}>{camada.n}</Text>
                         <Text style={[estilos.camadaTitulo, { color: paleta.tinta }]}>{camada.titulo}</Text>
                         <PopAoMudar chave={aberta}>
                         <View style={{ transform: [{ rotate: aberta ? "270deg" : "90deg" }] }}>
@@ -535,7 +544,7 @@ export function Leitor({
             removeClippedSubviews
             renderItem={({ item: art, index: indice }) => (
               <Entrada indice={Math.min(indice, 6)} variante="lado" distancia={10}>
-              <AcendeAoMudar chave={art.capitulo && art.capitulo === capituloAtual ? capituloAtual : ""} cor={cores.marcaSuave}>
+              <AcendeAoMudar chave={art.capitulo && art.capitulo === capituloAtual ? capituloAtual : ""} cor={paleta.grifo}>
               <Toque escala={0.99} opacidade={0.82}
                 onPress={() => irParaArtigo(indice)}
                 accessibilityRole="button"
@@ -576,22 +585,26 @@ export function Leitor({
             </View>
           </View>
 
-          <View style={estilos.aaLinha}>
-            <View style={{ flex: 1 }}>
+          <View style={[estilos.aaLinha, estilos.aaLinhaColuna]}>
+            <View>
               <Text style={estilos.aaRotulo}>Tema</Text>
-              <Text style={estilos.aaMeta}>Claro, sépia ou escuro</Text>
+              <Text style={estilos.aaMeta}>Automático segue o tema do app</Text>
             </View>
             <View style={estilos.aaControles}>
-              {(["claro", "sepia", "escuro"] as TemaLeitura[]).map((t) => (
+              {([
+                ["automatico", "Auto"], ["claro", "Claro"],
+                ["sepia", "Sépia"], ["escuro", "Escuro"],
+              ] as [EscolhaLeitura, string][]).map(([t, rotulo]) => (
                 <Toque escala={0.97}
                   key={t}
-                  onPress={() => setTema(t)}
+                  onPress={() => definirTema(t)}
                   accessibilityRole="button"
-                  accessibilityState={{ selected: tema === t }}
-                  style={[estilos.aaBotao, tema === t && estilos.aaBotaoAtivo]}
+                  accessibilityLabel={t === "automatico" ? "Automático, segue o tema do app" : `Tema de leitura ${rotulo.toLowerCase()}`}
+                  accessibilityState={{ selected: escolhaTema === t }}
+                  style={[estilos.aaBotao, escolhaTema === t && estilos.aaBotaoAtivo]}
                 >
-                  <Text style={[estilos.aaBotaoTexto, tema === t && estilos.aaBotaoTextoAtivo]}>
-                    {t === "claro" ? "Claro" : t === "sepia" ? "Sépia" : "Escuro"}
+                  <Text style={[estilos.aaBotaoTexto, escolhaTema === t && estilos.aaBotaoTextoAtivo]}>
+                    {rotulo}
                   </Text>
                 </Toque>
               ))}
@@ -642,7 +655,7 @@ export function Leitor({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   tela: { flex: 1 },
   topbar: {
     flexDirection: "row", alignItems: "center", gap: 12, minHeight: 65,
@@ -675,10 +688,10 @@ const estilos = StyleSheet.create({
   },
   buscaCampo: { flex: 1, minWidth: 0, minHeight: 48, fontFamily: fontes.interface, fontSize: 16, color: cores.tinta },
   botaoBuscar: {
-    height: 48, paddingHorizontal: 18, borderRadius: 10, backgroundColor: cores.marinho,
+    height: 48, paddingHorizontal: 18, borderRadius: 10, backgroundColor: cores.acao,
     alignItems: "center", justifyContent: "center",
   },
-  botaoBuscarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#f2f5fb" },
+  botaoBuscarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.sobreAcao },
   semResultado: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.vermelho, marginTop: 10 },
   rolagem: { paddingHorizontal: 16, paddingBottom: 152 },
   cabecaLei: { paddingTop: 20, paddingBottom: 4 },
@@ -691,7 +704,7 @@ const estilos = StyleSheet.create({
     letterSpacing: -0.6, marginTop: 6,
   },
   artigo: { position: "relative", paddingVertical: 24, paddingBottom: 8, borderBottomWidth: 1 },
-  artigoAlvo: { backgroundColor: "rgba(255,228,92,0.14)", paddingHorizontal: 12, marginHorizontal: -12, borderRadius: raios.medio, borderLeftWidth: 3, borderLeftColor: cores.marca },
+  artigoAlvo: { backgroundColor: "rgba(255,228,92,0.14)", paddingHorizontal: 12, marginHorizontal: -12, borderRadius: raios.medio, borderLeftWidth: 3, borderLeftColor: cores.dourado },
   artRef: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
   ref: {
     fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.7,
@@ -742,6 +755,7 @@ const estilos = StyleSheet.create({
     flexDirection: "row", alignItems: "center", gap: 12, flexWrap: "wrap",
     paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
+  aaLinhaColuna: { flexDirection: "column", alignItems: "flex-start", gap: 10 },
   aaRotulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
   aaMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 2 },
   aaControles: { flexDirection: "row", gap: 8 },
@@ -749,8 +763,8 @@ const estilos = StyleSheet.create({
     minHeight: 44, justifyContent: "center", paddingHorizontal: 16, borderRadius: raios.pequeno,
     borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.vidro,
   },
-  aaBotaoAtivo: { backgroundColor: cores.marinho, borderColor: "rgba(255,255,255,0.24)" },
+  aaBotaoAtivo: { backgroundColor: cores.acao, borderColor: cores.linha },
   aaBotaoTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: cores.tinta },
-  aaBotaoTextoAtivo: { color: "#f2f5fb" },
+  aaBotaoTextoAtivo: { color: cores.sobreAcao },
   aaPrevia: { color: cores.tinta, marginTop: 16, marginBottom: 4 },
 });

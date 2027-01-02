@@ -20,7 +20,9 @@ import {
   type PressableProps, type StyleProp, type ViewStyle,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { cores, raios, sombraFlutuante } from "../tema/tokens";
+import { raios, sombraFlutuante } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTema, useTemaEstilos } from "../tema/Tema";
 
 // Springs nomeados da d3-motion-replica (valores de partida, calibragem
 // fina é no aparelho): press imediato, snappy decisivo, suave viagem
@@ -238,8 +240,8 @@ export function PopAoMudar({
 // confirma sem banner, sem confete e sem atrasar o próximo toque.
 // Reduced-motion: check parado, sem anel.
 export function CheckPop({
-  cor = cores.verde,
-  fundo = cores.verdeFundo,
+  cor,
+  fundo,
   tamanho = 22,
   children,
 }: {
@@ -248,6 +250,9 @@ export function CheckPop({
   tamanho?: number;
   children?: React.ReactNode;
 }) {
+  const { cores } = useTema();
+  const corCheck = cor ?? cores.verde;
+  const fundoCheck = fundo ?? cores.verdeFundo;
   const reduzido = useMovimentoReduzido();
   const progresso = useRef(new Animated.Value(reduzido ? 1 : 0)).current;
   useEffect(() => {
@@ -260,7 +265,7 @@ export function CheckPop({
     <View
       style={{
         width: tamanho, height: tamanho, borderRadius: tamanho / 2,
-        backgroundColor: fundo, alignItems: "center", justifyContent: "center",
+        backgroundColor: fundoCheck, alignItems: "center", justifyContent: "center",
       }}
     >
       {!reduzido && (
@@ -268,7 +273,7 @@ export function CheckPop({
           pointerEvents="none"
           style={{
             position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
-            borderRadius: tamanho / 2, borderWidth: 1.5, borderColor: cor,
+            borderRadius: tamanho / 2, borderWidth: 1.5, borderColor: corCheck,
             opacity: progresso.interpolate({ inputRange: [0, 0.35, 1], outputRange: [0, 0.55, 0] }),
             transform: [{
               scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.85, 1.45] }),
@@ -288,7 +293,7 @@ export function CheckPop({
           <Animated.Text
             style={{
               fontSize: Math.round(tamanho * 0.58), lineHeight: Math.round(tamanho * 0.72),
-              fontWeight: "800", color: cor,
+              fontWeight: "800", color: corCheck,
             }}
           >
             ✓
@@ -302,7 +307,8 @@ export function CheckPop({
 // Anel de foco da busca: borda marinho que acende com mola ao focar e
 // apaga ao sair, sem mexer no layout (overlay absoluto, sem elevation
 // sobre translúcido — defeito da 0.1.1 não volta).
-export function AnelFoco({ focado, cor = cores.marinho, raio = raios.pilula }: { focado: boolean; cor?: string; raio?: number }) {
+export function AnelFoco({ focado, cor, raio = raios.pilula }: { focado: boolean; cor?: string; raio?: number }) {
+  const { cores } = useTema();
   const reduzido = useMovimentoReduzido();
   const progresso = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -315,7 +321,7 @@ export function AnelFoco({ focado, cor = cores.marinho, raio = raios.pilula }: {
       pointerEvents="none"
       style={{
         position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
-        borderRadius: raio, borderWidth: 1.5, borderColor: cor,
+        borderRadius: raio, borderWidth: 1.5, borderColor: cor ?? cores.marinho,
         opacity: progresso,
         transform: [
           { scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.995, 1] }) },
@@ -369,6 +375,7 @@ export function Folha({
   altura?: string;
   children: React.ReactNode | ((fechar: () => void) => React.ReactNode);
 }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   const insets = useSafeAreaInsets();
   const reduzido = useMovimentoReduzido();
   const [montada, setMontada] = useState(false);
@@ -493,8 +500,8 @@ export function Folha({
   );
 }
 
-const estilos = StyleSheet.create({
-  veu: { flex: 1, backgroundColor: "rgba(7,19,38,0.42)" },
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
+  veu: { flex: 1, backgroundColor: cores.veu },
   folha: {
     backgroundColor: cores.superficie,
     borderTopLeftRadius: raios.folha, borderTopRightRadius: raios.folha,
@@ -504,7 +511,7 @@ const estilos = StyleSheet.create({
   zonaArrasto: { paddingVertical: 8, marginTop: -8, marginHorizontal: -20 },
   alca: {
     width: 44, height: 5, borderRadius: 99, alignSelf: "center", marginBottom: 12,
-    backgroundColor: "rgba(11,36,71,0.26)",
+    backgroundColor: cores.alca,
   },
 });
 
@@ -551,6 +558,7 @@ export function NumeroContando({
 // pulsa duas vezes ao pousar e some, ensinando onde a busca pousou
 // sem seta nem texto. Reduced-motion: anel parado e discreto.
 export function PulsoAlvo() {
+  const { cores } = useTemaEstilos(criarEstilos);
   const reduzido = useMovimentoReduzido();
   const progresso = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -606,7 +614,7 @@ export function useEsticaLiquida(indice: number) {
 // sem glow decorativo (P3): é wash plano dentro do próprio cartão.
 export function AcendeAoMudar({
   chave,
-  cor = cores.marcaSuave,
+  cor,
   raio = raios.medio,
   children,
   style,
@@ -617,6 +625,7 @@ export function AcendeAoMudar({
   children: React.ReactNode;
   style?: StyleProp<ViewStyle>;
 }) {
+  const { cores } = useTema();
   const reduzido = useMovimentoReduzido();
   const brilho = useRef(new Animated.Value(0)).current;
   const primeira = useRef(true);
@@ -644,7 +653,7 @@ export function AcendeAoMudar({
         pointerEvents="none"
         style={{
           position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
-          borderRadius: raio, backgroundColor: cor, opacity: brilho,
+          borderRadius: raio, backgroundColor: cor ?? cores.marcaSuave, opacity: brilho,
         }}
       />
     </View>
@@ -709,6 +718,7 @@ export function DeslizaAoTrocar({
 // em onda curta enquanto a resposta não chega; reduced-motion = pontos
 // parados. Cor violeta só porque é IA (semântica da casa).
 export function PensandoIA({ rotulo = "Procurando na lei" }: { rotulo?: string }) {
+  const { cores } = useTemaEstilos(criarEstilos);
   const reduzido = useMovimentoReduzido();
   const onda = useRef(new Animated.Value(0)).current;
   useEffect(() => {

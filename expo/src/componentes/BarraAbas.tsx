@@ -2,7 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
 import { PopAoMudar, Toque, animarMola, molas, useEsticaLiquida, useMovimentoReduzido } from "./motion";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { cores, fontes, raios, sombraFlutuante } from "../tema/tokens";
+import { fontes, raios, sombraFlutuante } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import type { Aba } from "../logica/navegacao";
 import { Icone } from "./Icones";
 
@@ -25,6 +27,7 @@ export function BarraAbas({
   aoTrocar: (a: Aba) => void;
   revisoesPendentes?: number;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const insets = useSafeAreaInsets();
   const [largura, setLargura] = useState(0);
   const indice = Math.max(0, ABAS.findIndex((a) => a.id === ativa));
@@ -97,7 +100,7 @@ export function BarraAbas({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   envelope: { position: "absolute", left: 12, right: 12 },
   barra: {
     flexDirection: "row", padding: 6, borderRadius: raios.pilula,
@@ -119,8 +122,8 @@ const estilos = StyleSheet.create({
   nomeAtivo: { fontFamily: fontes.interfaceForte, color: cores.marinho },
   contador: {
     position: "absolute", top: -5, right: -11, minWidth: 16, height: 16, paddingHorizontal: 4,
-    borderRadius: 99, backgroundColor: cores.ambar, alignItems: "center", justifyContent: "center",
-    borderWidth: 1.5, borderColor: "#ffffff",
+    borderRadius: 99, backgroundColor: cores.ambarForte, alignItems: "center", justifyContent: "center",
+    borderWidth: 1.5, borderColor: cores.superficie,
   },
   contadorTexto: { fontFamily: fontes.interfaceForte, fontSize: 10, color: "#fff" },
 });

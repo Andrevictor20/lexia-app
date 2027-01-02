@@ -19,7 +19,9 @@ import {
 import { Entrada, PopAoMudar, Toque } from "./motion";
 import { Grupo, Medidor } from "./comuns";
 import { Icone } from "./Icones";
-import { cores, fontes, raios, sombraCartao, tabular } from "../tema/tokens";
+import { fontes, raios, sombraCartao, tabular } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 
 // Antes de o catálogo do servidor responder (ou se ele ainda não
 // foi liberado no painel), a estimativa vem do banco embutido —
@@ -46,6 +48,7 @@ export function BancoQuestoesOffline({ logado, obterToken }: {
   logado: boolean;
   obterToken?: () => Promise<string | null>;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const [estado, setEstado] = React.useState<EstadoDownload | null>(null);
   const [catalogo, setCatalogo] = React.useState<CatalogoQuestoes | null>(null);
   const [catalogoErro, setCatalogoErro] = React.useState("");
@@ -290,18 +293,19 @@ export function BancoQuestoesOffline({ logado, obterToken }: {
 }
 
 function Caixa({ ativa }: { ativa: boolean }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   return (
     <View style={[estilos.caixa, ativa && estilos.caixaAtiva]}>
       {ativa && (
         <PopAoMudar chave={ativa}>
-          <Icone nome="check" tamanho={14} cor="#fff" espessura={2.8} />
+          <Icone nome="check" tamanho={14} cor={cores.sobreAcao} espessura={2.8} />
         </PopAoMudar>
       )}
     </View>
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   cartao: {
     padding: 16, borderRadius: raios.cartao, backgroundColor: cores.superficie,
     borderWidth: 1, borderColor: cores.linha, ...sombraCartao,
@@ -320,7 +324,7 @@ const estilos = StyleSheet.create({
     width: 24, height: 24, borderRadius: 7, alignItems: "center", justifyContent: "center",
     borderWidth: 1.5, borderColor: cores.linha, backgroundColor: cores.superficie,
   },
-  caixaAtiva: { backgroundColor: cores.marinho, borderColor: cores.marinho },
+  caixaAtiva: { backgroundColor: cores.acao, borderColor: cores.acao },
   linhaTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
   linhaMeta: { fontFamily: fontes.interface, fontSize: 12, color: cores.tinta2, ...tabular },
   baixadaTexto: { fontFamily: fontes.interface, fontSize: 12, color: cores.verde, marginTop: 2 },
@@ -330,9 +334,9 @@ const estilos = StyleSheet.create({
   },
   botao: {
     marginTop: 14, minHeight: 52, alignItems: "center", justifyContent: "center",
-    paddingHorizontal: 16, borderRadius: raios.medio, backgroundColor: cores.marinho,
+    paddingHorizontal: 16, borderRadius: raios.medio, backgroundColor: cores.acao,
   },
-  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#f2f5fb", textAlign: "center" },
+  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.sobreAcao, textAlign: "center" },
   botaoClaro: {
     marginTop: 12, minHeight: 48, alignItems: "center", justifyContent: "center",
     paddingHorizontal: 16, borderRadius: raios.medio,
@@ -341,7 +345,7 @@ const estilos = StyleSheet.create({
   botaoClaroTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta, textAlign: "center" },
   botaoPerigo: {
     marginTop: 12, minHeight: 52, alignItems: "center", justifyContent: "center",
-    paddingHorizontal: 16, borderRadius: raios.medio, backgroundColor: cores.vermelho,
+    paddingHorizontal: 16, borderRadius: raios.medio, backgroundColor: cores.vermelhoForte,
   },
   botaoPerigoTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: "#fff" },
   botaoDesligado: { opacity: 0.45 },

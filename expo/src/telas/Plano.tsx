@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { AcendeAoMudar, DeslizaAoTrocar, Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
-import { cores, fontes, raios, sombraCartao, tabular } from "../tema/tokens";
-import { Fundo, Marca, SecHead, Segmentos, estilosComuns } from "../componentes/comuns";
+import { fontes, raios, sombraCartao, tabular } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
+import { Fundo, Marca, SecHead, Segmentos, useEstilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 
 // Plano Plus como vitrine honesta: ainda não está à venda, nada é
@@ -30,6 +32,8 @@ const COMPARACAO: { recurso: string; free: string; plus: string }[] = [
 ];
 
 export function Plano({ voltar }: { voltar: () => void }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const estilosComuns = useEstilosComuns();
   const [periodo, setPeriodo] = useState<(typeof PERIODOS)[number]["id"]>("1");
   const [aviso, setAviso] = useState<null | "compra" | "cancelar">(null);
   const atual = PERIODOS.find((p) => p.id === periodo) ?? PERIODOS[0];
@@ -158,7 +162,7 @@ export function Plano({ voltar }: { voltar: () => void }) {
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   topbar: {
     flexDirection: "row", alignItems: "center", gap: 12, minHeight: 64,
     paddingHorizontal: 20, paddingVertical: 8,
@@ -178,7 +182,7 @@ const estilos = StyleSheet.create({
   subtitulo: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 23, color: cores.tinta2, marginTop: 12 },
   precoCartao: {
     marginTop: 20, padding: 20, borderRadius: raios.grande, overflow: "hidden",
-    backgroundColor: cores.marinho, ...sombraCartao,
+    backgroundColor: cores.heroi, ...sombraCartao,
   },
   precoParagrafo: {
     position: "absolute", right: -18, top: -52,
@@ -229,14 +233,14 @@ const estilos = StyleSheet.create({
   botaoPerigo: {
     alignSelf: "flex-start", minHeight: 52, justifyContent: "center", marginTop: 16,
     paddingHorizontal: 20, borderRadius: raios.medio,
-    borderWidth: 1, borderColor: "rgba(179,55,47,0.55)", backgroundColor: cores.vermelhoFundo,
+    borderWidth: 1, borderColor: cores.vermelhoBorda, backgroundColor: cores.vermelhoFundo,
   },
   botaoPerigoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.vermelho },
   folhaTitulo: { fontFamily: fontes.interfaceForte, fontSize: 20, letterSpacing: -0.4, color: cores.tinta },
   folhaTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 23, color: cores.tinta2, marginTop: 10 },
   botaoMarinho: {
     minHeight: 52, justifyContent: "center", alignItems: "center", marginTop: 20,
-    borderRadius: raios.medio, backgroundColor: cores.marinho,
+    borderRadius: raios.medio, backgroundColor: cores.acao,
   },
-  botaoMarinhoTexto: { fontFamily: fontes.interfaceForte, fontSize: 15, color: "#f2f5fb" },
+  botaoMarinhoTexto: { fontFamily: fontes.interfaceForte, fontSize: 15, color: cores.sobreAcao },
 });

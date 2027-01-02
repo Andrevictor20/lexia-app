@@ -11,7 +11,9 @@ import {
   Animated, Pressable, StyleSheet, Text, TextInput, View,
 } from "react-native";
 import { CheckPop, PopAoMudar, animarMola, molas, useMovimentoReduzido } from "./motion";
-import { cores, fontes } from "../tema/tokens";
+import { fontes } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 
 export type StatusOtp = "idle" | "verifying" | "error" | "success";
 
@@ -28,6 +30,7 @@ export function OtpCodigo({
   status?: StatusOtp;
   comprimento?: number;
 }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   const reduzido = useMovimentoReduzido();
   const entrada = React.useRef<TextInput>(null);
   const [focado, setFocado] = React.useState(false);
@@ -138,7 +141,7 @@ export function OtpCodigo({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   raiz: { marginTop: 14 },
   caixas: { flexDirection: "row", gap: 8, height: 58 },
   caixa: {
@@ -152,7 +155,7 @@ const estilos = StyleSheet.create({
   },
   cursor: {
     position: "absolute", width: 2, height: 24, borderRadius: 1,
-    backgroundColor: cores.marinho,
+    backgroundColor: cores.acao,
   },
   anel: {
     position: "absolute", left: 0, top: 0, height: 58, borderRadius: 16,

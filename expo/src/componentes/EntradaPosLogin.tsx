@@ -13,7 +13,9 @@ import {
   Animated, Pressable, StyleSheet, Text, View, useWindowDimensions,
 } from "react-native";
 import { animarMola, molas, useMovimentoReduzido } from "./motion";
-import { cores, fontes } from "../tema/tokens";
+import { fontes } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 
 export function EntradaPosLogin({
   aoTerminar,
@@ -25,6 +27,7 @@ export function EntradaPosLogin({
   // Início quando ele está pronto (aguardando=false).
   aguardando?: boolean;
 }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
   const reduzido = useMovimentoReduzido();
   const { width, height } = useWindowDimensions();
   const selo = useRef(new Animated.Value(0)).current;
@@ -200,7 +203,7 @@ export function EntradaPosLogin({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   camada: {
     position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
     zIndex: 40, backgroundColor: cores.fundo,
@@ -212,11 +215,11 @@ const estilos = StyleSheet.create({
   },
   selo: {
     width: 72, height: 72, borderRadius: 22,
-    backgroundColor: cores.marinho,
+    backgroundColor: cores.heroi,
     alignItems: "center", justifyContent: "center",
   },
   seloTexto: {
-    fontFamily: fontes.lei, fontSize: 42, lineHeight: 48, color: cores.marca,
+    fontFamily: fontes.lei, fontSize: 42, lineHeight: 48, color: cores.douradoClaro,
   },
   faixa: {
     position: "absolute", left: 6, bottom: 8,

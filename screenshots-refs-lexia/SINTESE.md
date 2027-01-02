@@ -20,14 +20,20 @@ transfere, asset/texto/identidade alheia não.
    Planalto · 9.979 artigos · sem internet" em linha fina com §,
    contagem real do pacote, sem pill decorativa (P5).
 
+3. **Encerramento do simulado** (M16 Pico-Fim; Spell 323 por
+   princípio) — tela final dedicada com resumo real: placar,
+   % de acerto, tempo e ritmo do cronômetro, resultado por área
+   (pior primeiro) e próximo passo tocável "rever {artigo do
+   primeiro erro}" abrindo o artigo. Antes era só placar + frase.
+   `logica/estudo.ts` (`resumoSimulado`) + `telas/Estudar.tsx`,
+   1 teste novo; suíte 182/182, typecheck limpo. Sem APK.
+
 ## Fila nomeada (princípio, próxima parte)
 
 - Marca-texto morfa para busca (Spell 350, One Year) no Início.
 - Segurar = salvar + grifar com preenchimento amarelo (Spell 351
   sem confete) no Leitor.
 - Seletor de objetivo vivo (Spell 343, Gentler Streak) no Estudar.
-- Encerramento com resumo real (Spell 323, Strava) = M16 no fim
-  do simulado.
 - Frase-tese leiga + antes/depois oficial × simples (Robin,
   Rebrand) no login/Plano; caminhos rotulados pelo destino
   (Kite.new, CTA Gallery) e micro-linhas de alívio sob o CTA

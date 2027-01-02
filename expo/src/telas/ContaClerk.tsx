@@ -11,7 +11,9 @@ import type { PacoteSync } from "../logica/conta";
 import { apagarSincronizacao, configSupabase, excluirContaESincronizacao, sincronizar } from "../logica/supabase";
 import { AcendeAoMudar, AnelFoco, CheckPop, DeslizaAoTrocar, Entrada, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
 import { OtpCodigo, type StatusOtp } from "../componentes/OtpCodigo";
-import { cores, fontes, raios } from "../tema/tokens";
+import { fontes, raios } from "../tema/tokens";
+import type { Paleta } from "../tema/tokens";
+import { useTemaEstilos } from "../tema/Tema";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { GoogleG } from "../componentes/GoogleG";
 import { CHAVE_LOGIN_EM_ANDAMENTO } from "../logica/entrada";
@@ -25,6 +27,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
   // chama marca "segue sem conta" e o app continua aberto (0.6.0).
   aoSair?: () => void;
 }) {
+  const { cores, estilos } = useTemaEstilos(criarEstilos);
   const { isLoaded, isSignedIn, getToken, signOut } = useAuth();
   const { user } = useUser();
   const { startSSOFlow } = useSSO();
@@ -351,7 +354,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   texto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 10 },
   recadoSucesso: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 10 },
   recadoSucessoTexto: { flex: 1, marginTop: 0 },
@@ -367,9 +370,9 @@ const estilos = StyleSheet.create({
   },
   botao: {
     marginTop: 12, minHeight: 48, alignItems: "center", justifyContent: "center",
-    borderRadius: raios.medio, backgroundColor: cores.marinho,
+    borderRadius: raios.medio, backgroundColor: cores.acao,
   },
-  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: "#f2f5fb" },
+  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.sobreAcao },
   botaoGoogle: {
     marginTop: 12, minHeight: 52, flexDirection: "row", gap: 12,
     alignItems: "center", justifyContent: "center",
@@ -402,7 +405,7 @@ const estilos = StyleSheet.create({
   botaoClaroTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta },
   botaoPerigo: {
     marginTop: 12, minHeight: 52, alignItems: "center", justifyContent: "center",
-    paddingHorizontal: 16, borderRadius: raios.medio, backgroundColor: cores.vermelho,
+    paddingHorizontal: 16, borderRadius: raios.medio, backgroundColor: cores.vermelhoForte,
   },
   botaoPerigoTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: "#fff", textAlign: "center" },
 });

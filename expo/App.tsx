@@ -15,7 +15,8 @@ import { TelaAnimada } from "./src/componentes/comuns";
 import { Toque, animarMola, molas, useMovimentoReduzido } from "./src/componentes/motion";
 import { Abertura } from "./src/componentes/Abertura";
 import { EntradaPosLogin } from "./src/componentes/EntradaPosLogin";
-import { cores } from "./src/tema/tokens";
+import type { Paleta } from "./src/tema/tokens";
+import { ProvedorTema, useTemaEstilos } from "./src/tema/Tema";
 import { carregarPacoteLocal, leiPorId, leisLista, pacote } from "./src/dados/pacote";
 import { carregarAtualizacaoSalva, conferirAtualizacao } from "./src/dados/atualizacaoApp";
 import type { RegistroAtualizacao } from "./src/logica/atualizacao.ts";
@@ -75,21 +76,32 @@ class ProtecaoInicio extends React.Component<
   render() {
     if (this.state.erro) {
       return (
-        <View style={estilos.erroTela}>
-          <Text style={estilos.erroTitulo}>A Lexia tropeçou ao abrir</Text>
-          <Text style={estilos.erroTexto}>
-            Algo falhou na inicialização. Toque para tentar de novo; se
-            continuar, mande um print desta tela.
-          </Text>
-          <Text style={estilos.erroDetalhe}>{String(this.state.erro.message || this.state.erro)}</Text>
-          <Toque escala={0.97} style={estilos.erroBotao} onPress={() => this.setState({ erro: null })}>
-            <Text style={estilos.erroBotaoTexto}>Tentar de novo</Text>
-          </Toque>
-        </View>
+        <TelaErroInicio
+          erro={this.state.erro}
+          aoTentar={() => this.setState({ erro: null })}
+        />
       );
     }
     return this.props.children;
   }
+}
+
+// Tela do erro de abertura já no tema vigente (claro/escuro).
+function TelaErroInicio({ erro, aoTentar }: { erro: Error; aoTentar: () => void }) {
+  const { estilos } = useTemaEstilos(criarEstilos);
+  return (
+    <View style={estilos.erroTela}>
+      <Text style={estilos.erroTitulo}>A Lexia tropeçou ao abrir</Text>
+      <Text style={estilos.erroTexto}>
+        Algo falhou na inicialização. Toque para tentar de novo; se
+        continuar, mande um print desta tela.
+      </Text>
+      <Text style={estilos.erroDetalhe}>{String(erro.message || erro)}</Text>
+      <Toque escala={0.97} style={estilos.erroBotao} onPress={aoTentar}>
+        <Text style={estilos.erroBotaoTexto}>Tentar de novo</Text>
+      </Toque>
+    </View>
+  );
 }
 
 // Fecha a volta do login OAuth (Google) no navegador do aparelho.
@@ -107,16 +119,22 @@ export default function App() {
   const chave = chaveClerk();
   // Sem chave do Clerk, fica o login honesto: login é obrigatório
   // (Andre, 2027-01-01), sem entrada sem sessão.
-  return chave ? (
-    <ClerkProvider publishableKey={chave} tokenCache={cacheToken}>
-      <ProtecaoInicio>
-        <ComSessaoClerk />
-      </ProtecaoInicio>
-    </ClerkProvider>
-  ) : (
-    <ProtecaoInicio>
-      <LexiaApp sessao={null} />
-    </ProtecaoInicio>
+  // Tema na raiz: segue o sistema por padrão, escolha do Perfil
+  // guardada no aparelho vale desde a abertura/login.
+  return (
+    <ProvedorTema>
+      {chave ? (
+        <ClerkProvider publishableKey={chave} tokenCache={cacheToken}>
+          <ProtecaoInicio>
+            <ComSessaoClerk />
+          </ProtecaoInicio>
+        </ClerkProvider>
+      ) : (
+        <ProtecaoInicio>
+          <LexiaApp sessao={null} />
+        </ProtecaoInicio>
+      )}
+    </ProvedorTema>
   );
 }
 
@@ -128,6 +146,7 @@ function ComSessaoClerk() {
 function LexiaApp({ sessao }: {
   sessao: { carregada: boolean; logado: boolean } | null;
 }) {
+  const { cores, estilos, esquema } = useTemaEstilos(criarEstilos);
   // Fonte nunca segura a tela: se falhar ou demorar mais de 2,5s, a
   // interface abre com a fonte do sistema (o Android faz esse fallback
   // sozinho quando a família nomeada ainda não carregou). Antes, o erro
@@ -506,7 +525,11 @@ function LexiaApp({ sessao }: {
     <SafeAreaProvider>
       <SafeAreaView style={estilos.tela} edges={["top"]}>
         <StatusBar
-          style={abertura !== "fora" && loginEmAndamento === false ? "light" : "dark"}
+          style={
+            (abertura !== "fora" && loginEmAndamento === false) || esquema === "escuro"
+              ? "light"
+              : "dark"
+          }
         />
         {telaEntrada !== "app" ? (
           // Login monta desde o primeiro quadro, atrás da abertura
@@ -627,7 +650,7 @@ function LexiaApp({ sessao }: {
             pointerEvents="none"
             style={{
               position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
-              zIndex: 49, backgroundColor: "#f4f6fa",
+              zIndex: 49, backgroundColor: cores.fundo,
             }}
           />
         )}
@@ -658,6 +681,7 @@ function AbaMontada({
   direcao: -1 | 0 | 1;
   children: React.ReactNode;
 }) {
+  const { cores } = useTemaEstilos(criarEstilos);
   const reduzido = useMovimentoReduzido();
   const progresso = useRef(new Animated.Value(1)).current;
   const atual = useRef(1);
@@ -700,7 +724,7 @@ function AbaMontada({
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (cores: Paleta) => StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
   overlay: {
     position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
@@ -719,8 +743,8 @@ const estilos = StyleSheet.create({
   erroTexto: { fontSize: 16, lineHeight: 23, color: cores.tinta2, marginTop: 12 },
   erroDetalhe: { fontSize: 13, lineHeight: 18, color: cores.tinta3, marginTop: 16 },
   erroBotao: {
-    marginTop: 24, backgroundColor: cores.tinta, borderRadius: 999,
+    marginTop: 24, backgroundColor: cores.acao, borderRadius: 999,
     paddingHorizontal: 22, paddingVertical: 12,
   },
-  erroBotaoTexto: { color: "#fff", fontSize: 16, fontWeight: "600" },
+  erroBotaoTexto: { color: cores.sobreAcao, fontSize: 16, fontWeight: "600" },
 });
