@@ -2,7 +2,7 @@
 // substituindo Flutter). Entrada única App.tsx sem expo-router: navegação
 // por abas é estado simples, menos dependência para o MVP.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BackHandler, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Animated, BackHandler, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { ClerkProvider, useAuth } from "@clerk/expo";
 import * as SecureStore from "expo-secure-store";
 import * as WebBrowser from "expo-web-browser";
@@ -12,9 +12,10 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFonts } from "expo-font";
 import { TelaAnimada } from "./src/componentes/comuns";
-import { Entrada } from "./src/componentes/motion";
+import { animarMola, molas, useMovimentoReduzido } from "./src/componentes/motion";
+import { Abertura } from "./src/componentes/Abertura";
 import { cores } from "./src/tema/tokens";
-import { leiPorId, pacote } from "./src/dados/pacote";
+import { carregarPacoteLocal, leiPorId, pacote } from "./src/dados/pacote";
 import { carregarAtualizacaoSalva, conferirAtualizacao } from "./src/dados/atualizacaoApp";
 import type { RegistroAtualizacao } from "./src/logica/atualizacao.ts";
 import type { ItemGuardado, Lei } from "./src/dados/tipos";
@@ -122,19 +123,19 @@ function LexiaApp({ sessao }: {
   // deixando o app numa tela branca vazia no aparelho.
   // Só os 5 pesos usados, importados direto: importar o pacote inteiro
   // embutia 25 fontes no APK (medido na 0.1.1).
-  const [fontesProntas, erroFonte] = useFonts({
+  // Medição 2027-01-01 (cobrança do Andre: caixa Google/e-mail
+  // demorava): a fonte NÃO segura mais o primeiro quadro. Antes,
+  // podeRenderizar esperava fonte/erro/timeout de 2,5s com tela
+  // marinho vazia; agora a interface abre já com fallback do
+  // sistema e a Inter troca quando chega, sem salto de layout
+  // relevante (mesmas métricas de linha nos tokens).
+  useFonts({
     Inter_400Regular: require("@expo-google-fonts/inter/Inter_400Regular.ttf"),
     Inter_600SemiBold: require("@expo-google-fonts/inter/Inter_600SemiBold.ttf"),
     Inter_700Bold: require("@expo-google-fonts/inter/Inter_700Bold.ttf"),
     Inter_800ExtraBold: require("@expo-google-fonts/inter/Inter_800ExtraBold.ttf"),
     SourceSerif4_400Regular: require("@expo-google-fonts/source-serif-4/SourceSerif4_400Regular.ttf"),
   });
-  const [tempoEsgotado, setTempoEsgotado] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setTempoEsgotado(true), 2500);
-    return () => clearTimeout(t);
-  }, []);
-  const podeRenderizar = fontesProntas || !!erroFonte || tempoEsgotado;
   // Pilha explícita (0.5.0): aba, leitor/plano/login-folha/spark são
   // itens de uma pilha pura testável (logica/navegacao.ts), não
   // booleanos soltos — era por isso que o voltar saía do app.
@@ -154,7 +155,10 @@ function LexiaApp({ sessao }: {
   const perfilAberto = temNaPilha(nav, "perfil");
   const [esperaSessaoEsgotada, setEsperaSessaoEsgotada] = useState(false);
   useEffect(() => {
-    const t = setTimeout(() => setEsperaSessaoEsgotada(true), 2500);
+    // 1,2s: alinhado à abertura mínima. Antes eram 2,5s de tela
+    // marinho vazia atrás da abertura antes de o login sequer
+    // montar (medido: login só aos 4,6s, caixa aos 10,9s).
+    const t = setTimeout(() => setEsperaSessaoEsgotada(true), 1200);
     return () => clearTimeout(t);
   }, []);
   const telaEntrada = decidirEntrada({
@@ -197,6 +201,9 @@ function LexiaApp({ sessao }: {
       setLidos(await ler("lidos", []));
       setUltima(await ler("ultima", null));
       setRevisados(await ler("revisados", {}));
+      // Pacote de leis (7,8 MB) fora do primeiro quadro: a caixa
+      // de login já montou; carrega agora e redesenha com as leis.
+      if (carregarPacoteLocal()) setPacoteVersao(pacote.manifest.versao);
       // Atualização do pacote: aplica a já baixada e confere o remoto
       // sem bloquear a abertura. Sem rede/erro, segue offline com o
       // pacote atual, sem tela de erro (0.2.1).
@@ -276,10 +283,12 @@ function LexiaApp({ sessao }: {
   const [direcao, setDirecao] = useState<-1 | 0 | 1>(0);
   const abaRef = useRef<Aba>("inicio");
   useEffect(() => { abaRef.current = aba; }, [aba]);
+  const [abaAnterior, setAbaAnterior] = useState<Aba | null>(null);
   const irPara = useCallback((destino: Aba) => {
     const de = ORDEM.indexOf(abaRef.current);
     const para = ORDEM.indexOf(destino);
     setDirecao(para === de ? 0 : para > de ? 1 : -1);
+    if (destino !== abaRef.current) setAbaAnterior(abaRef.current);
     abaRef.current = destino;
     setNav((n) => trocarAba(n, destino));
   }, []);
@@ -367,91 +376,119 @@ function LexiaApp({ sessao }: {
     }
   }, [sparkRotulo, perfilAberto, planoAberto, leiAberta, indiceAlvo, aba]);
 
-  if (!podeRenderizar) {
-    return (
-      <View style={estilos.carregando}>
-        <Text style={estilos.carregandoTexto}>Lexia</Text>
-      </View>
-    );
-  }
+  // Abertura criativa (0.7.1): § + Lexia + marca-texto + ponto
+  // dourado sobre a tela já montada atrás; sai com continuidade
+  // espacial quando a sessão resolve e a sequência mínima termina,
+  // ou na hora em que a pessoa toca (pulável, não atrasa o uso).
+  const [abertura, setAbertura] = useState<"mostrando" | "saindo" | "fora">("mostrando");
+  const [aberturaMinima, setAberturaMinima] = useState(false);
+  const [pulouAbertura, setPulouAbertura] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setAberturaMinima(true), 950);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if (abertura === "mostrando" && telaEntrada !== "carregando" && (aberturaMinima || pulouAbertura)) {
+      setAbertura("saindo");
+    }
+  }, [abertura, telaEntrada, aberturaMinima, pulouAbertura]);
 
-  if (telaEntrada === "carregando") {
-    return (
-      <View style={estilos.abertura} accessibilityLiveRegion="polite">
-        <Entrada variante="escala">
-          <Text style={estilos.aberturaParagrafo}>§</Text>
-          <Text style={estilos.aberturaMarca}>
-            Lex<Text style={estilos.aberturaMarcaIa}>ia</Text>
-          </Text>
-        </Entrada>
-      </View>
-    );
-  }
-
+  const overlayAberto = planoAberto || perfilAberto || !!leiAberta;
   return (
     <SafeAreaProvider>
       <SafeAreaView style={estilos.tela} edges={["top"]}>
-        <StatusBar style="dark" />
-        <TelaAnimada chave={mostrarLogin ? "login" : planoAberto ? "plano" : perfilAberto ? "perfil" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto || perfilAberto || mostrarLogin}>
-        {mostrarLogin ? (
-          <Login
-            aoEntrar={() => setNav((n) => entrarNoApp(n))}
-            pacoteAtual={pacoteAtual}
-            aplicarSync={aplicarSync}
-          />
-        ) : planoAberto ? (
-          <Plano voltar={voltarUma} />
-        ) : perfilAberto ? (
-          <Perfil
-            voltar={voltarUma}
-            salvos={salvos}
-            lidos={lidos}
-            revisados={revisados}
-            revisoesPendentes={revisoesPendentes}
-            aplicarSync={aplicarSync}
-            abrirPlano={abrirPlano}
-            irPara={irPara}
-            aoSair={() => setNav((n) => sairParaLogin(n))}
-          />
-        ) : leiAberta ? (
-          <Leitor
-            lei={leiAberta}
-            indiceAlvo={indiceAlvo}
-            termos={termos}
-            estaSalvo={estaSalvo}
-            alternarSalvo={alternarSalvo}
-            registrarLeitura={registrarLeitura}
-            voltar={voltarUma}
-            aoPerguntarIA={perguntarIA}
-          />
-        ) : aba === "inicio" ? (
-          <Inicio
-            ultima={ultima}
-            salvos={salvos}
-            revisoesPendentes={revisoesPendentes}
-            abrirArtigo={abrirArtigo}
-            irPara={irPara}
-            abrirPerfil={abrirPerfil}
-            logado={!!sessao?.logado}
-            registroAtualizacao={registroAtualizacao}
-          />
-        ) : aba === "leis" ? (
-          <Leis abrirArtigo={abrirArtigo} />
-        ) : aba === "estudar" ? (
-          <Estudar
-            salvos={salvos}
-            lidos={lidos}
-            revisadosHoje={revisados[hoje] ?? []}
-            alternarRevisado={alternarRevisado}
-            abrirArtigo={abrirArtigo}
-            irPara={irPara}
-            abrirPlano={abrirPlano}
-          />
+        <StatusBar style={abertura !== "fora" ? "light" : "dark"} />
+        {telaEntrada !== "app" ? (
+          // Login monta desde o primeiro quadro, atrás da abertura
+          // opaca enquanto a sessão confirma: a caixa Google/e-mail
+          // já está lá (conectando) quando a abertura sai, sem
+          // remontar nem piscar para quem já está logado (a abertura
+          // cobre até a sessão resolver ou a espera de 1,2s acabar).
+
+          <TelaAnimada chave="login" profundidade>
+            <Login
+              aoEntrar={() => setNav((n) => entrarNoApp(n))}
+              pacoteAtual={pacoteAtual}
+              aplicarSync={aplicarSync}
+            />
+          </TelaAnimada>
         ) : (
-          <Salvos salvos={salvos} alternarSalvo={alternarSalvo} abrirArtigo={abrirArtigo} irPara={irPara} />
+          <View style={{ flex: 1 }}>
+            {/* As 4 abas ficam MONTADAS (0.7.1, cobrança do Andre:
+                trocar de página parecia reiniciar o app). A causa era
+                renderizar só a aba ativa: cada troca desmontava a
+                anterior e remontava a nova do zero, repetindo toda a
+                cascata de Entrada e perdendo rolagem/estado. Agora a
+                aba nova desliza sobre a anterior (continuidade
+                espacial), estado e rolagem preservados, Entrada só
+                na primeira montagem. */}
+            <AbaMontada ativa={aba === "inicio"} anterior={abaAnterior === "inicio"} direcao={direcao}>
+              <Inicio
+                ultima={ultima}
+                salvos={salvos}
+                revisoesPendentes={revisoesPendentes}
+                abrirArtigo={abrirArtigo}
+                irPara={irPara}
+                abrirPerfil={abrirPerfil}
+                logado={!!sessao?.logado}
+                registroAtualizacao={registroAtualizacao}
+              />
+            </AbaMontada>
+            <AbaMontada ativa={aba === "leis"} anterior={abaAnterior === "leis"} direcao={direcao}>
+              <Leis abrirArtigo={abrirArtigo} />
+            </AbaMontada>
+            <AbaMontada ativa={aba === "estudar"} anterior={abaAnterior === "estudar"} direcao={direcao}>
+              <Estudar
+                salvos={salvos}
+                lidos={lidos}
+                revisadosHoje={revisados[hoje] ?? []}
+                alternarRevisado={alternarRevisado}
+                abrirArtigo={abrirArtigo}
+                irPara={irPara}
+                abrirPlano={abrirPlano}
+              />
+            </AbaMontada>
+            <AbaMontada ativa={aba === "salvos"} anterior={abaAnterior === "salvos"} direcao={direcao}>
+              <Salvos salvos={salvos} alternarSalvo={alternarSalvo} abrirArtigo={abrirArtigo} irPara={irPara} />
+            </AbaMontada>
+            {overlayAberto && (
+              <View style={estilos.overlay}>
+                <TelaAnimada
+                  chave={planoAberto ? "plano" : perfilAberto ? "perfil" : `lei-${leiAberta?.id}`}
+                  profundidade
+                >
+                  {planoAberto ? (
+                    <Plano voltar={voltarUma} />
+                  ) : perfilAberto ? (
+                    <Perfil
+                      voltar={voltarUma}
+                      salvos={salvos}
+                      lidos={lidos}
+                      revisados={revisados}
+                      revisoesPendentes={revisoesPendentes}
+                      aplicarSync={aplicarSync}
+                      abrirPlano={abrirPlano}
+                      irPara={irPara}
+                      aoSair={() => setNav((n) => sairParaLogin(n))}
+                    />
+                  ) : leiAberta ? (
+                    <Leitor
+                      lei={leiAberta}
+                      indiceAlvo={indiceAlvo}
+                      termos={termos}
+                      estaSalvo={estaSalvo}
+                      alternarSalvo={alternarSalvo}
+                      registrarLeitura={registrarLeitura}
+                      voltar={voltarUma}
+                      aoPerguntarIA={perguntarIA}
+                    />
+                  ) : null}
+                </TelaAnimada>
+              </View>
+            )}
+          </View>
         )}
-        </TelaAnimada>
-        {!mostrarLogin && (<Spark
+        {!mostrarLogin && telaEntrada === "app" && (<Spark
           contexto={contextoSpark}
           aberta={sparkAberto}
           aoAbrir={() => {
@@ -459,37 +496,85 @@ function LexiaApp({ sessao }: {
             setNav((n) => navAbrirSpark(n));
           }}
           aoFechar={() => setNav((n) => fecharItem(n, "spark"))}
-          sobreOverlay={!!leiAberta || planoAberto || perfilAberto}
+          sobreOverlay={overlayAberto}
           abrirArtigo={abrirArtigo}
         />)}
-        {!leiAberta && !planoAberto && !perfilAberto && !mostrarLogin && (
+        {!overlayAberto && !mostrarLogin && telaEntrada === "app" && (
           <BarraAbas ativa={aba} aoTrocar={irPara} revisoesPendentes={revisoesPendentes} />
+        )}
+        {abertura !== "fora" && (
+          <Abertura
+            saindo={abertura === "saindo"}
+            aoTocar={() => setPulouAbertura(true)}
+            aoTerminarSaida={() => setAbertura("fora")}
+          />
         )}
       </SafeAreaView>
     </SafeAreaProvider>
   );
 }
 
+// Aba montada e preservada: inativa fica invisível e intocável, mas
+// viva (estado/rolagem intactos); ao ativar, desliza curto do lado
+// de onde veio sobre a aba anterior, sem fade de reinício (P1/P2,
+// spring.snappy interrompível, reduced-motion sem deslize).
+function AbaMontada({
+  ativa,
+  anterior,
+  direcao,
+  children,
+}: {
+  ativa: boolean;
+  anterior: boolean;
+  direcao: -1 | 0 | 1;
+  children: React.ReactNode;
+}) {
+  const reduzido = useMovimentoReduzido();
+  const progresso = useRef(new Animated.Value(1)).current;
+  const primeira = useRef(true);
+  useEffect(() => {
+    if (!ativa) return;
+    if (primeira.current) { primeira.current = false; return; }
+    progresso.setValue(0);
+    const anim = animarMola(progresso, 1, molas.snappy, reduzido);
+    anim.start();
+    return () => anim.stop();
+  }, [ativa, progresso, reduzido]);
+  return (
+    <Animated.View
+      pointerEvents={ativa ? "auto" : "none"}
+      accessibilityElementsHidden={!ativa}
+      importantForAccessibility={ativa ? "auto" : "no-hide-descendants"}
+      style={{
+        position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
+        zIndex: ativa ? 2 : anterior ? 1 : 0,
+        opacity: ativa || anterior ? 1 : 0,
+        backgroundColor: cores.fundo,
+        transform: reduzido || !ativa
+          ? []
+          : [{
+              translateX: progresso.interpolate({
+                inputRange: [0, 1], outputRange: [direcao * 22, 0],
+              }),
+            }],
+      }}
+    >
+      {children}
+    </Animated.View>
+  );
+}
+
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  carregando: {
-    flex: 1, backgroundColor: cores.fundo,
-    alignItems: "center", justifyContent: "center",
+  overlay: {
+    position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
+    zIndex: 3, backgroundColor: cores.fundo,
   },
-  carregandoTexto: { fontSize: 28, fontWeight: "800", color: cores.tinta },
-  abertura: {
+  carregando: {
     flex: 1, backgroundColor: cores.marinhoFundo,
     alignItems: "center", justifyContent: "center",
   },
-  aberturaParagrafo: {
-    fontFamily: "SourceSerif4_400Regular", fontSize: 118, lineHeight: 124,
-    color: "#f7f2e6",
-  },
-  aberturaMarca: {
-    fontSize: 30, fontWeight: "800", letterSpacing: -0.8, color: "#f7f2e6",
-    marginTop: -12,
-  },
-  aberturaMarcaIa: { color: cores.marca },
+  carregandoTexto: { fontSize: 28, fontWeight: "800", color: cores.tinta },
   erroTela: {
     flex: 1, backgroundColor: cores.fundo, padding: 28,
     alignItems: "flex-start", justifyContent: "center",

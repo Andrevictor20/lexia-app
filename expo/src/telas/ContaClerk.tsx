@@ -12,6 +12,7 @@ import { apagarSincronizacao, configSupabase, excluirContaESincronizacao, sincro
 import { AnelFoco, DeslizaAoTrocar, Entrada, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
 import { OtpCodigo, type StatusOtp } from "../componentes/OtpCodigo";
 import { cores, fontes, raios } from "../tema/tokens";
+import { GoogleG } from "../componentes/GoogleG";
 
 export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEntrar, aoSair }: {
   pacoteAtual: () => Promise<PacoteSync>;
@@ -147,7 +148,15 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
   React.useEffect(() => {
     if (entrada && isLoaded && isSignedIn) aoEntrar?.();
   }, [entrada, isLoaded, isSignedIn, aoEntrar]);
-  if (!isLoaded) {
+  // Caixa visível desde o primeiro quadro (medição 2027-01-01:
+  // Google/e-mail só apareciam aos ~10,9s porque tudo esperava o
+  // isLoaded do Clerk, embora a rede dele terminasse aos ~4,2s).
+  // Na entrada, a caixa renderiza já, conectando: e-mail editável,
+  // botões desabilitados com estado honesto até o Clerk confirmar.
+  // Na variante plano/perfil, quem já está logado não vê caixa de
+  // login piscando: mantém o "Preparando" curto.
+  const conectando = !isLoaded;
+  if (conectando && !entrada) {
     return (
       <View accessibilityLiveRegion="polite">
         <View style={estilos.carregandoLinha}>
@@ -245,11 +254,25 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
           </Toque>
         )}
       </>) : (<>
+        {conectando ? (
+          <View style={estilos.conectandoLinha} accessibilityLiveRegion="polite">
+            <PopAoMudar chave={demorou}>
+              <View style={estilos.carregandoPonto} />
+            </PopAoMudar>
+            <Text style={estilos.conectandoTexto}>
+              {demorou
+                ? "A conta está demorando para conectar. Confira a internet; você já pode deixar o e-mail pronto."
+                : "Conectando conta segura… você já pode deixar o e-mail pronto."}
+            </Text>
+          </View>
+        ) : null}
         <Toque escala={0.97} accessibilityRole="button"
           accessibilityLabel="Entrar com Google"
+          accessibilityState={{ disabled: conectando }}
+          disabled={conectando}
           style={[estilos.botaoGoogle, entrada && estilos.botaoGoogleEntrada]}
           onPress={entrarComGoogle}>
-          <View style={estilos.googleMarca}><Text style={estilos.googleG}>G</Text></View>
+          <GoogleG tamanho={entrada ? 22 : 20} />
           <Text style={[estilos.botaoGoogleTexto, entrada && estilos.botaoGoogleTextoEntrada]}>
             {ocupado ? "Abrindo o Google…" : "Entrar com Google"}
           </Text>
@@ -289,6 +312,8 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
             <AnelFoco focado={foco === "email"} raio={raios.medio} />
           </View>
           <Toque escala={0.97} accessibilityRole="button" style={[estilos.botao, entrada && estilos.botaoEntrada]}
+            accessibilityState={{ disabled: conectando }}
+            disabled={conectando}
             onPress={pedirCodigo}>
             <Text style={estilos.botaoTexto}>{ocupado ? "Enviando código…" : "Receber código por e-mail"}</Text>
           </Toque>
@@ -325,17 +350,12 @@ const estilos = StyleSheet.create({
   botaoGoogle: {
     marginTop: 12, minHeight: 52, flexDirection: "row", gap: 12,
     alignItems: "center", justifyContent: "center",
-    borderRadius: raios.medio, backgroundColor: cores.superficie,
-    borderWidth: 1, borderColor: cores.linha,
+    borderRadius: raios.medio, backgroundColor: "#ffffff",
+    borderWidth: 1, borderColor: "#747775",
   },
-  botaoGoogleEntrada: { marginTop: 0, minHeight: 58, borderColor: cores.tinta },
-  botaoGoogleTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
+  botaoGoogleEntrada: { marginTop: 0, minHeight: 58 },
+  botaoGoogleTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#1f1f1f" },
   botaoGoogleTextoEntrada: { fontSize: 16 },
-  googleMarca: {
-    width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center",
-    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
-  },
-  googleG: { fontFamily: fontes.interfaceForte, fontSize: 17, color: "#4285f4" },
   divisor: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 18 },
   divisorLinha: { flex: 1, height: 1, backgroundColor: cores.linha },
   divisorTexto: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta3 },
@@ -348,6 +368,8 @@ const estilos = StyleSheet.create({
   trocarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.marinho },
   botaoEntrada: { minHeight: 56 },
   carregandoLinha: { flexDirection: "row", alignItems: "center", gap: 10 },
+  conectandoLinha: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 12 },
+  conectandoTexto: { flex: 1, fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2 },
   carregandoPonto: { width: 9, height: 9, borderRadius: 5, backgroundColor: cores.dourado },
   carregandoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
   botaoClaro: {

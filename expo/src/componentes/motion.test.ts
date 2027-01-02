@@ -64,7 +64,43 @@ test("vida por tela: variante própria em cada superfície", () => {
   assert.match(telas.Spark, /AcendeAoMudar/); // fonte acende
   assert.match(telas.Estudar, /TremeFirme/); // erro firme
   assert.match(telas.Plano, /DeslizaAoTrocar/); // preço viaja
-  assert.match(telas.Login, /NumeroContando/);
+  // Card vivo do login (0.7.1): cenas girando com prova do produto,
+  // progresso segmentado tocável e números reais contando na cena 3.
+  const card = readFileSync("src/componentes/CardVivoLogin.tsx", "utf8");
+  assert.match(telas.Login, /CardVivoLogin/);
+  assert.match(card, /NumeroContando/);
+  assert.match(card, /PanResponder/); // arrasto interrompe (P1)
+  assert.match(card, /tocarSegmento/);
+  assert.match(card, /useMovimentoReduzido/);
+  // Abertura criativa (0.7.1): §, nome, marca-texto, ponto dourado,
+  // pulável ao toque e saída com continuidade espacial.
+  const abertura = readFileSync("src/componentes/Abertura.tsx", "utf8");
+  assert.match(abertura, /§/);
+  assert.match(abertura, /marcaFaixa/);
+  assert.match(abertura, /ponto/);
+  assert.match(abertura, /aoTocar/);
+  // G oficial do Google (0.7.1): geometria/cores oficiais, sem a
+  // letra azul digitada em círculo de antes.
+  const conta = readFileSync("src/telas/ContaClerk.tsx", "utf8");
+  const googleG = readFileSync("src/componentes/GoogleG.tsx", "utf8");
+  assert.match(conta, /<GoogleG/);
+  assert.ok(!/googleG:/.test(conta));
+  for (const cor of ["#EA4335", "#4285F4", "#FBBC05", "#34A853"]) {
+    assert.match(googleG, new RegExp(cor));
+  }
+  // Abas montadas (0.7.1): trocar de aba não remonta tela (causa da
+  // sensação de reinício) — as 4 ficam vivas, Entrada só na estreia.
+  const app = readFileSync("App.tsx", "utf8");
+  assert.equal((app.match(/<AbaMontada/g) || []).length, 4);
+  assert.ok(!/aba === "inicio" \?/.test(app));
   // Login obrigatório: nenhuma porta sem conta nas telas.
   assert.ok(!/Continuar sem conta/.test(telas.Login));
+  // Caixa Google/e-mail imediata (2027-01-01, medido 10,9s antes):
+  // na entrada ela renderiza conectando, sem esperar isLoaded;
+  // fonte não segura o primeiro quadro; espera de sessão é 1,2s.
+  assert.match(conta, /conectando && !entrada/);
+  assert.match(conta, /Conectando conta segura/);
+  assert.ok(!/const podeRenderizar/.test(app));
+  assert.match(app, /setEsperaSessaoEsgotada\(true\), 1200/);
+  assert.match(app, /telaEntrada !== "app"/);
 });
