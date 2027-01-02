@@ -49,8 +49,8 @@ export function Salvos({
         <TituloTela
           titulo="Sua biblioteca"
           contexto={salvos.length === 0
-            ? "Artigos, questões e respostas guardados neste aparelho, sem internet."
-            : `${salvos.length} ${salvos.length === 1 ? "artigo guardado" : "artigos guardados"} neste aparelho, sem internet.`}
+            ? undefined
+            : `${salvos.length} ${salvos.length === 1 ? "artigo guardado" : "artigos guardados"}`}
         />
         <Entrada indice={1} variante="revela" distancia={10}>
         <View style={{ marginTop: 14 }}>
@@ -59,7 +59,7 @@ export function Salvos({
             value={consulta}
             onChangeText={setConsulta}
             aoLimpar={() => setConsulta("")}
-            placeholder="Buscar nos seus salvos…"
+            placeholder="Buscar nos salvos…"
             returnKeyType="search"
           />
         </View>
@@ -85,7 +85,7 @@ export function Salvos({
             <EstadoVazio
               icone="estudar"
               titulo="Nenhuma questão salva."
-              texto="Questões do modo estudo que você salvar — inclusive as que errar — ficam aqui para refazer focado."
+              texto="Questões salvas no estudo ficam aqui para refazer."
               acao="Ir para Estudar"
               aoAgir={() => irPara("estudar")}
             />
@@ -93,16 +93,15 @@ export function Salvos({
             <EstadoVazio
               icone="spark"
               titulo="Nenhuma resposta salva."
-              texto="Pergunte pelo spark de IA e toque em “Salvar resposta”. Respostas com fonte ficam guardadas neste aparelho."
+              texto="Pergunte à IA e toque em “Salvar resposta”."
             />
           ) : salvos.length === 0 ? (
             <EstadoVazio
               titulo="Nenhum artigo salvo ainda."
-              texto="Sua biblioteca começa no leitor — três toques e o artigo fica aqui, sem internet."
               passos={[
-                "Abra uma lei e pouse no artigo",
-                "Toque em Salvar, logo abaixo do texto",
-                "Ele aparece aqui e entra na revisão do Estudar",
+                "Abra uma lei",
+                "Toque em Salvar no artigo",
+                "Ele entra na revisão do Estudar",
               ]}
               acao="Ver as leis"
               aoAgir={() => irPara("leis")}
@@ -110,7 +109,7 @@ export function Salvos({
           ) : filtrados.length === 0 ? (
             <EstadoVazio
               titulo={`Nada nos salvos para “${consulta.trim()}”.`}
-              texto="Tente outra palavra, sem acento, ou limpe a busca."
+              texto="Tente outra palavra ou limpe a busca."
               acao="Limpar busca"
               aoAgir={() => setConsulta("")}
             />
@@ -165,12 +164,8 @@ export function Salvos({
                 
                 <Text style={estilos.proximoTitulo}>
                   {filtrados.length === 1
-                    ? "Um artigo guardado já vira revisão."
+                    ? "Um artigo já vira revisão."
                     : `${filtrados.length} artigos prontos para revisar.`}
-                </Text>
-                <Text style={estilos.proximoTexto}>
-                  Eles entram na fila do Estudar e voltam no dia certo,
-                  com o trecho da lei do lado.
                 </Text>
                 <View style={estilos.proximoAcoes}>
                   <Toque escala={0.97} onPress={() => irPara("estudar")}
@@ -227,10 +222,6 @@ const estilos = StyleSheet.create({
   },
   proximoTitulo: {
     fontFamily: fontes.lei, fontSize: 21, lineHeight: 27, color: cores.tinta,
-  },
-  proximoTexto: {
-    fontFamily: fontes.interface, fontSize: 14, lineHeight: 20,
-    color: cores.tinta2, marginTop: 6,
   },
   proximoAcoes: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 20, marginTop: 14 },
   proximoBotao: {

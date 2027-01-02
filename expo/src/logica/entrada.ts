@@ -11,24 +11,32 @@ export function decidirEntrada({
   sessaoCarregada,
   logado,
   esperaEsgotada,
+  loginEmAndamento = false,
 }: {
   clerkLigado: boolean;
   sessaoCarregada: boolean;
   logado: boolean;
   esperaEsgotada: boolean;
+  // Retorno do Google: a pessoa acabou de entrar — a espera de 1,2s
+  // não pode derrubar no login antes de a sessão confirmar (flash
+  // de login entre duas entradas, medido na prova 2027-01-02).
+  loginEmAndamento?: boolean;
 }): TelaEntrada {
   if (logado) return "app";
-  if (clerkLigado && !sessaoCarregada && !esperaEsgotada) return "carregando";
+  if (clerkLigado && !sessaoCarregada && (loginEmAndamento || !esperaEsgotada)) {
+    return "carregando";
+  }
   return "login";
 }
 
 // Transição de entrada (Andre, 2027-01-02): depois do login a
 // abertura da marca NÃO repete. Quem acabou de entrar vê uma
-// entrada própria de boas-vindas com continuidade para o Início;
+// entrada própria só visual, sem texto, com continuidade para o
+// Início (selo § + marca-texto + ponto dourado voando ao topo);
 // a abertura (§ + Lexia) é só do arranque a frio, antes do login
 // ou com sessão já existente. Login pelo Google pode reiniciar o
 // app ao voltar do navegador: a marca "login em andamento" guardada
-// no aparelho faz esse retorno cair nas boas-vindas, não na
+// no aparelho faz esse retorno cair nela, não na
 // abertura de novo.
 export const CHAVE_LOGIN_EM_ANDAMENTO = "login-em-andamento";
 
@@ -44,7 +52,7 @@ export function decidirTransicao({
   loginEmAndamento: boolean;
 }): TransicaoEntrada {
   if (atual !== "app") return "nenhuma";
-  // Acabou de sair da tela de login: boas-vindas, nunca abertura.
+  // Acabou de sair da tela de login: entrada visual, nunca abertura.
   if (anterior === "login") return "boas-vindas";
   // Retorno do Google com app reiniciado: idem (a primeira tela
   // observada costuma ser "carregando" enquanto o Clerk confirma).

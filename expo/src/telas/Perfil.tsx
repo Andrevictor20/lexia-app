@@ -153,14 +153,14 @@ function PerfilLocal({
       ? "Conferindo sua conta…"
       : logado
         ? identidade.email || "Conta ligada neste aparelho"
-        : "Entre para usar a Lexia e levar seus dados para outro aparelho.";
+        : "Entre para levar seus dados a outro aparelho.";
   const inicial = (nomeMostrado.trim()[0] || "§").toUpperCase();
 
   const atalhos: { rotulo: string; detalhe: string; valor: number; icone: string; destino: Aba }[] = [
-    { rotulo: "Salvos", detalhe: "artigos guardados", valor: salvos.length, icone: "salvos", destino: "salvos" },
-    { rotulo: "Grifos e notas", detalhe: `${contagens.grifos} grifos · ${contagens.notas} notas, no leitor`, valor: contagens.grifos + contagens.notas, icone: "leis", destino: "leis" },
-    { rotulo: "Estudo", detalhe: `${contagens.respostasEstudo} respostas · ${revisoesPendentes} revisões hoje`, valor: contagens.respostasEstudo, icone: "estudar", destino: "estudar" },
-    { rotulo: "Lidos", detalhe: "artigos abertos neste aparelho", valor: lidos.length, icone: "inicio", destino: "inicio" },
+    { rotulo: "Salvos", detalhe: "para revisar no Estudar", valor: salvos.length, icone: "salvos", destino: "salvos" },
+    { rotulo: "Grifos e notas", detalhe: `${contagens.grifos} grifos · ${contagens.notas} notas`, valor: contagens.grifos + contagens.notas, icone: "leis", destino: "leis" },
+    { rotulo: "Estudo", detalhe: `${revisoesPendentes} revisões hoje`, valor: contagens.respostasEstudo, icone: "estudar", destino: "estudar" },
+    { rotulo: "Lidos", detalhe: "artigos abertos", valor: lidos.length, icone: "inicio", destino: "inicio" },
   ];
 
   return (
@@ -192,10 +192,10 @@ function PerfilLocal({
                 </PopAoMudar>
                 <Text style={estilos.estadoTexto}>
                   {identidade.estado === "carregando"
-                    ? "Conta sendo conferida"
+                    ? "Conferindo…"
                     : logado
-                      ? "Sincronização disponível"
-                      : "Aguardando sua conta"}
+                      ? "Conta ligada"
+                      : "Sem conta"}
                 </Text>
               </View>
             </View>
@@ -203,7 +203,7 @@ function PerfilLocal({
           </AcendeAoMudar>
         </Entrada>
 
-        <SecHead titulo="Sua biblioteca" meta="neste aparelho" />
+        <SecHead titulo="Sua biblioteca" />
         <Grupo>
           {atalhos.map((a, i) => (
             <Entrada key={a.rotulo} indice={i} variante="lado" distancia={12}>
@@ -230,8 +230,8 @@ function PerfilLocal({
         <View style={estilos.cartao}>
           <Text style={estilos.cartaoTexto}>
             {logado
-              ? "Salvos, lidos, revisões e estudo ficam guardados na sua conta, sem apagar nada deste aparelho."
-              : "Salvos, revisões e estudo acompanham você entre aparelhos."}
+              ? "Seus dados ficam guardados na conta, sem apagar nada aqui."
+              : "Salvos e estudo acompanham você entre aparelhos."}
           </Text>
           {clerkLigado ? (
             <ContaClerk pacoteAtual={pacoteAtual} aplicarSync={aplicarSync} aoSair={aoSair} />
@@ -244,7 +244,7 @@ function PerfilLocal({
             style={estilos.campo}
             value={nomeLocal}
             onChangeText={(v) => { setNomeLocal(v); AsyncStorage.setItem("lexia:perfil", v).catch(() => {}); }}
-            placeholder="Como quer ser chamado neste aparelho"
+            placeholder="Seu nome neste aparelho"
             placeholderTextColor={cores.tinta3}
             underlineColorAndroid="transparent"
             accessibilityLabel="Nome neste aparelho"
@@ -261,9 +261,7 @@ function PerfilLocal({
           style={estilos.plano}>
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={estilos.planoTitulo}>Lexia Plus</Text>
-            <Text style={estilos.planoDetalhe}>
-              Fila do dia, trilha, simulado e IA de estudo. Ainda não está à venda.
-            </Text>
+            <Text style={estilos.planoDetalhe}>Ainda não está à venda.</Text>
           </View>
           <View style={estilos.planoSeta}>
             <Icone nome="seta" tamanho={17} cor="#241a05" espessura={2.4} />
@@ -274,17 +272,17 @@ function PerfilLocal({
         <SecHead titulo="Trocar de aparelho" />
         <View style={estilos.cartao}>
           <Text style={estilos.cartaoTexto}>
-            Gere o código aqui e cole no outro aparelho: a importação mescla sem apagar nada.
+            Gere aqui, cole no outro aparelho. Nada é apagado.
           </Text>
           <Toque escala={0.97} accessibilityRole="button" style={estilos.botao}
-            onPress={async () => { setCodigo(exportarCodigo(await pacoteAtual())); setRecado("Código gerado. Copie e guarde: ele carrega seus dados."); }}>
-            <Text style={estilos.botaoTexto}>Gerar código de sincronização</Text>
+            onPress={async () => { setCodigo(exportarCodigo(await pacoteAtual())); setRecado("Código gerado. Copie e guarde."); }}>
+            <Text style={estilos.botaoTexto}>Gerar código</Text>
           </Toque>
           <TextInput
             style={[estilos.campo, { minHeight: 72 }]}
             value={codigo}
             onChangeText={setCodigo}
-            placeholder="Cole aqui o código do outro aparelho"
+            placeholder="Cole o código do outro aparelho"
             placeholderTextColor={cores.tinta3}
             underlineColorAndroid="transparent"
             multiline
@@ -299,12 +297,12 @@ function PerfilLocal({
                   ["lexia:estudo-historico", JSON.stringify(mesclado.historico)],
                   ["lexia:estudo-cartoes", JSON.stringify(mesclado.cartoes)],
                 ]);
-                setRecado(`Importado e mesclado: ${mesclado.salvos.length} salvos, ${mesclado.lidos.length} lidos, ${mesclado.historico.length} respostas de estudo.`);
+                setRecado(`Importado: ${mesclado.salvos.length} salvos, ${mesclado.lidos.length} lidos, ${mesclado.historico.length} respostas.`);
               } catch (e) {
-                setRecado(e instanceof Error ? e.message : "Código inválido. Nada foi alterado.");
+                setRecado(e instanceof Error ? e.message : "Código inválido.");
               }
             }}>
-            <Text style={estilos.botaoTexto}>Importar e mesclar</Text>
+            <Text style={estilos.botaoTexto}>Importar</Text>
           </Toque>
           {!!recado && (
             <Entrada variante="revela" distancia={6}>
@@ -316,12 +314,10 @@ function PerfilLocal({
         <SecHead titulo="Privacidade e seus dados" />
         <View style={estilos.cartao}>
           <Text style={estilos.cartaoTexto}>
-            A Lexia pede só internet. A IA pede permissão antes de enviar qualquer pergunta
-            a um provedor externo; revogue ou permita de novo aqui, a qualquer momento.
-            {logado ? " Sair e excluir a conta ficam na seção da conta, acima." : ""}
+            A IA só envia pergunta com sua permissão. Mude aqui quando quiser.
           </Text>
           <ControleConsentimentoIA />
-          <BotaoPrivacidade rotulo="Ler privacidade, termos e aviso jurídico" />
+          <BotaoPrivacidade rotulo="Privacidade e termos" />
         </View>
       </ScrollView>
     </View>

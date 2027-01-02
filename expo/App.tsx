@@ -3,7 +3,7 @@
 // por abas é estado simples, menos dependência para o MVP.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, BackHandler, Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import { ClerkProvider, useAuth, useUser } from "@clerk/expo";
+import { ClerkProvider, useAuth } from "@clerk/expo";
 import * as SecureStore from "expo-secure-store";
 import * as WebBrowser from "expo-web-browser";
 import { chaveClerk } from "./src/logica/clerk";
@@ -122,18 +122,11 @@ export default function App() {
 
 function ComSessaoClerk() {
   const { isLoaded, isSignedIn } = useAuth();
-  const { user } = useUser();
-  return (
-    <LexiaApp
-      sessao={{ carregada: isLoaded, logado: !!isSignedIn }}
-      primeiroNome={user?.firstName ?? null}
-    />
-  );
+  return <LexiaApp sessao={{ carregada: isLoaded, logado: !!isSignedIn }} />;
 }
 
-function LexiaApp({ sessao, primeiroNome = null }: {
+function LexiaApp({ sessao }: {
   sessao: { carregada: boolean; logado: boolean } | null;
-  primeiroNome?: string | null;
 }) {
   // Fonte nunca segura a tela: se falhar ou demorar mais de 2,5s, a
   // interface abre com a fonte do sistema (o Android faz esse fallback
@@ -172,6 +165,25 @@ function LexiaApp({ sessao, primeiroNome = null }: {
   const [revisados, setRevisados] = useState<Record<string, string[]>>({});
   const planoAberto = temNaPilha(nav, "plano");
   const perfilAberto = temNaPilha(nav, "perfil");
+  // Marca "login em andamento" (retorno do Google): lida cedo porque
+  // decide a primeira tela — entrada visual segurando, sem abertura
+  // repetida nem flash de login. null = ainda lendo no aparelho.
+  const [loginEmAndamento, setLoginEmAndamento] = useState<boolean | null>(null);
+  useEffect(() => {
+    AsyncStorage.getItem(`lexia:${CHAVE_LOGIN_EM_ANDAMENTO}`)
+      .then((v) => setLoginEmAndamento(!!v))
+      .catch(() => setLoginEmAndamento(false));
+  }, []);
+  useEffect(() => {
+    // Trava de segurança: se a sessão nunca confirmar, a marca cai
+    // em 10s e o login aparece, em vez de segurar a entrada para sempre.
+    if (loginEmAndamento !== true) return;
+    const t = setTimeout(() => {
+      setLoginEmAndamento(false);
+      AsyncStorage.removeItem(`lexia:${CHAVE_LOGIN_EM_ANDAMENTO}`).catch(() => {});
+    }, 10000);
+    return () => clearTimeout(t);
+  }, [loginEmAndamento]);
   const [esperaSessaoEsgotada, setEsperaSessaoEsgotada] = useState(false);
   useEffect(() => {
     // 1,2s: alinhado à abertura mínima. Antes eram 2,5s de tela
@@ -185,6 +197,7 @@ function LexiaApp({ sessao, primeiroNome = null }: {
     sessaoCarregada: sessao?.carregada ?? false,
     logado: sessao?.logado ?? false,
     esperaEsgotada: esperaSessaoEsgotada,
+    loginEmAndamento: loginEmAndamento === true,
   });
   const mostrarLogin = telaEntrada === "login";
   const sparkAberto = temNaPilha(nav, "spark");
@@ -454,20 +467,11 @@ function LexiaApp({ sessao, primeiroNome = null }: {
   const [aberturaMinima, setAberturaMinima] = useState(false);
   const [pulouAbertura, setPulouAbertura] = useState(false);
   // Entrada pós-login (Andre, 2027-01-02): depois de entrar, a
-  // abertura não repete — boas-vindas curta com continuidade para
-  // o Início. Login pelo Google pode reiniciar o app: a marca
-  // guardada no aparelho faz o retorno cair nas boas-vindas.
+  // abertura não repete — transição só visual, sem texto, com
+  // continuidade para o Início. Login pelo Google pode reiniciar
+  // o app: a marca guardada faz o retorno cair nela.
   const [boasVindas, setBoasVindas] = useState(false);
-  // null = ainda lendo a marca no aparelho; a decisão de transição
-  // espera essa leitura (corrida medida na prova: a sessão resolvia
-  // antes e as boas-vindas nunca apareciam).
-  const [loginEmAndamento, setLoginEmAndamento] = useState<boolean | null>(null);
   const telaAnteriorRef = useRef<TelaEntrada | null>(null);
-  useEffect(() => {
-    AsyncStorage.getItem(`lexia:${CHAVE_LOGIN_EM_ANDAMENTO}`)
-      .then((v) => setLoginEmAndamento(!!v))
-      .catch(() => setLoginEmAndamento(false));
-  }, []);
   useEffect(() => {
     if (loginEmAndamento === null) return;
     const anterior = telaAnteriorRef.current;
@@ -494,10 +498,16 @@ function LexiaApp({ sessao, primeiroNome = null }: {
   }, [abertura, telaEntrada, aberturaMinima, pulouAbertura]);
 
   const overlayAberto = planoAberto || perfilAberto || !!leiAberta;
+  // Retorno do Google com app reiniciado: enquanto a sessão confirma,
+  // quem cobre a tela é a entrada visual (segurando), nunca a
+  // abertura marinho de novo.
+  const retornoGoogle = loginEmAndamento === true && telaEntrada === "carregando";
   return (
     <SafeAreaProvider>
       <SafeAreaView style={estilos.tela} edges={["top"]}>
-        <StatusBar style={abertura !== "fora" ? "light" : "dark"} />
+        <StatusBar
+          style={abertura !== "fora" && loginEmAndamento === false ? "light" : "dark"}
+        />
         {telaEntrada !== "app" ? (
           // Login monta desde o primeiro quadro, atrás da abertura
           // opaca enquanto a sessão confirma: a caixa Google/e-mail
@@ -604,13 +614,24 @@ function LexiaApp({ sessao, primeiroNome = null }: {
         {!overlayAberto && !mostrarLogin && telaEntrada === "app" && (
           <BarraAbas ativa={aba} aoTrocar={irPara} revisoesPendentes={revisoesPendentes} />
         )}
-        {boasVindas && telaEntrada === "app" && (
+        {((boasVindas && telaEntrada === "app") || retornoGoogle) && (
           <EntradaPosLogin
-            primeiroNome={primeiroNome}
+            aguardando={retornoGoogle && !boasVindas}
             aoTerminar={() => setBoasVindas(false)}
           />
         )}
-        {abertura !== "fora" && !boasVindas && (
+        {loginEmAndamento === null && abertura !== "fora" && (
+          // Lendo a marca de login no aparelho (instante): fundo claro
+          // cobre o login até saber se é abertura ou entrada visual.
+          <View
+            pointerEvents="none"
+            style={{
+              position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
+              zIndex: 49, backgroundColor: "#f4f6fa",
+            }}
+          />
+        )}
+        {abertura !== "fora" && !boasVindas && loginEmAndamento === false && (
           <Abertura
             saindo={abertura === "saindo"}
             aoTocar={() => setPulouAbertura(true)}

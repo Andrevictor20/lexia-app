@@ -155,9 +155,6 @@ export function Spark({
                 <Text style={estilos.titulo}>Perguntar à IA</Text>
               </View>
               <Text style={estilos.contextoNome}>{contexto.rotulo}</Text>
-              {enviadas.length === 0 && (
-                <Text style={estilos.contextoDetalhe}>{contexto.detalhe}</Text>
-              )}
             </View>
             <Toque
               onPress={fechar}
@@ -224,11 +221,11 @@ export function Spark({
                             : mensagem.resposta.encontrou
                               ? mensagem.resposta.modo === "externa"
                                 ? modoTexto === "resumida"
-                                  ? "Resumo com fonte na lei"
-                                  : "Resposta com fonte na lei"
+                                  ? "Resumo com fonte"
+                                  : "Resposta com fonte"
                                 : modoTexto === "resumida"
-                                  ? "Resumo do artigo, no aparelho"
-                                  : "Artigo integral, no aparelho"
+                                  ? "Resumo do artigo"
+                                  : "Artigo completo"
                               : "Não encontrei na lei"}
                       </Text>
                       {temResumo && (
@@ -260,7 +257,7 @@ export function Spark({
                     </View>
                     {!!mensagem.resposta.contextoUsado && (
                       <Text style={estilos.contextoUsado} accessibilityLiveRegion="polite">
-                        Contexto usado: {mensagem.resposta.contextoUsado}
+                        Contexto: {mensagem.resposta.contextoUsado}
                       </Text>
                     )}
                     <Text
@@ -280,7 +277,7 @@ export function Spark({
                       );
                     })()}
                     {mensagem.aguardandoExterna && (
-                      <Text style={estilos.aguardando}>Refinando com a IA externa…</Text>
+                      <Text style={estilos.aguardando}>Consultando a IA externa…</Text>
                     )}
                     {mensagem.resposta.fontes.length > 0 && (
                       <View style={estilos.fontes}>
@@ -336,8 +333,7 @@ export function Spark({
                       ]} />
                       {reacoes[i] === "denunciar" && (
                         <Text style={estilos.denunciaNota} accessibilityLiveRegion="polite">
-                          Denúncia registrada neste aparelho para revisão da resposta. A fonte
-                          oficial continua sendo o texto da lei citado acima.
+                          Denúncia registrada. Vale o texto da lei citado acima.
                         </Text>
                       )}
                     </View>
@@ -350,10 +346,10 @@ export function Spark({
             {pedindoConsentimento !== null && (
               <Entrada variante="revela" distancia={10}>
               <View style={estilos.consentimento} accessibilityLiveRegion="polite">
-                <Text style={estilos.consentimentoTitulo}>Antes de perguntar à IA externa</Text>
+                <Text style={estilos.consentimentoTitulo}>Usar IA externa?</Text>
                 <Text style={estilos.consentimentoTexto}>
-                  Análise pode ir a um provedor de IA terceiro, só com a pergunta minimizada
-                  e trechos de lei pública. Sem permissão, responde só no aparelho. Revogável no Perfil.
+                  Sua pergunta resumida e trechos da lei vão a um provedor de IA.
+                  Sem permissão, respondo só aqui. Mude no Perfil.
                 </Text>
                 <Toque escala={0.97} accessibilityRole="button" style={estilos.consentimentoBotao}
                   onPress={() => {
@@ -369,7 +365,7 @@ export function Spark({
                     gravarConsentimento(AsyncStorage, "so-aparelho");
                     enviar(pedindoConsentimento, "local");
                   }}>
-                  <Text style={estilos.consentimentoClaroTexto}>Responder só no aparelho</Text>
+                  <Text style={estilos.consentimentoClaroTexto}>Só neste aparelho</Text>
                 </Toque>
               </View>
               </Entrada>
@@ -435,7 +431,6 @@ const estilos = StyleSheet.create({
     alignItems: "center", justifyContent: "center",
   },
   contextoNome: { fontFamily: fontes.interfaceNegrito, fontSize: 13, lineHeight: 18, color: cores.ia, marginTop: 4 },
-  contextoDetalhe: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 2 },
   rolagem: { flex: 1, minHeight: 0 },
   rolagemConteudo: { paddingTop: 16, paddingBottom: 24 },
   divisorTopo: { borderTopWidth: 1, borderTopColor: cores.linha },

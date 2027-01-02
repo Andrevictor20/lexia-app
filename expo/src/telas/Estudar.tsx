@@ -113,15 +113,14 @@ function AjudaLocal({
       <View style={estilos.ajudaCaixa} accessibilityLiveRegion="polite">
         <View style={estilos.ajudaCabecalho}>
           <Icone nome="spark" tamanho={16} cor={cores.ia} />
-          <Text style={estilos.ajudaTitulo}>Ajuda da Lexia · no aparelho</Text>
+          <Text style={estilos.ajudaTitulo}>Ajuda da Lexia</Text>
         </View>
         <Text style={estilos.ajudaTexto}>
           Seu ponto a reforçar aqui é {area} ({refArtigo}). {porque}
         </Text>
         <Text style={estilos.feedbackTrecho}>“{trechoDoArtigo(leiId, numero)}” — {refArtigo}</Text>
         <Text style={estilos.ajudaFonte}>
-          Gerado no aparelho a partir do artigo citado do pacote de leis — nada foi enviado
-          para fora. Este artigo entrou na sua fila de revisão espaçada.
+          Gerado no aparelho, sem enviar nada. Artigo na sua fila de revisão.
         </Text>
         <Toque escala={0.97}
           onPress={() => abrirArtigo(leiId, indiceDoNumero(leiId, numero))}
@@ -447,7 +446,7 @@ function CartaoDiscursiva({
         <Text style={estilos.botaoVioletaTexto}>Corrigir pela rubrica</Text>
       </Toque>
       <Text style={estilos.notaHonesta}>
-        Correção por rubrica local: confere os pontos que a banca cobraria e o fundamento.
+        Confere os pontos da banca e o fundamento no artigo.
       </Text>
     </View>
   );
@@ -631,8 +630,7 @@ function QuizSessao({
                   </Entrada>
                 )}
                 <Text style={estilos.notaHonesta}>
-                  Questões reais de prova oficial e autorais da Lexia, ligadas a artigos do
-                  pacote. Erros viram revisão espaçada e ponto fraco.
+                  Questões reais e autorais, ligadas a artigos. Erros viram revisão.
                 </Text>
               </View>
             ) : (
@@ -645,10 +643,10 @@ function QuizSessao({
                 </Entrada>
                 <Text style={estilos.placarTexto}>
                   {diagnostico
-                    ? "Agora o plano de hoje sabe por onde começar: ele mira primeiro os assuntos com mais erro, e sobe o nível conforme você acerta."
+                    ? "O plano de hoje mira primeiro onde você mais erra."
                     : acertos === total
-                      ? "Tudo certo nesta sessão. O nível sobe com acertos seguidos; a próxima sessão puxa um pouco mais."
-                      : "Os erros viraram revisão espaçada e ponto fraco. A próxima sessão volta neles antes de avançar."}
+                      ? "Tudo certo. A próxima sessão puxa um pouco mais."
+                      : "Erros viraram revisão. A próxima sessão volta neles."}
                 </Text>
                 {!!sessao?.focoAssunto && (
                   <Text style={estilos.quizExplicacao}>
@@ -928,7 +926,6 @@ export function Estudar({
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagem}>
         <DeslizaAoTrocar chave={config.objetivo}>
           <Text style={estilos.tituloPagina}>{objetivoAtual.rotulo}</Text>
-          <Text style={estilos.subPagina}>{objetivoAtual.descricao}</Text>
         </DeslizaAoTrocar>
 
         <View style={estilos.numeros}>
@@ -957,8 +954,7 @@ export function Estudar({
             <View style={estilos.diagCard}>
               <Text style={estilos.diagTitulo}>Diagnóstico inicial · 5 questões</Text>
               <Text style={estilos.diagTexto}>
-                Responda 5 questões rápidas para a Lexia descobrir seus pontos fortes e fracos
-                e montar o plano de hoje no seu nível. Você pode pular e configurar depois.
+                Para montar seu plano no seu nível. Pode pular.
               </Text>
               <View style={estilos.diagBotoes}>
                 <Toque escala={0.97}
@@ -1015,8 +1011,7 @@ export function Estudar({
                 </View>
                 {stats.vazio ? (
                   <Text style={estilos.ajudaTexto}>
-                    Ainda não há respostas suas para analisar. Faça o diagnóstico de 5 questões
-                    e o plano passa a mirar seus pontos fracos reais.
+                    Faça o diagnóstico de 5 questões para o plano mirar seus pontos fracos.
                   </Text>
                 ) : (
                   <>
@@ -1026,7 +1021,7 @@ export function Estudar({
                         : ""}
                       {questaoFraca
                         ? `O artigo que mais caiu nas suas respostas foi ${questaoFraca.ref}: ${questaoFraca.porque}`
-                        : "Sem erro registrado até aqui — a sessão de hoje sobe o nível para continuar desafiando."}
+                        : "Sem erro até aqui — hoje o nível sobe."}
                     </Text>
                     {!!questaoFraca && (
                       <>
@@ -1044,8 +1039,7 @@ export function Estudar({
                   </>
                 )}
                 <Text style={estilos.ajudaFonte}>
-                  Gerado no aparelho a partir do seu histórico e dos artigos do pacote — nada
-                  foi enviado para fora.
+                  Gerado no aparelho, sem enviar nada.
                 </Text>
               </View>
             </Entrada>
@@ -1065,7 +1059,7 @@ export function Estudar({
               <Text style={estilos.mapaMeta}>
                 {totalMarcados
                   ? [...config.assuntos.map(rotuloAssunto), ...config.assuntosProprios].join(" · ")
-                  : "Nenhum assunto marcado — a sessão usa o banco inteiro"}
+                  : "Nenhum assunto marcado — banco inteiro"}
                 {config.objetivo === "concurso"
                   ? ` · ${rotuloBanca(config.banca)} · ${rotuloTipo(config.tipo)}`
                   : config.objetivo !== "oab1"
@@ -1107,8 +1101,7 @@ export function Estudar({
                   Assuntos que vão cair · {totalMarcados} marcado(s)
                 </Text>
                 <Text style={estilos.notaHonesta}>
-                  Marque exatamente o que vai cair na sua prova. Plano, sessão, questão do
-                  dia e simulado passam a mirar só esses assuntos.
+                  Marque o que cai na sua prova. O estudo mira só esses assuntos.
                 </Text>
                 <TextInput
                   style={estilos.buscaAssunto}
@@ -1124,7 +1117,7 @@ export function Estudar({
                 <Grupo style={estilos.grupoPlano}>
                   {assuntosFiltrados.length === 0 ? (
                     <Text style={[estilos.filaMeta, { paddingVertical: 12 }]}>
-                      Nenhum assunto com esse nome. Adicione como assunto próprio abaixo.
+                      Nenhum assunto com esse nome. Adicione abaixo.
                     </Text>
                   ) : (
                     assuntosFiltrados.map((a, i) => (
@@ -1185,8 +1178,7 @@ export function Estudar({
                 </View>
                 {config.assuntosProprios.length > 0 && (
                   <Text style={estilos.notaHonesta}>
-                    Assunto próprio entra no seu plano como lembrete; questão autoral dele só
-                    aparece quando o banco tiver — a Lexia não inventa questão.
+                    Assunto próprio vira lembrete; questão só quando o banco tiver.
                   </Text>
                 )}
 
@@ -1206,8 +1198,7 @@ export function Estudar({
                       ))}
                     </Grupo>
                     <Text style={estilos.notaHonesta}>
-                      O banco mistura questões reais de prova oficial (fonte citada em cada uma)
-                      e autorais da Lexia no estilo da banca escolhida, rotuladas uma a uma.
+                      Questões reais vêm com a fonte; as autorais, no estilo da banca.
                     </Text>
                   </>
                 )}
@@ -1249,7 +1240,7 @@ export function Estudar({
         {stats.vazio ? (
           <EstadoVazio
             titulo="Ainda sem respostas"
-            texto="Ainda sem respostas — responda a primeira questão para ver seu desempenho aqui."
+            texto="Responda a primeira questão para ver seu desempenho."
             acao="Responder a primeira questão"
             aoAgir={() => iniciarSessao(!config.diagnosticoFeito)}
           />
@@ -1296,7 +1287,7 @@ export function Estudar({
               })}
             </View>
             <Text style={estilos.notaHonesta}>
-              Altura = questões respondidas no dia; parte verde = acertos.
+              Verde = acertos.
             </Text>
 
             {barrasAssunto.length > 0 && (
@@ -1348,13 +1339,13 @@ export function Estudar({
           </View>
         )}
 
-        <SecHead titulo="Hoje, numa fila só" meta="revisão + trilha + questões" />
+        <SecHead titulo="Hoje, numa fila só" />
         <Grupo style={estilos.grupoPlano}>
           {fila.length === 0 ? (
             <View style={estilos.filaVazia}>
               <Text style={estilos.filaTitulo}>Nada vencido hoje.</Text>
               <Text style={estilos.filaMeta}>
-                Salve ou leia um artigo e ele entra na fila de revisão espaçada.
+                Salve ou leia um artigo e ele entra aqui.
               </Text>
               <Toque escala={0.97}
                 onPress={() => irPara("leis")}
@@ -1514,7 +1505,7 @@ export function Estudar({
           )}
         </View>
 
-        <SecHead titulo="Treinar mais" meta="discursiva · simulado · pontos fracos" />
+        <SecHead titulo="Treinar mais" />
         <Toque escala={0.97}
           onPress={() => setDiscursivaAberta(true)}
           accessibilityRole="button"
@@ -1552,12 +1543,12 @@ export function Estudar({
         {historico.length === 0 ? (
           <EstadoVazio
             titulo="Sem mapa de pontos fracos ainda."
-            texto="Responda questões ou o simulado e os erros viram mapa por matéria e por artigo, para refazer focado."
+            texto="Erros no estudo viram mapa aqui, para refazer focado."
           />
         ) : fracos.length === 0 ? (
           <EstadoVazio
             titulo="Nenhum ponto fraco até aqui."
-            texto={`Você respondeu ${historico.length} questão(ões) sem erro registrado. O mapa cresce com o banco autoral ligado aos artigos.`}
+            texto={`${historico.length} questão(ões) sem erro. Continue treinando.`}
           />
         ) : (
           <Grupo style={estilos.grupoPlano}>
@@ -1570,7 +1561,7 @@ export function Estudar({
                   i < fracos.length - 1 && estilos.divisor]}>
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={estilos.mapaArea}>{q.area} · {q.ref}</Text>
-                  <Text style={estilos.mapaMeta}>{q.erros} erro(s) registrado(s) · refazer focado</Text>
+                  <Text style={estilos.mapaMeta}>{q.erros} erro(s) · refazer</Text>
                 </View>
                 <Text style={estilos.fracoAcao}>Abrir artigo</Text>
               </Toque>
@@ -1586,7 +1577,7 @@ export function Estudar({
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={estilos.plusTitulo}>Estudo completo, sem trava hoje.</Text>
             <Text style={estilos.plusMeta}>
-              Fila, trilha, simulado e IA de estudo: o que o Plus acrescenta quando existir.
+              O que o Plus acrescenta quando existir.
             </Text>
           </View>
           <View style={{ alignItems: "flex-end", minWidth: 88 }}>
@@ -1778,8 +1769,7 @@ function Simulado({
                       />
                     </DeslizaAoTrocar>
                     <Text style={estilos.notaHonesta}>
-                      Questões reais de prova oficial e autorais da Lexia, ligadas a artigos do
-                      pacote. Erros viram revisão espaçada e ponto fraco.
+                      Questões reais e autorais, ligadas a artigos. Erros viram revisão.
                     </Text>
                   </View>
                 ) : (
@@ -1792,8 +1782,8 @@ function Simulado({
                     </Entrada>
                     <Text style={estilos.placarTexto}>
                       {acertos === questoes.length
-                        ? "Tudo certo neste simulado curto. O mapa de pontos fracos ficou limpo."
-                        : "Os erros viraram pontos fracos por matéria e por artigo, logo abaixo do simulado na tela Estudar."}
+                        ? "Tudo certo neste simulado."
+                        : "Erros viraram pontos fracos, logo abaixo no Estudar."}
                     </Text>
                     <Toque escala={0.97}
                       onPress={fechar}
@@ -1817,7 +1807,6 @@ const estilos = StyleSheet.create({
     fontFamily: fontes.interfaceForte, fontSize: 30, letterSpacing: -0.9,
     color: cores.tinta, marginTop: 20,
   },
-  subPagina: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta2, marginTop: 8 },
   grupoPlano: { borderRadius: 16, shadowOpacity: 0, elevation: 0 },
   numeros: {
     flexDirection: "row", marginTop: 16, paddingVertical: 14,

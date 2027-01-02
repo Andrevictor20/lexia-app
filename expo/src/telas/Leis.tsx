@@ -41,7 +41,7 @@ export function Leis({ abrirArtigo, aoMudarArea }: {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagem}>
         <TituloTela
           titulo="A lei inteira, no bolso"
-          contexto={`${leisLista.length} leis conferidas no Planalto, para ler e buscar sem internet.`}
+          contexto={`${leisLista.length} leis do Planalto, sem internet.`}
         />
         <Entrada indice={1} variante="escala">
         <View style={estilos.armazenamento}>
@@ -55,14 +55,13 @@ export function Leis({ abrirArtigo, aoMudarArea }: {
               <Text style={estilos.armazenamentoUnidade}> MB</Text>
             </View>
             <Text style={estilos.armazenamentoRotulo}>
-              <Text style={estilos.armazenamentoForte}>no aparelho.</Text>
-              {"\n"}Ler e buscar até sem internet.
+              <Text style={estilos.armazenamentoForte}>no aparelho</Text>
             </Text>
           </View>
           <Text style={estilos.armazenamentoNota}>
             {areasNoPacote >= AREAS.length - 1
-              ? `Todas as ${AREAS.length - 1} áreas já no pacote · ${leisLista.length} leis.`
-              : `${areasNoPacote} de ${AREAS.length - 1} áreas já no pacote · ${leisLista.length} ${leisLista.length === 1 ? "lei" : "leis"}; as outras chegam em atualizações.`}
+              ? `${AREAS.length - 1} áreas · ${leisLista.length} leis`
+              : `${areasNoPacote} de ${AREAS.length - 1} áreas · ${leisLista.length} ${leisLista.length === 1 ? "lei" : "leis"}; o resto chega em atualizações.`}
           </Text>
         </View>
         </Entrada>
@@ -83,7 +82,7 @@ export function Leis({ abrirArtigo, aoMudarArea }: {
                 style={[estilos.areaLinha, ativa && estilos.areaLinhaAtiva]}>
                 <Text style={[estilos.areaNome, ativa && estilos.areaNomeAtivo]} numberOfLines={1}>{a}</Text>
                 <Text style={[estilos.areaMeta, ativa && estilos.areaMetaAtiva]}>
-                  {total > 0 ? `${total} ${total === 1 ? "lei" : "leis"}` : "em atualização"}
+                  {total > 0 ? `${total} ${total === 1 ? "lei" : "leis"}` : "em breve"}
                 </Text>
                 {ativa && (
                   <PopAoMudar chave={ativa}>
@@ -98,14 +97,14 @@ export function Leis({ abrirArtigo, aoMudarArea }: {
 
         <SecHead
           titulo={area === "Todas" ? "Todas as leis" : area}
-          meta={`${lista.length} ${lista.length === 1 ? "lei" : "leis"} · data = última conferência`}
+          meta={`${lista.length} ${lista.length === 1 ? "lei" : "leis"}`}
         />
         <DeslizaAoTrocar chave={area}>
         {lista.length === 0 ? (
           <EstadoVazio
-            titulo={`${area} ainda não entrou no pacote.`}
-            texto={`Hoje o aparelho guarda ${leisLista.length} ${leisLista.length === 1 ? "lei" : "leis"} (${areasPresentes.join(", ")}), conferidas na fonte oficial. Esta área ainda vai chegar — sem fingir que já está aqui.`}
-            acao="Ver as leis que já tem"
+            titulo={`${area} ainda não chegou.`}
+            texto={`Hoje são ${leisLista.length} ${leisLista.length === 1 ? "lei" : "leis"}: ${areasPresentes.join(", ")}. Esta área chega em atualização.`}
+            acao="Ver as leis"
             aoAgir={() => setArea("Todas")}
           />
         ) : (

@@ -134,7 +134,7 @@ export function BancoQuestoesOffline({ logado, obterToken }: {
     try {
       setEstado(await apagarDownload(AsyncStorage));
       setConfirmarApagar(false);
-      setRecado("Download apagado. O Estudar volta a usar o banco que já vem no app.");
+      setRecado("Download apagado.");
     } finally {
       ocupadoRef.current = false;
     }
@@ -147,10 +147,8 @@ export function BancoQuestoesOffline({ logado, obterToken }: {
   return (
     <View style={estilos.cartao}>
       <Text style={estilos.texto}>
-        O banco de questões fica no servidor e você baixa para este aparelho:
-        enunciado, alternativas, gabarito e explicação das áreas escolhidas.
-        Sem rede, o Estudar usa o que foi baixado; sem download, usa o banco
-        que já vem no app. Questão nova chega na atualização, sem trocar o app.
+        Baixe as áreas que quiser para estudar sem internet. Sem download,
+        o Estudar usa as questões que já vêm no app.
       </Text>
 
       {estado && estado.total > 0 ? (
@@ -164,16 +162,15 @@ export function BancoQuestoesOffline({ logado, obterToken }: {
         </View>
       ) : (
         <Text style={estilos.estadoTexto}>
-          Nada baixado ainda — o Estudar está usando o banco embutido
-          ({QUESTOES.length} questões).
+          Nada baixado ainda — usando as {QUESTOES.length} questões do app.
         </Text>
       )}
 
       {!catalogo && (
         <Text style={estilos.nota}>
           {catalogoErro
-            ? `${catalogoErro} Os tamanhos abaixo são estimativa pelo banco embutido.`
-            : "Tamanhos estimados pelo banco embutido; o servidor confirma ao baixar."}
+            ? `${catalogoErro} Tamanhos estimados.`
+            : "Tamanhos estimados."}
         </Text>
       )}
 
@@ -244,14 +241,14 @@ export function BancoQuestoesOffline({ logado, obterToken }: {
             style={[temAtualizacao ? estilos.botaoClaro : estilos.botao,
               (!logado || totalEscolhido === 0) && estilos.botaoDesligado]}
             onPress={() => baixar(false)}
-            accessibilityLabel={`Baixar para offline: ${totalEscolhido} questões, cerca de ${formatarTamanho(bytesEscolhidos)}`}>
+            accessibilityLabel={`Baixar sem internet: ${totalEscolhido} questões, cerca de ${formatarTamanho(bytesEscolhidos)}`}>
             <Text style={temAtualizacao ? estilos.botaoClaroTexto : estilos.botaoTexto}>
               {estado && estado.total > 0 ? "Baixar de novo" : "Baixar para usar sem internet"} ·{" "}
               {totalEscolhido} questões · ~{formatarTamanho(bytesEscolhidos)}
             </Text>
           </Toque>
           {!logado && (
-            <Text style={estilos.nota}>Entre na sua conta para baixar o banco.</Text>
+            <Text style={estilos.nota}>Entre na conta para baixar.</Text>
           )}
         </>
       )}
@@ -261,7 +258,7 @@ export function BancoQuestoesOffline({ logado, obterToken }: {
           <Entrada distancia={6} variante="revela">
             <Text style={estilos.nota}>
               Apagar as {estado.total} questões baixadas ({formatarTamanho(estado.bytes)})?
-              O banco embutido continua no app e você pode baixar de novo quando quiser.
+              Você pode baixar de novo quando quiser.
             </Text>
             <Toque escala={0.97} accessibilityRole="button" style={estilos.botaoPerigo}
               onPress={apagar} accessibilityLabel="Confirmar apagar download das questões">

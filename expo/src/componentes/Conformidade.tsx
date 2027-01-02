@@ -15,27 +15,27 @@ import {
 const SECOES: { titulo: string; texto: string }[] = [
   {
     titulo: "Não é aconselhamento jurídico",
-    texto: "A Lexia mostra o texto oficial da lei e explicações de estudo. Isso é informação, não aconselhamento jurídico, e não substitui um advogado. Para o seu caso concreto, procure um profissional ou a Defensoria Pública.",
+    texto: "A Lexia mostra a lei oficial e explicações de estudo. Não substitui um advogado: para o seu caso, procure um profissional ou a Defensoria Pública.",
   },
   {
     titulo: "O que fica no aparelho",
-    texto: "Salvos, lidos, grifos, notas, revisões e estudo ficam neste aparelho e guardados na sua conta. As leis funcionam sem internet. Apagar os dados do app nas configurações do sistema remove os dados locais.",
+    texto: "Salvos, lidos, grifos, notas, revisões e estudo ficam neste aparelho e na sua conta. As leis funcionam sem internet.",
   },
   {
     titulo: "Sua conta",
-    texto: "Para usar a Lexia é preciso entrar com Google ou código por e-mail (Clerk); salvos, lidos, revisões e estudo ficam guardados para acompanhar você entre aparelhos. Você pode sair da conta e excluir a conta dentro do app, na página de perfil; sair volta à tela de login e excluir apaga a conta e os dados guardados, sem desativação disfarçada.",
+    texto: "É preciso entrar com Google ou código por e-mail. No Perfil você sai da conta ou exclui a conta e os dados guardados, de forma definitiva.",
   },
   {
     titulo: "Inteligência artificial",
-    texto: "Situações simples respondem no aparelho, a partir do texto da lei. Quando uma pergunta precisa de análise, a Lexia pede sua permissão antes de enviar a pergunta minimizada (sem e-mail, documento, telefone ou segredo) e trechos de lei pública ao provedor de IA. Sem permissão, a resposta continua local. Você pode revogar ou permitir de novo a qualquer momento no Perfil, na seção Privacidade e seus dados, e nesta folha. Toda resposta cita a fonte; você pode denunciar uma resposta pelo botão Denunciar na folha da IA.",
+    texto: "Situações simples respondem no aparelho. Para análise, a Lexia pede permissão antes de enviar a pergunta resumida (sem e-mail, documento, telefone ou segredo) e trechos da lei ao provedor de IA. Sem permissão, responde só aqui. Mude quando quiser no Perfil. Toda resposta cita a fonte e pode ser denunciada.",
   },
   {
     titulo: "Permissões",
-    texto: "A Lexia pede só acesso à internet (sua conta, seus dados guardados, leis novas e IA com sua permissão). Não pede localização, câmera, microfone, contatos nem arquivos.",
+    texto: "Só internet. Não pede localização, câmera, microfone, contatos nem arquivos.",
   },
   {
     titulo: "Fonte e conferência",
-    texto: "O texto da lei vem do Planalto, fonte oficial, com data de última conferência em cada lei. Se algo divergir da fonte oficial, vale a fonte oficial.",
+    texto: "A lei vem do Planalto, com a data de conferência em cada uma. Se divergir da fonte oficial, vale a fonte oficial.",
   },
 ];
 
@@ -60,17 +60,17 @@ export function ControleConsentimentoIA() {
     if (ok) {
       setConsentimento(novo);
       setRecado(novo === "permitiu"
-        ? "Permitido. A próxima pergunta de análise já pode usar a IA externa."
-        : "Revogado. A partir de agora a IA responde só neste aparelho.");
+        ? "Permitido: a IA externa já pode ser usada."
+        : "Revogado: a IA responde só neste aparelho.");
     } else {
-      setRecado("Não consegui guardar essa escolha neste aparelho. Tente de novo.");
+      setRecado("Não consegui guardar. Tente de novo.");
     }
   };
   return (
     <View style={estilos.controle}>
       <Text style={estilos.controleTitulo}>IA externa: sua permissão</Text>
       <Text style={estilos.controleTexto} accessibilityLiveRegion="polite">
-        {carregou ? rotuloConsentimento(consentimento) : "Lendo sua escolha neste aparelho…"}
+        {carregou ? rotuloConsentimento(consentimento) : "Lendo sua escolha…"}
       </Text>
       <View style={estilos.controleBotoes}>
         <Toque escala={0.97} accessibilityRole="button"
@@ -109,10 +109,7 @@ export function BotaoPrivacidade({ rotulo = "Privacidade e termos" }: { rotulo?:
         {(fechar) => (
           <ScrollView showsVerticalScrollIndicator={false}>
             <Text style={estilos.titulo}>Privacidade e termos</Text>
-            <Text style={estilos.sub}>
-              Em linguagem simples. A versão publicada na web entra quando o domínio da Lexia existir;
-              até lá, vale este texto dentro do app.
-            </Text>
+            <Text style={estilos.sub}>Em linguagem simples.</Text>
             {SECOES.map((s) => (
               <View key={s.titulo} style={estilos.secao}>
                 <Text style={estilos.secaoTitulo}>{s.titulo}</Text>

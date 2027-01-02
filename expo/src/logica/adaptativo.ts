@@ -420,7 +420,7 @@ export function planoDoDia(args: {
 
   if (historico.length === 0 && !config.diagnosticoFeito) {
     passos.push(
-      "Fazer a sessão de diagnóstico (5 questões) para a Lexia medir seu ponto de partida.",
+      "Fazer o diagnóstico (5 questões).",
     );
   } else if (areaFraca !== null && pior.erros > 0) {
     const assuntoFraco =
@@ -439,31 +439,31 @@ export function planoDoDia(args: {
   } else {
     passos.push(
       config.assuntos.length > 0
-        ? "Sessão de 5 questões dos assuntos que você marcou, começando pelas que você ainda não respondeu."
-        : "Sessão de 5 questões para avançar no banco, começando pelas que você ainda não respondeu.",
+        ? "Sessão de 5 questões dos seus assuntos."
+        : "Sessão de 5 questões novas.",
     );
   }
 
   if (config.tipo === "discursiva" || config.objetivo === "oab2") {
     passos.push(
       config.objetivo === "oab2"
-        ? "Treinar uma questão discursiva com correção por rubrica, no caminho da peça da 2ª fase."
-        : "Treinar uma questão discursiva com correção por rubrica.",
+        ? "Treinar discursiva, no caminho da peça."
+        : "Treinar uma discursiva.",
     );
   }
 
   if (config.assuntosProprios.length > 0) {
     passos.push(
-      `Ler na lei os seus assuntos próprios: ${config.assuntosProprios.join(", ")}.`,
+      `Ler seus assuntos próprios: ${config.assuntosProprios.join(", ")}.`,
     );
   }
 
   const explicacao =
     historico.length === 0
-      ? `Plano para ${rotuloObjetivo}: primeiro medir onde você está, sem inventar desempenho.`
+      ? `Plano para ${rotuloObjetivo}: primeiro medir onde você está.`
       : areaFraca !== null && pior.erros > 0
-        ? `Plano para ${rotuloObjetivo}, montado do seu histórico real: o foco vai para onde você mais erra.`
-        : `Plano para ${rotuloObjetivo}, montado do seu histórico real: avançar sem repetir o que você já domina.`;
+        ? `Plano para ${rotuloObjetivo}: foco onde você mais erra.`
+        : `Plano para ${rotuloObjetivo}: avançar sem repetir o que você já domina.`;
 
   return { titulo: `Plano de hoje · ${rotuloObjetivo}`, explicacao, passos };
 }

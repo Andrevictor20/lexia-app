@@ -17,20 +17,16 @@ const PERIODOS = [
 
 const COMPARACAO: { recurso: string; free: string; plus: string }[] = [
   { recurso: "Leis sem internet", free: "Completa", plus: "Completa" },
-  { recurso: "Busca, sumário, grifo, nota e salvar", free: "Sem limite", plus: "Sem limite" },
+  { recurso: "Busca, grifo, nota e salvar", free: "Sem limite", plus: "Sem limite" },
   { recurso: "Linguagem simples e prova de atualização", free: "Incluídas", plus: "Incluídas" },
-  {
-    recurso: "IA — spark contextual, com fonte",
-    free: "Spark em todas as telas e IA no artigo · 20/dia",
-    plus: "Spark no estudo, tutor do erro e discursiva · 1.000/mês",
-  },
+  { recurso: "IA com fonte", free: "20/dia", plus: "1.000/mês" },
   {
     recurso: "Modo estudo OAB/concurso",
     free: "—",
-    plus: "Fila do dia, trilha, questões, revisão espaçada, simulado",
+    plus: "Fila, trilha, questões, simulado",
   },
-  { recurso: "Lei que mudou", free: "Aviso na lei", plus: "Vira estudo: antes/depois + questão nova" },
-  { recurso: "Conta e anúncios", free: "Conta gratuita, sem anúncio", plus: "Sem anúncio" },
+  { recurso: "Lei que mudou", free: "Aviso na lei", plus: "Antes/depois + questão nova" },
+  { recurso: "Conta e anúncios", free: "Grátis, sem anúncio", plus: "Sem anúncio" },
 ];
 
 export function Plano({ voltar }: { voltar: () => void }) {
@@ -57,8 +53,7 @@ export function Plano({ voltar }: { voltar: () => void }) {
             <Marca tamanho={32}>aprovação.</Marca>
           </View>
           <Text style={estilos.subtitulo}>
-            Fila do dia, trilha pelo edital, simulado e IA de estudo — por cima da lei
-            completa e gratuita, nunca no lugar dela.
+            Fila do dia, trilha, simulado e IA de estudo.
           </Text>
         </Entrada>
 
@@ -66,7 +61,7 @@ export function Plano({ voltar }: { voltar: () => void }) {
           <AcendeAoMudar chave={atual.id} cor="rgba(255,228,92,0.20)" raio={raios.grande}>
           <View style={estilos.precoCartao}>
             <Text style={estilos.precoParagrafo}>§</Text>
-            <Text style={estilos.precoRotulo}>LEXIA PLUS · VALORES PREVISTOS</Text>
+            <Text style={estilos.precoRotulo}>VALORES PREVISTOS</Text>
             <DeslizaAoTrocar chave={atual.id}>
             <View style={estilos.precoLinha}>
               <PopAoMudar chave={atual.id}>
@@ -85,15 +80,14 @@ export function Plano({ voltar }: { voltar: () => void }) {
               <Text style={estilos.comprarTexto}>Plus ainda não está à venda</Text>
             </Toque>
             <Text style={estilos.fino}>
-              Nada é cobrado hoje e nenhum recurso está trancado. Quando o Plus existir, a
-              compra de bem digital dentro da loja usa o sistema da própria loja,{" "}
-              <Text style={estilos.finoForte}>sem renovação automática</Text> escondida.
+              Nada é cobrado hoje.{" "}
+              <Text style={estilos.finoForte}>Sem renovação automática.</Text>
             </Text>
           </View>
           </AcendeAoMudar>
         </Entrada>
 
-        <SecHead titulo="Free × Plus" meta="como fica quando o Plus existir" />
+        <SecHead titulo="Free × Plus" />
         <View style={estilos.comparacao}>
           <View style={[estilos.comparacaoLinha, estilos.comparacaoCabeca]}>
             <Text style={[estilos.comparacaoColuna, estilos.comparacaoCabecaTexto]}>Free</Text>
@@ -125,8 +119,7 @@ export function Plano({ voltar }: { voltar: () => void }) {
             <Text style={estilos.cotaValor}>Free 20/dia · Plus 1.000/mês</Text>
           </View>
           <Text style={estilos.cotaNota}>
-            Só consome ao gerar resposta com fonte — ler, buscar e abrir a fonte não consomem.
-            O saldo aparece só aqui e na folha da IA.
+            Só conta resposta com fonte. Saldo só aqui e na IA.
           </Text>
         </View>
         </Entrada>
@@ -135,8 +128,7 @@ export function Plano({ voltar }: { voltar: () => void }) {
         <View style={estilos.cancelar}>
           <Text style={estilos.cancelarTitulo}>Cancelar em 2 toques</Text>
           <Text style={estilos.cancelarTexto}>
-            Quando houver Plus ativo, o cancelamento fica aqui, sem letra miúda e sem
-            prender seus salvos: a lei e a biblioteca continuam suas no Free.
+            O cancelamento fica aqui, sem letra miúda. Seus salvos continuam no Free.
           </Text>
           <Toque escala={0.97} onPress={() => setAviso("cancelar")} accessibilityRole="button"
             style={estilos.botaoPerigo}>
@@ -153,8 +145,8 @@ export function Plano({ voltar }: { voltar: () => void }) {
         </Text>
         <Text style={estilos.folhaTexto}>
           {aviso === "compra"
-            ? "Hoje nenhum valor é cobrado e nenhum recurso está trancado atrás do Plus. Quando ele existir, bem digital vendido dentro da App Store ou da Play Store usa a compra da própria loja — a Lexia não vende por fora dentro do app. Valores previstos, sujeitos a mudança."
-            : "Não há Plus ativo nem cobrança: não há nada para cancelar. Quando o Plus existir, o cancelamento fica aqui, em 2 toques, sem letra miúda."}
+            ? "Nada é cobrado hoje e nada está trancado. Na loja, a compra usa o sistema da própria loja. Valores previstos."
+            : "Não há Plus ativo nem cobrança. Quando existir, cancela aqui em 2 toques."}
         </Text>
         <Toque escala={0.97} onPress={() => setAviso(null)} accessibilityRole="button"
           style={estilos.botaoMarinho}>

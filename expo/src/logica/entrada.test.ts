@@ -42,6 +42,21 @@ test("confirmando sessão não pisca login; demorando, login", () => {
   );
 });
 
+test("retorno do Google: espera esgotada não pisca o login", () => {
+  assert.equal(
+    decidirEntrada({
+      ...base, sessaoCarregada: false, esperaEsgotada: true,
+      loginEmAndamento: true,
+    }),
+    "carregando",
+  );
+  // Sessão confirmada sem login (cancelou no Google): login normal.
+  assert.equal(
+    decidirEntrada({ ...base, sessaoCarregada: true, loginEmAndamento: true }),
+    "login",
+  );
+});
+
 test("sem Clerk configurado, login honesto sem saída sem conta", () => {
   assert.equal(
     decidirEntrada({ ...base, clerkLigado: false, sessaoCarregada: false }),

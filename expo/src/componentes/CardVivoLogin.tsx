@@ -282,7 +282,6 @@ function Cena({ indice, ativa, totalArtigos }: {
             </View>
           </Entrada>
         </View>
-        <Text style={estilos.legenda}>Você descreve a situação; a Lexia pousa no artigo exato.</Text>
       </View>
     );
   }
@@ -323,7 +322,6 @@ function Cena({ indice, ativa, totalArtigos }: {
             </View>
           </Entrada>
         </View>
-        <Text style={estilos.legenda}>Questões com o trecho da lei do lado, para conferir na fonte.</Text>
       </View>
     );
   }
@@ -354,7 +352,6 @@ function Cena({ indice, ativa, totalArtigos }: {
             </View>
           </Entrada>
         </View>
-        <Text style={estilos.legenda}>O spark responde a partir da lei e cita o artigo, sempre.</Text>
       </View>
     );
   }
@@ -384,9 +381,8 @@ function Cena({ indice, ativa, totalArtigos }: {
               </View>
               <View style={estilos.salvoTextos}>
                 <Text style={estilos.salvoTitulo} numberOfLines={1}>
-                  Sincronizado entre aparelhos
+                  Guardado na sua conta
                 </Text>
-                <Text style={estilos.salvoSub}>Salvos e revisões mesclam, sem apagar nada</Text>
               </View>
             </View>
           </View>
@@ -397,7 +393,7 @@ function Cena({ indice, ativa, totalArtigos }: {
       <View style={estilos.numeros}>
         <View style={estilos.numero}>
           <NumeroContando valor={leisLista.length} style={estilos.numeroValor} />
-          <Text style={estilos.numeroRotulo}>leis no pacote</Text>
+          <Text style={estilos.numeroRotulo}>leis</Text>
         </View>
         <View style={estilos.divisor} />
         <View style={estilos.numero}>
@@ -406,7 +402,7 @@ function Cena({ indice, ativa, totalArtigos }: {
             formatar={(n) => Math.round(n).toLocaleString("pt-BR")}
             style={estilos.numeroValor}
           />
-          <Text style={estilos.numeroRotulo}>artigos offline</Text>
+          <Text style={estilos.numeroRotulo}>artigos</Text>
         </View>
         <View style={estilos.divisor} />
         <View style={estilos.numero}>
@@ -456,10 +452,6 @@ const estilos = StyleSheet.create({
     letterSpacing: -1.1, color: "#f7f2e6", marginTop: 8,
   },
   tituloLinha: { flexDirection: "row", alignItems: "baseline", flexWrap: "wrap", gap: 10 },
-  legenda: {
-    fontFamily: fontes.interface, fontSize: 14, lineHeight: 20,
-    color: cores.sobreMarinho, marginTop: 12, maxWidth: 300,
-  },
   buscaMini: {
     marginTop: 16, minHeight: 46, flexDirection: "row", alignItems: "center", gap: 10,
     paddingHorizontal: 16, borderRadius: 999, backgroundColor: cores.superficie,

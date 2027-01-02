@@ -47,15 +47,15 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
 
   const sincronizarAgora = async () => {
     if (ocupadoRef.current) return;
-    if (!supa || !user) { setRecado("Guardar na conta ainda não está ligado neste aparelho."); return; }
+    if (!supa || !user) { setRecado("Guardar na conta indisponível agora."); return; }
     setOcupado(true);
     try {
       const token = await getToken();
       const final = token
         ? await sincronizar(supa, token, user.id, await pacoteAtual())
         : null;
-      if (final) { aplicarSync(final); setRecado("Pronto: seus dados estão guardados na sua conta."); }
-      else setRecado("Não consegui guardar na sua conta agora. Nada se perdeu neste aparelho; tente de novo quando tiver internet.");
+      if (final) { aplicarSync(final); setRecado("Dados guardados na sua conta."); }
+      else setRecado("Não consegui guardar agora. Nada se perdeu; tente com internet.");
     } finally { setOcupado(false); }
   };
 
@@ -73,9 +73,9 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
       if (createdSessionId && setActive) {
         await setActive({ session: createdSessionId });
         setRecado("Entrou com Google.");
-      } else setRecado("Login com Google não concluído. Nada foi alterado.");
+      } else setRecado("Login com Google não concluído.");
     } catch {
-      setRecado("Não consegui abrir o login com Google. Nada foi alterado.");
+      setRecado("Não consegui abrir o Google. Tente de novo.");
     } finally { setOcupado(false); }
   };
 
@@ -91,7 +91,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
       if (error) console.log("[conta] sendCode erro", error.code);
       if (!error) {
         setAguardandoCodigo("entrada"); setStatusOtp("idle");
-        setRecado("Código enviado. Confira seu e-mail e cole abaixo.");
+        setRecado("Código enviado. Confira seu e-mail.");
         return;
       }
       if (error.code === "form_identifier_not_found") {
@@ -100,7 +100,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
           const envio = await signUp.verifications.sendEmailCode();
           if (!envio.error) {
             setAguardandoCodigo("cadastro"); setStatusOtp("idle");
-            setRecado("Conta nova: código enviado. Confira seu e-mail e cole abaixo.");
+            setRecado("Conta nova: código enviado. Confira seu e-mail.");
             return;
           }
         }
@@ -125,18 +125,18 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
           setStatusOtp("success");
           await signIn.finalize();
           setRecado("Entrou.");
-        } else { setStatusOtp("error"); setRecado("Código inválido ou vencido. Nada foi alterado."); }
+        } else { setStatusOtp("error"); setRecado("Código inválido ou vencido."); }
       } else {
         const { error } = await signUp.verifications.verifyEmailCode({ code: codigoUso });
         if (!error && signUp.status === "complete") {
           setStatusOtp("success");
           await signUp.finalize();
           setRecado("Conta criada.");
-        } else { setStatusOtp("error"); setRecado("Código inválido ou vencido. Nada foi alterado."); }
+        } else { setStatusOtp("error"); setRecado("Código inválido ou vencido."); }
       }
     } catch {
       setStatusOtp("error");
-      setRecado("Código inválido ou vencido. Nada foi alterado.");
+      setRecado("Código inválido ou vencido.");
     } finally { setOcupado(false); }
   };
 
@@ -193,11 +193,6 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
   return (
     <View>
       {isSignedIn ? (<>
-        <Text style={estilos.texto}>
-          Conta ligada{user?.primaryEmailAddress?.emailAddress
-            ? `: ${user.primaryEmailAddress.emailAddress}` : ""}. A sincronização
-          mescla sem apagar nada deste aparelho.
-        </Text>
         <Toque escala={0.97} accessibilityRole="button" style={[estilos.botao]}
           onPress={sincronizarAgora}>
           <DeslizaAoTrocar chave={ocupado ? "sync" : "pronto"}>
@@ -210,16 +205,15 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
             // Callback no lugar do redirect padrão do Clerk: sair
             // não recarrega nem derruba a pessoa na tela de login.
             await signOut(async () => {});
-            setRecado("Saiu da conta. Entre de novo para usar a Lexia; os dados deste aparelho continuam aqui.");
+            setRecado("Saiu da conta. Seus dados continuam neste aparelho.");
           }}>
           <Text style={estilos.botaoClaroTexto}>Sair da conta</Text>
         </Toque>
         {confirmarExclusao ? (<>
           <Text style={estilos.texto}>
-            Excluir apaga primeiro os dados sincronizados e depois a conta, de forma
-            definitiva — não é desativar. Se os dados sincronizados não puderem ser
-            apagados, a conta não é excluída e a Lexia avisa aqui. Os dados que estão
-            só neste aparelho continuam aqui até você apagá-los.
+            Excluir apaga seus dados guardados e depois a conta, de forma
+            definitiva. Se os dados não puderem ser apagados, a conta fica.
+            O que está só neste aparelho continua aqui.
           </Text>
           <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoPerigo]}
             accessibilityLabel="Confirmar exclusão definitiva da conta"
@@ -246,11 +240,11 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
                 if (resultado === "excluida") {
                   aoSair?.();
                   setConfirmarExclusao(false);
-                  setRecado("Conta e dados excluídos. Para usar a Lexia de novo, crie uma conta ou entre com outra.");
+                  setRecado("Conta e dados excluídos.");
                 } else if (resultado === "sync-falhou") {
-                  setRecado("Não consegui apagar seus dados sincronizados, então a conta NÃO foi excluída. Confira a internet e tente de novo; se repetir, a permissão de exclusão no servidor ainda precisa ser aplicada.");
+                  setRecado("Não consegui apagar seus dados guardados, então a conta NÃO foi excluída. Confira a internet e tente de novo.");
                 } else {
-                  setRecado("Seus dados sincronizados foram apagados, mas não consegui excluir a conta agora. Toque em excluir de novo para concluir; os dados deste aparelho continuam aqui.");
+                  setRecado("Dados guardados apagados, mas a conta não foi excluída. Toque em excluir de novo.");
                 }
               } finally { setOcupado(false); }
             }}>
@@ -275,8 +269,8 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
             </PopAoMudar>
             <Text style={estilos.conectandoTexto}>
               {demorou
-                ? "A conta está demorando para conectar. Confira a internet; você já pode deixar o e-mail pronto."
-                : "Conectando conta segura… você já pode deixar o e-mail pronto."}
+                ? "Demorando para conectar. Confira a internet."
+                : "Conectando conta segura…"}
             </Text>
           </View>
         ) : null}

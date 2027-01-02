@@ -104,3 +104,21 @@ test("vida por tela: variante própria em cada superfície", () => {
   assert.match(app, /setEsperaSessaoEsgotada\(true\), 1200/);
   assert.match(app, /telaEntrada !== "app"/);
 });
+
+// Entrada pós-login só visual (Andre, 2027-01-02): sem texto de
+// boas-vindas, sem nome — selo §, marca-texto e ponto dourado com
+// continuidade para o Início, reduced-motion respeitado.
+test("entrada pós-login é só visual, sem texto", () => {
+  const entrada = readFileSync("src/componentes/EntradaPosLogin.tsx", "utf8");
+  assert.ok(!/Você entrou|Pronto,|primeiroNome/.test(entrada));
+  assert.match(entrada, /§/);
+  assert.match(entrada, /faixa/);
+  assert.match(entrada, /ponto/);
+  assert.match(entrada, /useMovimentoReduzido/);
+  assert.match(entrada, /aguardando/); // retorno do Google segura aqui
+  const app = readFileSync("App.tsx", "utf8");
+  assert.ok(!/primeiroNome/.test(app));
+  // Abertura não pisca no retorno do Google: só monta sem login em andamento.
+  assert.match(app, /loginEmAndamento === false/);
+  assert.match(app, /retornoGoogle/);
+});

@@ -183,7 +183,7 @@ export function Inicio({
                 titulo={`Nada encontrado para “${consulta.trim()}”.`}
                 texto={
                   escopo === "salvos"
-                    ? "Nenhum artigo salvo casa com essa busca. Tente em “Toda a lei”."
+                    ? "Tente em “Toda a lei”."
                     : "Tente uma situação (“cobrança indevida”) ou a referência (“CDC art. 49”)."
                 }
                 acao="Limpar busca"
@@ -245,8 +245,8 @@ export function Inicio({
                 </Text>
                 <Text style={estilos.continuarMeta}>
                   {ultima
-                    ? `${pctLeitura}% da lei · offline`
-                    : `${totalArtigos.toLocaleString("pt-BR")} artigos no aparelho · sem internet`}
+                    ? `${pctLeitura}% da lei`
+                    : `${totalArtigos.toLocaleString("pt-BR")} artigos · sem internet`}
                 </Text>
                 {!!ultima && (
                   <View style={{ marginTop: 12 }}>
@@ -275,8 +275,8 @@ export function Inicio({
                 </Text>
                 <Text style={estilos.hojeMeta}>
                   {revisoesPendentes
-                    ? `≈ ${Math.max(1, Math.round(revisoesPendentes * 1.3))} min, offline`
-                    : "Salve artigos no leitor e eles entram na fila."}
+                    ? `≈ ${Math.max(1, Math.round(revisoesPendentes * 1.3))} min`
+                    : "Salve um artigo e ele entra na fila."}
                 </Text>
               </View>
               <Icone nome="chevron" tamanho={18} cor={cores.tinta3} espessura={2.2} />
@@ -331,7 +331,7 @@ export function Inicio({
                       {registroAtualizacao.mudancas.length === 1 ? "artigo mudou" : "artigos mudaram"} nas leis do app
                     </Text>
                     <Text style={estilos.diarioMeta}>
-                      {registroAtualizacao.fonte} · conferido em {dataBR(registroAtualizacao.conferidoEm)} · toque para ver antes e depois
+                      {registroAtualizacao.fonte} · {dataBR(registroAtualizacao.conferidoEm)}
                     </Text>
                   </View>
                   <Icone nome="chevron" tamanho={18} cor={cores.tinta3} espessura={2.2} />
@@ -397,11 +397,9 @@ export function Inicio({
                     </View>
                     <View style={{ flex: 1, minWidth: 0 }}>
                       <Selo texto="Conferido" tom="verde" />
-                      <Text style={estilos.diarioTitulo}>
-                        {lei.apelido} — texto conferido na fonte oficial
-                      </Text>
+                      <Text style={estilos.diarioTitulo}>{lei.apelido}</Text>
                       <Text style={estilos.diarioMeta}>
-                        Planalto · conferido em {dataBR(lei.conferido_em)}
+                        Planalto · {dataBR(lei.conferido_em)}
                       </Text>
                     </View>
                   </Toque>
@@ -413,8 +411,8 @@ export function Inicio({
               titulo="Mais usadas"
               meta={
                 leisLista.length > maisUsadas.length
-                  ? `${maisUsadas.length} de ${leisLista.length} leis · data = última conferência`
-                  : "data = última conferência"
+                  ? `${maisUsadas.length} de ${leisLista.length} leis`
+                  : undefined
               }
             />
             <Grupo style={estilos.grupoPlano}>

@@ -266,14 +266,12 @@ export function Prova({ lei }: { lei?: Lei }) {
       <Icone nome="selo" tamanho={20} cor={cores.verde} />
       <View style={{ flex: 1 }}>
         <Text style={estilos.provaTitulo}>
-          {ehExemplo
-            ? "Conteúdo de exemplo"
-            : `Conferido na fonte oficial em ${dataBR(lei?.conferido_em ?? "")}`}
+          {ehExemplo ? "Conteúdo de exemplo" : "Fonte oficial · Planalto"}
         </Text>
         <Text style={estilos.provaTexto}>
           {ehExemplo
-            ? "O pacote real de leis ainda não foi gerado."
-            : `Planalto, fonte oficial · pacote ${pacote.manifest.versao}. Leitura e busca offline.`}
+            ? "As leis reais ainda não foram geradas."
+            : `Conferido em ${dataBR(lei?.conferido_em ?? "")} · leitura sem internet.`}
         </Text>
       </View>
     </View>
@@ -344,10 +342,6 @@ export function LinhaLei({ lei, aoTocar, ultima }: { lei: Lei; aoTocar: () => vo
         </Text>
       </View>
       <View style={estilos.linhaLeiEstado}>
-        <View style={estilos.offline}>
-          <View style={estilos.offlinePonto} />
-          <Text style={estilos.offlineTexto}>Offline</Text>
-        </View>
         <Text style={estilos.linhaLeiData}>{dataBR(lei.conferido_em).slice(0, 5)}</Text>
       </View>
     </Toque>
@@ -363,7 +357,7 @@ export function EstadoVazio({
   passos,
 }: {
   titulo: string;
-  texto: string;
+  texto?: string;
   acao?: string;
   aoAgir?: () => void;
   icone?: string;
@@ -378,7 +372,7 @@ export function EstadoVazio({
       </View>
       </PopAoMudar>
       <Text style={estilos.vazioTitulo}>{titulo}</Text>
-      <Text style={estilos.vazioTexto}>{texto}</Text>
+      {!!texto && <Text style={estilos.vazioTexto}>{texto}</Text>}
       {!!passos?.length && (
         <View style={estilos.vazioPassos}>
           {passos.map((passo, i) => (
@@ -489,9 +483,6 @@ const estilos = StyleSheet.create({
   linhaLeiMeta: { fontFamily: fontes.interface, fontSize: 13, color: cores.tinta2, marginTop: 2 },
   vigente: { fontFamily: fontes.interfaceNegrito, color: cores.verde },
   linhaLeiEstado: { minWidth: 76, alignItems: "flex-end", gap: 2 },
-  offline: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 22 },
-  offlinePonto: { width: 7, height: 7, borderRadius: 4, backgroundColor: cores.verde },
-  offlineTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 12, color: cores.verde },
   linhaLeiData: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta2 },
   vazio: {
     paddingVertical: 20, paddingHorizontal: 20, borderRadius: raios.cartao,
