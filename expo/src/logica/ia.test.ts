@@ -2,7 +2,7 @@
 // Fixture marcada como exemplo — textos curtos de teste.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { recuperar, responder, responderLocal, termosDaPergunta } from "./ia.ts";
+import { recuperar, responder, responderLocal, resumirTexto, termosDaPergunta } from "./ia.ts";
 
 const dados = {
   manifest: { versao: "teste", gerado_em: "", fonte: "teste", leis: [] },
@@ -142,4 +142,49 @@ test("resposta local traz o artigo integral, sem corte de caracteres", () => {
   assert.ok(r.texto.length > 1000, `resposta curta demais: ${r.texto.length}`);
   assert.ok(r.texto.includes(fim), "o fim do artigo sumiu da resposta");
   assert.doesNotMatch(r.texto, /…/);
+});
+
+// Pedido do Andre (2027-01-02): resposta resumida primeiro, completa
+// a um toque no botão pequeno Resumida/Completa. O resumo é extrativo
+// (começo do próprio texto, "…" explícito) e o integral não perde
+// nada — alternar nunca esconde o fim do artigo.
+test("resposta longa ganha resumo extrativo menor, sem perder o integral", () => {
+  const fim = "FIM-DO-ARTIGO-QUE-NAO-PODE-SUMIR.";
+  const longo = {
+    ...dados,
+    leis: {
+      ...dados.leis,
+      cdc: {
+        ...dados.leis.cdc,
+        artigos: dados.leis.cdc.artigos.map((a) =>
+          a.numero === "42"
+            ? { ...a, texto: `${a.texto} ${"Parágrafo de enchimento para passar de mil caracteres. ".repeat(30)}${fim}` }
+            : a),
+      },
+    },
+  };
+  const r = responderLocal(longo as never, "cobrança indevida devolve em dobro?");
+  assert.ok(r.resumo, "resposta longa sem resumo");
+  assert.ok(r.resumo!.length < r.texto.length / 2, `resumo grande demais: ${r.resumo!.length}`);
+  assert.match(r.resumo!, /…$/);
+  // Extrativo: o resumo sem o "…" é começo literal do texto integral.
+  assert.ok(r.texto.startsWith(r.resumo!.slice(0, -1).trimEnd().slice(0, 80)));
+  assert.ok(r.texto.includes(fim), "integral perdeu o fim do artigo");
+});
+
+test("resposta curta não ganha resumo nem alternador", () => {
+  const r = responderLocal(dados as never, "Comprei online, posso devolver?");
+  assert.equal(r.encontrou, true);
+  assert.equal(r.resumo, undefined);
+  assert.equal(resumirTexto("Texto curto."), undefined);
+  assert.equal(resumirTexto(""), undefined);
+});
+
+test("resumo corta em fronteira de frase e usa o primeiro parágrafo", () => {
+  const paragrafos = `${"Primeira parte da explicação com fundamento na lei citada. ".repeat(3)}\n\n${"Detalhe longo que só aparece na completa. ".repeat(30)}`;
+  const resumo = resumirTexto(paragrafos);
+  assert.ok(resumo);
+  assert.ok(!resumo!.includes("Detalhe longo"), "resumo vazou o segundo parágrafo");
+  const corrido = resumirTexto("Frase um do artigo; cláusula dois bem longa; ".repeat(20));
+  assert.ok(corrido && corrido.length <= 301, `resumo estourou o limite: ${corrido?.length}`);
 });

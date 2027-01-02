@@ -51,6 +51,11 @@ export interface FonteIA {
 export interface RespostaIA {
   encontrou: boolean;
   texto: string;
+  // Versão resumida extrativa do mesmo texto (2027-01-02, pedido do
+  // Andre): a folha mostra a resumida primeiro e o botão pequeno
+  // Resumida/Completa alterna para o integral. Só existe quando é
+  // de fato menor que o texto — resposta curta não ganha alternador.
+  resumo?: string;
   fontes: FonteIA[];
   modo: "local" | "externa";
   // Observabilidade sanitizada (etapa 11): nunca traz pergunta, texto
@@ -457,6 +462,31 @@ function textoIntegral(texto: string): string {
   return texto.replace(/\s+/g, " ").trim();
 }
 
+// Resumo extrativo honesto: começo do próprio texto, cortado numa
+// fronteira de frase/cláusula com "…" explícito — nunca frase nova
+// inventada nem corte escondido. O integral continua a um toque no
+// alternador Resumida/Completa da folha. Devolve undefined quando o
+// texto já é curto: aí não há o que alternar.
+export const LIMITE_RESUMO_IA = 300;
+export function resumirTexto(texto: string, limite = LIMITE_RESUMO_IA): string | undefined {
+  const limpo = texto.trim();
+  if (limpo.length <= limite) return undefined;
+  // Primeiro parágrafo inteiro, se ele sozinho já resume bem.
+  const primeiroParagrafo = limpo.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim();
+  if (primeiroParagrafo.length >= 80 && primeiroParagrafo.length <= limite) {
+    return `${primeiroParagrafo} …`;
+  }
+  const janela = limpo.slice(0, limite).replace(/\s+/g, " ");
+  // Última fronteira de frase/cláusula depois de 55% do limite.
+  let corte = -1;
+  for (const marca of [". ", "; ", ": ", ", "]) {
+    const pos = janela.lastIndexOf(marca);
+    if (pos > limite * 0.55 && pos > corte) corte = pos;
+  }
+  const base = (corte > 0 ? janela.slice(0, corte) : janela).replace(/[\s,;:]+$/, "");
+  return `${base}…`;
+}
+
 // Resposta local extrativa: só afirma o que está no trecho citado.
 export function responderLocal(
   dados: Pacote,
@@ -498,7 +528,10 @@ export function responderLocal(
   if (outras.length) {
     texto += `\n\nVeja também: ${outras.map((f) => `${f.apelido}, ${f.rotulo}`).join("; ")}.`;
   }
-  return { encontrou: true, texto, fontes: [principal, ...outras], modo: "local" };
+  return {
+    encontrou: true, texto, resumo: resumirTexto(texto),
+    fontes: [principal, ...outras], modo: "local",
+  };
 }
 
 // Privacidade (etapa 6, freeai.com de teste): ao provedor externo vai
@@ -913,7 +946,9 @@ export async function responder(
       return cairParaLocal("resposta_invalida");
     reiniciarCooldownIA();
     return fechar(
-      { ...local, texto, fontes: fontesVerificacao, modo: "externa" },
+      // Resumo recalculado do texto externo: o do local resumiria
+      // outro texto e mentiria na folha.
+      { ...local, texto, resumo: resumirTexto(texto), fontes: fontesVerificacao, modo: "externa" },
       {
         fontes: fontesEnvio.length,
         tokensEntrada: corpo?.meta?.uso?.tokensEntrada ?? null,

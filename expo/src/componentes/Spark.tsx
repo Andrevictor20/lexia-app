@@ -55,6 +55,10 @@ export function Spark({
   const [consentimento, setConsentimento] = useState<ConsentimentoIA | null>(null);
   const [pedindoConsentimento, setPedindoConsentimento] = useState<string | null>(null);
   const [reacoes, setReacoes] = useState<Record<number, string>>({});
+  // Resumida primeiro, completa a um toque (2027-01-02, pedido do
+  // Andre): modo por mensagem, padrão resumida quando há resumo.
+  // Alternar não mexe na rolagem nem esconde fonte/reação.
+  const [modosTexto, setModosTexto] = useState<Record<number, "resumida" | "completa">>({});
   const [fonteAcesa, setFonteAcesa] = useState<string | null>(null);
   // Rolagem própria da folha (2027-01-02): cabeçalho e compositor
   // fixos, conversa rola no meio até o fim da resposta integral.
@@ -208,15 +212,54 @@ export function Spark({
                   </View>
                 ) : (
                   <View style={estilos.msgResposta}>
-                    <Text style={estilos.msgRespostaCabeca}>
-                      {mensagem.resposta.telemetria?.intencao === "saudacao"
-                        ? "Olá"
-                        : mensagem.resposta.encontrou
-                          ? mensagem.resposta.modo === "externa"
-                            ? "Resposta com fonte na lei"
-                            : "Artigo integral, no aparelho"
-                          : "Não encontrei na lei"}
-                    </Text>
+                    {(() => {
+                      const temResumo = !!mensagem.resposta.resumo;
+                      const modoTexto = temResumo
+                        ? (modosTexto[i] ?? "resumida")
+                        : "completa";
+                      return (
+                        <>
+                    <View style={estilos.respostaTopo}>
+                      <Text style={[estilos.msgRespostaCabeca, { flex: 1 }]}>
+                        {mensagem.resposta.telemetria?.intencao === "saudacao"
+                          ? "Olá"
+                          : mensagem.resposta.encontrou
+                            ? mensagem.resposta.modo === "externa"
+                              ? modoTexto === "resumida"
+                                ? "Resumo com fonte na lei"
+                                : "Resposta com fonte na lei"
+                              : modoTexto === "resumida"
+                                ? "Resumo do artigo, no aparelho"
+                                : "Artigo integral, no aparelho"
+                            : "Não encontrei na lei"}
+                      </Text>
+                      {temResumo && (
+                        <View style={estilos.alternador} accessibilityRole="tablist">
+                          {(["resumida", "completa"] as const).map((opcao) => (
+                            <Toque
+                              key={opcao}
+                              escala={0.96}
+                              accessibilityRole="tab"
+                              accessibilityState={{ selected: modoTexto === opcao }}
+                              accessibilityLabel={`Mostrar resposta ${opcao}`}
+                              onPress={() =>
+                                setModosTexto((m) => ({ ...m, [i]: opcao }))}
+                              style={[
+                                estilos.alternadorOpcao,
+                                modoTexto === opcao && estilos.alternadorOpcaoAtiva,
+                              ]}
+                            >
+                              <Text style={[
+                                estilos.alternadorTexto,
+                                modoTexto === opcao && estilos.alternadorTextoAtivo,
+                              ]}>
+                                {opcao === "resumida" ? "Resumida" : "Completa"}
+                              </Text>
+                            </Toque>
+                          ))}
+                        </View>
+                      )}
+                    </View>
                     <Text
                       style={[
                         estilos.msgRespostaTexto,
@@ -225,8 +268,13 @@ export function Spark({
                       ]}
                       selectable
                     >
-                      {mensagem.resposta.texto}
+                      {modoTexto === "resumida"
+                        ? mensagem.resposta.resumo
+                        : mensagem.resposta.texto}
                     </Text>
+                        </>
+                      );
+                    })()}
                     {mensagem.aguardandoExterna && (
                       <Text style={estilos.aguardando}>Refinando com a IA externa…</Text>
                     )}
@@ -405,6 +453,17 @@ const estilos = StyleSheet.create({
     textTransform: "uppercase", color: cores.ia,
   },
   msgRespostaTexto: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 23, color: cores.tinta, marginTop: 8 },
+  // Alternador pequeno Resumida/Completa: texto sublinhado, sem
+  // pílula (anti-slop), alvo de toque confortável.
+  respostaTopo: { flexDirection: "row", alignItems: "center", gap: 12 },
+  alternador: { flexDirection: "row", gap: 14 },
+  alternadorOpcao: {
+    minHeight: 36, justifyContent: "center", paddingHorizontal: 2,
+    borderBottomWidth: 2, borderBottomColor: "transparent",
+  },
+  alternadorOpcaoAtiva: { borderBottomColor: cores.ia },
+  alternadorTexto: { fontFamily: fontes.interfaceMedia, fontSize: 13, color: cores.tinta3 },
+  alternadorTextoAtivo: { fontFamily: fontes.interfaceForte, color: cores.ia },
   // Artigo integral é texto da lei: serifada, como no leitor.
   msgRespostaLei: { fontFamily: fontes.lei, fontSize: 16, lineHeight: 26 },
   fontes: { marginTop: 16, borderTopWidth: 1, borderTopColor: cores.linha },
