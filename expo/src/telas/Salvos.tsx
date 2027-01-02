@@ -110,6 +110,7 @@ export function Salvos({
               aoAgir={() => setConsulta("")}
             />
           ) : (
+            <>
             <Grupo>
               {filtrados.map((s, i) => {
                 const lei = leiPorId(s.leiId);
@@ -150,6 +151,37 @@ export function Salvos({
                 );
               })}
             </Grupo>
+            {/* Próximo passo vivo: com poucos salvos a tela não morre
+                em metade vazia — o artigo guardado vira revisão e a
+                busca por situação continua a um toque (componente
+                animado de fácil assimilação: a ação se explica). */}
+            <Entrada indice={2} variante="escala" distancia={10}>
+              <View style={estilos.proximo}>
+                <Text style={estilos.proximoRotulo}>PRÓXIMO PASSO</Text>
+                <Text style={estilos.proximoTitulo}>
+                  {filtrados.length === 1
+                    ? "Um artigo guardado já vira revisão."
+                    : `${filtrados.length} artigos prontos para revisar.`}
+                </Text>
+                <Text style={estilos.proximoTexto}>
+                  Eles entram na fila do Estudar e voltam no dia certo,
+                  com o trecho da lei do lado.
+                </Text>
+                <View style={estilos.proximoAcoes}>
+                  <Toque escala={0.97} onPress={() => irPara("estudar")}
+                    accessibilityRole="button" style={estilos.proximoBotao}>
+                    <Icone nome="estudar" tamanho={17} cor="#0b1e3a" espessura={2.2} />
+                    <Text style={estilos.proximoBotaoTexto}>Revisar no Estudar</Text>
+                  </Toque>
+                  <Toque escala={0.97} onPress={() => irPara("inicio")}
+                    accessibilityRole="button" style={estilos.proximoBotaoClaro}>
+                    <Icone nome="busca" tamanho={16} cor={cores.sobreMarinho} espessura={2.2} />
+                    <Text style={estilos.proximoBotaoClaroTexto}>Buscar outra situação</Text>
+                  </Toque>
+                </View>
+              </View>
+            </Entrada>
+            </>
           )}
         </DeslizaAoTrocar>
       </ScrollView>
@@ -175,4 +207,32 @@ const estilos = StyleSheet.create({
   trecho: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 4 },
   remover: { minHeight: 48, minWidth: 64, alignItems: "flex-end", justifyContent: "center", marginRight: -8, paddingHorizontal: 8 },
   removerTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.vermelho },
+  proximo: {
+    marginTop: 16, padding: 20, borderRadius: raios.grande,
+    backgroundColor: cores.marinhoFundo, overflow: "hidden",
+  },
+  proximoRotulo: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 11, letterSpacing: 1.1,
+    color: cores.marca,
+  },
+  proximoTitulo: {
+    fontFamily: fontes.interfaceForte, fontSize: 21, lineHeight: 26,
+    letterSpacing: -0.5, color: "#f7f2e6", marginTop: 8,
+  },
+  proximoTexto: {
+    fontFamily: fontes.interface, fontSize: 14, lineHeight: 20,
+    color: cores.sobreMarinho, marginTop: 6,
+  },
+  proximoAcoes: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 16 },
+  proximoBotao: {
+    flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48,
+    paddingHorizontal: 16, borderRadius: raios.pilula, backgroundColor: cores.marca,
+  },
+  proximoBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#0b1e3a" },
+  proximoBotaoClaro: {
+    flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48,
+    paddingHorizontal: 16, borderRadius: raios.pilula,
+    borderWidth: 1, borderColor: "rgba(238,241,247,0.35)",
+  },
+  proximoBotaoClaroTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.sobreMarinho },
 });

@@ -8,6 +8,7 @@ import {
   Cabecalho, EstadoVazio, Fundo, Grupo, LinhaLei, Medidor, Prova, SecHead,
   TituloTela, estilosComuns, metaLei,
 } from "../componentes/comuns";
+import { Icone } from "../componentes/Icones";
 
 // Leis (protótipo): cartão de armazenamento offline, categorias em grade
 // 3×4 simétrica e lista das leis reais do pacote com prova de
@@ -19,6 +20,24 @@ const AREAS = [
   "Processo", "Tributário", "Infância",
   "Administrativo", "Empresarial", "Social",
 ];
+
+// Identidade por área: ícone em traço + tinta semântica própria.
+// Tile deixa de ser caixa plana igual às outras — a cor é do tema
+// (P5 estado/tema real), não enfeite; ativa vira marinho cheio.
+const IDENTIDADE: Record<string, { icone: string; cor: string; fundo: string }> = {
+  Todas: { icone: "lista", cor: "#0b2447", fundo: "#e9eef7" },
+  Constitucional: { icone: "selo", cor: "#7a5c1d", fundo: "#f8efdb" },
+  Consumidor: { icone: "salvos", cor: "#1e7d4f", fundo: "#e7f3ec" },
+  Trabalho: { icone: "estudar", cor: "#96690f", fundo: "#f8efdb" },
+  Civil: { icone: "leis", cor: "#0b2447", fundo: "#e9eef7" },
+  Penal: { icone: "fechar", cor: "#b3372f", fundo: "#f9e9e6" },
+  Processo: { icone: "lista", cor: "#46576f", fundo: "#e9eef7" },
+  "Tributário": { icone: "pix", cor: "#1e7d4f", fundo: "#e7f3ec" },
+  "Infância": { icone: "inicio", cor: "#7047e8", fundo: "#efeaff" },
+  Administrativo: { icone: "selo", cor: "#46576f", fundo: "#e9eef7" },
+  Empresarial: { icone: "seta", cor: "#7a5c1d", fundo: "#f8efdb" },
+  Social: { icone: "check", cor: "#1e7d4f", fundo: "#e7f3ec" },
+};
 
 export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
   const [area, setArea] = useState("Todas");
@@ -80,6 +99,10 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
                 accessibilityLabel={`Filtrar por ${a}, ${total} ${total === 1 ? "lei" : "leis"}`}
                 style={[estilos.areaTile, ativa && estilos.areaTileAtiva]}>
                 <View style={estilos.areaTopo}>
+                  <View style={[estilos.areaIcone, { backgroundColor: ativa ? "rgba(247,242,230,0.16)" : IDENTIDADE[a].fundo }]}>
+                    <Icone nome={IDENTIDADE[a].icone} tamanho={18}
+                      cor={ativa ? cores.marca : IDENTIDADE[a].cor} espessura={2.2} />
+                  </View>
                   <Text style={[estilos.areaTotal, ativa && estilos.areaTotalAtivo]}>
                     {total > 0 ? total : "—"}
                   </Text>
@@ -92,7 +115,7 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
                   )}
                 </View>
                 <Text style={[estilos.areaNome, ativa && estilos.areaNomeAtivo]} numberOfLines={1}>{a}</Text>
-                <Text style={estilos.areaMeta}>
+                <Text style={[estilos.areaMeta, ativa && { color: cores.sobreMarinho2 }]}>
                   {total > 0 ? (total === 1 ? "lei no pacote" : "leis no pacote") : "chega em atualização"}
                 </Text>
               </Toque>
@@ -155,19 +178,22 @@ const estilos = StyleSheet.create({
     borderRadius: raios.cartao, backgroundColor: cores.superficie,
     borderWidth: 1, borderColor: cores.linha, ...sombraCartao,
   },
-  areaTileAtiva: { backgroundColor: cores.superficie2, borderColor: cores.marinho },
-  areaTopo: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", minHeight: 32 },
+  areaTileAtiva: { backgroundColor: cores.marinhoFundo, borderColor: cores.marinhoFundo },
+  areaTopo: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", minHeight: 38 },
+  areaIcone: {
+    width: 36, height: 36, borderRadius: 12, alignItems: "center", justifyContent: "center",
+  },
   areaTotal: {
     fontFamily: fontes.interfaceForte, fontSize: 24, letterSpacing: -0.6,
     color: cores.tinta3, fontVariant: ["tabular-nums"],
   },
-  areaTotalAtivo: { color: cores.marinho },
+  areaTotalAtivo: { color: "#f7f2e6" },
   areaCheck: {
     width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center",
-    backgroundColor: cores.marinho,
+    backgroundColor: cores.marca,
   },
-  areaCheckTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, color: "#fff" },
+  areaCheckTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, color: "#0b1e3a" },
   areaNome: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta2, marginTop: 2 },
-  areaNomeAtivo: { color: cores.tinta },
+  areaNomeAtivo: { color: "#f7f2e6" },
   areaMeta: { fontFamily: fontes.interface, fontSize: 12, color: cores.tinta3, marginTop: 2 },
 });

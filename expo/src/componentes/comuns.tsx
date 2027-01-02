@@ -75,7 +75,7 @@ export function TituloTela({ titulo, contexto }: { titulo: string; contexto?: st
 
 // Palavra com marca-texto amarelo atrás (faixa centrada na altura-x no
 // protótipo; em RN o fundo do texto inline aproxima o efeito).
-export function Marca({ children, tamanho = 34 }: { children: string; tamanho?: number }) {
+export function Marca({ children, tamanho = 34, cor }: { children: string; tamanho?: number; cor?: string }) {
   // Faixa baixa atrás da palavra (0,72em do protótipo), não bloco cheio.
   // O marca-texto "passa" da esquerda para a direita ao entrar (P8: o
   // efeito forte da tela), com spring.suave e origem na esquerda.
@@ -94,6 +94,11 @@ export function Marca({ children, tamanho = 34 }: { children: string; tamanho?: 
         style={[
           estilos.marcaFaixa,
           {
+            // Faixa ancorada na base da palavra (não desloca com
+            // lineHeight/fontes): cobre a altura-x, termina acima
+            // do descendente — o deslocamento visto no login.
+            bottom: Math.round(tamanho * 0.04),
+            height: Math.round(tamanho * 0.82),
             opacity: progresso.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0, 1, 1] }),
             transform: [
               { scaleX: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.05, 1] }) },
@@ -101,7 +106,7 @@ export function Marca({ children, tamanho = 34 }: { children: string; tamanho?: 
           },
         ]}
       />
-      <Text style={[estilos.marcaPalavra, { fontSize: tamanho, lineHeight: Math.round(tamanho * 1.12) }]}>{children}</Text>
+      <Text style={[estilos.marcaPalavra, { fontSize: tamanho, lineHeight: Math.round(tamanho * 1.15) }, cor ? { color: cor } : null]}>{children}</Text>
     </View>
   );
 }
@@ -437,7 +442,7 @@ const estilos = StyleSheet.create({
     color: cores.tinta2, marginTop: 6,
   },
   marcaCaixa: { position: "relative", paddingHorizontal: 3, marginHorizontal: -3 },
-  marcaFaixa: { position: "absolute", left: 0, right: 0, bottom: 3, height: "58%", backgroundColor: cores.marca, transformOrigin: "left center" },
+  marcaFaixa: { position: "absolute", left: 0, right: 0, backgroundColor: cores.marca, borderRadius: 3, transformOrigin: "left center" },
   marcaPalavra: { fontFamily: fontes.interfaceForte, fontSize: 34, lineHeight: 38, letterSpacing: -1.1, color: cores.tinta, position: "relative", zIndex: 1 },
   secHead: {
     flexDirection: "row", alignItems: "baseline", justifyContent: "space-between",
