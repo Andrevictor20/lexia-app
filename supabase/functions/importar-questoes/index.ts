@@ -1,57 +1,57 @@
-// Importação de questões da Lexia em lotes pequenos (2027-01-02).
-// Substitui colar o seed-questoes.sql inteiro (centenas de KB) no
-// painel: o script pipeline/importar-questoes.mjs manda lotes JSON
-// de até 100 questões para esta função, que valida e faz upsert em
-// public.questoes com a service role (só existe aqui dentro, no
-// ambiente da função — nunca no app, no repo ou no chat).
+// Importação de questões da Lexia com zero intervenção (2027-01-02,
+// pedido do Andre: "quero intervir o menos possível").
 //
-// Proteção: Verify JWT do Supabase fica DESLIGADO (ver config.toml)
-// porque quem chama é um script, não um usuário logado. No lugar,
-// a função exige o cabeçalho `x-import-token` igual ao segredo
-// IMPORT_TOKEN (Edge Functions > Secrets), comparado em tempo
-// constante sobre o hash dos dois lados. Sem token certo: 401 e
-// nada é lido nem gravado. O token nunca é logado nem devolvido.
+// Como funciona: um POST sem corpo nesta função faz ela buscar o
+// lote no PRÓPRIO repositório público lexia-app (fonte fixa abaixo,
+// nada vem de quem chama), validar tudo e gravar em
+// public.questoes com a chave de serviço que já existe no ambiente
+// da função (SUPABASE_SERVICE_ROLE_KEY). Nenhum segredo novo para
+// criar, nada para colar no painel: lote novo = publicar
+// data/questoes.json + data/questoes-manifest.json no repo
+// (pipeline/gerar-lote-questoes.mjs) e disparar o POST.
+//
+// Proteção contra abuso, sem token: quem chama não escolhe o que
+// entra — a fonte é fixa e o conteúdo é o que já está público no
+// repo. Disparar de novo é idempotente (upsert por id) e barato:
+// a função lê primeiro o manifesto pequeno e, se o banco já tem
+// aquela versão com o total esperado, não baixa o lote nem grava
+// nada. Importação de verdade tem trava de intervalo por instância.
+// Verify JWT do Supabase fica desligado (config.toml) porque quem
+// dispara não é um usuário logado; a escrita usa service role só
+// aqui dentro, nunca no app, no repo ou no chat.
 //
 // Contrato:
-//   GET  (x-import-token) -> { total, maxVersao }
-//   POST (x-import-token) { versao?, questoes: [Questao do app] }
-//        -> { recebidas, gravadas, versao, total }
-// Questao do app = formato de expo/src/dados/questoes.ts
-// ({id, leiId, numero, ref, area, q, alts, certa, porque,
-//   origem?, fonte?}); o mapeamento para as colunas da tabela
-// acontece aqui, num lugar só. Lote com qualquer questão inválida
-// é recusado inteiro (400 com detalhes), sem gravar metade.
+//   GET  -> { total, maxVersao }            (conferência)
+//   POST -> { importado, versao, total, gravadas? , motivo? }
+// Lote com qualquer questão inválida é recusado inteiro, sem
+// gravar metade. Versão menor que a publicada é recusada
+// (rebaixaria o banco). Hash do lote confere com o manifesto.
 
 export interface AmbienteImportacao {
-  IMPORT_TOKEN?: string;
   SUPABASE_URL?: string;
   SUPABASE_SERVICE_ROLE_KEY?: string;
 }
 
 type FetchFn = typeof fetch;
 
-export const MAX_QUESTOES_POR_LOTE = 100;
-const MAX_CORPO_CHARS = 1_000_000;
-const MIN_TOKEN_CHARS = 16;
+// Fonte fixa: só daqui a função importa. Mudar a fonte é mudar
+// código e republicar a função — quem chama não tem essa escolha.
+export const URL_MANIFESTO =
+  "https://raw.githubusercontent.com/Andrevictor20/lexia-app/main/data/questoes-manifest.json";
+export const URL_LOTE =
+  "https://raw.githubusercontent.com/Andrevictor20/lexia-app/main/data/questoes.json";
+
+export const MAX_QUESTOES_POR_LOTE = 20000;
+const TAMANHO_UPSERT = 100;
+const MAX_LOTE_CHARS = 32_000_000;
+// Trava anti-abuso por instância: importação que grava no máximo
+// uma a cada minuto; disparo repetido cai no caminho "já atual"
+// (sem gravar) ou recebe 429 com retry-after.
+export const INTERVALO_MINIMO_MS = 60_000;
+let ultimaImportacao = 0;
 
 function json(corpo: unknown, status = 200): Response {
   return Response.json(corpo, { status });
-}
-
-// Comparação em tempo constante: hasheia os dois lados (tamanho
-// fixo, sem vazar comprimento) e compara byte a byte sem sair
-// cedo na primeira diferença.
-export async function tokensIguais(a: string, b: string): Promise<boolean> {
-  const cod = new TextEncoder();
-  const [ha, hb] = await Promise.all([
-    crypto.subtle.digest("SHA-256", cod.encode(a)),
-    crypto.subtle.digest("SHA-256", cod.encode(b)),
-  ]);
-  const va = new Uint8Array(ha);
-  const vb = new Uint8Array(hb);
-  let dif = 0;
-  for (let i = 0; i < va.length; i++) dif |= va[i] ^ vb[i];
-  return dif === 0;
 }
 
 export interface LinhaQuestao {
@@ -164,17 +164,17 @@ export function validarQuestao(
   };
 }
 
-// Valida o lote inteiro (tamanho, versão, cada questão, ids
-// repetidos dentro do lote — upsert com id duplicado no mesmo
-// payload quebra no Postgres, então barra aqui com mensagem clara).
+
+// Valida o lote inteiro vindo do repo (versão, cada questão, ids
+// repetidos — upsert com id duplicado no mesmo payload quebra no
+// Postgres, então barra aqui com mensagem clara).
 export function validarLote(
   corpo: unknown,
 ): { linhas: LinhaQuestao[]; versao: number } | { erros: ErroValidacao[] } {
   if (!corpo || typeof corpo !== "object" || Array.isArray(corpo)) {
-    return { erros: [{ indice: -1, campo: "corpo", motivo: "esperado { versao?, questoes: [...] }" }] };
+    return { erros: [{ indice: -1, campo: "corpo", motivo: "esperado { versao, questoes: [...] }" }] };
   }
-  const { versao: versaoBruta, questoes } = corpo as Record<string, unknown>;
-  const versao = versaoBruta === undefined ? 1 : versaoBruta;
+  const { versao, questoes } = corpo as Record<string, unknown>;
   if (!Number.isInteger(versao) || (versao as number) < 1 || (versao as number) > 100000) {
     return { erros: [{ indice: -1, campo: "versao", motivo: "inteiro >= 1" }] };
   }
@@ -239,25 +239,33 @@ async function consultarTotais(
   return { total, maxVersao };
 }
 
+async function sha256Hex(texto: string): Promise<string> {
+  const hash = await crypto.subtle.digest(
+    "SHA-256", new TextEncoder().encode(texto));
+  return [...new Uint8Array(hash)]
+    .map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+export interface OpcoesTratar {
+  agora?: () => number;
+  // Só para teste: zera a trava de intervalo entre casos.
+  reiniciarTrava?: boolean;
+}
+
 export async function tratar(
   req: Request, env: AmbienteImportacao, fetchFn: FetchFn = fetch,
+  opcoes: OpcoesTratar = {},
 ): Promise<Response> {
   if (req.method !== "GET" && req.method !== "POST") {
     return json({ erro: "método não permitido" }, 405);
-  }
-  const esperado = env.IMPORT_TOKEN ?? "";
-  if (esperado.length < MIN_TOKEN_CHARS) {
-    return json({ erro: "importação não configurada", codigo: "sem_token" }, 503);
-  }
-  const recebido = req.headers.get("x-import-token") ?? "";
-  if (!recebido || !(await tokensIguais(recebido, esperado))) {
-    return json({ erro: "não autorizado" }, 401);
   }
   const base = (env.SUPABASE_URL ?? "").replace(/\/+$/, "");
   const chaveServico = env.SUPABASE_SERVICE_ROLE_KEY ?? "";
   if (!base || !chaveServico) {
     return json({ erro: "importação não configurada", codigo: "sem_banco" }, 503);
   }
+  if (opcoes.reiniciarTrava) ultimaImportacao = 0;
+  const agora = opcoes.agora ?? Date.now;
 
   if (req.method === "GET") {
     try {
@@ -267,54 +275,111 @@ export async function tratar(
     }
   }
 
-  const bruto = await req.text();
-  if (bruto.length > MAX_CORPO_CHARS) {
+  // POST: o corpo de quem chama é ignorado por desenho — o lote
+  // vem só da fonte fixa. Primeiro o manifesto pequeno.
+  const rManifesto = await fetchFn(URL_MANIFESTO).catch(() => null);
+  if (!rManifesto || !rManifesto.ok) {
+    return json({ erro: "falha ao buscar o manifesto no repo", codigo: "fonte" }, 502);
+  }
+  const manifesto = await rManifesto.json().catch(() => null) as
+    { versao?: unknown; total?: unknown; sha256?: unknown } | null;
+  if (!manifesto || !Number.isInteger(manifesto.versao) ||
+      !Number.isInteger(manifesto.total) ||
+      typeof manifesto.sha256 !== "string") {
+    return json({ erro: "manifesto inválido no repo", codigo: "fonte" }, 502);
+  }
+  const versaoLote = manifesto.versao as number;
+  const totalLote = manifesto.total as number;
+
+  let antes: { total: number; maxVersao: number | null };
+  try {
+    antes = await consultarTotais(fetchFn, base, chaveServico);
+  } catch {
+    return json({ erro: "falha ao consultar o banco", codigo: "banco" }, 502);
+  }
+  if (antes.maxVersao !== null && versaoLote < antes.maxVersao) {
+    return json({
+      importado: false, motivo: "lote mais velho que o publicado",
+      versao: versaoLote, total: antes.total, maxVersao: antes.maxVersao,
+    }, 409);
+  }
+  // Já atual: idempotente e barato, nem baixa o lote.
+  if (antes.maxVersao !== null && antes.maxVersao >= versaoLote &&
+      antes.total >= totalLote) {
+    return json({
+      importado: false, motivo: "banco já está nesta versão",
+      versao: versaoLote, total: antes.total, maxVersao: antes.maxVersao,
+    });
+  }
+  const espera = INTERVALO_MINIMO_MS - (agora() - ultimaImportacao);
+  if (ultimaImportacao > 0 && espera > 0) {
+    const r = json(
+      { erro: "importação recente, tente mais tarde", codigo: "limite" }, 429);
+    r.headers.set("retry-after", String(Math.ceil(espera / 1000)));
+    return r;
+  }
+
+  const rLote = await fetchFn(URL_LOTE).catch(() => null);
+  if (!rLote || !rLote.ok) {
+    return json({ erro: "falha ao buscar o lote no repo", codigo: "fonte" }, 502);
+  }
+  const bruto = await rLote.text();
+  if (bruto.length > MAX_LOTE_CHARS) {
     return json({ erro: "lote grande demais", codigo: "corpo_grande" }, 413);
+  }
+  if ((await sha256Hex(bruto)) !== manifesto.sha256) {
+    return json({ erro: "hash do lote não confere com o manifesto", codigo: "fonte" }, 502);
   }
   let corpo: unknown;
   try {
     corpo = JSON.parse(bruto);
   } catch {
-    return json({ erro: "JSON inválido" }, 400);
+    return json({ erro: "lote não é JSON válido", codigo: "fonte" }, 502);
   }
   const lote = validarLote(corpo);
   if ("erros" in lote) {
     return json({ erro: "lote inválido", detalhes: lote.erros }, 400);
   }
-
-  const r = await fetchFn(`${base}/rest/v1/questoes?on_conflict=id&select=id`, {
-    method: "POST",
-    headers: {
-      ...cabecalhosBanco(chaveServico),
-      prefer: "resolution=merge-duplicates,return=representation",
-    },
-    body: JSON.stringify(lote.linhas),
-  }).catch(() => null);
-  if (!r || !r.ok) {
-    // Sem repassar o corpo do banco: status basta para diagnosticar
-    // e nada interno vaza para quem chamou.
-    return json(
-      { erro: "falha ao gravar no banco", codigo: "banco", statusBanco: r?.status ?? null },
-      502,
-    );
+  if (lote.versao !== versaoLote || lote.linhas.length !== totalLote) {
+    return json({ erro: "lote não confere com o manifesto", codigo: "fonte" }, 502);
   }
-  const gravadasBruto = await r.json().catch(() => null);
-  const gravadas = Array.isArray(gravadasBruto)
-    ? gravadasBruto.length
-    : lote.linhas.length;
-  // Total pós-lote é conferência, não condição: se a contagem
-  // falhar, o lote já gravado continua válido e total vai null.
-  const total = await consultarTotais(fetchFn, base, chaveServico)
-    .then((t) => t.total)
+
+  ultimaImportacao = agora();
+  let gravadas = 0;
+  for (let i = 0; i < lote.linhas.length; i += TAMANHO_UPSERT) {
+    const fatia = lote.linhas.slice(i, i + TAMANHO_UPSERT);
+    const r = await fetchFn(`${base}/rest/v1/questoes?on_conflict=id&select=id`, {
+      method: "POST",
+      headers: {
+        ...cabecalhosBanco(chaveServico),
+        prefer: "resolution=merge-duplicates,return=representation",
+      },
+      body: JSON.stringify(fatia),
+    }).catch(() => null);
+    if (!r || !r.ok) {
+      // Sem repassar o corpo do banco. Upsert é idempotente:
+      // disparar de novo completa o que faltou, sem duplicar.
+      return json(
+        { erro: "falha ao gravar no banco", codigo: "banco",
+          statusBanco: r?.status ?? null, gravadas },
+        502,
+      );
+    }
+    const volta = await r.json().catch(() => null);
+    gravadas += Array.isArray(volta) ? volta.length : fatia.length;
+  }
+  const depois = await consultarTotais(fetchFn, base, chaveServico)
     .catch(() => null);
   return json({
-    recebidas: lote.linhas.length, gravadas, versao: lote.versao, total,
+    importado: true, versao: lote.versao, gravadas,
+    total: depois?.total ?? null, maxVersao: depois?.maxVersao ?? null,
   });
 }
 
 // Entrada no runtime do Supabase (Deno). Fora dele (testes em
 // Node), este bloco não roda e só o núcleo `tratar` é exercitado.
-// Nenhum log aqui: nem token, nem corpo, nem questão.
+// A chave de serviço vem do ambiente da função; nenhum segredo
+// novo precisa ser criado.
 declare const Deno: {
   env: { get(nome: string): string | undefined };
   serve(handler: (req: Request) => Promise<Response>): void;
@@ -323,7 +388,6 @@ declare const Deno: {
 if (typeof Deno !== "undefined") {
   Deno.serve((req) =>
     tratar(req, {
-      IMPORT_TOKEN: Deno.env.get("IMPORT_TOKEN"),
       SUPABASE_URL: Deno.env.get("SUPABASE_URL"),
       SUPABASE_SERVICE_ROLE_KEY: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),
     }));

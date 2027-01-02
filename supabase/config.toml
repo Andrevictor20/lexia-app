@@ -11,9 +11,10 @@
 verify_jwt = false
 
 [functions.importar-questoes]
-# Importação de questões em lotes (2027-01-02): quem chama é o
-# script pipeline/importar-questoes.mjs, não um usuário logado.
-# Verify JWT desligado porque a proteção é o cabeçalho
-# x-import-token conferido dentro da função contra o segredo
-# IMPORT_TOKEN (ver supabase/README-importar-questoes.md).
+# Importação de questões zero intervenção (2027-01-02): a função
+# busca o lote no próprio repo público lexia-app (fonte fixa) e
+# grava com a service role do ambiente. Verify JWT desligado
+# porque quem dispara não é usuário logado; proteção é fonte
+# fixa + idempotência + trava de intervalo (ver
+# supabase/README-importar-questoes.md).
 verify_jwt = false

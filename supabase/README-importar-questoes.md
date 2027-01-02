@@ -1,65 +1,51 @@
-# Importar questões sem colar arquivo grande no painel
+# Importar questões com zero intervenção
 
-O `seed-questoes.sql` passou de 800 KB — grande demais para colar
-no SQL Editor, e toda leva nova de questões repetiria o problema.
-Caminho permanente: o script `pipeline/importar-questoes.mjs` lê o
-banco embutido (`expo/src/dados/questoes.ts`) e manda lotes JSON
-pequenos (50 por vez) para a Edge Function `importar-questoes`,
-que valida e grava em `public.questoes` com upsert por `id`.
-Rodar de novo não duplica; leva nova entra com `--versao` maior e
-chega ao aparelho na atualização, sem novo APK.
+Pedido do Andre (2027-01-02): "quero intervir o menos possível".
+Nada de colar seed grande no painel e nenhum segredo novo para
+criar. A Edge Function `importar-questoes` busca o lote sozinha
+no próprio repositório público `lexia-app` (fonte fixa no código
+da função) e grava em `public.questoes` com a chave de serviço
+que já existe no ambiente da função
+(`SUPABASE_SERVICE_ROLE_KEY`).
 
-## Passos únicos no painel (uma vez só, tudo pequeno)
+## Como uma leva nova entra
 
-Pré-requisito: a tabela existe (`supabase/schema-questoes.sql`,
-arquivo pequeno, rodado uma vez no SQL Editor). O passo antigo de
-rodar o seed inteiro **não** é mais necessário.
+1. Questões novas/corrigidas no banco embutido
+   (`expo/src/dados/questoes.ts` e lotes).
+2. `node pipeline/gerar-lote-questoes.mjs --versao=N` com N maior
+   que a versão publicada. Gera `data/questoes.json` (lote
+   inteiro) e `data/questoes-manifest.json` (versão, total,
+   sha256).
+3. Publicar os dois arquivos no `lexia-app` (push normal).
+4. Disparar: `node pipeline/importar-questoes.mjs` — um POST sem
+   corpo na função e a conferência da contagem. Chega ao aparelho
+   na atualização do banco offline, sem novo APK.
 
-1. **Criar o segredo da importação.** Gere um valor longo e
-   aleatório (ex.: `openssl rand -hex 32` no seu terminal, ou o
-   gerador do seu cofre de senhas) e guarde no cofre. No painel do
-   projeto `lexia`: **Edge Functions → Secrets** → criar
-   `IMPORT_TOKEN` com esse valor. Ele nunca vai no chat, no repo
-   nem no app.
-2. **Publicar a função.** **Edge Functions → Deploy a new
-   function**: nome `importar-questoes`, colar o conteúdo de
-   `supabase/functions/importar-questoes/index.ts` (arquivo
-   pequeno, ~12 KB) e publicar. Em **Verify JWT**, deixar
-   **desligado**: quem chama é o script, não um usuário logado —
-   a proteção é o cabeçalho `x-import-token` conferido dentro da
-   função contra o segredo do passo 1 (comparação em tempo
-   constante, token nunca logado). A chave de serviço do banco
-   (`SUPABASE_SERVICE_ROLE_KEY`) já existe no ambiente da função;
-   nada a criar.
-3. **Rodar a importação** (da raiz do repo, com o token só na
-   variável de ambiente da sessão):
+## Proteção contra abuso (sem token)
 
-   ```bash
-   read -s LEXIA_IMPORT_TOKEN; export LEXIA_IMPORT_TOKEN
-   node pipeline/importar-questoes.mjs --versao=1
-   unset LEXIA_IMPORT_TOKEN
-   ```
+Quem dispara não escolhe o que entra: o corpo do pedido é
+ignorado e a fonte é fixa no código da função. Disparar de novo é
+idempotente (upsert por `id`) e barato — a função lê primeiro o
+manifesto pequeno e, se o banco já tem aquela versão com o total
+esperado, não baixa o lote nem grava nada. Importação que grava
+tem trava de 1 por minuto por instância (429 com `retry-after`).
+Hash do lote confere com o manifesto; lote com questão inválida
+é recusado inteiro; versão menor que a publicada é recusada
+(409). Verify JWT desligado porque quem dispara não é usuário
+logado; a escrita usa service role só dentro da função.
 
-   O script confere o banco antes (total e maior versão), manda
-   lote a lote imprimindo a contagem de cada um, e termina com a
-   conferência final. Prova de lote real: saída terminando em
-   `conferência final: total=<nº de questões> maxVersao=1` e
-   `pronto: <n> gravadas`. Sem token no ambiente ele nem tenta a
-   rede; `--dry-run` só mostra quantos lotes seriam.
+Contrato: `GET` devolve `{total, maxVersao}`; `POST` devolve
+`{importado, versao, gravadas?, total, maxVersao}` ou
+`{importado: false, motivo, ...}` quando já está atual.
 
-## Uso contínuo
+## Publicação da função (uma vez, pelo navegador do Muse)
 
-- Questões novas/corrigidas no banco embutido: rode de novo com
-  `--versao` maior que a publicada. Versão menor é barrada pelo
-  script (rebaixaria o banco); `--forcar` só se for de propósito.
-- Contrato da função: `GET` com o cabeçalho devolve
-  `{total, maxVersao}`; `POST {versao, questoes}` (máx. 100 por
-  lote) devolve `{recebidas, gravadas, versao, total}`. Lote com
-  questão inválida (alternativas fora de 4–5, gabarito fora,
-  origem fora de `autoral`/`real`, real sem fonte, id repetido)
-  é recusado inteiro com os detalhes, sem gravar metade.
-- Token vazou ou trocou de mão: gere outro, atualize o segredo
-  `IMPORT_TOKEN` no painel e a variável de ambiente. Nada mais
-  muda (app e banco não conhecem o token).
-- Testes sem rede:
-  `node --test supabase/functions/importar-questoes/index.test.ts pipeline/importar-questoes.test.mjs`
+Pré-requisito: tabela existe (`supabase/schema-questoes.sql`).
+**Edge Functions → Deploy a new function**: nome
+`importar-questoes`, colar
+`supabase/functions/importar-questoes/index.ts`, Verify JWT
+**desligado**. Nenhum segredo a criar. Depois disso, leva nova é
+só os 4 passos acima, sem painel.
+
+Testes sem rede:
+`node --test supabase/functions/importar-questoes/index.test.ts`
