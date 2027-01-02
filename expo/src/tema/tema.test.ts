@@ -59,9 +59,10 @@ test("contraste mínimo 4,5:1 nos pares reais, claro e escuro", () => {
   }
 });
 
-test("escuro é black/cinza neutro (não marinho), sem branco puro", () => {
-  // Correção do Andre (2027-01-02): superfícies preto/cinza escuro
-  // neutro. Neutralidade = canais RGB quase iguais (spread <= 8);
+test("escuro é carvão quente (não marinho nem preto frio), sem branco puro", () => {
+  // Correções do Andre (2027-01-02): black/cinza sem marinho e
+  // depois carvão QUENTE tipo Muse: vermelho >= verde >= azul em
+  // toda superfície, spread pequeno (<= 12) para não virar marrom;
   // marinho profundo tinha o azul ~26 acima do vermelho.
   const spread = (hex: string) => {
     const canais = [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16));
@@ -71,7 +72,9 @@ test("escuro é black/cinza neutro (não marinho), sem branco puro", () => {
     "fundo", "fundoTopo", "superficie", "superficie2", "marinhoFundo",
     "heroi", "linha", "vidro", "vidroForte", "vidroTrilha",
   ] as const) {
-    assert.ok(spread(paletaEscura[chave]) <= 8, `${chave} tingida: ${paletaEscura[chave]}`);
+    assert.ok(spread(paletaEscura[chave]) <= 12, `${chave} tingida demais: ${paletaEscura[chave]}`);
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(paletaEscura[chave].slice(1 + i, 3 + i), 16));
+    assert.ok(r >= g && g >= b, `${chave} fria (não carvão quente): ${paletaEscura[chave]}`);
   }
   // Fundo preto de verdade (quase #000) e tinta suave p/ leitura longa.
   assert.ok(contraste(paletaEscura.fundo, "#000000") <= 1.2);
@@ -79,8 +82,8 @@ test("escuro é black/cinza neutro (não marinho), sem branco puro", () => {
   // Superfície um degrau acima do fundo, separada sem glow.
   assert.notEqual(paletaEscura.superficie, paletaEscura.fundo);
   assert.ok(contraste(paletaEscura.tinta, paletaEscura.fundo) >= 7);
-  // Leitor escuro no mesmo papel preto neutro.
-  assert.ok(spread(TEMAS_LEITURA.escuro.papel) <= 8);
+  // Leitor escuro no mesmo papel carvão quente.
+  assert.ok(spread(TEMAS_LEITURA.escuro.papel) <= 12);
 });
 
 test("leitor segue o app no automático e respeita o fixado", () => {

@@ -85,61 +85,63 @@ export const paletaClara = {
 
 export type Paleta = { readonly [K in keyof typeof paletaClara]: string };
 
-// Escuro black/cinza neutro (correção do Andre, 2027-01-02; antes
-// marinho profundo #0a1424): fundo preto chapado (o mesmo papel do
-// leitor escuro), superfícies cinza escuro neutro um degrau acima
-// com borda fina, tinta que não é branco puro (leitura longa sem
-// vibração/halação sobre o preto). Sem glow, sem gradiente, sem
-// neon: cor semântica clareia só o suficiente para o contraste e
-// marca-texto/dourado aparecem só como acento pontual.
+// Escuro carvão quente (correções do Andre, 2027-01-02: primeiro
+// black/cinza sem marinho, depois próximo das cores do Muse na
+// captura dele): fundo carvão quente quase preto (o mesmo papel do
+// leitor escuro), superfícies cinza quente um tom acima com bordas
+// suaves, texto branco quente e cinza quente, tinta que não é
+// branco puro (leitura longa sem vibração/halação). Sem marinho,
+// sem preto frio, sem glow/gradiente/neon: cor semântica clareia
+// só o suficiente para o contraste e marca-texto/dourado aparecem
+// só como acento pontual.
 export const paletaEscura: Paleta = {
-  fundo: "#0a0a0b",
-  fundoTopo: "#101012",
-  superficie: "#17171a",
-  superficie2: "#232328",
-  tinta: "#e6e6ea",
-  marinho: "#f5f5f7",
-  marinhoFundo: "#131316",
-  heroi: "#2a2a30",
-  tinta2: "#c6c6cd",
-  tinta3: "#a3a3ab",
-  linha: "#2b2b31",
-  acao: "#f4f4f5",
-  sobreAcao: "#111113",
+  fundo: "#161311",
+  fundoTopo: "#1c1916",
+  superficie: "#221f1b",
+  superficie2: "#2e2a25",
+  tinta: "#f2ede6",
+  marinho: "#faf6ef",
+  marinhoFundo: "#1a1714",
+  heroi: "#332e28",
+  tinta2: "#cfc8bd",
+  tinta3: "#aca398",
+  linha: "#38332c",
+  acao: "#f5f0e8",
+  sobreAcao: "#1c1916",
   ia: "#c9b8ff",
-  iaFundo: "#1b1826",
+  iaFundo: "#241e2b",
   iaForte: "#6d45e0",
   sobreIa: "#ffffff",
   dourado: "#c9a13b",
   douradoClaro: "#e7d3a8",
   douradoTinta: "#e8c97a",
   verde: "#5fce8f",
-  verdeFundo: "#0f1f16",
+  verdeFundo: "#152219",
   verdeForte: "#1e7d4f",
   ambar: "#e8b84b",
-  ambarFundo: "#241b0e",
+  ambarFundo: "#2b2213",
   ambarForte: "#96690f",
   vermelho: "#ff9d94",
-  vermelhoFundo: "#261512",
+  vermelhoFundo: "#2d1b17",
   vermelhoForte: "#b3372f",
   // Marca-texto no escuro vira âmbar fechado: a tinta clara continua
   // legível por cima (4,9:1) sem faixa amarela acesa na tela.
   marca: "#7a5f10",
-  marcaSuave: "#332a10",
-  vidro: "#1a1a1e",
-  vidroForte: "#212126",
-  vidroBorda: "rgba(255,255,255,0.12)",
-  vidroLuz: "rgba(255,255,255,0.08)",
-  vidroTrilha: "#2a2a30",
-  sobreMarinho: "#f4f4f5",
-  sobreMarinho2: "#c2c2ca",
+  marcaSuave: "#3a3013",
+  vidro: "#25211d",
+  vidroForte: "#2c2822",
+  vidroBorda: "rgba(245,240,232,0.12)",
+  vidroLuz: "rgba(245,240,232,0.08)",
+  vidroTrilha: "#332e28",
+  sobreMarinho: "#f5f0e8",
+  sobreMarinho2: "#cfc8bd",
   verdeBorda: "rgba(95,206,143,0.35)",
   ambarBorda: "rgba(232,184,75,0.45)",
   vermelhoBorda: "rgba(255,157,148,0.40)",
   iaBorda: "rgba(201,184,255,0.40)",
-  selecao: "rgba(255,255,255,0.30)",
-  veu: "rgba(0,0,0,0.66)",
-  alca: "rgba(255,255,255,0.34)",
+  selecao: "rgba(245,240,232,0.30)",
+  veu: "rgba(10,8,6,0.66)",
+  alca: "rgba(245,240,232,0.34)",
 };
 
 // Compatibilidade: paleta clara fixa. Componente NÃO usa isto —
