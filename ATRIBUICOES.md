@@ -110,3 +110,21 @@ coordenador, ainda não importado). Pesquisa de APIs/fontes em
 Licença/uso: o mesmo nomeado acima, sem exagero — nenhuma licença
 da FGV/OAB concedida ou alegada; confirmação de advogado antes de
 uso comercial em app pago.
+
+## Lote 3 (2027-01-02) — sem QAPI, só oficial e autoral
+
+Decisão do Andre: sem QAPI. Pacote de leis expandido com fontes
+oficiais do Planalto: EAOAB Lei 8.906/1994 (96 artigos), LGPD Lei
+13.709/2018 (79), Inquilinato Lei 8.245/1991 (91) e Código
+Eleitoral Lei 4.737/1965 (389) — pacote com 31 leis e 9.979
+artigos. Questões reais FGV/OAB 40º/41º/42º Exames, 1ª fase Tipo 1:
+examinadas 240, entraram 196 (62+68+66), fora 44 (3 anuladas
+incluindo 40º q46 anulada por comunicado oficial posterior, 6
+filosofia, 35 sem artigo claro). URLs e SHA-256 dos cadernos e
+gabaritos definitivos oficiais no cabeçalho de
+`expo/src/dados/questoes-reais-lote3.ts`. Mais 80 autorais novas
+(20 por lei nova) em `questoes-autorais-lote3.ts`, rotuladas como
+autorais. Banco: 925 questões (701 reais + 224 autorais). Licença:
+nenhuma licença FGV/OAB concedida ou alegada; tese do ato oficial
+(Lei 9.610/1998, art. 8º, IV); confirmação de advogado antes de
+uso comercial em app pago.

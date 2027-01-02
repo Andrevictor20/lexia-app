@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { AnelFoco, DeslizaAoTrocar, Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes, raios } from "../tema/tokens";
@@ -68,6 +68,7 @@ export function Inicio({
   abrirPerfil,
   logado,
   registroAtualizacao,
+  aoMudarSituacao,
 }: {
   ultima: ItemGuardado | null;
   salvos: ItemGuardado[];
@@ -77,12 +78,15 @@ export function Inicio({
   abrirPerfil: () => void;
   logado?: boolean;
   registroAtualizacao?: RegistroAtualizacao | null;
+  // Situação digitada alimenta o contexto do spark nesta tela.
+  aoMudarSituacao?: (situacao: string) => void;
 }) {
   const [consulta, setConsulta] = useState("");
   const [escopo, setEscopo] = useState<"tudo" | "salvos">("tudo");
   const [focado, setFocado] = useState(false);
   const [mudancasAbertas, setMudancasAbertas] = useState(false);
   const buscando = consulta.trim().length > 0;
+  useEffect(() => { aoMudarSituacao?.(consulta); }, [consulta, aoMudarSituacao]);
   const termos = useMemo(() => analisarConsulta(consulta).termos, [consulta]);
   const resultados = useMemo(() => {
     if (!buscando) return [];

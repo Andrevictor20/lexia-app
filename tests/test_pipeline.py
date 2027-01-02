@@ -77,6 +77,24 @@ HTML_FORMATOS = """
 """
 
 
+# Formatos reais do lote 3 (2027-01-02: EAOAB, LGPD, Inquilinato,
+# Código Eleitoral): dígitos espaçados ("Art. 5 7.", LGPD), prefixo com
+# erro da fonte ("At. 248." / "Ar. 337.", Eleitoral) e revogados colados
+# no mesmo parágrafo ("Art. 246. (Revogado...) Art. 247. (Revogado...)").
+# Citação no meio do texto não pode virar artigo. Texto fictício.
+HTML_LOTE3 = """
+<html><body>
+<p>Art. 5º Quinto artigo de exemplo.</p>
+<p>Art. 5 7. (VETADO).</p>
+<p>Art. 246. (Revogado pela Lei nº 0, de 2000) Art. 247. (Revogado pela Lei nº 0, de 2000)</p>
+<p>At. 248. Artigo com prefixo digitado errado na fonte.</p>
+<p>Ar. 337. Outro artigo com prefixo digitado errado.</p>
+<p>Art. 338. Texto que cita o Art. 239. no meio e continua sendo um só.</p>
+<p>Brasília, 1 de janeiro de 2000.</p>
+</body></html>
+"""
+
+
 def buscar_exemplo(url):
     return HTML_EXEMPLO
 
@@ -170,6 +188,29 @@ class TestFormatosPlanalto(unittest.TestCase):
         bruto = HTML_EXEMPLO.encode("utf-16") + b" "
         texto = coletar._decodificar(bruto, None)
         self.assertEqual(len(coletar.parse_artigos(texto)), 4)
+
+
+class TestFormatosLote3(unittest.TestCase):
+    """Regressões do lote 3 (2027-01-02): LGPD e Código Eleitoral."""
+
+    def setUp(self):
+        self.artigos = coletar.parse_artigos(HTML_LOTE3)
+
+    def test_digitos_espacados_prefixo_errado_e_revogados_colados(self):
+        self.assertEqual(
+            [a["numero"] for a in self.artigos],
+            ["5", "57", "246", "247", "248", "337", "338"],
+        )
+        por_numero = {a["numero"]: a for a in self.artigos}
+        self.assertEqual(por_numero["57"]["texto"], "(VETADO).")
+        self.assertTrue(por_numero["247"]["texto"].startswith("(Revogado"))
+        self.assertTrue(
+            por_numero["248"]["texto"].startswith("Artigo com prefixo")
+        )
+
+    def test_citacao_no_meio_do_texto_nao_vira_artigo(self):
+        textos = " ".join(a["texto"] for a in self.artigos)
+        self.assertIn("cita o Art. 239. no meio", textos)
 
 
 class TestCadastroDeLeis(unittest.TestCase):

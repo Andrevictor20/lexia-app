@@ -18,7 +18,9 @@ const CASOS: [string, string, string[] | null, string[]][] = [
   ["nome sujo", "Paguei a dívida mas meu nome continua no cadastro de inadimplentes. E agora?", ["cdc"], ["Art. 43"]],
   ["aviso previo", "Fui demitido sem justa causa. Como funciona o aviso prévio?", ["clt"], ["Art. 487"]],
   ["horas extras", "Trabalhei além da jornada. Quanto vale a hora extra?", ["clt"], ["Art. 59"]],
-  ["dano", "Uma empresa vazou meus dados e me causou constrangimento. Posso pedir indenização?", ["constituicao-federal"], ["Art. 5º"]],
+  // LGPD entrou no pacote (2027-01-02): vazamento de dados pousa
+  // no art. 42 dela, não mais só no art. 5º da CF.
+  ["dano", "Uma empresa vazou meus dados e me causou constrangimento. Posso pedir indenização?", ["lgpd"], ["Art. 42"]],
   ["prisao preventiva", "Quando o juiz pode decretar prisão preventiva?", ["cpp"], ["Art. 312"]],
   ["furto", "Pegaram minha bicicleta sem violência. Que crime é esse?", ["codigo-penal"], ["Art. 155"]],
   ["tributo", "O que é tributo, afinal?", ["ctn"], ["Art. 3º"]],

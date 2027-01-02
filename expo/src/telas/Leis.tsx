@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { DeslizaAoTrocar, Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes } from "../tema/tokens";
@@ -20,8 +20,13 @@ const AREAS = [
   "Administrativo", "Empresarial", "Social",
 ];
 
-export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
+export function Leis({ abrirArtigo, aoMudarArea }: {
+  abrirArtigo: AbrirArtigo;
+  // Área selecionada alimenta o contexto do spark nesta tela.
+  aoMudarArea?: (area: string) => void;
+}) {
   const [area, setArea] = useState("Todas");
+  useEffect(() => { aoMudarArea?.(area); }, [area, aoMudarArea]);
   const lista = leisLista.filter((l) => area === "Todas" || metaLei(l).area === area);
   const mb = useMemo(() => JSON.stringify(pacote).length / 1_000_000, []);
   const areasPresentes = AREAS.slice(1).filter((a) =>

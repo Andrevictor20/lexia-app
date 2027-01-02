@@ -1,8 +1,9 @@
 {
   "schema": 1,
-  "versao": "2027.01.01-1",
-  "gerado_em": "2027-01-01T01:17:33-03:00",
+  "versao": "2027.01.02-1",
+  "gerado_em": "2027-01-02T02:01:20-03:00",
   "fonte": "Planalto (planalto.gov.br)",
+  "total_artigos": 9979,
   "leis": [
     {
       "id": "constituicao-federal",
@@ -327,7 +328,54 @@
       "artigos": 156,
       "hash": "cf856092c83f8774e67ef8663c5f7831ed41ac1b98a161adfded67214ef6a0c6",
       "arquivo": "leis/previdencia.json"
+    },
+    {
+      "id": "estatuto-advocacia",
+      "titulo": "Lei nº 8.906, de 4 de julho de 1994",
+      "apelido": "Estatuto da Advocacia e da OAB",
+      "sigla": "EAOAB",
+      "categoria": "Processo",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8906.htm",
+      "conferido_em": "2027-01-02",
+      "artigos": 96,
+      "hash": "53791aac7d9c84597c001796372e4d2aedb788ed8896b6f51ab82acd01b8444c",
+      "arquivo": "leis/estatuto-advocacia.json"
+    },
+    {
+      "id": "lgpd",
+      "titulo": "Lei nº 13.709, de 14 de agosto de 2018",
+      "apelido": "Lei Geral de Proteção de Dados Pessoais",
+      "sigla": "LGPD",
+      "categoria": "Civil",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "conferido_em": "2027-01-02",
+      "artigos": 79,
+      "hash": "a1a7a4eee04f48f2506de52a741ec4cb485abbcc84294d34e95952d70ebc3fc6",
+      "arquivo": "leis/lgpd.json"
+    },
+    {
+      "id": "inquilinato",
+      "titulo": "Lei nº 8.245, de 18 de outubro de 1991",
+      "apelido": "Lei do Inquilinato",
+      "sigla": "LI",
+      "categoria": "Civil",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+      "conferido_em": "2027-01-02",
+      "artigos": 91,
+      "hash": "d97c1c2b37a2e42f1e084cb211d875e97d09e74651a00ed1b6e6a8302ba96cbb",
+      "arquivo": "leis/inquilinato.json"
+    },
+    {
+      "id": "codigo-eleitoral",
+      "titulo": "Lei nº 4.737, de 15 de julho de 1965",
+      "apelido": "Código Eleitoral",
+      "sigla": "CE",
+      "categoria": "Constitucional",
+      "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+      "conferido_em": "2027-01-02",
+      "artigos": 389,
+      "hash": "de3de673476dfc1b7afdcf926e342271c817e73b23ae89f59ce01dca68d0e8bd",
+      "arquivo": "leis/codigo-eleitoral.json"
     }
-  ],
-  "total_artigos": 9324
+  ]
 }

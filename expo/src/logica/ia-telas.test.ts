@@ -44,7 +44,10 @@ const CASOS: [string, string, { leiId: string; indice: number } | null, string |
   ["Trânsito/carteira", "Posso dirigir com a carteira vencida há 10 dias?", null, "ctb", "Art. 162"],
   ["Sem fonte", "Qual a melhor receita de bolo de cenoura com cobertura?", null, null, ""],
   ["Sem fonte", "Quem ganhou o campeonato brasileiro de futebol ontem?", null, null, ""],
-  ["Fora do pacote", "Aluguei um imóvel e o dono quer aumentar o aluguel todo mês. Pode?", null, null, ""],
+  // Lei do Inquilinato entrou no pacote (2027-01-02): aumentar o
+  // aluguel é reajuste por acordo, art. 18 — antes era "não
+  // encontrei" honesto, sem citar Licitações.
+  ["Leis/aluguel", "Aluguei um imóvel e o dono quer aumentar o aluguel todo mês. Pode?", null, "inquilinato", "Art. 18"],
 ];
 
 test("IA nas telas fora do CDC: artigo certo ou admissão honesta", () => {

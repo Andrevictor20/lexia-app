@@ -15,7 +15,7 @@ import { TelaAnimada } from "./src/componentes/comuns";
 import { animarMola, molas, useMovimentoReduzido } from "./src/componentes/motion";
 import { Abertura } from "./src/componentes/Abertura";
 import { cores } from "./src/tema/tokens";
-import { carregarPacoteLocal, leiPorId, pacote } from "./src/dados/pacote";
+import { carregarPacoteLocal, leiPorId, leisLista, pacote } from "./src/dados/pacote";
 import { carregarAtualizacaoSalva, conferirAtualizacao } from "./src/dados/atualizacaoApp";
 import type { RegistroAtualizacao } from "./src/logica/atualizacao.ts";
 import type { ItemGuardado, Lei } from "./src/dados/tipos";
@@ -27,6 +27,14 @@ import {
 import { fecharFolhaDoTopo } from "./src/componentes/motion";
 import { BarraAbas } from "./src/componentes/BarraAbas";
 import { Spark, type ContextoSpark } from "./src/componentes/Spark";
+import { metaLei } from "./src/componentes/comuns";
+import {
+  contextoEstudar, contextoInicio, contextoLeis, contextoLeitor,
+  contextoPerfil, contextoPlano, contextoSalvos,
+} from "./src/logica/contexto-tela";
+import {
+  ASSUNTOS, CONFIG_PADRAO, OBJETIVOS, validarConfig, type ConfigEstudo,
+} from "./src/logica/adaptativo";
 import { Inicio } from "./src/telas/Inicio";
 import { Leis } from "./src/telas/Leis";
 import { Estudar } from "./src/telas/Estudar";
@@ -190,9 +198,15 @@ function LexiaApp({ sessao }: {
     });
     return () => sub.remove();
   }, []);
-  const [sparkRotulo, setSparkRotulo] = useState<string | null>(null);
+  // Contexto por tela do spark (2027-01-02): estado real de cada
+  // tela, reportado por ela ou já presente aqui (salvos/perfil).
+  const [sparkArtigo, setSparkArtigo] = useState<{ leiId: string; indice: number } | null>(null);
+  const [artigoVisivel, setArtigoVisivel] = useState<{ leiId: string; indice: number } | null>(null);
+  const [situacaoInicio, setSituacaoInicio] = useState("");
+  const [areaLeis, setAreaLeis] = useState("Todas");
+  const [configEstudo, setConfigEstudo] = useState<ConfigEstudo>(CONFIG_PADRAO);
   const [registroAtualizacao, setRegistroAtualizacao] = useState<RegistroAtualizacao | null>(null);
-  const [, setPacoteVersao] = useState(pacote.manifest.versao);
+  const [pacoteVersao, setPacoteVersao] = useState(pacote.manifest.versao);
   const hoje = useMemo(() => new Date().toISOString().slice(0, 10), []);
 
   useEffect(() => {
@@ -317,10 +331,23 @@ function LexiaApp({ sessao }: {
     gravar("estudo-cartoes", m.cartoes);
     if (m.perfil) AsyncStorage.setItem("lexia:perfil", m.perfil).catch(() => {});
   }, []);
-  const perguntarIA = useCallback((rotulo: string) => {
-    setSparkRotulo(rotulo);
+  const perguntarIA = useCallback((leiId: string, indice: number) => {
+    setSparkArtigo({ leiId, indice });
     setNav((n) => navAbrirSpark(n));
   }, []);
+  const aoMudarArtigoVisivel = useCallback((leiId: string, indice: number) => {
+    setArtigoVisivel((antes) =>
+      antes?.leiId === leiId && antes?.indice === indice ? antes : { leiId, indice });
+  }, []);
+  // Objetivo/assuntos do Estudar vivem na config salva pela própria
+  // tela a cada mudança; relê ao abrir o spark/aba para o contexto
+  // nunca ficar com a config de ontem.
+  useEffect(() => {
+    if (!sparkAberto && aba !== "estudar") return;
+    AsyncStorage.getItem("lexia:estudo-config").then((v) => {
+      if (v) { try { setConfigEstudo(validarConfig(JSON.parse(v))); } catch {} }
+    }).catch(() => {});
+  }, [sparkAberto, aba]);
 
   const revisoesPendentes = useMemo(() => {
     const vistos = new Set<string>();
@@ -333,48 +360,80 @@ function LexiaApp({ sessao }: {
   }, [salvos, lidos, revisados, hoje]);
 
   const contextoSpark = useMemo<ContextoSpark>(() => {
-    if (sparkRotulo) {
-      return {
-        rotulo: sparkRotulo,
-        detalhe: "A IA explica este artigo em linguagem simples, mostra onde ele se aplica e cita a fonte oficial.",
-        sugestoes: ["Explica em linguagem simples", "Onde isso se aplica?", "Isso cai em prova?"],
-      };
+    // Artigo do botão "Perguntar à IA" ou artigo visível no leitor:
+    // referente exato, nunca só o rótulo.
+    const artigoSpark = sparkArtigo
+      ?? (leiAberta && artigoVisivel?.leiId === leiAberta.id ? artigoVisivel : null)
+      ?? (leiAberta ? { leiId: leiAberta.id, indice: indiceAlvo ?? 0 } : null);
+    if (artigoSpark && (sparkArtigo || leiAberta)) {
+      const lei = leiPorId(artigoSpark.leiId);
+      const art = lei?.artigos[artigoSpark.indice];
+      if (lei && art) {
+        return {
+          ...contextoLeitor({
+            leiId: lei.id, indice: artigoSpark.indice,
+            apelido: lei.apelido || lei.titulo,
+            rotuloArtigo: art.rotulo || `Art. ${art.numero}`,
+          }),
+          sugestoes: ["Explica isso", "E o prazo?", "Isso cai em prova?"],
+        };
+      }
     }
     if (perfilAberto) {
       return {
-        rotulo: "Perfil",
-        detalhe: "A IA responde a partir das leis do pacote, com fonte. Conta e sincronização ficam nesta tela.",
-        sugestoes: ["A polícia pode entrar na minha casa sem mandado?", "Posso ser preso por dívida?"],
+        ...contextoPerfil({
+          contaLogada: !!sessao?.logado,
+          salvos: salvos.length, lidos: lidos.length, revisoesPendentes,
+        }),
+        sugestoes: ["O que reviso?", "Explica isso", "A polícia pode entrar na minha casa sem mandado?"],
       };
     }
     if (planoAberto) {
       return {
-        rotulo: "Plano Plus",
-        detalhe: "O Plus ainda não está à venda; nada é cobrado e a lei segue completa no grátis.",
+        ...contextoPlano(),
         sugestoes: ["Qual é a idade mínima para a mulher se aposentar por idade?", "Como fica a guarda compartilhada dos filhos?"],
       };
     }
-    if (leiAberta) {
-      const art = indiceAlvo != null ? leiAberta.artigos[indiceAlvo] : leiAberta.artigos[0];
-      return {
-        rotulo: `${leiAberta.apelido || leiAberta.titulo}${art ? ` · ${art.rotulo || `Art. ${art.numero}`}` : ""}`,
-        leiId: leiAberta.id,
-        indice: indiceAlvo ?? 0,
-        detalhe: "A IA responde a partir do texto que você está lendo, com fonte clicável — sem inventar lei.",
-        sugestoes: ["Explica em linguagem simples", "Me dá um exemplo", "Isso cai em prova?"],
-      };
-    }
     switch (aba) {
-      case "estudar":
-        return { rotulo: "Estudar · OAB 1ª fase", detalhe: "A IA monta sua fila do dia, corrige questões ligadas ao artigo e vira tutor do erro.", sugestoes: ["Quando o juiz pode decretar prisão preventiva?", "Qual é o prazo para cobrar uma dívida de contrato?"] };
+      case "estudar": {
+        const objetivo = OBJETIVOS.find((o) => o.id === configEstudo.objetivo);
+        return {
+          ...contextoEstudar({
+            objetivoRotulo: objetivo?.rotulo ?? configEstudo.objetivo,
+            assuntosRotulos: [
+              ...configEstudo.assuntos.map(
+                (id) => ASSUNTOS.find((a) => a.id === id)?.rotulo ?? id),
+              ...configEstudo.assuntosProprios,
+            ],
+            assuntosIds: configEstudo.assuntos,
+          }),
+          sugestoes: ["O que reviso?", "Explica isso", "Qual é o prazo para cobrar uma dívida de contrato?"],
+        };
+      }
       case "salvos":
-        return { rotulo: "Salvos", detalhe: "A IA resume e relaciona os artigos que você salvou, sempre com a fonte.", sugestoes: ["Dirigi sem cinto de segurança. Qual é a infração?", "Meu pai morreu e deixou dívidas maiores que os bens. Eu pago?"] };
+        return {
+          ...contextoSalvos(salvos.map((s) => ({ leiId: s.leiId, indice: s.indice }))),
+          sugestoes: ["O que reviso?", "E o prazo?", "Dirigi sem cinto de segurança. Qual é a infração?"],
+        };
       case "leis":
-        return { rotulo: "Leis", detalhe: "A IA ajuda a encontrar a lei certa para a sua situação e pousa no artigo exato.", sugestoes: ["Quem pode criar um imposto novo no Brasil?", "Fui demitido sem justa causa. Quantos dias de aviso prévio?"] };
+        return {
+          ...contextoLeis({
+            area: areaLeis,
+            leisDaArea: leisLista
+              .filter((l) => areaLeis === "Todas" || metaLei(l).area === areaLeis)
+              .map((l) => ({ id: l.id, apelido: l.apelido || l.titulo })),
+          }),
+          sugestoes: ["Explica isso", "E o prazo?", "Quem pode criar um imposto novo no Brasil?"],
+        };
       default:
-        return { rotulo: "Início", detalhe: "A IA responde a partir das leis do pacote, citando o artigo exato e a fonte oficial.", sugestoes: ["Meu vizinho me ameaçou de morte. Isso é crime?", "Meu patrão atrasou meu salário. O que a lei diz?"] };
+        return {
+          ...contextoInicio(situacaoInicio),
+          sugestoes: ["Explica isso", "E o prazo?", "Meu vizinho me ameaçou de morte. Isso é crime?"],
+        };
     }
-  }, [sparkRotulo, perfilAberto, planoAberto, leiAberta, indiceAlvo, aba]);
+  }, [sparkArtigo, artigoVisivel, leiAberta, indiceAlvo, perfilAberto, planoAberto,
+      aba, configEstudo, salvos, lidos, revisoesPendentes, sessao?.logado,
+      areaLeis, situacaoInicio, pacoteVersao]);
 
   // Abertura criativa (0.7.1): § + Lexia + marca-texto + ponto
   // dourado sobre a tela já montada atrás; sai com continuidade
@@ -432,10 +491,11 @@ function LexiaApp({ sessao }: {
                 abrirPerfil={abrirPerfil}
                 logado={!!sessao?.logado}
                 registroAtualizacao={registroAtualizacao}
+                aoMudarSituacao={setSituacaoInicio}
               />
             </AbaMontada>
             <AbaMontada ativa={aba === "leis"} anterior={abaAnterior === "leis"} direcao={direcao}>
-              <Leis abrirArtigo={abrirArtigo} />
+              <Leis abrirArtigo={abrirArtigo} aoMudarArea={setAreaLeis} />
             </AbaMontada>
             <AbaMontada ativa={aba === "estudar"} anterior={abaAnterior === "estudar"} direcao={direcao}>
               <Estudar
@@ -481,6 +541,7 @@ function LexiaApp({ sessao }: {
                       registrarLeitura={registrarLeitura}
                       voltar={voltarUma}
                       aoPerguntarIA={perguntarIA}
+                      aoMudarArtigoVisivel={aoMudarArtigoVisivel}
                     />
                   ) : null}
                 </TelaAnimada>
@@ -492,7 +553,7 @@ function LexiaApp({ sessao }: {
           contexto={contextoSpark}
           aberta={sparkAberto}
           aoAbrir={() => {
-            setSparkRotulo(null);
+            setSparkArtigo(null);
             setNav((n) => navAbrirSpark(n));
           }}
           aoFechar={() => setNav((n) => fecharItem(n, "spark"))}

@@ -9,3 +9,11 @@
 # (2027-01-02). Verify JWT do Supabase segue desligado porque o
 # token é do Clerk, não do Supabase Auth.
 verify_jwt = false
+
+[functions.importar-questoes]
+# Importação de questões em lotes (2027-01-02): quem chama é o
+# script pipeline/importar-questoes.mjs, não um usuário logado.
+# Verify JWT desligado porque a proteção é o cabeçalho
+# x-import-token conferido dentro da função contra o segredo
+# IMPORT_TOKEN (ver supabase/README-importar-questoes.md).
+verify_jwt = false

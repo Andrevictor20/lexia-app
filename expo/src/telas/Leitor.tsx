@@ -31,6 +31,7 @@ export function Leitor({
   registrarLeitura,
   voltar,
   aoPerguntarIA,
+  aoMudarArtigoVisivel,
 }: {
   lei: Lei;
   indiceAlvo?: number;
@@ -39,7 +40,11 @@ export function Leitor({
   alternarSalvo: (leiId: string, indice: number) => void;
   registrarLeitura: (leiId: string, indice: number) => void;
   voltar: () => void;
-  aoPerguntarIA: (rotulo: string) => void;
+  // Lei + índice do artigo: só o rótulo perdia o referente e a IA
+  // respondia sem o artigo (2027-01-02).
+  aoPerguntarIA: (leiId: string, indice: number) => void;
+  // Artigo visível na rolagem: contexto do spark flutuante.
+  aoMudarArtigoVisivel?: (leiId: string, indice: number) => void;
 }) {
   const lista = useRef<FlatList<Artigo>>(null);
   const [sumarioAberto, setSumarioAberto] = useState(false);
@@ -120,11 +125,14 @@ export function Leitor({
     }
   }, [lei, alvo]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const aoMudarVisivelRef = useRef(aoMudarArtigoVisivel);
+  aoMudarVisivelRef.current = aoMudarArtigoVisivel;
   const aoVer = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {
     const primeiro = viewableItems[0];
     if (primeiro && primeiro.index != null) {
       const real = primeiro.index + janelaRef.current.inicio;
       registrarLeitura(lei.id, real);
+      aoMudarVisivelRef.current?.(lei.id, real);
       const cap = lei.artigos[real]?.capitulo;
       if (cap) setCapituloAtual(cap);
     }
@@ -425,7 +433,7 @@ export function Leitor({
                   </Text>
                 </Toque>
                 <Toque escala={0.97}
-                  onPress={() => aoPerguntarIA(`${lei.apelido} · ${rotulo}`)}
+                  onPress={() => aoPerguntarIA(lei.id, indice)}
                   accessibilityRole="button"
                   style={[estilos.acao, estilos.acaoIa]}             >
                   <Icone nome="spark" tamanho={15} cor={cores.ia} />

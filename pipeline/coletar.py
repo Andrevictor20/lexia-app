@@ -291,6 +291,48 @@ LEIS = [
         "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
         "minimo_esperado": 137,
     },
+    # Expansão 2027-01-02 (lote 3): EAOAB, LGPD, Inquilinato e Código
+    # Eleitoral, nas categorias existentes do app (sem categoria nova):
+    # EAOAB em Processo (postulação/ética da advocacia), LGPD e
+    # Inquilinato em Civil, Eleitoral em Constitucional (direitos
+    # políticos). minimo_esperado ≈ 85% da coleta real de 2027-01-02
+    # (96, 79, 91 e 389 artigos).
+    {
+        "id": "estatuto-advocacia",
+        "titulo": "Lei nº 8.906, de 4 de julho de 1994",
+        "apelido": "Estatuto da Advocacia e da OAB",
+        "sigla": "EAOAB",
+        "categoria": "Processo",
+        "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8906.htm",
+        "minimo_esperado": 81,
+    },
+    {
+        "id": "lgpd",
+        "titulo": "Lei nº 13.709, de 14 de agosto de 2018",
+        "apelido": "Lei Geral de Proteção de Dados Pessoais",
+        "sigla": "LGPD",
+        "categoria": "Civil",
+        "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+        "minimo_esperado": 67,
+    },
+    {
+        "id": "inquilinato",
+        "titulo": "Lei nº 8.245, de 18 de outubro de 1991",
+        "apelido": "Lei do Inquilinato",
+        "sigla": "LI",
+        "categoria": "Civil",
+        "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+        "minimo_esperado": 77,
+    },
+    {
+        "id": "codigo-eleitoral",
+        "titulo": "Lei nº 4.737, de 15 de julho de 1965",
+        "apelido": "Código Eleitoral",
+        "sigla": "CE",
+        "categoria": "Constitucional",
+        "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l4737compilado.htm",
+        "minimo_esperado": 330,
+    },
 ]
 
 FONTE_NOME = "Planalto (planalto.gov.br)"
@@ -439,11 +481,14 @@ def normalizar_espacos(texto: str) -> str:
 # "Art. 3º-A." (letra depois do ordinal, CPP), "Art. 359-M-A." (duas
 # letras, CP), "Art. 401A." (letra colada, CLT), "Art. 3o ..." (ordinal
 # com a letra o colada, CPP) e "Art. 8º-B ." (espaço antes do ponto).
+# Lote 3 (2027-01-02): "Art. 5 7." com dígitos espaçados (LGPD, art. 57
+# vetado — sem isso virava um segundo Art. 5º) e prefixo com erro de
+# digitação da fonte oficial, "At. 248." / "Ar. 337." (Código Eleitoral).
 # A letra do artigo vem colada no hífen ("58-A."); hífen com espaços é
 # separador do caput ("Art. 361 - Este Código...", CP) e não pode
 # engolir a primeira letra do texto.
 _RE_ARTIGO = re.compile(
-    r"^Art\.?\s*(\d{1,3}(?:\.\d{3})+|\d+)"
+    r"^(?:Art|At|Ar)\.?\s*(\d{1,3}(?:\.\d{3})+|\d(?:\s\d)+(?=\s*\.)|\d+)"
     r"(?:[º°]|o(?=[\s.\-]))?"
     r"(?:-([A-Z])(?![a-zà-ÿ])(?:-([A-Z])(?![a-zà-ÿ]))?|([A-Z])(?=\.))?"
     r"\s*\.?\s*(.*)$",
@@ -476,7 +521,7 @@ def _numero_artigo(m: re.Match) -> str:
     "1.000" -> "1000", "3º-A" -> "3-A", "359-M-A" -> "359-M-A",
     "401A" -> "401-A".
     """
-    numero = m.group(1).replace(".", "")
+    numero = m.group(1).replace(".", "").replace(" ", "")
     for letra in (m.group(2), m.group(3), m.group(4)):
         if letra:
             numero += f"-{letra}"
@@ -514,6 +559,23 @@ def _sem_notas_iniciais(texto: str) -> str:
     return texto
 
 
+# Artigos revogados/vetados colados no mesmo <p> (Código Eleitoral,
+# 2027-01-02): "Art. 246. (Revogado...) Art. 247. (Revogado...)" — sem
+# separar, o segundo some dentro do texto do primeiro. Só separa nesse
+# formato fechado (fecha parêntese + "Art. N. (Revogado/VETADO"), para
+# citação no meio do texto ("nos termos do Art. 5º") nunca virar artigo.
+_RE_ARTIGO_COLADO = re.compile(
+    r"(?<=\))\s+(?=Art\.\s*\d+(?:-[A-Z])?\.\s*\((?:Revogado|VETADO)\b)"
+)
+
+
+def _separar_artigos_colados(paragrafos: list[str]) -> list[str]:
+    separados: list[str] = []
+    for paragrafo in paragrafos:
+        separados.extend(_RE_ARTIGO_COLADO.split(paragrafo))
+    return separados
+
+
 def parse_artigos(html_texto: str) -> list[dict]:
     """Quebra o HTML oficial em artigos.
 
@@ -524,7 +586,7 @@ def parse_artigos(html_texto: str) -> list[dict]:
     """
     extrator = _ExtratorParagrafos()
     extrator.feed(html_texto)
-    paragrafos = extrator.paragrafos
+    paragrafos = _separar_artigos_colados(extrator.paragrafos)
 
     artigos: list[dict] = []
     atual: dict | None = None

@@ -24,6 +24,11 @@
 // rotina não viram agente: quem decide é regra determinística local.
 import type { Pacote } from "../dados/tipos.ts";
 import { normalizar, trecho } from "./busca.ts";
+import {
+  ehPerguntaAmbigua, type ContextoTelaIA,
+} from "./contexto-tela.ts";
+
+export type { ContextoTelaIA, TelaSpark } from "./contexto-tela.ts";
 
 // Endereço da Edge Function publicada
 // (https://<projeto>.supabase.co/functions/v1/ia), quando existir:
@@ -58,6 +63,12 @@ export interface RespostaIA {
   resumo?: string;
   fontes: FonteIA[];
   modo: "local" | "externa";
+  // Contexto da tela que a resposta de fato usou (2027-01-02):
+  // rótulo visível na folha ("Contexto usado: Leis · área
+  // Trabalho"). Só entra quando o contexto influenciou a resposta —
+  // pergunta ambígua resolvida pela tela ou fonte dentro do escopo
+  // dela; nunca como enfeite em resposta que veio de fora.
+  contextoUsado?: string;
   // Observabilidade sanitizada (etapa 11): nunca traz pergunta, texto
   // da resposta nem dado pessoal. Opcional para não quebrar a folha.
   telemetria?: TelemetriaIA;
@@ -301,6 +312,10 @@ const SINONIMOS: Record<string, string[]> = {
   imovel: ["locacao"],
   aluguei: ["locacao"],
   criar: ["somente a lei pode", "instituicao de tributos"],
+  // Lei do Inquilinato entrou no pacote (2027-01-02): "aumentar o
+  // aluguel" é reajuste/revisão, não obrigação do locatário.
+  aumentar: ["reajuste", "clausula de reajuste", "novo valor para o aluguel"],
+  reajuste: ["reajuste", "clausula de reajuste"],
 };
 
 export function termosDaPergunta(pergunta: string): string[] {
@@ -320,6 +335,21 @@ export function termosDaPergunta(pergunta: string): string[] {
 export interface ContextoArtigo {
   leiId: string;
   indice: number;
+}
+
+// Contexto aceito pela IA: o artigo solto (compatibilidade) ou o
+// contexto inteiro da tela (logica/contexto-tela.ts), que é o que o
+// spark passa hoje em todas as telas.
+export type ContextoIA = ContextoArtigo | ContextoTelaIA;
+
+function ehContextoTela(contexto?: ContextoIA | null): contexto is ContextoTelaIA {
+  return !!contexto && "tela" in contexto;
+}
+
+function artigoDoContexto(contexto?: ContextoIA | null): ContextoArtigo | null {
+  return contexto && contexto.leiId != null && contexto.indice != null
+    ? { leiId: contexto.leiId, indice: contexto.indice }
+    : null;
 }
 
 // Palavras inteiras do texto normalizado. Casamento é por palavra
@@ -391,11 +421,13 @@ function indiceDoPacote(dados: Pacote) {
 export function recuperar(
   dados: Pacote,
   pergunta: string,
-  contexto?: ContextoArtigo | null,
+  contexto?: ContextoIA | null,
   limite = 3,
 ): (FonteIA & { pontos: number })[] {
+  const artigoCtx = artigoDoContexto(contexto);
+  const telaCtx = ehContextoTela(contexto) ? contexto : null;
   const termos = termosDaPergunta(pergunta);
-  if (!termos.length && !contexto) return [];
+  if (!termos.length && !artigoCtx) return [];
   const { artigos, df, postagens } = indiceDoPacote(dados);
   const total = Math.max(artigos.length, 1);
   const idf = (termo: string) => {
@@ -409,7 +441,7 @@ export function recuperar(
   // admitir, sem citar artigo que só casou palavra solta.
   const ausentes = originais.filter((t) => t.length > 3 && !df.has(t));
   const temSinonimo = originais.some((t) => Object.keys(SINONIMOS).some((k) => t.startsWith(k)));
-  if (!contexto && ausentes.length >= 2 && !temSinonimo) return [];
+  if (!artigoCtx && ausentes.length >= 2 && !temSinonimo) return [];
   // Candidatos pelo índice invertido: só artigos com algum termo
   // (ou radical dele), não os 9.324 a cada pergunta.
   const candidatos = new Set<number>();
@@ -422,8 +454,8 @@ export function recuperar(
       }
     }
   }
-  if (contexto) {
-    const pos = artigos.findIndex((a) => a.lei.id === contexto.leiId && a.indice === contexto.indice);
+  if (artigoCtx) {
+    const pos = artigos.findIndex((a) => a.lei.id === artigoCtx.leiId && a.indice === artigoCtx.indice);
     if (pos >= 0) candidatos.add(pos);
   }
   const resultados: (FonteIA & { pontos: number })[] = [];
@@ -450,8 +482,14 @@ export function recuperar(
       if (casaTermo(item.palavrasCapitulo, [...item.palavrasCapitulo].join(" "), termo)) pontos += 0.35 * peso;
       if (casaTermo(item.palavrasTitulo, [...item.palavrasTitulo].join(" "), termo)) pontos += 0.2 * peso;
     }
-    const ehContexto = contexto?.leiId === lei.id && contexto?.indice === indice;
+    const ehContexto = artigoCtx?.leiId === lei.id && artigoCtx?.indice === indice;
     if (ehContexto) pontos += 12;
+    // Escopo da tela impulsiona sem sequestrar: lei da área
+    // selecionada (Leis), artigo salvo (Salvos) e lei do assunto
+    // marcado (Estudar) sobem na fila da pergunta explícita.
+    if (telaCtx?.leisIds?.includes(lei.id)) pontos += 6;
+    if (telaCtx?.artigos?.some((a) => a.leiId === lei.id && a.indice === indice)) pontos += 12;
+    if (lei.categoria && telaCtx?.areasLei?.includes(lei.categoria)) pontos += 6;
     if (casados === 0 && !ehContexto) continue;
     // Um termo comum sozinho ("receita", "brasileiro") não é fonte:
     // exige dois casamentos ou um termo raro de verdade.
@@ -459,7 +497,11 @@ export function recuperar(
     if (!ehContexto && pontos < 6 && !forte) continue;
     // Cobertura: artigo que casa só uma palavra solta de pergunta
     // sem relação com a lei (receita de bolo, futebol) não é fonte.
-    if (!ehContexto && originais.length >= 3 && (casadosOriginais === 0 || casados / originais.length < 0.34)) continue;
+    // Termo raro forte com 3+ casamentos escapa: os sinônimos
+    // inflam o denominador e derrubavam o artigo exato curto
+    // (Inquilinato art. 18, reajuste, em pergunta longa).
+    if (!ehContexto && originais.length >= 3 && !(forte && casados >= 3) &&
+        (casadosOriginais === 0 || casados / originais.length < 0.34)) continue;
     resultados.push({
       leiId: lei.id,
       apelido: lei.apelido || lei.titulo,
@@ -507,18 +549,241 @@ export function resumirTexto(texto: string, limite = LIMITE_RESUMO_IA): string |
   return `${base}…`;
 }
 
+// --- Pergunta ambígua resolvida pelo contexto da tela ---------------
+// "Explica isso", "e o prazo?", "o que reviso?" só têm referente na
+// tela onde o spark está (2027-01-02). A resposta usa só o que a
+// tela mostra e o que está no pacote, mostra o rótulo do contexto
+// usado e admite a ausência quando a tela não tem o dado (nenhum
+// salvo, nenhum assunto marcado, nenhuma situação digitada) —
+// nunca inventa artigo, prazo, ponto fraco ou progresso.
+
+function fonteDe(dados: Pacote, leiId: string, indice: number): FonteIA | null {
+  const lei = dados.leis[leiId];
+  const art = lei?.artigos[indice];
+  if (!lei || !art) return null;
+  return {
+    leiId, apelido: lei.apelido || lei.titulo, sigla: lei.sigla, indice,
+    rotulo: art.rotulo || `Art. ${art.numero}`,
+    trecho: trecho(art.texto, [], 110),
+  };
+}
+
+function respostaDoContexto(
+  contexto: ContextoTelaIA,
+  texto: string,
+  fontes: FonteIA[] = [],
+  encontrou = true,
+): RespostaIA {
+  return {
+    encontrou, texto, resumo: resumirTexto(texto), fontes,
+    modo: "local", contextoUsado: contexto.rotulo,
+  };
+}
+
+// Busca de termo solto ("prazo") só dentro do escopo da tela: a
+// recuperação geral descarta termo comum sozinho, mas aqui o
+// escopo é o referente — prazo dentro da área/salvos/assunto.
+function buscarTermoNoEscopo(
+  dados: Pacote,
+  termo: string,
+  escopo: { leisIds?: string[]; artigos?: { leiId: string; indice: number }[]; areasLei?: string[] },
+  limite = 3,
+): FonteIA[] {
+  const { artigos } = indiceDoPacote(dados);
+  const salvosSet = escopo.artigos
+    ? new Set(escopo.artigos.map((a) => `${a.leiId}:${a.indice}`))
+    : null;
+  const achados: { fonte: FonteIA; pontos: number }[] = [];
+  for (const item of artigos) {
+    if (escopo.leisIds && !escopo.leisIds.includes(item.lei.id)) continue;
+    if (salvosSet && !salvosSet.has(`${item.lei.id}:${item.indice}`)) continue;
+    if (escopo.areasLei && !(item.lei.categoria && escopo.areasLei.includes(item.lei.categoria))) continue;
+    if (!item.palavrasTexto.has(termo)) continue;
+    const ocorrencias = item.textoNorm.split(termo).length - 1;
+    // "prazo de 7 dias" é a forma que responde "e o prazo?".
+    const comNumero = new RegExp(`${termo} de \\d+`).test(item.textoNorm) ? 5 : 0;
+    const fonte = fonteDe(dados, item.lei.id, item.indice);
+    if (fonte) achados.push({ fonte, pontos: ocorrencias + comNumero });
+  }
+  return achados.sort((a, b) => b.pontos - a.pontos).slice(0, limite).map((a) => a.fonte);
+}
+
+function textoDoArtigo(dados: Pacote, fonte: FonteIA, notaAntes?: string): string {
+  const artigo = dados.leis[fonte.leiId]?.artigos[fonte.indice];
+  const corpo = `Pelo ${fonte.apelido}, ${fonte.rotulo}: ${textoIntegral(artigo?.texto ?? fonte.trecho)}`;
+  return notaAntes ? `${notaAntes}\n\n${corpo}` : corpo;
+}
+
+function responderAmbigua(
+  dados: Pacote,
+  pergunta: string,
+  contexto: ContextoTelaIA,
+): RespostaIA {
+  const limpa = normalizar(pergunta);
+  const pedePrazo = /\bprazo\b/.test(limpa);
+  const pedeRevisao = /\b(reviso|revisar|estudo|estudar|comeco|continuo)\b/.test(limpa);
+
+  switch (contexto.tela) {
+    case "leitor": {
+      const fonte = contexto.leiId != null && contexto.indice != null
+        ? fonteDe(dados, contexto.leiId, contexto.indice)
+        : null;
+      if (!fonte) {
+        return respostaDoContexto(contexto,
+          "Não há artigo aberto para eu explicar. Abra um artigo no leitor e pergunte de novo.",
+          [], false);
+      }
+      const textoArtigo = normalizar(dados.leis[fonte.leiId].artigos[fonte.indice].texto);
+      const nota = pedePrazo && !/\bprazo\b/.test(textoArtigo)
+        ? `Neste artigo aberto não aparece prazo. O texto dele é este:`
+        : /\b(exemplo|prova)\b/.test(limpa)
+          ? "Não invento exemplo nem incidência em prova fora do texto. O artigo aberto diz:"
+          : undefined;
+      return respostaDoContexto(contexto, textoDoArtigo(dados, fonte, nota), [fonte]);
+    }
+    case "leis": {
+      const leis = (contexto.leisIds ?? [])
+        .map((id) => dados.leis[id])
+        .filter(Boolean);
+      if (!leis.length) {
+        return respostaDoContexto(contexto,
+          `A área ${contexto.area ?? "selecionada"} ainda não entrou no pacote, então não há lei dela para eu citar. Escolha outra área ou pergunte uma situação.`,
+          [], false);
+      }
+      if (pedePrazo) {
+        const fontes = buscarTermoNoEscopo(dados, "prazo", { leisIds: contexto.leisIds });
+        if (!fontes.length) {
+          return respostaDoContexto(contexto,
+            `Não encontrei prazo nas leis da área ${contexto.area} que estão no pacote (${leis.map((l) => l.apelido || l.titulo).join(", ")}). Diga a situação para eu pousar no artigo exato.`,
+            [], false);
+        }
+        return respostaDoContexto(contexto,
+          textoDoArtigo(dados, fontes[0],
+            `Prazo dentro da área ${contexto.area} selecionada — o artigo que mais trata dele nas leis dessa área:`),
+          fontes);
+      }
+      const lista = leis
+        .map((l) => `${l.apelido || l.titulo} (${l.artigos.length} artigos)`)
+        .join("; ");
+      return respostaDoContexto(contexto,
+        contexto.area === "Todas"
+          ? `Você está em Leis sem área filtrada. No pacote estão ${leis.length} leis: ${lista}. Selecione uma área ou diga a situação que eu pouso no artigo exato.`
+          : `Você selecionou a área ${contexto.area}. No pacote, ela tem: ${lista}. Pergunte uma situação dessa área que eu pouso no artigo exato.`);
+    }
+    case "estudar": {
+      const objetivo = contexto.objetivo ?? "seu objetivo";
+      const assuntos = contexto.assuntos ?? [];
+      if (pedePrazo && contexto.areasLei?.length) {
+        const fontes = buscarTermoNoEscopo(dados, "prazo", { areasLei: contexto.areasLei });
+        if (fontes.length) {
+          return respostaDoContexto(contexto,
+            textoDoArtigo(dados, fontes[0],
+              `Prazo nas leis dos assuntos marcados para ${objetivo} (${assuntos.join(", ")}):`),
+            fontes);
+        }
+      }
+      if (!assuntos.length) {
+        return respostaDoContexto(contexto,
+          `Para ${objetivo}, nenhum assunto está marcado nesta tela — então não há o que revisar primeiro e eu não invento ponto fraco. Marque os assuntos em “Seu objetivo” que a revisão mira neles.`,
+          [], false);
+      }
+      return respostaDoContexto(contexto,
+        pedeRevisao
+          ? `Para ${objetivo}, revise os assuntos que você marcou nesta tela: ${assuntos.join(", ")}. Comece por ${assuntos[0]}, o primeiro marcado — esta tela não me mostra desempenho por assunto, então não afirmo qual é seu ponto fraco.`
+          : `Você está estudando para ${objetivo}, com estes assuntos marcados: ${assuntos.join(", ")}. Pergunte uma situação de um deles que eu respondo com o artigo exato.`);
+    }
+    case "salvos": {
+      const fontes = (contexto.artigos ?? [])
+        .map((a) => fonteDe(dados, a.leiId, a.indice))
+        .filter((f): f is FonteIA => f !== null);
+      if (!fontes.length) {
+        return respostaDoContexto(contexto,
+          "Você ainda não salvou nenhum artigo, então não há salvo para eu explicar ou revisar. Salve um artigo no leitor e pergunte de novo aqui.",
+          [], false);
+      }
+      if (pedePrazo) {
+        const comPrazo = buscarTermoNoEscopo(dados, "prazo", { artigos: contexto.artigos });
+        if (!comPrazo.length) {
+          return respostaDoContexto(contexto,
+            `Nenhum dos seus ${fontes.length} artigos salvos menciona prazo. Seus salvos são: ${fontes.map((f) => `${f.apelido} · ${f.rotulo}`).join("; ")}.`,
+            fontes.slice(0, 5), false);
+        }
+        return respostaDoContexto(contexto,
+          textoDoArtigo(dados, comPrazo[0], "Dos seus artigos salvos, o que trata de prazo é este:"),
+          comPrazo);
+      }
+      return respostaDoContexto(contexto,
+        pedeRevisao
+          ? `Revise seus artigos salvos, do mais recente para o mais antigo: ${fontes.map((f) => `${f.apelido} · ${f.rotulo}`).join("; ")}. Toque numa fonte abaixo para abrir o artigo.`
+          : `Seus artigos salvos são: ${fontes.map((f) => `${f.apelido} · ${f.rotulo}`).join("; ")}. Pergunte sobre um deles que eu explico com o texto da lei.`,
+        fontes.slice(0, 5));
+    }
+    case "perfil": {
+      const p = contexto.progresso ?? { salvos: 0, lidos: 0, revisoesPendentes: 0 };
+      const conta = contexto.contaLogada
+        ? "Sua conta está ligada neste aparelho"
+        : "Sua conta não está ligada neste aparelho";
+      return respostaDoContexto(contexto,
+        pedeRevisao
+          ? p.revisoesPendentes > 0
+            ? `${conta}. Você tem ${p.revisoesPendentes} ${p.revisoesPendentes === 1 ? "revisão pendente" : "revisões pendentes"} hoje, ${p.salvos} artigos salvos e ${p.lidos} lidos neste aparelho. A fila de revisão fica na tela Estudar.`
+            : `${conta}. Nenhuma revisão pendente hoje: ${p.salvos} artigos salvos e ${p.lidos} lidos neste aparelho.`
+          : `${conta}. Seu progresso neste aparelho: ${p.salvos} artigos salvos, ${p.lidos} lidos e ${p.revisoesPendentes} revisões pendentes hoje. Não afirmo desempenho além desses números.`);
+    }
+    case "inicio": {
+      const situacao = (contexto.situacao ?? "").trim();
+      if (!situacao) {
+        return respostaDoContexto(contexto,
+          "Você ainda não digitou uma situação no Início, então não há “isso” para eu explicar. Digite a situação na busca (ex.: “comprei online e quero devolver”) ou pergunte a situação aqui.",
+          [], false);
+      }
+      const fontes = recuperar(dados, `${situacao} ${pergunta}`, null, 3);
+      if (!fontes.length) {
+        return respostaDoContexto(contexto,
+          `Não encontrei nas leis do pacote para a situação que você digitou: “${situacao}”. Diga com outras palavras ou o nome da lei.`,
+          [], false);
+      }
+      return respostaDoContexto(contexto,
+        textoDoArtigo(dados, fontes[0],
+          `Para a situação que você digitou no Início (“${situacao}”):`),
+        fontes);
+    }
+    default:
+      return respostaDoContexto(contexto,
+        "Nesta tela não há um item aberto para eu explicar. Pergunte uma situação que eu respondo com o artigo exato.",
+        [], false);
+  }
+}
+
+// A fonte principal está dentro do escopo da tela? Só então o
+// rótulo de contexto acompanha a resposta explícita.
+function fonteNoEscopo(fonte: FonteIA, contexto: ContextoTelaIA, dados: Pacote): boolean {
+  if (contexto.leiId != null && contexto.indice != null)
+    return fonte.leiId === contexto.leiId && fonte.indice === contexto.indice;
+  if (contexto.leisIds?.length) return contexto.leisIds.includes(fonte.leiId);
+  if (contexto.artigos?.length)
+    return contexto.artigos.some((a) => a.leiId === fonte.leiId && a.indice === fonte.indice);
+  if (contexto.areasLei?.length) {
+    const categoria = dados.leis[fonte.leiId]?.categoria;
+    return !!categoria && contexto.areasLei.includes(categoria);
+  }
+  return false;
+}
+
 // Resposta local extrativa: só afirma o que está no trecho citado.
 export function responderLocal(
   dados: Pacote,
   pergunta: string,
-  contexto?: ContextoArtigo | null,
+  contexto?: ContextoIA | null,
 ): RespostaIA {
-  if (ehSaudacao(pergunta) && !contexto) {
+  const telaCtx = ehContextoTela(contexto) ? contexto : null;
+  if (ehSaudacao(pergunta)) {
     return {
       encontrou: false,
       texto: "Olá! Pergunte uma situação e eu respondo com o artigo exato. Ex.: “comprei online, posso devolver?”",
       fontes: [],
       modo: "local",
+      ...(telaCtx ? { contextoUsado: telaCtx.rotulo } : {}),
     };
   }
   if (classificarPergunta(pergunta).intencao === "escrita") {
@@ -527,7 +792,27 @@ export function responderLocal(
       texto: "Não executo ações por você: salvar ou apagar só pelo seu toque, com confirmação. Pergunte a situação que eu mostro o artigo.",
       fontes: [],
       modo: "local",
+      ...(telaCtx ? { contextoUsado: telaCtx.rotulo } : {}),
     };
+  }
+  // Pergunta ambígua: o referente é a tela. Sem contexto de tela
+  // (chamada antiga só com artigo), o artigo aberto é o referente.
+  if (ehPerguntaAmbigua(pergunta)) {
+    if (telaCtx) return responderAmbigua(dados, pergunta, telaCtx);
+    const artigoCtx = artigoDoContexto(contexto);
+    if (artigoCtx) {
+      const fonte = fonteDe(dados, artigoCtx.leiId, artigoCtx.indice);
+      if (fonte) {
+        return {
+          encontrou: true,
+          texto: textoDoArtigo(dados, fonte),
+          resumo: resumirTexto(textoDoArtigo(dados, fonte)),
+          fontes: [fonte],
+          modo: "local",
+          contextoUsado: `Leitor · ${fonte.apelido} · ${fonte.rotulo}`,
+        };
+      }
+    }
   }
   const orcamento = orcamentoPara(classificarPergunta(pergunta).esforco);
   const fontes = recuperar(dados, pergunta, contexto, Math.max(orcamento.maxFontes, 1));
@@ -537,20 +822,25 @@ export function responderLocal(
       texto: "Não encontrei nas leis do pacote. Diga a situação com outras palavras ou o nome da lei.",
       fontes: [],
       modo: "local",
+      ...(telaCtx ? { contextoUsado: telaCtx.rotulo } : {}),
     };
   }
   const [principal, ...resto] = fontes;
-  // Fonte secundária fraca polui: só entra se for comparável à principal.
-  const outras = resto.filter((f) => f.pontos >= principal.pontos * (contexto ? 1 : 0.75));
-  const lei = dados.leis[principal.leiId];
-  const artigo = lei?.artigos[principal.indice];
-  let texto = `Pelo ${principal.apelido}, ${principal.rotulo}: ${textoIntegral(artigo?.texto ?? principal.trecho)}`;
+  // Fonte secundária fraca polui: só entra se for comparável à
+  // principal. No leitor, o artigo aberto manda sozinho.
+  const outras = resto.filter(
+    (f) => f.pontos >= principal.pontos * (artigoDoContexto(contexto) ? 1 : 0.75),
+  );
+  let texto = textoDoArtigo(dados, principal);
   if (outras.length) {
     texto += `\n\nVeja também: ${outras.map((f) => `${f.apelido}, ${f.rotulo}`).join("; ")}.`;
   }
   return {
     encontrou: true, texto, resumo: resumirTexto(texto),
     fontes: [principal, ...outras], modo: "local",
+    ...(telaCtx && fonteNoEscopo(principal, telaCtx, dados)
+      ? { contextoUsado: telaCtx.rotulo }
+      : {}),
   };
 }
 
@@ -894,10 +1184,34 @@ interface CorpoExternoIA {
   };
 }
 
+// Contexto da tela que pode sair do aparelho: só estrutura e
+// rótulos minimizados (situação digitada passa pela mesma
+// minimização da pergunta), sem identidade nem texto livre longo.
+export function sanitizarContextoEnvio(contexto?: ContextoIA | null): unknown {
+  if (!contexto) return null;
+  if (!ehContextoTela(contexto)) return contexto;
+  return {
+    tela: contexto.tela,
+    rotulo: minimizarPergunta(contexto.rotulo).slice(0, 160),
+    ...(contexto.leiId != null && contexto.indice != null
+      ? { leiId: contexto.leiId, indice: contexto.indice }
+      : {}),
+    ...(contexto.area ? { area: contexto.area.slice(0, 60) } : {}),
+    ...(contexto.leisIds?.length ? { leisIds: contexto.leisIds.slice(0, 30) } : {}),
+    ...(contexto.objetivo ? { objetivo: contexto.objetivo.slice(0, 60) } : {}),
+    ...(contexto.assuntos?.length
+      ? { assuntos: contexto.assuntos.slice(0, 20).map((a) => minimizarPergunta(a).slice(0, 80)) }
+      : {}),
+    ...(contexto.artigos?.length ? { artigos: contexto.artigos.slice(0, 50) } : {}),
+    ...(contexto.contaLogada != null ? { contaLogada: contexto.contaLogada } : {}),
+    ...(contexto.progresso ? { progresso: contexto.progresso } : {}),
+  };
+}
+
 export async function responder(
   dados: Pacote,
   pergunta: string,
-  contexto?: ContextoArtigo | null,
+  contexto?: ContextoIA | null,
   endpoint: string = ENDPOINT_IA,
   opcoes: OpcoesResponderIA = {},
 ): Promise<RespostaIA> {
@@ -934,7 +1248,12 @@ export async function responder(
     return fechar(local, { modo: "local_fallback", fallback: true, motivoFallback: "cooldown" });
 
   const orcamento = orcamentoPara(classificacao.esforco);
-  const recuperadas = recuperar(dados, pergunta, contexto, orcamento.maxFontes);
+  // Pergunta ambígua: as fontes são as que o contexto da tela
+  // resolveu localmente; recuperar pela pergunta solta traria
+  // artigo sem referente. Sem fonte local (Estudar/Perfil/Leis
+  // respondendo do estado da tela), nada vai ao provedor.
+  const ambigua = ehPerguntaAmbigua(pergunta);
+  const recuperadas = ambigua ? [] : recuperar(dados, pergunta, contexto, orcamento.maxFontes);
   const fontesBase = recuperadas.length ? recuperadas : local.fontes;
   const fontesEnvio = montarFontesEnvio(dados, fontesBase, orcamento);
   if (!fontesEnvio.length) return fechar(local);
@@ -951,8 +1270,14 @@ export async function responder(
                  ...(CHAVE_PUBLICA_SUPABASE ? { apikey: CHAVE_PUBLICA_SUPABASE } : {}) },
       signal: controle.signal,
       body: JSON.stringify({
-        pergunta: minimizarPergunta(pergunta).slice(0, orcamento.maxCharsPergunta),
-        contexto: contexto ?? null,
+        // Ambígua vai expandida com o referente da tela, senão o
+        // provedor recebe "explica isso" sem o "isso".
+        pergunta: minimizarPergunta(
+          ambigua && ehContextoTela(contexto)
+            ? `Contexto da tela: ${contexto.rotulo}. Pergunta: ${pergunta}`
+            : pergunta,
+        ).slice(0, orcamento.maxCharsPergunta),
+        contexto: sanitizarContextoEnvio(contexto),
         intencao: classificacao.intencao,
         esforco: classificacao.esforco,
         fontes: fontesEnvio,

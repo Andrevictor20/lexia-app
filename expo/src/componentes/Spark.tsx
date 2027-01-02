@@ -10,18 +10,19 @@ import { pacote } from "../dados/pacote";
 import { BarraReacaoAffect } from "./affect";
 import { ENDPOINT_IA } from "../logica/ia.ts";
 import { classificarPergunta, responder, responderLocal, type RespostaIA } from "../logica/ia.ts";
+import type { ContextoTelaIA } from "../logica/contexto-tela.ts";
 import type { AbrirArtigo } from "../logica/navegacao";
 import {
   gravarConsentimento, lerConsentimento, precisaPedirConsentimento,
   type ConsentimentoIA,
 } from "../logica/consentimento";
 
-export interface ContextoSpark {
-  rotulo: string;
-  detalhe: string;
+// Contexto inteiro da tela (logica/contexto-tela.ts) + sugestões:
+// o enviar passa este objeto à IA, não só leiId/índice do leitor —
+// era esse descarte que fazia pergunta ambígua fora do Leitor não
+// ter referente (2027-01-02).
+export interface ContextoSpark extends ContextoTelaIA {
   sugestoes: string[];
-  leiId?: string;
-  indice?: number;
 }
 
 // Spark violeta flutuante contextual em todas as telas (violeta só IA):
@@ -102,10 +103,7 @@ export function Spark({
     // Andre: responder mais rápido, sem espera morta). Se a pergunta
     // pede análise externa, ela substitui quando chegar, com o
     // progresso honesto no cabeçalho da resposta.
-    const ctx = contexto.leiId != null && contexto.indice != null
-      ? { leiId: contexto.leiId, indice: contexto.indice }
-      : null;
-    const local = responderLocal(pacote, texto, ctx);
+    const local = responderLocal(pacote, texto, contexto);
     const vaiExterna = !!ENDPOINT_IA && consentiuAgora !== "local" &&
       (consentimento as string) !== "so-aparelho" && local.encontrou &&
       classificarPergunta(texto, { encontrou: true }).precisaExterna;
@@ -115,9 +113,7 @@ export function Spark({
     getToken().catch(() => null).then((token) => responder(
       pacote,
       texto,
-      contexto.leiId != null && contexto.indice != null
-        ? { leiId: contexto.leiId, indice: contexto.indice }
-        : null,
+      contexto,
       undefined,
       { token },
     )).then((resposta) =>
@@ -223,15 +219,17 @@ export function Spark({
                       <Text style={[estilos.msgRespostaCabeca, { flex: 1 }]}>
                         {mensagem.resposta.telemetria?.intencao === "saudacao"
                           ? "Olá"
-                          : mensagem.resposta.encontrou
-                            ? mensagem.resposta.modo === "externa"
-                              ? modoTexto === "resumida"
-                                ? "Resumo com fonte na lei"
-                                : "Resposta com fonte na lei"
-                              : modoTexto === "resumida"
-                                ? "Resumo do artigo, no aparelho"
-                                : "Artigo integral, no aparelho"
-                            : "Não encontrei na lei"}
+                          : mensagem.resposta.fontes.length === 0 && mensagem.resposta.contextoUsado
+                            ? "A partir desta tela"
+                            : mensagem.resposta.encontrou
+                              ? mensagem.resposta.modo === "externa"
+                                ? modoTexto === "resumida"
+                                  ? "Resumo com fonte na lei"
+                                  : "Resposta com fonte na lei"
+                                : modoTexto === "resumida"
+                                  ? "Resumo do artigo, no aparelho"
+                                  : "Artigo integral, no aparelho"
+                              : "Não encontrei na lei"}
                       </Text>
                       {temResumo && (
                         <View style={estilos.alternador} accessibilityRole="tablist">
@@ -260,10 +258,16 @@ export function Spark({
                         </View>
                       )}
                     </View>
+                    {!!mensagem.resposta.contextoUsado && (
+                      <Text style={estilos.contextoUsado} accessibilityLiveRegion="polite">
+                        Contexto usado: {mensagem.resposta.contextoUsado}
+                      </Text>
+                    )}
                     <Text
                       style={[
                         estilos.msgRespostaTexto,
-                        mensagem.resposta.encontrou && mensagem.resposta.modo !== "externa" &&
+                        mensagem.resposta.encontrou && mensagem.resposta.fontes.length > 0 &&
+                          mensagem.resposta.modo !== "externa" &&
                           estilos.msgRespostaLei,
                       ]}
                       selectable
@@ -453,6 +457,12 @@ const estilos = StyleSheet.create({
     textTransform: "uppercase", color: cores.ia,
   },
   msgRespostaTexto: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 23, color: cores.tinta, marginTop: 8 },
+  // Rótulo do contexto da tela que a resposta usou: linha de texto
+  // violeta (só IA), sem pílula/caixa (anti-slop).
+  contextoUsado: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 12, lineHeight: 17,
+    color: cores.ia, marginTop: 6,
+  },
   // Alternador pequeno Resumida/Completa: texto sublinhado, sem
   // pílula (anti-slop), alvo de toque confortável.
   respostaTopo: { flexDirection: "row", alignItems: "center", gap: 12 },
