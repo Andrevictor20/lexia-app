@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "versao": "2027.01.02-1",
-  "gerado_em": "2027-01-02T02:01:20-03:00",
+  "versao": "2027.01.02-2",
+  "gerado_em": "2027-01-02T03:26:01-03:00",
   "fonte": "Planalto (planalto.gov.br)",
-  "total_artigos": 9979,
+  "total_artigos": 9983,
   "leis": [
     {
       "id": "constituicao-federal",
@@ -12,9 +12,9 @@
       "sigla": "CF",
       "categoria": "Constitucional",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 421,
-      "hash": "9ec4e340cd7371378b2e17e8389f4e21b816dc97922a97ecb405a04a101727b8",
+      "hash": "08fd780806a2886a37801283ddec29d1f30fe3df08b04c5409d28243e4df690c",
       "arquivo": "leis/constituicao-federal.json"
     },
     {
@@ -24,7 +24,7 @@
       "sigla": "CDC",
       "categoria": "Consumidor",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 130,
       "hash": "6e6b68e11cb30411c8c4c11dc1ee10d26ae1df2753820a0b66cba584c1ce9a8b",
       "arquivo": "leis/cdc.json"
@@ -36,7 +36,7 @@
       "sigla": "CLT",
       "categoria": "Trabalho",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452compilado.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 1027,
       "hash": "b10fdd52a7b9bd258817526fcaf47e91901f19861f6d80e1139884d682c272b4",
       "arquivo": "leis/clt.json"
@@ -48,7 +48,7 @@
       "sigla": "CC",
       "categoria": "Civil",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 2083,
       "hash": "5d449a74eff7b3df02a12b42038f6411c5461446842ab308eb9d683e92eb0f38",
       "arquivo": "leis/codigo-civil.json"
@@ -60,7 +60,7 @@
       "sigla": "LINDB",
       "categoria": "Civil",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 30,
       "hash": "408f597fda30da0ba9cb25c2c497f879dc0b65646760a5d0fa3e9202c5ec3a66",
       "arquivo": "leis/lindb.json"
@@ -72,9 +72,9 @@
       "sigla": "CP",
       "categoria": "Penal",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
-      "conferido_em": "2027-01-01",
-      "artigos": 423,
-      "hash": "ba631ec64351c76ffb29179a0ac9b5ceff455d7a2d42b90ef5270a749d04b2fe",
+      "conferido_em": "2027-01-02",
+      "artigos": 425,
+      "hash": "bc4c91370347dceffe7ff5d6b0b0affd0c24f2c00de32c47a30777ac2f734d4d",
       "arquivo": "leis/codigo-penal.json"
     },
     {
@@ -84,7 +84,7 @@
       "sigla": "LEP",
       "categoria": "Penal",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l7210compilado.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 219,
       "hash": "457268c58e8b59126b2bf838ea71e4621e70f89e53d3a6294d3acc367d7bc808",
       "arquivo": "leis/execucao-penal.json"
@@ -96,7 +96,7 @@
       "sigla": "LD",
       "categoria": "Penal",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 99,
       "hash": "cc87175975df28fa68c3bd62a77761f423d8060f0d2a1cf3a6f82d9d2b7422c0",
       "arquivo": "leis/drogas.json"
@@ -108,7 +108,7 @@
       "sigla": "CPC",
       "categoria": "Processo",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 1073,
       "hash": "09c6963ed9ec8816cf98460f90d03609ba92e224f325e9ba03cf1b957a6106d9",
       "arquivo": "leis/cpc.json"
@@ -120,7 +120,7 @@
       "sigla": "CPP",
       "categoria": "Processo",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 846,
       "hash": "72af1da37315e11902792b14b5252053858422e31c6d547dcdfcb34c476f20d5",
       "arquivo": "leis/cpp.json"
@@ -132,7 +132,7 @@
       "sigla": "JEC",
       "categoria": "Processo",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9099.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 99,
       "hash": "7b5a884c981daa139b9abd5d9a9f159e40c22732beb3a4c7382df35c535feb44",
       "arquivo": "leis/juizados.json"
@@ -144,9 +144,9 @@
       "sigla": "CTN",
       "categoria": "Tributário",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
-      "conferido_em": "2027-01-01",
-      "artigos": 229,
-      "hash": "b5f7be92d9549daa3e15e634cc8e19d8e1d4254f46e4cfc4a3267fcf0607da23",
+      "conferido_em": "2027-01-02",
+      "artigos": 231,
+      "hash": "1164bcc4a8a22c2cf74a09e1ee8343c59f0c84a98df01ddfb091c49ae00ffe6d",
       "arquivo": "leis/ctn.json"
     },
     {
@@ -156,7 +156,7 @@
       "sigla": "ECA",
       "categoria": "Infância",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 327,
       "hash": "027b9d807ed3aaaf782213b5cd2745334838db6c3d1f1ad28cc2f719934e61cf",
       "arquivo": "leis/eca.json"
@@ -168,7 +168,7 @@
       "sigla": "CTB",
       "categoria": "Administrativo",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 392,
       "hash": "263b0dd2c6a22d74a7e920200ab702a4ceec84bb21a9fa8862ee5ca9fb1275c9",
       "arquivo": "leis/ctb.json"
@@ -180,7 +180,7 @@
       "sigla": "LIC",
       "categoria": "Administrativo",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 208,
       "hash": "fe35add9739fe5a5faa40677c1010309cbb020a0602b4039ffb9c09f736ef321",
       "arquivo": "leis/licitacoes.json"
@@ -192,7 +192,7 @@
       "sigla": "LPA",
       "categoria": "Administrativo",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9784.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 80,
       "hash": "e421d5d2c37e16c331c97430364229bb4f3453ce82d8724c8c1a62fde563f1e2",
       "arquivo": "leis/processo-adm.json"
@@ -204,7 +204,7 @@
       "sigla": "LIA",
       "categoria": "Administrativo",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8429.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 31,
       "hash": "b9f6aa63027d27dd5eab3520923a184153f4ee5ec4494aecc0cbde5e6f61fe74",
       "arquivo": "leis/improbidade.json"
@@ -216,7 +216,7 @@
       "sigla": "LRF",
       "categoria": "Empresarial",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 260,
       "hash": "6df292cf380df16cf26531ebc51bcbfe85224275765d7cc09bcd8178d758bf73",
       "arquivo": "leis/falencias.json"
@@ -228,7 +228,7 @@
       "sigla": "LSA",
       "categoria": "Empresarial",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 305,
       "hash": "f3d3188a15dac898074436d148d05f5b1c51eb6ac09215397c70884da4ab8664",
       "arquivo": "leis/sociedades-anonimas.json"
@@ -240,7 +240,7 @@
       "sigla": "LPI",
       "categoria": "Empresarial",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9279.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 247,
       "hash": "326c1c2560b5417e7958b83b1cad207017052775f9b8913b570338a31a09f064",
       "arquivo": "leis/propriedade-industrial.json"
@@ -252,7 +252,7 @@
       "sigla": "LDA",
       "categoria": "Empresarial",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 122,
       "hash": "a9a13ce4e980e46e80f4c9fddd0f7e3a7a13e4f365d7228fdd945a4c6320ad0b",
       "arquivo": "leis/direitos-autorais.json"
@@ -264,7 +264,7 @@
       "sigla": "LMP",
       "categoria": "Social",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 57,
       "hash": "4ef657d425dc27da37f3a9b6e2556f2b7d54fb4ac9c89b0a36ff0a26f3dbc0f6",
       "arquivo": "leis/maria-da-penha.json"
@@ -276,7 +276,7 @@
       "sigla": "EI",
       "categoria": "Social",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741compilado.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 119,
       "hash": "484cfa9d5528daec31eaa0bbdf3ddf50cedda0002fc3f08ea0b957155e44f40f",
       "arquivo": "leis/estatuto-idoso.json"
@@ -288,7 +288,7 @@
       "sigla": "LBI",
       "categoria": "Social",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 132,
       "hash": "a5e1fc57db905d55de3e8cfc376ffee9b462fc67a249881bc6b54602a23db49e",
       "arquivo": "leis/inclusao.json"
@@ -300,7 +300,7 @@
       "sigla": "LDB",
       "categoria": "Social",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l9394.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 119,
       "hash": "81ba5f42a51652edce449ecccde772c584cfce98987da1d0cca232ff50bf4392",
       "arquivo": "leis/ldb.json"
@@ -312,7 +312,7 @@
       "sigla": "SUS",
       "categoria": "Social",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8080.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 90,
       "hash": "4611863b098154426ba2cc6b92da41c16f5c1d9521b3cc02c714f3577001cce2",
       "arquivo": "leis/sus.json"
@@ -324,7 +324,7 @@
       "sigla": "LBPS",
       "categoria": "Social",
       "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm",
-      "conferido_em": "2027-01-01",
+      "conferido_em": "2027-01-02",
       "artigos": 156,
       "hash": "cf856092c83f8774e67ef8663c5f7831ed41ac1b98a161adfded67214ef6a0c6",
       "arquivo": "leis/previdencia.json"

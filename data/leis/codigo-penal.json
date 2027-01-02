@@ -5,7 +5,7 @@
   "sigla": "CP",
   "categoria": "Penal",
   "fonte_url": "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm",
-  "conferido_em": "2027-01-01",
+  "conferido_em": "2027-01-02",
   "artigos": [
     {
       "numero": "1",
@@ -1406,6 +1406,20 @@
       "capitulo": "TÍTULO III — DOS CRIMES CONTRA A PROPRIEDADE IMATERIAL · CAPÍTULO I — DOS CRIMES CONTRA A PROPRIEDADE INTELECTUAL",
       "texto": "Procede-se mediante: (Redação dada pela Lei nº 10.695, de 1º.7.2003)\n\nI – queixa, nos crimes previstos no caput do art. 184; (Incluído pela Lei nº 10.695, de 1º.7.2003)\n\nII – ação penal pública incondicionada, nos crimes previstos nos §§ 1o e 2o do art. 184; (Incluído pela Lei nº 10.695, de 1º.7.2003)\n\nIII – ação penal pública incondicionada, nos crimes cometidos em desfavor de entidades de direito público, autarquia, empresa pública, sociedade de economia mista ou fundação instituída pelo Poder Público; (Incluído pela Lei nº 10.695, de 1º.7.2003)\n\nIV – ação penal pública condicionada à representação, nos crimes previstos no § 3o do art. 184. (Incluído pela Lei nº 10.695, de 1º.7.2003)",
       "hash": "815e3073d906b2c77e43e25c3a160a4d9d8fa6559f52814ca9a511816ef095d6"
+    },
+    {
+      "numero": "191",
+      "rotulo": "Art. 191",
+      "capitulo": "TÍTULO III — DOS CRIMES CONTRA A PROPRIEDADE IMATERIAL · CAPÍTULO II — DOS CRIMES CONTRA O PRIVILÉGIO DE INVENÇÃO",
+      "texto": "(Revogado pela Lei nº 9.279, de 14.5.1996)",
+      "hash": "e31601c98a0d97506805c1a3b018d0d1005b96e525393d9de7875ae558b9f97b"
+    },
+    {
+      "numero": "195",
+      "rotulo": "Art. 195",
+      "capitulo": "TÍTULO III — DOS CRIMES CONTRA A PROPRIEDADE IMATERIAL · CAPÍTULO III — DOS CRIMES CONTRA AS MARCAS DE INDÚSTRIA E COMÉRCIO",
+      "texto": "(Revogado pela Lei nº 9.279, de 14.5.1996)",
+      "hash": "e31601c98a0d97506805c1a3b018d0d1005b96e525393d9de7875ae558b9f97b"
     },
     {
       "numero": "197",

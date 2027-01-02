@@ -5,7 +5,7 @@
   "sigla": "CTN",
   "categoria": "Tributário",
   "fonte_url": "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
-  "conferido_em": "2027-01-01",
+  "conferido_em": "2027-01-02",
   "artigos": [
     {
       "numero": "1",
@@ -529,15 +529,29 @@
       "numero": "86",
       "rotulo": "Art. 86",
       "capitulo": "TÍTULO VI — Distribuições de Receitas Tributárias · CAPÍTULO III — Fundos de Participação dos Estados e dos Municípios · SEÇÃO I — Constituição dos Fundos",
-      "texto": "(Revogado pela Lei Complementar nº 143, de 2013) (Produção de efeito) Art. 87. (Revogado pela Lei Complementar nº 143, de 2013) (Produção de efeito)",
-      "hash": "6827903b6cc441880f5383536d866ccb7506c6139572fa92199919d1adbc328b"
+      "texto": "(Revogado pela Lei Complementar nº 143, de 2013) (Produção de efeito)",
+      "hash": "56f2f7b180d34afd6e30c637b61993613cec07fda0e8a89ed753f9cd65b28c82"
+    },
+    {
+      "numero": "87",
+      "rotulo": "Art. 87",
+      "capitulo": "TÍTULO VI — Distribuições de Receitas Tributárias · CAPÍTULO III — Fundos de Participação dos Estados e dos Municípios · SEÇÃO I — Constituição dos Fundos",
+      "texto": "(Revogado pela Lei Complementar nº 143, de 2013) (Produção de efeito)",
+      "hash": "56f2f7b180d34afd6e30c637b61993613cec07fda0e8a89ed753f9cd65b28c82"
     },
     {
       "numero": "88",
       "rotulo": "Art. 88",
       "capitulo": "TÍTULO VI — Distribuições de Receitas Tributárias · CAPÍTULO III — Fundos de Participação dos Estados e dos Municípios · SEÇÃO II — Critério de Distribuição do Fundo de Participação dos Estados",
-      "texto": "(Revogado pela Lei Complementar nº 143, de 2013) (Produção de efeito) Art. 89. (Revogado pela Lei Complementar nº 143, de 2013) (Produção de efeito)",
-      "hash": "c010ff1ccd692f544bd55f71b0c88cd730861d0cccb87e00a9f6074112a18236"
+      "texto": "(Revogado pela Lei Complementar nº 143, de 2013) (Produção de efeito)",
+      "hash": "56f2f7b180d34afd6e30c637b61993613cec07fda0e8a89ed753f9cd65b28c82"
+    },
+    {
+      "numero": "89",
+      "rotulo": "Art. 89",
+      "capitulo": "TÍTULO VI — Distribuições de Receitas Tributárias · CAPÍTULO III — Fundos de Participação dos Estados e dos Municípios · SEÇÃO II — Critério de Distribuição do Fundo de Participação dos Estados",
+      "texto": "(Revogado pela Lei Complementar nº 143, de 2013) (Produção de efeito)",
+      "hash": "56f2f7b180d34afd6e30c637b61993613cec07fda0e8a89ed753f9cd65b28c82"
     },
     {
       "numero": "90",
