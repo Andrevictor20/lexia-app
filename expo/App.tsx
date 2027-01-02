@@ -343,15 +343,15 @@ function LexiaApp({ sessao }: {
     if (perfilAberto) {
       return {
         rotulo: "Perfil",
-        detalhe: "Sua conta, sua biblioteca neste aparelho e o plano, num lugar só.",
-        sugestoes: ["O que sincroniza com a conta?", "Como funciona o Plus?"],
+        detalhe: "A IA responde a partir das leis do pacote, com fonte. Conta e sincronização ficam nesta tela.",
+        sugestoes: ["A polícia pode entrar na minha casa sem mandado?", "Posso ser preso por dívida?"],
       };
     }
     if (planoAberto) {
       return {
         rotulo: "Plano Plus",
         detalhe: "O Plus ainda não está à venda; nada é cobrado e a lei segue completa no grátis.",
-        sugestoes: ["O que o Plus acrescenta?", "Como vai funcionar a compra do Plus?"],
+        sugestoes: ["Qual é a idade mínima para a mulher se aposentar por idade?", "Como fica a guarda compartilhada dos filhos?"],
       };
     }
     if (leiAberta) {
@@ -366,13 +366,13 @@ function LexiaApp({ sessao }: {
     }
     switch (aba) {
       case "estudar":
-        return { rotulo: "Estudar · OAB 1ª fase", detalhe: "A IA monta sua fila do dia, corrige questões ligadas ao artigo e vira tutor do erro.", sugestoes: ["O que reviso hoje?", "Onde estou fraco?"] };
+        return { rotulo: "Estudar · OAB 1ª fase", detalhe: "A IA monta sua fila do dia, corrige questões ligadas ao artigo e vira tutor do erro.", sugestoes: ["Quando o juiz pode decretar prisão preventiva?", "Qual é o prazo para cobrar uma dívida de contrato?"] };
       case "salvos":
-        return { rotulo: "Salvos", detalhe: "A IA resume e relaciona os artigos que você salvou, sempre com a fonte.", sugestoes: ["Resume meus salvos", "O que cai em prova daqui?"] };
+        return { rotulo: "Salvos", detalhe: "A IA resume e relaciona os artigos que você salvou, sempre com a fonte.", sugestoes: ["Dirigi sem cinto de segurança. Qual é a infração?", "Meu pai morreu e deixou dívidas maiores que os bens. Eu pago?"] };
       case "leis":
-        return { rotulo: "Leis", detalhe: "A IA ajuda a encontrar a lei certa para a sua situação e pousa no artigo exato.", sugestoes: ["Qual lei vale para cobrança indevida?", "Onde fala de arrependimento?"] };
+        return { rotulo: "Leis", detalhe: "A IA ajuda a encontrar a lei certa para a sua situação e pousa no artigo exato.", sugestoes: ["Quem pode criar um imposto novo no Brasil?", "Fui demitido sem justa causa. Quantos dias de aviso prévio?"] };
       default:
-        return { rotulo: "Início", detalhe: "A IA responde a partir das leis do pacote, citando o artigo exato e a fonte oficial.", sugestoes: ["Comprei online, posso devolver?", "Cobrança indevida devolve em dobro?"] };
+        return { rotulo: "Início", detalhe: "A IA responde a partir das leis do pacote, citando o artigo exato e a fonte oficial.", sugestoes: ["Meu vizinho me ameaçou de morte. Isso é crime?", "Meu patrão atrasou meu salário. O que a lei diz?"] };
     }
   }, [sparkRotulo, perfilAberto, planoAberto, leiAberta, indiceAlvo, aba]);
 

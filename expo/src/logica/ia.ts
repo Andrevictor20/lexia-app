@@ -281,6 +281,26 @@ const SINONIMOS: Record<string, string[]> = {
   recorrer: ["recurso", "defesa previa"],
   transito: ["transito", "multa"],
   demitido: ["rescindir", "antecedencia", "aviso previo"],
+  // Fora do CDC (2027-01-02, teste nas diversas telas): situação do
+  // dia a dia -> termo que o artigo certo realmente usa. Sem isto,
+  // cinto caía em capacete de moto, ameaça em lesão corporal e
+  // aposentadoria por idade no salário-de-benefício.
+  cinto: ["cinto de seguranca"],
+  ameacou: ["ameacar"],
+  ameaca: ["ameacar"],
+  atrasou: ["pagamento do salario", "quinto dia util"],
+  patrao: ["empregador"],
+  aposentar: ["aposentadoria por idade"],
+  aposentadoria: ["aposentadoria por idade"],
+  doente: ["incapacitado", "carencia"],
+  cobrar: ["prescreve", "pretensao"],
+  morreu: ["forcas da heranca", "herdeiro nao responde"],
+  heranca: ["forcas da heranca"],
+  fisco: ["tributario", "fiscal"],
+  defender: ["ampla defesa", "processo administrativo"],
+  imovel: ["locacao"],
+  aluguei: ["locacao"],
+  criar: ["somente a lei pode", "instituicao de tributos"],
 };
 
 export function termosDaPergunta(pergunta: string): string[] {
@@ -521,7 +541,7 @@ export function responderLocal(
   }
   const [principal, ...resto] = fontes;
   // Fonte secundária fraca polui: só entra se for comparável à principal.
-  const outras = resto.filter((f) => f.pontos >= principal.pontos * 0.6);
+  const outras = resto.filter((f) => f.pontos >= principal.pontos * (contexto ? 1 : 0.75));
   const lei = dados.leis[principal.leiId];
   const artigo = lei?.artigos[principal.indice];
   let texto = `Pelo ${principal.apelido}, ${principal.rotulo}: ${textoIntegral(artigo?.texto ?? principal.trecho)}`;
