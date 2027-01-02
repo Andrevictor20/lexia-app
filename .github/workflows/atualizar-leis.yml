@@ -8,7 +8,7 @@ name: Atualizar leis
 on:
   schedule:
     # Diário às 06:00 UTC (03:00 em Fortaleza), fora do horário de uso.
-    - cron: "0 6 * * *"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
