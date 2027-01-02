@@ -9,7 +9,7 @@ import * as Linking from "expo-linking";
 import { useAuth, useSSO, useSignIn, useSignUp, useUser } from "@clerk/expo";
 import type { PacoteSync } from "../logica/conta";
 import { apagarSincronizacao, configSupabase, excluirContaESincronizacao, sincronizar } from "../logica/supabase";
-import { AnelFoco, DeslizaAoTrocar, Entrada, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
+import { AcendeAoMudar, AnelFoco, CheckPop, DeslizaAoTrocar, Entrada, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
 import { OtpCodigo, type StatusOtp } from "../componentes/OtpCodigo";
 import { cores, fontes, raios } from "../tema/tokens";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -328,11 +328,24 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
         </>)}
       </>)}
       {recado ? (
-        <TremeFirme chave={/não|Não|inválid|falh/.test(recado) ? recado : ""}>
-          <Entrada variante="revela" distancia={6}>
-            <Text style={estilos.texto} accessibilityLiveRegion="polite">{recado}</Text>
-          </Entrada>
-        </TremeFirme>
+        /não|Não|inválid|falh/.test(recado) ? (
+          <TremeFirme chave={recado}>
+            <Entrada variante="revela" distancia={6}>
+              <Text style={estilos.texto} accessibilityLiveRegion="polite">{recado}</Text>
+            </Entrada>
+          </TremeFirme>
+        ) : (
+          <AcendeAoMudar chave={recado} cor={cores.verdeFundo} raio={12}>
+            <Entrada variante="revela" distancia={6}>
+              <View style={estilos.recadoSucesso}>
+                <CheckPop tamanho={22} />
+                <Text style={[estilos.texto, estilos.recadoSucessoTexto]} accessibilityLiveRegion="polite">
+                  {recado}
+                </Text>
+              </View>
+            </Entrada>
+          </AcendeAoMudar>
+        )
       ) : null}
     </View>
   );
@@ -340,6 +353,8 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
 
 const estilos = StyleSheet.create({
   texto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 10 },
+  recadoSucesso: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 10 },
+  recadoSucessoTexto: { flex: 1, marginTop: 0 },
   campoCaixa: { position: "relative", marginTop: 12 },
   campo: {
     minHeight: 56, paddingHorizontal: 16, paddingVertical: 12, borderRadius: raios.medio,

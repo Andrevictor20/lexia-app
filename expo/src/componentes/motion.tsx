@@ -1,8 +1,11 @@
-// Primitivas de motion premium da Lexia (0.1.4; vida nomeável 0.7.0).
+// Primitivas de motion premium da Lexia (0.1.4; vida nomeável 0.7.0;
+// micro-interações de polimento 2027-01-02).
 // Specimens nomeados (P17): Entrada variantes sobe/lado/escala/revela,
 // LiquidTabs (indicador estica com a viagem), PensandoIA (pontos da IA),
 // AcendeAoMudar (fonte/estado acende), DeslizaAoTrocar (conteúdo troca
-// viajando), TremeFirme (erro sem overshoot), CheckPop (confirmação).
+// viajando), TremeFirme (erro contido sem overshoot), CheckPop
+// (sucesso: check assenta com spring.pop + anel semântico que apaga),
+// Toque (press no touch down), PopAoMudar (pop contido 1,08).
 // P16: frequente não anima, teto ~400ms; affectUI citado nos componentes.
 // Skills aprendizagem_design_motion + d3-motion-replica, padrões:
 // P1 interrompível é o nº 1 (retoma da posição/velocidade atuais),
@@ -82,6 +85,7 @@ export function Toque({
   style,
   onPressIn,
   onPressOut,
+  disabled,
   children,
   ...resto
 }: Omit<PressableProps, "style"> & {
@@ -91,20 +95,40 @@ export function Toque({
 }) {
   const reduzido = useMovimentoReduzido();
   const progresso = useRef(new Animated.Value(0)).current;
-  const ir = (para: number) =>
-    animarMola(progresso, para, molas.press, reduzido).start();
+  const animRef = useRef<Animated.CompositeAnimation | null>(null);
+  // Opacidade/transform de base do estilo são preservados: antes o
+  // press apagava um `opacity: 0.4` de estado (enviar do spark vazio
+  // parecia ativo) e qualquer transform do chamador.
+  const base = StyleSheet.flatten(style) ?? {};
+  const opacidadeBase = typeof base.opacity === "number" ? base.opacity : 1;
+  const transformBase = Array.isArray(base.transform) ? base.transform : [];
+  const ir = (para: number) => {
+    animRef.current?.stop();
+    // Spring real interrompível: soltar/apertar de novo no meio retoma
+    // da escala e da velocidade atuais, nunca reinicia (P1).
+    animRef.current = animarMola(progresso, para, molas.press, reduzido);
+    animRef.current.start();
+  };
+  useEffect(() => () => animRef.current?.stop(), []);
   return (
     <PressableAnimado
       {...resto}
-      onPressIn={(e) => { ir(1); onPressIn?.(e); }}
+      disabled={disabled}
+      onPressIn={(e) => { if (!disabled) ir(1); onPressIn?.(e); }}
       onPressOut={(e) => { ir(0); onPressOut?.(e); }}
       style={[
         style,
         {
-          opacity: progresso.interpolate({ inputRange: [0, 1], outputRange: [1, opacidade] }),
-          transform: [
-            { scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [1, escala] }) },
-          ],
+          opacity: progresso.interpolate({
+            inputRange: [0, 1],
+            outputRange: [opacidadeBase, opacidadeBase * opacidade],
+          }),
+          transform: reduzido
+            ? transformBase
+            : [
+                ...transformBase,
+                { scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [1, escala] }) },
+              ],
         },
       ]}
     >
@@ -179,26 +203,100 @@ export function Entrada({
 }
 
 // Pop contido quando um estado muda (salvar, selecionar, ícone ativo):
-// escala 1 → 1,14 → 1 com spring.pop, sem bounce de desenho animado.
+// escala 1 → 1,08 → 1 com spring.pop, sem bounce de desenho animado.
+// Mudar de novo no meio para a sequência anterior e retoma da escala
+// atual (P1) — salvar/des-salvar rápido nunca briga consigo mesmo.
 export function PopAoMudar({
   chave,
+  intensidade = 1.08,
   children,
 }: {
   chave: string | number | boolean;
+  intensidade?: number;
   children: React.ReactNode;
 }) {
   const reduzido = useMovimentoReduzido();
   const escala = useRef(new Animated.Value(1)).current;
   const primeira = useRef(true);
+  const animRef = useRef<Animated.CompositeAnimation | null>(null);
   useEffect(() => {
     if (primeira.current) { primeira.current = false; return; }
     if (reduzido) return;
-    Animated.sequence([
-      animarMola(escala, 1.12, molas.pop, reduzido),
+    animRef.current?.stop();
+    animRef.current = Animated.sequence([
+      animarMola(escala, intensidade, molas.pop, reduzido),
       animarMola(escala, 1, molas.pop, reduzido),
-    ]).start();
-  }, [chave, escala, reduzido]);
+    ]);
+    animRef.current.start();
+    return () => animRef.current?.stop();
+  }, [chave, escala, reduzido, intensidade]);
   return <Animated.View style={{ transform: [{ scale: escala }] }}>{children}</Animated.View>;
+}
+
+// CheckPop (sucesso nomeado, P17): o check entra de 0,6 com
+// spring.pop e um anel na cor semântica expande e apaga atrás dele —
+// confirma sem banner, sem confete e sem atrasar o próximo toque.
+// Reduced-motion: check parado, sem anel.
+export function CheckPop({
+  cor = cores.verde,
+  fundo = cores.verdeFundo,
+  tamanho = 22,
+  children,
+}: {
+  cor?: string;
+  fundo?: string;
+  tamanho?: number;
+  children?: React.ReactNode;
+}) {
+  const reduzido = useMovimentoReduzido();
+  const progresso = useRef(new Animated.Value(reduzido ? 1 : 0)).current;
+  useEffect(() => {
+    if (reduzido) { progresso.setValue(1); return; }
+    const anim = animarMola(progresso, 1, molas.pop, reduzido);
+    anim.start();
+    return () => anim.stop();
+  }, [progresso, reduzido]);
+  return (
+    <View
+      style={{
+        width: tamanho, height: tamanho, borderRadius: tamanho / 2,
+        backgroundColor: fundo, alignItems: "center", justifyContent: "center",
+      }}
+    >
+      {!reduzido && (
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
+            borderRadius: tamanho / 2, borderWidth: 1.5, borderColor: cor,
+            opacity: progresso.interpolate({ inputRange: [0, 0.35, 1], outputRange: [0, 0.55, 0] }),
+            transform: [{
+              scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.85, 1.45] }),
+            }],
+          }}
+        />
+      )}
+      <Animated.View
+        style={{
+          opacity: progresso.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 1, 1] }),
+          transform: [{
+            scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }),
+          }],
+        }}
+      >
+        {children ?? (
+          <Animated.Text
+            style={{
+              fontSize: Math.round(tamanho * 0.58), lineHeight: Math.round(tamanho * 0.72),
+              fontWeight: "800", color: cor,
+            }}
+          >
+            ✓
+          </Animated.Text>
+        )}
+      </Animated.View>
+    </View>
+  );
 }
 
 // Anel de foco da busca: borda marinho que acende com mola ao focar e
@@ -208,7 +306,9 @@ export function AnelFoco({ focado, cor = cores.marinho, raio = raios.pilula }: {
   const reduzido = useMovimentoReduzido();
   const progresso = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    animarMola(progresso, focado ? 1 : 0, molas.snappy, reduzido).start();
+    const anim = animarMola(progresso, focado ? 1 : 0, molas.snappy, reduzido);
+    anim.start();
+    return () => anim.stop();
   }, [focado, progresso, reduzido]);
   return (
     <Animated.View
@@ -489,8 +589,14 @@ export function useEsticaLiquida(indice: number) {
   useEffect(() => {
     if (primeira.current) { primeira.current = false; return; }
     if (reduzido) return;
-    estica.setValue(1.08);
-    animarMola(estica, 1, molas.snappy, reduzido).start();
+    // Sem salto para 1,08: a deformação cresce e assenta com a mola,
+    // interrompível se a pessoa trocar de aba no meio da viagem.
+    const anim = Animated.sequence([
+      animarMola(estica, 1.06, molas.snappy, reduzido),
+      animarMola(estica, 1, molas.snappy, reduzido),
+    ]);
+    anim.start();
+    return () => anim.stop();
   }, [indice, estica, reduzido]);
   return estica;
 }
@@ -514,13 +620,22 @@ export function AcendeAoMudar({
   const reduzido = useMovimentoReduzido();
   const brilho = useRef(new Animated.Value(0)).current;
   const primeira = useRef(true);
+  const animRef = useRef<Animated.CompositeAnimation | null>(null);
   useEffect(() => {
     if (primeira.current) { primeira.current = false; return; }
-    if (reduzido) return;
-    Animated.sequence([
-      Animated.timing(brilho, { toValue: 0.85, duration: 140, useNativeDriver: true }),
-      Animated.timing(brilho, { toValue: 0, duration: 260, useNativeDriver: true }),
-    ]).start();
+    animRef.current?.stop();
+    // Fonte acende rápido e apaga macio (teto P16); reduced-motion
+    // mantém só um wash discreto e curto, sem viagem.
+    animRef.current = Animated.sequence([
+      Animated.timing(brilho, {
+        toValue: reduzido ? 0.45 : 0.85, duration: reduzido ? 60 : 130, useNativeDriver: true,
+      }),
+      Animated.timing(brilho, {
+        toValue: 0, duration: reduzido ? 120 : 260, useNativeDriver: true,
+      }),
+    ]);
+    animRef.current.start();
+    return () => animRef.current?.stop();
   }, [chave, brilho, reduzido]);
   return (
     <View style={[{ position: "relative" }, style]}>
@@ -553,11 +668,21 @@ export function DeslizaAoTrocar({
 }) {
   const reduzido = useMovimentoReduzido();
   const progresso = useRef(new Animated.Value(1)).current;
+  const atual = useRef(1);
   const primeira = useRef(true);
   useEffect(() => {
+    const id = progresso.addListener(({ value }) => { atual.current = value; });
+    return () => progresso.removeListener(id);
+  }, [progresso]);
+  useEffect(() => {
     if (primeira.current) { primeira.current = false; return; }
-    progresso.setValue(Math.min(0.35, 1));
-    animarMola(progresso, 1, molas.snappy, reduzido).start();
+    // Troca rápida retoma de onde a viagem anterior estava (teto
+    // 0,45 para a entrada continuar legível), nunca salta para um
+    // valor fixo no meio do gesto (P1).
+    progresso.setValue(Math.min(atual.current, 0.45));
+    const anim = animarMola(progresso, 1, molas.snappy, reduzido);
+    anim.start();
+    return () => anim.stop();
   }, [chave, progresso, reduzido]);
   return (
     <Animated.View
@@ -629,7 +754,8 @@ export function PensandoIA({ rotulo = "Procurando na lei" }: { rotulo?: string }
   );
 }
 
-// TremeFirme: erro firme, 2 oscilações curtas sem overshoot (d3).
+// TremeFirme: erro contido, oscilações decaindo (-4 → 3 → -1,5 → 0
+// em ~220ms) sem overshoot (d3) — firme, nunca castigo visual.
 // Só quando a chave de erro muda; reduced-motion não treme.
 export function TremeFirme({
   chave,
@@ -643,14 +769,18 @@ export function TremeFirme({
   const reduzido = useMovimentoReduzido();
   const x = useRef(new Animated.Value(0)).current;
   const primeira = useRef(true);
+  const animRef = useRef<Animated.CompositeAnimation | null>(null);
   useEffect(() => {
     if (primeira.current) { primeira.current = false; return; }
-    if (reduzido || !chave) return;
-    Animated.sequence(
-      [-5, 4, -2, 0].map((v) =>
-        Animated.timing(x, { toValue: v, duration: 60, useNativeDriver: true }),
+    animRef.current?.stop();
+    if (reduzido || !chave) { x.setValue(0); return; }
+    animRef.current = Animated.sequence(
+      [-4, 3, -1.5, 0].map((v) =>
+        Animated.timing(x, { toValue: v, duration: 55, useNativeDriver: true }),
       ),
-    ).start();
+    );
+    animRef.current.start();
+    return () => animRef.current?.stop();
   }, [chave, x, reduzido]);
   return (
     <Animated.View style={[style, { transform: [{ translateX: x }] }]}>

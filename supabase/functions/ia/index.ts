@@ -55,7 +55,20 @@ export type EsforcoIA = "nenhum" | "baixo" | "medio" | "alto";
 
 // Versão do prompt: muda junto com qualquer alteração do texto do
 // sistema, para a telemetria dizer qual prompt gerou cada resposta.
-export const PROMPT_VERSAO = "lexia-ia-v2-2027-01-01";
+export const PROMPT_VERSAO = "lexia-ia-v3-2027-01-02";
+
+// Modo discursiva (2027-01-02): correção de resposta escrita pela
+// rubrica da questão, com os artigos do pacote como única lei
+// citável. A resposta do aluno sai do aparelho só com
+// consentimento específico no app; aqui ela é redigida de novo
+// (segredo/documento/contato) e tem teto próprio. O app só aceita
+// a correção se ela citar artigo enviado e nomear presentes e
+// faltantes (logica/discursivas.ts).
+export const PROMPT_DISCURSIVA =
+  "Você corrige uma resposta discursiva de estudo jurídico pela rubrica fornecida, usando SOMENTE os trechos da lei fornecidos como fundamento. Responda em português simples, nesta estrutura: 'Nota estimada: X de Y' (estimativa de estudo, nunca nota oficial); 'Pontos presentes:' com os pontos da rubrica atendidos; 'Pontos faltantes:' com os não atendidos e o que faltou em cada um. Cite o artigo no formato exato do rótulo entre colchetes, ex.: [CDC · Art. 42]. Nunca cite artigo fora dos trechos. Não reescreva a resposta inteira pelo aluno. Você não executa ações: nunca afirme que salvou, apagou, agendou, enviou ou alterou qualquer coisa.";
+export const TETO_ENUNCIADO_CHARS = 3000;
+export const TETO_RUBRICA_CHARS = 2000;
+export const TETO_RESPOSTA_ALUNO_CHARS = 8000;
 
 const PROMPT_SISTEMA =
   "Você é a IA da Lexia, app brasileiro de leis. Responda em português simples, curto, usando SOMENTE os trechos fornecidos. Cite no formato exato do rótulo entre colchetes, ex.: [CDC · Art. 49]. Nunca cite artigo fora dos trechos. Se os trechos não responderem, diga que não encontrou na lei fornecida. Nunca invente artigo. Você não executa ações: nunca afirme que salvou, apagou, agendou, enviou ou alterou qualquer coisa; escrita na Lexia só acontece pelo toque ou confirmação do usuário.";
@@ -326,7 +339,7 @@ export async function tratar(
   }
 
   const corpoBruto = await req.text().catch(() => "");
-  if (corpoBruto.length > TETO_CORPO_CHARS) {
+  if (corpoBruto.length > TETO_CORPO_CHARS + TETO_RESPOSTA_ALUNO_CHARS + TETO_ENUNCIADO_CHARS) {
     emitir("pedido_invalido");
     return json({ erro: "corpo grande demais", codigo: "pedido_invalido" }, 413);
   }
@@ -337,6 +350,23 @@ export async function tratar(
     corpo = {};
   }
   const { pergunta, fontes } = corpo as { pergunta?: unknown; fontes?: unknown };
+  const modoDiscursiva = corpo.modo === "discursiva";
+  // Fora do modo discursiva, o teto de corpo original continua:
+  // o teto maior existe só para enunciado+rubrica+resposta.
+  if (!modoDiscursiva && corpoBruto.length > TETO_CORPO_CHARS) {
+    emitir("pedido_invalido");
+    return json({ erro: "corpo grande demais", codigo: "pedido_invalido" }, 413);
+  }
+  const discursiva = (corpo.discursiva ?? {}) as {
+    enunciado?: unknown; rubrica?: unknown; respostaAluno?: unknown; valor?: unknown;
+  };
+  if (modoDiscursiva &&
+      (typeof discursiva.enunciado !== "string" || !discursiva.enunciado.trim() ||
+       typeof discursiva.rubrica !== "string" || !discursiva.rubrica.trim() ||
+       typeof discursiva.respostaAluno !== "string" || !discursiva.respostaAluno.trim())) {
+    emitir("pedido_invalido");
+    return json({ erro: "discursiva exige enunciado, rubrica e respostaAluno", codigo: "pedido_invalido" }, 400);
+  }
   intencao = intencaoValida(corpo.intencao);
   esforco = esforcoValido(corpo.esforco);
   if (!pergunta || typeof pergunta !== "string" || !Array.isArray(fontes) || !fontes.length) {
@@ -371,6 +401,9 @@ export async function tratar(
     .join("\n\n");
   const perguntaLimpa = redigir(pergunta).slice(0, TETO_PERGUNTA_CHARS);
   const modelo = modeloParaEsforco(esforco, env);
+  const conteudoUsuario = modoDiscursiva
+    ? `Trechos da lei:\n${contexto}\n\nEnunciado:\n${redigir(String(discursiva.enunciado)).slice(0, TETO_ENUNCIADO_CHARS)}\n\nRubrica (valor total ${typeof discursiva.valor === "number" ? discursiva.valor : "?"}):\n${redigir(String(discursiva.rubrica)).slice(0, TETO_RUBRICA_CHARS)}\n\nResposta do aluno:\n${redigir(String(discursiva.respostaAluno)).slice(0, TETO_RESPOSTA_ALUNO_CHARS)}`
+    : `Trechos da lei:\n${contexto}\n\nPergunta: ${perguntaLimpa}`;
 
   let r: Response;
   try {
@@ -388,11 +421,8 @@ export async function tratar(
         temperature: 0.2,
         max_tokens: limites.maxTokensResposta,
         messages: [
-          { role: "system", content: PROMPT_SISTEMA },
-          {
-            role: "user",
-            content: `Trechos da lei:\n${contexto}\n\nPergunta: ${perguntaLimpa}`,
-          },
+          { role: "system", content: modoDiscursiva ? PROMPT_DISCURSIVA : PROMPT_SISTEMA },
+          { role: "user", content: conteudoUsuario },
         ],
       }),
     });

@@ -12,7 +12,7 @@ import { exportarCodigo, lerCodigo, mesclar, type PacoteSync } from "../logica/c
 import { chaveClerk } from "../logica/clerk";
 import type { Aba } from "../logica/navegacao";
 import { ContaClerk } from "./ContaClerk";
-import { AcendeAoMudar, Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
+import { AcendeAoMudar, CheckPop, Entrada, NumeroContando, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao, tabular } from "../tema/tokens";
 import { Fundo, Grupo, SecHead, estilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
@@ -305,9 +305,24 @@ function PerfilLocal({
             <Text style={estilos.botaoTexto}>Importar</Text>
           </Toque>
           {!!recado && (
-            <Entrada variante="revela" distancia={6}>
-              <Text style={estilos.cartaoTexto} accessibilityLiveRegion="polite">{recado}</Text>
-            </Entrada>
+            /inválid|não|Não/.test(recado) ? (
+              <TremeFirme chave={recado}>
+                <Entrada variante="revela" distancia={6}>
+                  <Text style={estilos.cartaoTexto} accessibilityLiveRegion="polite">{recado}</Text>
+                </Entrada>
+              </TremeFirme>
+            ) : (
+              <AcendeAoMudar chave={recado} cor={cores.verdeFundo} raio={12}>
+                <Entrada variante="revela" distancia={6}>
+                  <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                    <CheckPop tamanho={22} />
+                    <Text style={[estilos.cartaoTexto, { flex: 1 }]} accessibilityLiveRegion="polite">
+                      {recado}
+                    </Text>
+                  </View>
+                </Entrada>
+              </AcendeAoMudar>
+            )
           )}
         </View>
 

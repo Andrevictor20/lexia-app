@@ -9,6 +9,10 @@ import { QUESTOES_REAIS_LOTE5_OAB34 } from "./questoes-reais-lote5-oab34.ts";
 import { QUESTOES_REAIS_LOTE5_OAB35 } from "./questoes-reais-lote5-oab35.ts";
 import { QUESTOES_REAIS_LOTE5_OAB36 } from "./questoes-reais-lote5-oab36.ts";
 import { QUESTOES_AUTORAIS_LOTE5 } from "./questoes-autorais-lote5.ts";
+import { QUESTOES_REAIS_LOTE6_OAB31 } from "./questoes-reais-lote6-oab31.ts";
+import { QUESTOES_REAIS_LOTE6_OAB32 } from "./questoes-reais-lote6-oab32.ts";
+import { QUESTOES_REAIS_LOTE6_OAB33 } from "./questoes-reais-lote6-oab33.ts";
+import { QUESTOES_AUTORAIS_LOTE6 } from "./questoes-autorais-lote6.ts";
 // Banco de questões da Lexia: AUTORAIS (escritas para o app, em
 // questoes-autorais.ts) + 701 REAIS de prova oficial pública
 // (questoes-reais.ts: Cebraspe PGE/PR 2024, PGE/PI 2025, PGE/ES
@@ -141,13 +145,16 @@ const QUESTOES_AUTORAIS_ORIGINAIS: Questao[] = [
 // Lote 5 (2027-01-02): +189 reais FGV OAB 34º/35º/36º (69+58+62)
 // e +80 autorais áreas fracas. Banco: 1.466 (1.082 reais + 384
 // autorais).
-// em lotes rumo a 5-20 mil, sem QAPI: só oficial e autoral.
-export const QUESTOES_REAIS: Questao[] = [...QUESTOES_REAIS_LOTE1, ...QUESTOES_REAIS_LOTE2, ...QUESTOES_REAIS_LOTE3, ...QUESTOES_REAIS_LOTE4, ...QUESTOES_REAIS_LOTE5_OAB34, ...QUESTOES_REAIS_LOTE5_OAB35, ...QUESTOES_REAIS_LOTE5_OAB36];
+// Lote 6 (2027-01-02): +189 reais FGV OAB 31º/32º/33º (65+58+66)
+// e +80 autorais áreas fracas. Banco: 1.735 (1.271 reais + 464
+// autorais), em lotes rumo a 5-20 mil, sem QAPI: só oficial e autoral.
+export const QUESTOES_REAIS: Questao[] = [...QUESTOES_REAIS_LOTE1, ...QUESTOES_REAIS_LOTE2, ...QUESTOES_REAIS_LOTE3, ...QUESTOES_REAIS_LOTE4, ...QUESTOES_REAIS_LOTE5_OAB34, ...QUESTOES_REAIS_LOTE5_OAB35, ...QUESTOES_REAIS_LOTE5_OAB36, ...QUESTOES_REAIS_LOTE6_OAB31, ...QUESTOES_REAIS_LOTE6_OAB32, ...QUESTOES_REAIS_LOTE6_OAB33];
 export const QUESTOES_AUTORAIS: Questao[] = [
   ...QUESTOES_AUTORAIS_ORIGINAIS,
   ...QUESTOES_AUTORAIS_NOVAS,
   ...QUESTOES_AUTORAIS_LOTE3,
   ...QUESTOES_AUTORAIS_LOTE4,
   ...QUESTOES_AUTORAIS_LOTE5,
+  ...QUESTOES_AUTORAIS_LOTE6,
 ];
 export const QUESTOES: Questao[] = [...QUESTOES_AUTORAIS, ...QUESTOES_REAIS];

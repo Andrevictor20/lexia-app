@@ -140,7 +140,12 @@ export function Medidor({
   const [largura, setLargura] = React.useState(0);
   const alvo = Math.max(0, Math.min(100, pct)) / 100;
   React.useEffect(() => {
-    animarMola(progresso, alvo, molas.suave, reduzido).start();
+    // Progresso retoma da posição atual se o valor mudar no meio
+    // (responder outra questão, leitura avançando): spring real,
+    // sem reiniciar do zero nem esperar terminar (P1/P16).
+    const anim = animarMola(progresso, alvo, molas.suave, reduzido);
+    anim.start();
+    return () => anim.stop();
   }, [alvo, progresso, reduzido]);
   return (
     <View
@@ -548,16 +553,19 @@ export function TelaAnimada({
       style={{
         flex: 1,
         opacity: progresso.interpolate({ inputRange: [0, 0.55, 1], outputRange: [0, 1, 1] }),
-        transform: [
-          { translateX: progresso.interpolate({ inputRange: [0, 1], outputRange: [entradaX, 0] }) },
-          { translateY: progresso.interpolate({ inputRange: [0, 1], outputRange: [entradaY, 0] }) },
-          {
-            scale: progresso.interpolate({
-              inputRange: [0, 1],
-              outputRange: [profundidade ? 0.99 : 0.997, 1],
-            }),
-          },
-        ],
+        // Reduced-motion: só fade curto, nenhuma viagem/escala.
+        transform: reduzido
+          ? []
+          : [
+              { translateX: progresso.interpolate({ inputRange: [0, 1], outputRange: [entradaX, 0] }) },
+              { translateY: progresso.interpolate({ inputRange: [0, 1], outputRange: [entradaY, 0] }) },
+              {
+                scale: progresso.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [profundidade ? 0.99 : 0.997, 1],
+                }),
+              },
+            ],
       }}
     >
       {children}

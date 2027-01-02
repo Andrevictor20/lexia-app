@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { DeslizaAoTrocar, Entrada, PopAoMudar, Toque } from "../componentes/motion";
+import React, { useMemo, useRef, useState } from "react";
+import { Animated, ScrollView, StyleSheet, Text, View } from "react-native";
+import { DeslizaAoTrocar, Entrada, PopAoMudar, Toque, useMovimentoReduzido } from "../componentes/motion";
 import { CampoTextoAffect } from "../componentes/affect";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { artigoGuardado, leiPorId } from "../dados/pacote";
@@ -75,7 +75,9 @@ export function Salvos({
               accessibilityState={{ selected: segmento === id }}
               style={[estilos.segmento, segmento === id && estilos.segmentoAtivo]}
             >
-              <Text style={[estilos.segmentoTexto, segmento === id && estilos.segmentoTextoAtivo]}>{nome}</Text>
+              <PopAoMudar chave={segmento === id} intensidade={1.06}>
+                <Text style={[estilos.segmentoTexto, segmento === id && estilos.segmentoTextoAtivo]}>{nome}</Text>
+              </PopAoMudar>
             </Toque>
           ))}
         </View>
@@ -123,9 +125,11 @@ export function Salvos({
                 const { sigla } = metaLei(lei);
                 return (
                   <Entrada key={`${s.leiId}:${s.indice}`} indice={i} variante="lado" distancia={12}>
-                  <View
+                  <LinhaRemovivel
                     style={[estilos.linha, i < filtrados.length - 1 && estilos.divisor]}
+                    aoRemover={() => alternarSalvo(s.leiId, s.indice)}
                   >
+                    {(remover) => (<>
                     <Toque escala={0.97}
                       style={{ flex: 1, minWidth: 0, minHeight: 48 }}
                       onPress={() => abrirArtigo(s.leiId, s.indice)}
@@ -142,15 +146,14 @@ export function Salvos({
                       </Text>
                     </Toque>
                     <Toque escala={0.99} opacidade={0.82}
-                      onPress={() => alternarSalvo(s.leiId, s.indice)}
+                      onPress={remover}
                       accessibilityRole="button"
                       accessibilityLabel="Remover dos salvos"
                       style={[estilos.remover]}                 >
-                      <PopAoMudar chave={filtrados.length}>
-                        <Text style={estilos.removerTexto}>Remover</Text>
-                      </PopAoMudar>
+                      <Text style={estilos.removerTexto}>Remover</Text>
                     </Toque>
-                  </View>
+                    </>)}
+                  </LinhaRemovivel>
                   </Entrada>
                 );
               })}
@@ -184,6 +187,45 @@ export function Salvos({
         </DeslizaAoTrocar>
       </ScrollView>
     </View>
+  );
+}
+
+// Remover dos salvos: a linha sai deslizando e apagando em ~180ms
+// (saída mais curta que a entrada, d3) em vez de teleportar e a
+// lista pular; reduced-motion remove na hora, sem espera.
+function LinhaRemovivel({
+  style,
+  aoRemover,
+  children,
+}: {
+  style?: object;
+  aoRemover: () => void;
+  children: (remover: () => void) => React.ReactNode;
+}) {
+  const reduzido = useMovimentoReduzido();
+  const saida = useRef(new Animated.Value(0)).current;
+  const removendo = useRef(false);
+  const remover = () => {
+    if (removendo.current) return;
+    removendo.current = true;
+    if (reduzido) { aoRemover(); return; }
+    Animated.timing(saida, { toValue: 1, duration: 180, useNativeDriver: true })
+      .start(({ finished }) => { if (finished) aoRemover(); });
+  };
+  return (
+    <Animated.View
+      style={[
+        style,
+        {
+          opacity: saida.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
+          transform: [{
+            translateX: saida.interpolate({ inputRange: [0, 1], outputRange: [0, -18] }),
+          }],
+        },
+      ]}
+    >
+      {children(remover)}
+    </Animated.View>
   );
 }
 

@@ -166,7 +166,9 @@ export function Inicio({
               accessibilityState={{ selected: escopo === id }}
               style={[estilos.escopo, escopo === id && estilos.escopoAtivo]}
             >
-              <Text style={[estilos.escopoTexto, escopo === id && estilos.escopoTextoAtivo]}>{nome}</Text>
+              <PopAoMudar chave={escopo === id} intensidade={1.06}>
+                <Text style={[estilos.escopoTexto, escopo === id && estilos.escopoTextoAtivo]}>{nome}</Text>
+              </PopAoMudar>
             </Toque>
           ))}
         </View>

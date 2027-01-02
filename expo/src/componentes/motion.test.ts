@@ -122,3 +122,45 @@ test("entrada pós-login é só visual, sem texto", () => {
   assert.match(app, /loginEmAndamento === false/);
   assert.match(app, /retornoGoogle/);
 });
+
+// Micro-interações de polimento (2027-01-02, pedido do Andre):
+// toque/sucesso/erro/progresso/aba/salvar/questão/fonte do spark com
+// spring real interrompível, pop contido e reduced-motion — sem
+// atrasar o uso de quem é leigo (teto P16).
+test("micro-interações: toque preserva estado e pop é contido", () => {
+  // Press não apaga opacidade/transform de base (enviar vazio do
+  // spark parecia ativo) e para a animação anterior ao inverter.
+  assert.match(fonte, /opacidadeBase/);
+  assert.match(fonte, /animRef\.current\?\.stop\(\)/);
+  assert.match(fonte, /intensidade = 1\.08/); // pop contido, não 1,12
+  assert.ok(!/animarMola\(escala, 1\.12/.test(fonte));
+  // Sucesso nomeado + erro contido decaindo.
+  assert.match(fonte, /export function CheckPop/);
+  assert.match(fonte, /\[-4, 3, -1\.5, 0\]/);
+  // Desliza/aba retomam da posição atual, sem salto fixo.
+  assert.match(fonte, /Math\.min\(atual\.current, 0\.45\)/);
+  const app = readFileSync("App.tsx", "utf8");
+  assert.match(app, /Math\.min\(atual\.current, 0\.45\)/);
+  assert.ok(!/progresso\.setValue\(0\)/.test(app.split("function AbaMontada")[1]));
+});
+
+test("micro-interações por tela: questão, salvar, fonte, progresso", () => {
+  const estudar = readFileSync("src/telas/Estudar.tsx", "utf8");
+  assert.match(estudar, /<CheckPop/); // certa/conquista/discursiva
+  assert.match(estudar, /respostas\[i\]\.acertou \? cores\.verde : cores\.ambar/);
+  const leitor = readFileSync("src/telas/Leitor.tsx", "utf8");
+  assert.match(leitor, /Salvar: pop contido/);
+  assert.match(leitor, /chave=\{salvo \? "salvo" : "salvar"\}/);
+  const spark = readFileSync("src/componentes/Spark.tsx", "utf8");
+  // Fonte acende sem atrasar: 180ms, reduced-motion abre na hora.
+  assert.match(spark, /reduzido \? 0 : 180/);
+  assert.ok(!/}, 380\)/.test(spark));
+  assert.match(spark, /disabled=\{!pergunta\.trim\(\)\}/);
+  const salvos = readFileSync("src/telas/Salvos.tsx", "utf8");
+  assert.match(salvos, /LinhaRemovivel/); // remover sai deslizando
+  const otp = readFileSync("src/componentes/OtpCodigo.tsx", "utf8");
+  assert.match(otp, /\[-4, 3, -1\.5, 0\]/); // shake contido igual à casa
+  assert.match(otp, /<CheckPop/);
+  const comuns = readFileSync("src/componentes/comuns.tsx", "utf8");
+  assert.match(comuns, /Reduced-motion: só fade curto/);
+});

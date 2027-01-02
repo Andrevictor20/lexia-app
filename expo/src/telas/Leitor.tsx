@@ -414,13 +414,18 @@ export function Leitor({
               </Text>
 
               <View style={estilos.acoes}>
+                {/* Salvar: pop contido no marcador + wash dourado que
+                    acende e apaga + rótulo viajando Salvar→Salvo.
+                    Confirma sem toast e sem atrasar a leitura. */}
+                <AcendeAoMudar chave={salvo} cor={cores.marcaSuave} raio={999}>
                 <Toque escala={0.97}
                   onPress={() => alternarSalvo(lei.id, indice)}
                   accessibilityRole="button"
                   accessibilityState={{ selected: salvo }}
+                  accessibilityLabel={salvo ? "Remover este artigo dos salvos" : "Salvar este artigo"}
                   style={[estilos.acao,
                     salvo && estilos.acaoSalva]}             >
-                  <PopAoMudar chave={salvo}>
+                  <PopAoMudar chave={salvo} intensidade={1.16}>
                   <Icone
                     nome="salvos"
                     tamanho={16}
@@ -428,10 +433,13 @@ export function Leitor({
                     preenchido={salvo}
                   />
                   </PopAoMudar>
-                  <Text style={[estilos.acaoTexto, { color: salvo ? cores.douradoTinta : paleta.tinta }]}>
-                    {salvo ? "Salvo" : "Salvar"}
-                  </Text>
+                  <DeslizaAoTrocar chave={salvo ? "salvo" : "salvar"}>
+                    <Text style={[estilos.acaoTexto, { color: salvo ? cores.douradoTinta : paleta.tinta }]}>
+                      {salvo ? "Salvo" : "Salvar"}
+                    </Text>
+                  </DeslizaAoTrocar>
                 </Toque>
+                </AcendeAoMudar>
                 <Toque escala={0.97}
                   onPress={() => aoPerguntarIA(lei.id, indice)}
                   accessibilityRole="button"

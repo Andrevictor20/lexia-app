@@ -8,7 +8,7 @@ import React from "react";
 import {
   ActivityIndicator, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle,
 } from "react-native";
-import { AnelFoco, PopAoMudar, Toque } from "./motion";
+import { AnelFoco, DeslizaAoTrocar, PopAoMudar, Toque } from "./motion";
 import { Icone } from "./Icones";
 import { cores, fontes } from "../tema/tokens";
 
@@ -28,6 +28,7 @@ export function BotaoAffect({
   return (
     <Toque
       escala={0.97}
+      disabled={ocupado}
       onPress={aoTocar}
       accessibilityRole="button"
       accessibilityState={{ disabled: ocupado, busy: ocupado }}
@@ -41,14 +42,16 @@ export function BotaoAffect({
       {ocupado ? (
         <ActivityIndicator size="small" color={variante === "principal" ? "#f2f5fb" : cores.marinho} />
       ) : null}
-      <Text
-        style={[
-          estilos.botaoTexto,
-          variante !== "principal" && estilos.botaoTextoEscuro,
-        ]}
-      >
-        {rotulo}
-      </Text>
+      <DeslizaAoTrocar chave={ocupado ? "ocupado" : "pronto"}>
+        <Text
+          style={[
+            estilos.botaoTexto,
+            variante !== "principal" && estilos.botaoTextoEscuro,
+          ]}
+        >
+          {rotulo}
+        </Text>
+      </DeslizaAoTrocar>
     </Toque>
   );
 }
@@ -82,7 +85,9 @@ export function CampoTextoAffect({
           accessibilityLabel={`Limpar ${rotuloAcessivel.toLowerCase()}`}
           style={estilos.limpar}
         >
-          <Text style={estilos.limparTexto}>×</Text>
+          <PopAoMudar chave={temTexto}>
+            <Text style={estilos.limparTexto}>×</Text>
+          </PopAoMudar>
         </Toque>
       ) : null}
       <AnelFoco focado={focado} raio={14} />

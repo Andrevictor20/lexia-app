@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "@clerk/expo";
 import { cores, fontes, sombraFlutuante } from "../tema/tokens";
 import { Icone } from "./Icones";
-import { AcendeAoMudar, AnelFoco, Entrada, Folha, PensandoIA, PopAoMudar, Toque } from "./motion";
+import { AcendeAoMudar, AnelFoco, Entrada, Folha, PensandoIA, PopAoMudar, Toque, useMovimentoReduzido } from "./motion";
 import { pacote } from "../dados/pacote";
 import { BarraReacaoAffect } from "./affect";
 import { ENDPOINT_IA } from "../logica/ia.ts";
@@ -47,6 +47,7 @@ export function Spark({
   abrirArtigo?: AbrirArtigo;
 }) {
   const insets = useSafeAreaInsets();
+  const reduzido = useMovimentoReduzido();
   const { getToken } = useAuth();
   const [focado, setFocado] = useState(false);
   const [pergunta, setPergunta] = useState("");
@@ -293,13 +294,16 @@ export function Spark({
                             accessibilityRole="button"
                             accessibilityLabel={`Abrir fonte ${fonte.apelido} ${fonte.rotulo}`}
                             onPress={() => {
-                              // Cited Answer: a fonte acende antes de abrir,
-                              // para o olho ligar resposta e artigo exato.
+                              // Cited Answer: a fonte acende e abre
+                              // logo em seguida (180ms, teto P16) —
+                              // o olho liga resposta e artigo sem a
+                              // espera virar atraso para quem é leigo.
+                              // Reduced-motion: abre na hora.
                               setFonteAcesa(`${fonte.leiId}:${fonte.indice}`);
                               setTimeout(() => {
                                 aoFechar();
                                 abrirArtigo?.(fonte.leiId, fonte.indice);
-                              }, 380);
+                              }, reduzido ? 0 : 180);
                             }}
                             style={[estilos.fonteLinha,
                               fonteAcesa === `${fonte.leiId}:${fonte.indice}` && estilos.fonteLinhaAcesa]}
@@ -308,7 +312,12 @@ export function Spark({
                             <Text style={estilos.fonteTexto}>
                               {fonte.apelido} · {fonte.rotulo}
                             </Text>
-                            <Icone nome="seta" tamanho={16} cor={cores.ia} espessura={2.4} />
+                            <PopAoMudar
+                              chave={fonteAcesa === `${fonte.leiId}:${fonte.indice}`}
+                              intensidade={1.18}
+                            >
+                              <Icone nome="seta" tamanho={16} cor={cores.ia} espessura={2.4} />
+                            </PopAoMudar>
                           </Toque>
                           </AcendeAoMudar>
                         ))}
@@ -394,9 +403,11 @@ export function Spark({
               </View>
               <Toque
                 escala={0.9}
+                disabled={!pergunta.trim()}
                 onPress={() => enviar()}
                 accessibilityRole="button"
                 accessibilityLabel="Enviar pergunta"
+                accessibilityState={{ disabled: !pergunta.trim() }}
                 style={[estilos.enviar, !pergunta.trim() && { opacity: 0.4 }]}
               >
                 <PopAoMudar chave={!!pergunta.trim()}>

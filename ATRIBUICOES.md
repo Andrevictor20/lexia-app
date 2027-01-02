@@ -147,3 +147,20 @@ autorais. Banco: 1.466 questões (1.082 reais + 384 autorais).
 Licença: nenhuma licença FGV/OAB concedida ou alegada; tese do
 ato oficial (Lei 9.610/1998, art. 8º, IV); confirmação de
 advogado antes de uso comercial em app pago.
+
+## Discursivas 2ª fase (2027-01-02)
+
+5 discursivas reais do 47º Exame de Ordem Unificado, área Direito
+Civil, prova prático-profissional de 18/10/2026 (peça de 5,00 +
+4 questões de 1,25), enunciados fiéis ao padrão de resposta
+oficial público:
+https://s.oab.org.br/arquivos/2026/10/a7b4be27-641c-4924-95b3-946d92c461fa.pdf
+(SHA-256 na coleta:
+286a3769626c2052100a89727eff6de6e9176203843bad205f0c34857f264c30).
+A rubrica por pontos é derivada pela Lexia do gabarito comentado
+oficial (o PDF não traz distribuição item a item); valores por
+item são os oficiais. Mais 4 discursivas autorais da Lexia no
+formato da 2ª fase, rotuladas como autorais. Licença: nenhuma
+licença OAB/FGV concedida ou alegada; tese do ato oficial
+(Lei 9.610/1998, art. 8º, IV); confirmação de advogado antes de
+uso comercial em app pago.

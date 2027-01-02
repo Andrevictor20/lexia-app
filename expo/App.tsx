@@ -2,7 +2,7 @@
 // substituindo Flutter). Entrada única App.tsx sem expo-router: navegação
 // por abas é estado simples, menos dependência para o MVP.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Animated, BackHandler, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { Animated, BackHandler, Platform, StyleSheet, Text, View } from "react-native";
 import { ClerkProvider, useAuth } from "@clerk/expo";
 import * as SecureStore from "expo-secure-store";
 import * as WebBrowser from "expo-web-browser";
@@ -12,7 +12,7 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFonts } from "expo-font";
 import { TelaAnimada } from "./src/componentes/comuns";
-import { animarMola, molas, useMovimentoReduzido } from "./src/componentes/motion";
+import { Toque, animarMola, molas, useMovimentoReduzido } from "./src/componentes/motion";
 import { Abertura } from "./src/componentes/Abertura";
 import { EntradaPosLogin } from "./src/componentes/EntradaPosLogin";
 import { cores } from "./src/tema/tokens";
@@ -82,9 +82,9 @@ class ProtecaoInicio extends React.Component<
             continuar, mande um print desta tela.
           </Text>
           <Text style={estilos.erroDetalhe}>{String(this.state.erro.message || this.state.erro)}</Text>
-          <Pressable style={estilos.erroBotao} onPress={() => this.setState({ erro: null })}>
+          <Toque escala={0.97} style={estilos.erroBotao} onPress={() => this.setState({ erro: null })}>
             <Text style={estilos.erroBotaoTexto}>Tentar de novo</Text>
-          </Pressable>
+          </Toque>
         </View>
       );
     }
@@ -660,11 +660,18 @@ function AbaMontada({
 }) {
   const reduzido = useMovimentoReduzido();
   const progresso = useRef(new Animated.Value(1)).current;
+  const atual = useRef(1);
   const primeira = useRef(true);
+  useEffect(() => {
+    const id = progresso.addListener(({ value }) => { atual.current = value; });
+    return () => progresso.removeListener(id);
+  }, [progresso]);
   useEffect(() => {
     if (!ativa) return;
     if (primeira.current) { primeira.current = false; return; }
-    progresso.setValue(0);
+    // Trocar de aba rápido redireciona da posição atual (teto 0,45),
+    // sem teleportar para o início da viagem (P1).
+    progresso.setValue(Math.min(atual.current, 0.45));
     const anim = animarMola(progresso, 1, molas.snappy, reduzido);
     anim.start();
     return () => anim.stop();

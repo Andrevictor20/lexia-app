@@ -10,7 +10,7 @@ import React from "react";
 import {
   Animated, Pressable, StyleSheet, Text, TextInput, View,
 } from "react-native";
-import { animarMola, molas, useMovimentoReduzido } from "./motion";
+import { CheckPop, PopAoMudar, animarMola, molas, useMovimentoReduzido } from "./motion";
 import { cores, fontes } from "../tema/tokens";
 
 export type StatusOtp = "idle" | "verifying" | "error" | "success";
@@ -46,9 +46,10 @@ export function OtpCodigo({
 
   React.useEffect(() => {
     if (status === "error" && !reduzido) {
+      // Shake contido e decaindo, igual ao TremeFirme da casa.
       Animated.sequence(
-        [-6, 5, -3, 2, 0].map((x) =>
-          Animated.timing(tremor, { toValue: x, duration: 70, useNativeDriver: true }),
+        [-4, 3, -1.5, 0].map((x) =>
+          Animated.timing(tremor, { toValue: x, duration: 55, useNativeDriver: true }),
         ),
       ).start();
     }
@@ -82,7 +83,9 @@ export function OtpCodigo({
               status === "error" && estilos.caixaErro,
             ]}
           >
-            <Text style={estilos.digito}>{codigo[i] ?? ""}</Text>
+            <PopAoMudar chave={codigo[i] ?? ""} intensidade={1.14}>
+              <Text style={estilos.digito}>{codigo[i] ?? ""}</Text>
+            </PopAoMudar>
             {focado && i === ativo && !codigo[i] && status === "idle" ? (
               <View style={estilos.cursor} />
             ) : null}
@@ -113,6 +116,7 @@ export function OtpCodigo({
             },
           ]}
         >
+          {status === "success" && <CheckPop tamanho={24} />}
           <Text style={estilos.pilulaTexto}>Verificado</Text>
         </Animated.View>
       </Animated.View>
@@ -158,6 +162,7 @@ const estilos = StyleSheet.create({
     position: "absolute", left: 0, right: 0, top: 0, height: 58,
     borderRadius: 29, alignItems: "center", justifyContent: "center",
     backgroundColor: cores.verdeFundo,
+    flexDirection: "row", gap: 8,
   },
   pilulaTexto: {
     fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.verde,

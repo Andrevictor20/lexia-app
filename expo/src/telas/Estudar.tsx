@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Modal, ScrollView, StyleSheet, Text, TextInput, View,
 } from "react-native";
-import { AcendeAoMudar, DeslizaAoTrocar, Entrada, Folha, NumeroContando, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
+import { AcendeAoMudar, CheckPop, DeslizaAoTrocar, Entrada, NumeroContando, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
 import { cores, fontes, raios } from "../tema/tokens";
 import { artigoGuardado, leiPorId, leisLista } from "../dados/pacote";
 import type { ItemGuardado } from "../dados/tipos";
@@ -12,6 +12,8 @@ import {
   Cabecalho, EstadoVazio, Fundo, Grupo, Medidor, SecHead, TelaAnimada, estilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
+import { Discursivas } from "../componentes/Discursivas";
+import { useAuth } from "@clerk/expo";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QUESTOES, type Questao } from "../dados/questoes";
 import { carregarBancoQuestoes } from "../logica/questoes-offline";
@@ -145,7 +147,18 @@ function FeedbackQuestao({
     <Entrada distancia={10} variante={acertou ? "escala" : "revela"}>
       <AcendeAoMudar chave={acertou ? "certo" : "errado"} cor={acertou ? cores.verdeFundo : cores.vermelhoFundo}>
         <View style={[estilos.feedback, acertou ? estilos.feedbackOk : estilos.feedbackErro]} accessibilityLiveRegion="polite">
-          <Text style={estilos.feedbackTitulo}>{acertou ? "Certo." : "Não foi dessa vez."}</Text>
+          <View style={estilos.feedbackCabeca}>
+            {acertou
+              ? <CheckPop tamanho={24} />
+              : (
+                <PopAoMudar chave="erro" intensidade={1.06}>
+                  <View style={estilos.feedbackErroSelo}>
+                    <Text style={estilos.feedbackErroSeloTexto}>×</Text>
+                  </View>
+                </PopAoMudar>
+              )}
+            <Text style={estilos.feedbackTitulo}>{acertou ? "Certo." : "Não foi dessa vez."}</Text>
+          </View>
           <Text style={estilos.feedbackTexto}>{porque}</Text>
           <Text style={estilos.feedbackTrecho}>“{trechoDoArtigo(questao.leiId, questao.numero)}” — {questao.ref}</Text>
           <Toque escala={0.97}
@@ -234,13 +247,15 @@ function CartaoQuestao({
                       estado === "certa" && estilos.ceCerta,
                       estado === "errada" && estilos.ceErrada,
                     ]}>
-                    <Text style={[
-                      estilos.ceTexto,
-                      estado === "certa" && { color: cores.verde },
-                      estado === "errada" && { color: cores.vermelho },
-                    ]}>
-                      {valor ? "Certo" : "Errado"}
-                    </Text>
+                    <PopAoMudar chave={estado} intensidade={1.06}>
+                      <Text style={[
+                        estilos.ceTexto,
+                        estado === "certa" && { color: cores.verde },
+                        estado === "errada" && { color: cores.vermelho },
+                      ]}>
+                        {valor ? "Certo" : "Errado"}
+                      </Text>
+                    </PopAoMudar>
                   </Toque>
                 </TremeFirme>
               );
@@ -263,6 +278,11 @@ function CartaoQuestao({
               escolha === null ? "" : i === exibida.certa ? "certa" : i === escolha ? "errada" : "";
             return (
               <TremeFirme key={i} chave={estado === "errada" ? `erro-${i}` : ""}>
+              <AcendeAoMudar
+                chave={estado}
+                cor={estado === "certa" ? cores.verdeFundo : cores.vermelhoFundo}
+                raio={16}
+              >
                 <Toque escala={0.99} opacidade={0.82}
                   disabled={escolha !== null}
                   onPress={() => {
@@ -298,6 +318,7 @@ function CartaoQuestao({
                     {alt}
                   </Text>
                 </Toque>
+              </AcendeAoMudar>
               </TremeFirme>
             );
           })}
@@ -406,9 +427,12 @@ function CartaoDiscursiva({
           <View
             style={[estilos.feedback, correcao.nota >= 6 ? estilos.feedbackOk : estilos.feedbackErro]}
             accessibilityLiveRegion="polite">
-            <Text style={estilos.feedbackTitulo}>
-              Nota pela rubrica: {correcao.nota.toFixed(1)}/10 · {correcao.palavras} palavras
-            </Text>
+            <View style={estilos.feedbackCabeca}>
+              {correcao.nota >= 6 && <CheckPop tamanho={24} />}
+              <Text style={estilos.feedbackTitulo}>
+                Nota pela rubrica: {correcao.nota.toFixed(1)}/10 · {correcao.palavras} palavras
+              </Text>
+            </View>
             {correcao.itens.map((item) => (
               <Text key={item.rotulo} style={estilos.feedbackTexto}>
                 {item.presente ? "✓" : "Faltou:"} {item.rotulo}
@@ -578,7 +602,14 @@ function QuizSessao({
                   <View style={estilos.simProgresso}>
                     {Array.from({ length: total }, (_, i) => (
                       <View key={i} style={estilos.simSegmento}>
-                        <Medidor pct={i < respostas.length ? 100 : i === indice && respondida ? 100 : 0} cor={cores.marinho} />
+                        {/* Segmento acende na cor do resultado real:
+                            verde acerto, âmbar erro (vira revisão). */}
+                        <Medidor
+                          pct={i < respostas.length ? 100 : 0}
+                          cor={i < respostas.length
+                            ? (respostas[i].acertou ? cores.verde : cores.ambar)
+                            : cores.marinho}
+                        />
                       </View>
                     ))}
                   </View>
@@ -636,9 +667,12 @@ function QuizSessao({
             ) : (
               <View>
                 <Entrada indice={0} variante="escala">
-                  <Text style={estilos.conquistaRotulo}>
-                    {diagnostico ? "Diagnóstico concluído" : "Sessão concluída"}
-                  </Text>
+                  <View style={estilos.feedbackCabeca}>
+                    <CheckPop tamanho={26} />
+                    <Text style={estilos.conquistaRotulo}>
+                      {diagnostico ? "Diagnóstico concluído" : "Sessão concluída"}
+                    </Text>
+                  </View>
                   <Text style={estilos.placar}>{acertos}/{total}</Text>
                 </Entrada>
                 <Text style={estilos.placarTexto}>
@@ -708,11 +742,11 @@ export function Estudar({
   const [detalhesStats, setDetalhesStats] = useState(false);
   const [questaoDoDia, setQuestaoDoDia] = useState(0);
   const [discursivaAberta, setDiscursivaAberta] = useState(false);
+  const { getToken: obterTokenClerk } = useAuth();
   const [simuladoAberto, setSimuladoAberto] = useState(false);
   const [respostasSimulado, setRespostasSimulado] = useState<boolean[]>([]);
   const [historico, setHistorico] = useState<RespostaHistorico[]>([]);
   const [cartoes, setCartoes] = useState<CartaoRevisao[]>([]);
-  const [temaDiscursiva, setTemaDiscursiva] = useState(0);
   // Banco vigente: cache baixado do Supabase (Perfil > Banco de
   // questões) sobre o embutido; sem download, o embutido mesmo.
   // Leitura só do AsyncStorage — funciona sem rede.
@@ -1511,10 +1545,9 @@ export function Estudar({
           accessibilityRole="button"
           style={[estilos.linhaAcao, estilos.linhaDiscursiva]}>
           <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={estilos.linhaAcaoTitulo}>Discursiva com rubrica</Text>
+            <Text style={estilos.linhaAcaoTitulo}>Discursivas · 2ª fase e autorais</Text>
             <Text style={estilos.linhaAcaoMeta}>
-              Critérios nomeados, fundamento e o que faltou
-              {config.objetivo === "concurso" ? " · até 30 linhas" : ""}
+              Reais OAB/FGV + autorais, rubrica por pontos e o que faltou
             </Text>
           </View>
           <Icone nome="chevron" tamanho={18} cor={cores.ia} espessura={2.2} />
@@ -1587,38 +1620,15 @@ export function Estudar({
         </Toque>
       </ScrollView>
 
-      <Folha aberta={discursivaAberta} aoFechar={() => setDiscursivaAberta(false)}>
-        <Text style={estilos.folhaTitulo}>Discursiva</Text>
-        <CartaoDiscursiva
-          key={TEMAS_DISCURSIVA[temaDiscursiva].id}
-          tema={TEMAS_DISCURSIVA[temaDiscursiva]}
-          config={config}
-          abrirArtigo={(leiId, indice) => {
-            setDiscursivaAberta(false);
-            abrirArtigo(leiId, indice);
-          }}
-          aoCorrigir={(acertou) => {
-            const tema = TEMAS_DISCURSIVA[temaDiscursiva];
-            registrarResposta(
-              {
-                id: tema.id,
-                area: leiPorId(tema.leiId) ? metaLei(leiPorId(tema.leiId)!).area : "",
-                ref: tema.ref,
-                leiId: tema.leiId,
-                numero: tema.numero,
-              },
-              acertou,
-              "discursiva",
-            );
-          }}
-        />
-        <Toque escala={0.97}
-          onPress={() => setTemaDiscursiva((t) => (t + 1) % TEMAS_DISCURSIVA.length)}
-          accessibilityRole="button"
-          style={[estilos.outraQuestao]}>
-          <Text style={estilos.outraQuestaoTexto}>Outro tema</Text>
-        </Toque>
-      </Folha>
+      <Discursivas
+        aberto={discursivaAberta}
+        fechar={() => setDiscursivaAberta(false)}
+        abrirArtigo={(leiId, indice) => {
+          setDiscursivaAberta(false);
+          abrirArtigo(leiId, indice);
+        }}
+        obterToken={() => obterTokenClerk().catch(() => null)}
+      />
 
       <QuizSessao
         aberto={quiz !== null}
@@ -1740,7 +1750,12 @@ function Simulado({
                   <View style={estilos.simProgresso}>
                     {questoes.map((_, i) => (
                       <View key={i} style={estilos.simSegmento}>
-                        <Medidor pct={i < respostas.length ? 100 : 0} cor={cores.marinho} />
+                        <Medidor
+                          pct={i < respostas.length ? 100 : 0}
+                          cor={i < respostas.length
+                            ? (respostas[i] ? cores.verde : cores.ambar)
+                            : cores.marinho}
+                        />
                       </View>
                     ))}
                   </View>
@@ -1775,7 +1790,10 @@ function Simulado({
                 ) : (
                   <View>
                     <Entrada indice={0} variante="escala">
-                      <Text style={estilos.conquistaRotulo}>Simulado concluído</Text>
+                      <View style={estilos.feedbackCabeca}>
+                        <CheckPop tamanho={26} />
+                        <Text style={estilos.conquistaRotulo}>Simulado concluído</Text>
+                      </View>
                       <Text style={estilos.placar}>
                         {acertos}/{questoes.length}
                       </Text>
@@ -1895,6 +1913,12 @@ const estilos = StyleSheet.create({
   feedback: { marginTop: 16, borderRadius: raios.medio, padding: 16, borderWidth: 1 },
   feedbackOk: { backgroundColor: "rgba(30,125,79,0.11)", borderColor: "rgba(30,125,79,0.28)" },
   feedbackErro: { backgroundColor: "rgba(179,55,47,0.09)", borderColor: "rgba(179,55,47,0.26)" },
+  feedbackCabeca: { flexDirection: "row", alignItems: "center", gap: 8 },
+  feedbackErroSelo: {
+    width: 24, height: 24, borderRadius: 12, backgroundColor: cores.vermelhoFundo,
+    alignItems: "center", justifyContent: "center",
+  },
+  feedbackErroSeloTexto: { fontFamily: fontes.interfaceForte, fontSize: 12, color: cores.vermelho },
   feedbackTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
   feedbackTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta, marginTop: 3 },
   feedbackTrecho: {
