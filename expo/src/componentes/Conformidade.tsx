@@ -19,11 +19,11 @@ const SECOES: { titulo: string; texto: string }[] = [
   },
   {
     titulo: "O que fica no aparelho",
-    texto: "Sem conta, salvos, lidos, grifos, notas, revisões e estudo ficam só neste aparelho. O pacote de leis funciona offline. Apagar os dados do app nas configurações do sistema remove tudo isso.",
+    texto: "Salvos, lidos, grifos, notas, revisões e estudo ficam neste aparelho e sincronizam com a sua conta. O pacote de leis funciona offline. Apagar os dados do app nas configurações do sistema remove os dados locais.",
   },
   {
     titulo: "Conta e sincronização",
-    texto: "A conta é opcional. Com Google ou código por e-mail (Clerk), salvos, lidos, revisões e estudo sincronizam no Supabase para acompanhar você entre aparelhos. Você pode sair da conta e excluir a conta dentro do app, na página de perfil; excluir apaga a conta e os dados sincronizados, sem desativação disfarçada.",
+    texto: "Para usar a Lexia é preciso entrar com Google ou código por e-mail (Clerk); salvos, lidos, revisões e estudo sincronizam no Supabase para acompanhar você entre aparelhos. Você pode sair da conta e excluir a conta dentro do app, na página de perfil; sair volta à tela de login e excluir apaga a conta e os dados sincronizados, sem desativação disfarçada.",
   },
   {
     titulo: "Inteligência artificial",

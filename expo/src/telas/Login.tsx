@@ -7,15 +7,16 @@
 // Skills aprendizagem_design_motion + design_from_reference_library +
 // d3-motion-replica. P1/P2 springs interrompíveis,
 // P3 sem glow/gradiente decorativo, P5 estado real, P8 um efeito forte
-// (marca-texto). Conta continua opcional: continuar sem conta visível
-// e a biblioteca segue neste aparelho; sessão existente nem passa por aqui.
+// (marca-texto). Login obrigatório (Andre, 2027-01-01): sem sessão
+// só esta tela, com privacidade/termos acessíveis; sessão existente
+// entra direto e nem passa por aqui.
 import React from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import type { PacoteSync } from "../logica/conta";
 import { chaveClerk } from "../logica/clerk";
 import { leisLista } from "../dados/pacote";
 import { ContaClerk } from "./ContaClerk";
-import { Entrada, Toque } from "../componentes/motion";
+import { Entrada, NumeroContando, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { Fundo, Marca, estilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
@@ -23,13 +24,11 @@ import { BotaoPrivacidade } from "../componentes/Conformidade";
 
 export function Login({
   voltar,
-  continuarSemConta,
   aoEntrar,
   pacoteAtual,
   aplicarSync,
 }: {
   voltar?: () => void;
-  continuarSemConta: () => void;
   aoEntrar: () => void;
   pacoteAtual: () => Promise<PacoteSync>;
   aplicarSync: (m: PacoteSync) => void;
@@ -59,7 +58,7 @@ export function Login({
           </View>
         </Entrada>
 
-        <Entrada indice={1} distancia={16}>
+        <Entrada indice={1} distancia={16} variante="escala">
           <View style={estilos.hero}>
             <Text style={estilos.heroParagrafo}>§</Text>
             <View style={estilos.heroPonto} pointerEvents="none" />
@@ -85,14 +84,16 @@ export function Login({
             </View>
             <View style={estilos.heroNumeros}>
               <View style={estilos.heroNumero}>
-                <Text style={estilos.heroNumeroValor}>{leisLista.length}</Text>
+                <NumeroContando valor={leisLista.length} style={estilos.heroNumeroValor} />
                 <Text style={estilos.heroNumeroRotulo}>leis no pacote</Text>
               </View>
               <View style={estilos.heroDivisor} />
               <View style={estilos.heroNumero}>
-                <Text style={estilos.heroNumeroValor}>
-                  {totalArtigos.toLocaleString("pt-BR")}
-                </Text>
+                <NumeroContando
+                  valor={totalArtigos}
+                  formatar={(n) => Math.round(n).toLocaleString("pt-BR")}
+                  style={estilos.heroNumeroValor}
+                />
                 <Text style={estilos.heroNumeroRotulo}>artigos offline</Text>
               </View>
               <View style={estilos.heroDivisor} />
@@ -104,10 +105,10 @@ export function Login({
           </View>
         </Entrada>
 
-        <Entrada indice={2}>
+        <Entrada indice={2} variante="revela" distancia={18}>
           <View style={estilos.folha}>
           <View style={estilos.folhaAlca} />
-          <Text style={estilos.titulo}>Entre para sincronizar</Text>
+          <Text style={estilos.titulo}>Entre para usar a Lexia</Text>
           <Text style={estilos.subtitulo}>
             Salvos, revisões e estudo acompanham você entre aparelhos.
           </Text>
@@ -121,25 +122,20 @@ export function Login({
               />
             ) : (
               <Text style={estilos.aviso}>
-                Login ainda não configurado neste aparelho. Seus dados seguem
-                salvos aqui, sem conta.
+                Login ainda não configurado neste aparelho. Confira a
+                internet e tente de novo em instantes.
               </Text>
             )}
           </View>
           </View>
         </Entrada>
 
-        <Entrada indice={3}>
-          <Toque escala={0.97} onPress={continuarSemConta} accessibilityRole="button"
-            accessibilityLabel="Continuar sem conta"
-            style={estilos.semConta}>
-            <Text style={estilos.semContaTexto}>Continuar sem conta</Text>
-            <Icone nome="seta" tamanho={18} cor={cores.tinta} espessura={2.3} />
-          </Toque>
+        <Entrada indice={3} variante="lado" distancia={12}>
           <Text style={estilos.fino}>
-            A conta é opcional e nada é cobrado para entrar. A
-            sincronização mescla sem apagar nada deste aparelho. A Lexia
-            mostra a lei oficial para estudo; não é aconselhamento jurídico.
+            Para usar a Lexia é preciso entrar: nada é cobrado para
+            criar a conta, e a sincronização mescla sem apagar nada deste
+            aparelho. A Lexia mostra a lei oficial para estudo; não é
+            aconselhamento jurídico.
           </Text>
           <BotaoPrivacidade />
         </Entrada>

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
+import { AcendeAoMudar, DeslizaAoTrocar, Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao, tabular } from "../tema/tokens";
 import { Fundo, Marca, SecHead, Segmentos, estilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
@@ -30,7 +30,7 @@ const COMPARACAO: { recurso: string; free: string; plus: string }[] = [
     plus: "Fila do dia, trilha, questões, revisão espaçada, simulado",
   },
   { recurso: "Lei que mudou", free: "Aviso na lei", plus: "Vira estudo: antes/depois + questão nova" },
-  { recurso: "Conta e anúncios", free: "Sem conta, sem anúncio", plus: "Sem anúncio" },
+  { recurso: "Conta e anúncios", free: "Conta gratuita, sem anúncio", plus: "Sem anúncio" },
 ];
 
 export function Plano({ voltar }: { voltar: () => void }) {
@@ -62,16 +62,19 @@ export function Plano({ voltar }: { voltar: () => void }) {
           </Text>
         </Entrada>
 
-        <Entrada indice={1}>
+        <Entrada indice={1} variante="escala">
+          <AcendeAoMudar chave={atual.id} cor="rgba(255,228,92,0.20)" raio={raios.grande}>
           <View style={estilos.precoCartao}>
             <Text style={estilos.precoParagrafo}>§</Text>
             <Text style={estilos.precoRotulo}>LEXIA PLUS · VALORES PREVISTOS</Text>
+            <DeslizaAoTrocar chave={atual.id}>
             <View style={estilos.precoLinha}>
               <PopAoMudar chave={atual.id}>
                 <Text style={estilos.preco}>{atual.valor}</Text>
               </PopAoMudar>
               <Text style={estilos.precoPor}>{atual.por}</Text>
             </View>
+            </DeslizaAoTrocar>
             <Segmentos
               valor={periodo}
               aoTrocar={setPeriodo}
@@ -87,6 +90,7 @@ export function Plano({ voltar }: { voltar: () => void }) {
               <Text style={estilos.finoForte}>sem renovação automática</Text> escondida.
             </Text>
           </View>
+          </AcendeAoMudar>
         </Entrada>
 
         <SecHead titulo="Free × Plus" meta="como fica quando o Plus existir" />
@@ -98,7 +102,7 @@ export function Plano({ voltar }: { voltar: () => void }) {
             </Text>
           </View>
           {COMPARACAO.map((linha, i) => (
-            <Entrada key={linha.recurso} indice={i} distancia={8}>
+            <Entrada key={linha.recurso} indice={i} variante="lado" distancia={12}>
               <View style={[estilos.comparacaoItem, i < COMPARACAO.length - 1 && estilos.divisor]}>
                 <Text style={estilos.comparacaoRecurso}>{linha.recurso}</Text>
                 <View style={estilos.comparacaoLinha}>
@@ -110,6 +114,7 @@ export function Plano({ voltar }: { voltar: () => void }) {
           ))}
         </View>
 
+        <Entrada variante="revela" distancia={10}>
         <View style={estilos.cota}>
           <View style={estilos.cotaLinha}>
             <Text style={estilos.cotaRotulo}>IA hoje</Text>
@@ -124,7 +129,9 @@ export function Plano({ voltar }: { voltar: () => void }) {
             O saldo aparece só aqui e na folha da IA.
           </Text>
         </View>
+        </Entrada>
 
+        <Entrada variante="lado" distancia={12}>
         <View style={estilos.cancelar}>
           <Text style={estilos.cancelarTitulo}>Cancelar em 2 toques</Text>
           <Text style={estilos.cancelarTexto}>
@@ -136,9 +143,11 @@ export function Plano({ voltar }: { voltar: () => void }) {
             <Text style={estilos.botaoPerigoTexto}>Cancelar o Plus</Text>
           </Toque>
         </View>
+        </Entrada>
       </ScrollView>
 
       <Folha aberta={aviso !== null} aoFechar={() => setAviso(null)}>
+        <Entrada variante="revela" distancia={8}>
         <Text style={estilos.folhaTitulo}>
           {aviso === "compra" ? "Plus ainda não está à venda" : "Nada para cancelar"}
         </Text>
@@ -151,6 +160,7 @@ export function Plano({ voltar }: { voltar: () => void }) {
           style={estilos.botaoMarinho}>
           <Text style={estilos.botaoMarinhoTexto}>Entendi</Text>
         </Toque>
+        </Entrada>
       </Folha>
     </View>
   );

@@ -2,14 +2,14 @@
 // prontas do Clerk, sem Google Cloud) e código por e-mail. Sessão
 // persistida pelo tokenCache do ClerkProvider (App.tsx). Logado, o
 // botão sincroniza com o Supabase usando o token do Clerk; a
-// mesclagem nunca apaga o local. Sem conta, tudo segue no aparelho.
+// mesclagem nunca apaga o local. Login obrigatório: sair volta ao login.
 import React from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import * as Linking from "expo-linking";
 import { useAuth, useSSO, useSignIn, useSignUp, useUser } from "@clerk/expo";
 import type { PacoteSync } from "../logica/conta";
 import { apagarSincronizacao, configSupabase, excluirContaESincronizacao, sincronizar } from "../logica/supabase";
-import { AnelFoco, Entrada, Toque } from "../componentes/motion";
+import { AnelFoco, DeslizaAoTrocar, Entrada, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
 import { OtpCodigo, type StatusOtp } from "../componentes/OtpCodigo";
 import { cores, fontes, raios } from "../tema/tokens";
 
@@ -151,14 +151,16 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
     return (
       <View accessibilityLiveRegion="polite">
         <View style={estilos.carregandoLinha}>
-          <View style={estilos.carregandoPonto} />
+          <PopAoMudar chave={demorou}>
+            <View style={estilos.carregandoPonto} />
+          </PopAoMudar>
           <Text style={estilos.carregandoTitulo}>
             {demorou ? "Conta indisponível agora" : "Preparando sua entrada"}
           </Text>
         </View>
         <Text style={estilos.texto}>
           {demorou
-            ? "Confira a internet e tente de novo. Sem conta, tudo segue neste aparelho."
+            ? "Confira a internet e tente de novo para entrar."
             : "Google e código por e-mail aparecem aqui em instantes."}
         </Text>
       </View>
@@ -175,7 +177,9 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
         </Text>
         <Toque escala={0.97} accessibilityRole="button" style={[estilos.botao]}
           onPress={sincronizarAgora}>
-          <Text style={estilos.botaoTexto}>{ocupado ? "Sincronizando…" : "Sincronizar agora"}</Text>
+          <DeslizaAoTrocar chave={ocupado ? "sync" : "pronto"}>
+            <Text style={estilos.botaoTexto}>{ocupado ? "Sincronizando…" : "Sincronizar agora"}</Text>
+          </DeslizaAoTrocar>
         </Toque>
         <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoClaro]}
           onPress={async () => {
@@ -183,7 +187,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
             // Callback no lugar do redirect padrão do Clerk: sair
             // não recarrega nem derruba a pessoa na tela de login.
             await signOut(async () => {});
-            setRecado("Saiu da conta. Os dados deste aparelho continuam aqui.");
+            setRecado("Saiu da conta. Entre de novo para usar a Lexia; os dados deste aparelho continuam aqui.");
           }}>
           <Text style={estilos.botaoClaroTexto}>Sair da conta</Text>
         </Toque>
@@ -219,7 +223,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
                 if (resultado === "excluida") {
                   aoSair?.();
                   setConfirmarExclusao(false);
-                  setRecado("Conta e dados sincronizados excluídos. Você continua usando a Lexia sem conta, com seus dados neste aparelho.");
+                  setRecado("Conta e dados sincronizados excluídos. Para usar a Lexia de novo, crie uma conta ou entre com outra.");
                 } else if (resultado === "sync-falhou") {
                   setRecado("Não consegui apagar seus dados sincronizados, então a conta NÃO foi excluída. Confira a internet e tente de novo; se repetir, a permissão de exclusão no servidor ainda precisa ser aplicada.");
                 } else {
@@ -256,7 +260,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
           <View style={estilos.divisorLinha} />
         </View>
         {aguardandoCodigo ? (
-          <Entrada indice={0} distancia={8}>
+          <Entrada indice={0} distancia={10} variante="revela">
             <View style={estilos.codigoResumo}>
               <Text style={estilos.codigoResumoTexto} numberOfLines={1}>{email.trim()}</Text>
               <Toque escala={0.97} accessibilityRole="button" style={estilos.trocar}
@@ -290,7 +294,13 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
           </Toque>
         </>)}
       </>)}
-      {recado ? <Text style={estilos.texto} accessibilityLiveRegion="polite">{recado}</Text> : null}
+      {recado ? (
+        <TremeFirme chave={/não|Não|inválid|falh/.test(recado) ? recado : ""}>
+          <Entrada variante="revela" distancia={6}>
+            <Text style={estilos.texto} accessibilityLiveRegion="polite">{recado}</Text>
+          </Entrada>
+        </TremeFirme>
+      ) : null}
     </View>
   );
 }

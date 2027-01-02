@@ -3,7 +3,7 @@ import {
   Animated, FlatList, StyleSheet, Text, TextInput, View,
   type ViewToken,
 } from "react-native";
-import { AnelFoco, Entrada, Folha, PopAoMudar, PulsoAlvo, Toque } from "../componentes/motion";
+import { AcendeAoMudar, AnelFoco, DeslizaAoTrocar, Entrada, Folha, PopAoMudar, PulsoAlvo, TremeFirme, Toque } from "../componentes/motion";
 import { cores, fontes, raios } from "../tema/tokens";
 import type { Artigo, Lei } from "../dados/tipos";
 import { analisarConsulta, fatiarDestaque, normalizar } from "../logica/busca";
@@ -253,7 +253,7 @@ export function Leitor({
       </View>
 
       {buscaAberta && (
-        <Entrada distancia={-8}>
+        <Entrada distancia={10} variante="revela">
         <View style={[estilos.buscaTexto, { borderBottomColor: paleta.linha }]}>
           <View style={estilos.buscaCaixa}>
             <Icone nome="busca" tamanho={19} cor={cores.tinta2} />
@@ -285,9 +285,11 @@ export function Leitor({
             <AnelFoco focado={focado} />
           </View>
           {semResultado && (
+            <TremeFirme chave={consulta}>
             <Text style={estilos.semResultado}>
               Nada nesta lei para “{consulta.trim()}”. Tente outra palavra ou o número do artigo.
             </Text>
+            </TremeFirme>
           )}
         </View>
         </Entrada>
@@ -342,11 +344,13 @@ export function Leitor({
         }}
         ListHeaderComponent={
           janela.inicio === 0 ? (
+            <Entrada variante="escala">
             <View style={estilos.cabecaLei}>
               <Text style={estilos.sigla}>{sigla === "CF" ? "CF/88" : sigla}</Text>
               <Text style={[estilos.tituloLei, { color: paleta.tinta }]}>{lei.titulo}</Text>
               <Prova lei={lei} />
             </View>
+            </Entrada>
           ) : (
             <Text style={[estilos.fim, { color: paleta.tinta2 }]}>
               Role para cima para os artigos anteriores · {lei.artigos.length.toLocaleString("pt-BR")} no pacote
@@ -433,9 +437,11 @@ export function Leitor({
                   accessibilityState={{ selected: !!grifos[`${lei.id}:${indice}`] }}
                   accessibilityLabel={grifos[`${lei.id}:${indice}`] ? "Remover grifo deste artigo" : "Grifar este artigo"}
                   style={[estilos.acao, grifos[`${lei.id}:${indice}`] && estilos.acaoGrifo]}>
+                  <PopAoMudar chave={!!grifos[`${lei.id}:${indice}`]}>
                   <Text style={[estilos.acaoTexto, { color: paleta.tinta }]}>
                     {grifos[`${lei.id}:${indice}`] ? "Grifado" : "Grifar"}
                   </Text>
+                  </PopAoMudar>
                 </Toque>
                 <Toque escala={0.97}
                   onPress={() => setNotaAberta(notaAberta === `${lei.id}:${indice}` ? null : `${lei.id}:${indice}`)}
@@ -449,6 +455,7 @@ export function Leitor({
                 </Toque>
               </View>
               {notaAberta === `${lei.id}:${indice}` && (
+                <Entrada variante="revela" distancia={8}>
                 <TextInput
                   value={notas[`${lei.id}:${indice}`] ?? ""}
                   onChangeText={(t) => gravarNota(`${lei.id}:${indice}`, t)}
@@ -458,6 +465,7 @@ export function Leitor({
                   accessibilityLabel={`Nota no ${rotulo}`}
                   style={[estilos.notaCampo, { color: paleta.tinta, borderColor: paleta.linha }]}
                 />
+                </Entrada>
               )}
 
               <View style={[estilos.camadas, { borderTopColor: paleta.linha }]}>
@@ -473,12 +481,14 @@ export function Leitor({
                         style={[estilos.camadaCabeca]}                   >
                         <Text style={estilos.camadaNumero}>{camada.n}</Text>
                         <Text style={[estilos.camadaTitulo, { color: paleta.tinta }]}>{camada.titulo}</Text>
+                        <PopAoMudar chave={aberta}>
                         <View style={{ transform: [{ rotate: aberta ? "270deg" : "90deg" }] }}>
                           <Icone nome="chevron" tamanho={16} cor={cores.tinta3} espessura={2.2} />
                         </View>
+                        </PopAoMudar>
                       </Toque>
                       {aberta && (
-                        <Entrada distancia={6}>
+                        <Entrada distancia={8} variante="revela">
                         <View style={estilos.camadaCorpo}>
                           <Text style={[estilos.camadaTexto, { color: paleta.tinta }]}>{camada.corpo}</Text>
                         </View>
@@ -504,6 +514,8 @@ export function Leitor({
             windowSize={9}
             removeClippedSubviews
             renderItem={({ item: art, index: indice }) => (
+              <Entrada indice={Math.min(indice, 6)} variante="lado" distancia={10}>
+              <AcendeAoMudar chave={art.capitulo && art.capitulo === capituloAtual ? capituloAtual : ""} cor={cores.marcaSuave}>
               <Toque escala={0.99} opacidade={0.82}
                 onPress={() => irParaArtigo(indice)}
                 accessibilityRole="button"
@@ -513,6 +525,8 @@ export function Leitor({
                   {art.capitulo || art.texto.slice(0, 60)}
                 </Text>
               </Toque>
+              </AcendeAoMudar>
+              </Entrada>
             )}
           />
       </Folha>
@@ -589,6 +603,7 @@ export function Leitor({
             </View>
           </View>
 
+          <DeslizaAoTrocar chave={`${tamanho}:${tema}:${serifada}`}>
           <Text
             style={[
               estilos.aaPrevia,
@@ -601,6 +616,7 @@ export function Leitor({
           >
             Todos são iguais perante a lei, sem distinção de qualquer natureza.
           </Text>
+          </DeslizaAoTrocar>
       </Folha>
     </View>
   );

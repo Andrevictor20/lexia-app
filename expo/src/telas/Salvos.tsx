@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { Entrada, Toque } from "../componentes/motion";
+import { DeslizaAoTrocar, Entrada, PopAoMudar, Toque } from "../componentes/motion";
 import { CampoTextoAffect } from "../componentes/affect";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { artigoGuardado, leiPorId } from "../dados/pacote";
@@ -52,7 +52,7 @@ export function Salvos({
             ? "Artigos, questões e respostas guardados neste aparelho, offline."
             : `${salvos.length} ${salvos.length === 1 ? "artigo guardado" : "artigos guardados"} neste aparelho, offline.`}
         />
-        <Entrada indice={1}>
+        <Entrada indice={1} variante="revela" distancia={10}>
         <View style={{ marginTop: 14 }}>
           <CampoTextoAffect
             rotuloAcessivel="Buscar nos salvos"
@@ -75,7 +75,7 @@ export function Salvos({
           ]}
         />
 
-        <View style={{ marginTop: 16 }}>
+        <DeslizaAoTrocar chave={segmento} style={{ marginTop: 16 }}>
           {segmento === "questoes" ? (
             <EstadoVazio
               icone="estudar"
@@ -117,7 +117,7 @@ export function Salvos({
                 if (!lei || !art) return null;
                 const { sigla } = metaLei(lei);
                 return (
-                  <Entrada key={`${s.leiId}:${s.indice}`} indice={i} distancia={8}>
+                  <Entrada key={`${s.leiId}:${s.indice}`} indice={i} variante="lado" distancia={12}>
                   <View
                     style={[estilos.linha, i < filtrados.length - 1 && estilos.divisor]}
                   >
@@ -141,7 +141,9 @@ export function Salvos({
                       accessibilityRole="button"
                       accessibilityLabel="Remover dos salvos"
                       style={[estilos.remover]}                 >
-                      <Text style={estilos.removerTexto}>Remover</Text>
+                      <PopAoMudar chave={filtrados.length}>
+                        <Text style={estilos.removerTexto}>Remover</Text>
+                      </PopAoMudar>
                     </Toque>
                   </View>
                   </Entrada>
@@ -149,7 +151,7 @@ export function Salvos({
               })}
             </Grupo>
           )}
-        </View>
+        </DeslizaAoTrocar>
       </ScrollView>
     </View>
   );

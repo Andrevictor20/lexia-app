@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import { AnelFoco, Entrada, Toque } from "../componentes/motion";
+import { AnelFoco, DeslizaAoTrocar, Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { artigoGuardado, dataBR, leiPorId, leisLista, pacote } from "../dados/pacote";
 import type { ItemGuardado } from "../dados/tipos";
@@ -123,7 +123,7 @@ export function Inicio({
         </View>
         </Entrada>
 
-        <Entrada indice={1}>
+        <Entrada indice={1} variante="revela" distancia={10}>
         <View style={estilos.busca}>
           <Icone nome="busca" tamanho={19} cor={focado ? cores.marinho : cores.tinta2} />
           <TextInput
@@ -163,6 +163,7 @@ export function Inicio({
 
         {buscando ? (
           <>
+            <DeslizaAoTrocar chave={`${escopo}:${resultados.length > 0}`}>
             <SecHead
               titulo={escopo === "salvos" ? "Nos seus salvos" : "Resultados"}
               meta={resultados.length ? `${resultados.length} ${resultados.length === 1 ? "artigo" : "artigos"}` : undefined}
@@ -205,11 +206,12 @@ export function Inicio({
                 ))}
               </Grupo>
             )}
+            </DeslizaAoTrocar>
           </>
         ) : (
           <>
             <SecHead titulo="Continuar lendo" meta={ultima ? quando(ultima.em) : undefined} />
-            <Entrada indice={2}>
+            <Entrada indice={2} variante="escala">
             <Toque
               escala={0.985}
               onPress={() =>
@@ -254,7 +256,9 @@ export function Inicio({
               accessibilityRole="button"
               style={estilos.hoje}
             >
-              <Text style={estilos.hojeNumero}>{revisoesPendentes}</Text>
+              <PopAoMudar chave={revisoesPendentes}>
+                <NumeroContando valor={revisoesPendentes} style={estilos.hojeNumero} />
+              </PopAoMudar>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={estilos.hojeTitulo}>
                   {revisoesPendentes ? "artigos para revisar hoje" : "revisão em dia"}
@@ -272,7 +276,7 @@ export function Inicio({
             <SecHead titulo="Situações comuns" />
             <View style={estilos.situacoes}>
               {situacoes.map((s, i) => (
-                <Entrada key={s.ref} indice={i} style={estilos.situacaoCaixa}>
+                <Entrada key={s.ref} indice={i} variante="lado" distancia={i % 2 ? 14 : -14} style={estilos.situacaoCaixa}>
                 <Toque
                   escala={0.97}
                   onPress={() => abrirArtigo(s.leiId, s.indice)}
@@ -327,8 +331,8 @@ export function Inicio({
                     const lei = leiPorId(m.leiId);
                     const indice = lei && m.depois ? lei.artigos.indexOf(m.depois) : -1;
                     return (
+                      <Entrada key={`${m.leiId}-${art?.numero}-${i}`} indice={i} variante="revela" distancia={8}>
                       <View
-                        key={`${m.leiId}-${art?.numero}-${i}`}
                         style={[estilos.mudanca, i < registroAtualizacao.mudancas.length - 1 && estilos.divisor]}
                       >
                         <Text style={estilos.ref}>
@@ -358,6 +362,7 @@ export function Inicio({
                           </Toque>
                         )}
                       </View>
+                      </Entrada>
                     );
                   })}
               </Grupo>

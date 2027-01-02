@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Animated, StyleSheet, Text, View } from "react-native";
-import { PopAoMudar, Toque, animarMola, molas, useMovimentoReduzido } from "./motion";
+import { PopAoMudar, Toque, animarMola, molas, useEsticaLiquida, useMovimentoReduzido } from "./motion";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cores, fontes, raios, sombraFlutuante } from "../tema/tokens";
 import type { Aba } from "../logica/navegacao";
@@ -31,6 +31,7 @@ export function BarraAbas({
   const posicao = useRef(new Animated.Value(indice)).current;
 
   const reduzido = useMovimentoReduzido();
+  const estica = useEsticaLiquida(indice);
   useEffect(() => {
     // Indicador viaja com spring.snappy da posição atual: tocar outra
     // aba no meio redireciona sem pulo nem reinício (P1).
@@ -56,6 +57,8 @@ export function BarraAbas({
                 width: larguraAba,
                 transform: [
                   { translateX: Animated.multiply(posicao, larguraAba) },
+                  // LiquidTabs: estica 8% na viagem e assenta (P17).
+                  { scaleX: estica },
                 ],
               },
             ]}

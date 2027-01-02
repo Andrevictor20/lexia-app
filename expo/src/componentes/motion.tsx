@@ -1,4 +1,9 @@
-// Primitivas de motion premium da Lexia (0.1.4).
+// Primitivas de motion premium da Lexia (0.1.4; vida nomeável 0.7.0).
+// Specimens nomeados (P17): Entrada variantes sobe/lado/escala/revela,
+// LiquidTabs (indicador estica com a viagem), PensandoIA (pontos da IA),
+// AcendeAoMudar (fonte/estado acende), DeslizaAoTrocar (conteúdo troca
+// viajando), TremeFirme (erro sem overshoot), CheckPop (confirmação).
+// P16: frequente não anima, teto ~400ms; affectUI citado nos componentes.
 // Skills aprendizagem_design_motion + d3-motion-replica, padrões:
 // P1 interrompível é o nº 1 (retoma da posição/velocidade atuais),
 // P2 spring real com nome e função, P3 sem glow decorativo,
@@ -111,14 +116,20 @@ export function Toque({
 // Entrada de conteúdo com stagger contido: micro-cascata de 28ms por
 // item, teto de ~170ms, viagem curta de baixo + fade com spring.suave.
 // Interrompível por troca de tela; reduced-motion vira fade curto.
+export type VarianteEntrada = "sobe" | "lado" | "escala" | "revela";
 export function Entrada({
   indice = 0,
   distancia = 12,
+  variante = "sobe",
   style,
   children,
 }: {
   indice?: number;
   distancia?: number;
+  // Mecanismo próprio por tela (anti-slop: nada de fade+slide igual em
+  // tudo): sobe = lista, lado = grade/cartão lateral, escala = herói/
+  // preço, revela = folha/painel que assenta de cima.
+  variante?: VarianteEntrada;
   style?: StyleProp<ViewStyle>;
   children: React.ReactNode;
 }) {
@@ -139,9 +150,26 @@ export function Entrada({
         style,
         {
           opacity: progresso,
-          transform: [
-            { translateY: progresso.interpolate({ inputRange: [0, 1], outputRange: [reduzido ? 0 : distancia, 0] }) },
-          ],
+          transform: reduzido
+            ? []
+            : variante === "lado"
+              ? [
+                  { translateX: progresso.interpolate({ inputRange: [0, 1], outputRange: [distancia, 0] }) },
+                  { translateY: progresso.interpolate({ inputRange: [0, 1], outputRange: [4, 0] }) },
+                ]
+              : variante === "escala"
+                ? [
+                    { scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.965, 1] }) },
+                    { translateY: progresso.interpolate({ inputRange: [0, 1], outputRange: [6, 0] }) },
+                  ]
+                : variante === "revela"
+                  ? [
+                      { translateY: progresso.interpolate({ inputRange: [0, 1], outputRange: [-distancia, 0] }) },
+                      { scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.99, 1] }) },
+                    ]
+                  : [
+                      { translateY: progresso.interpolate({ inputRange: [0, 1], outputRange: [distancia, 0] }) },
+                    ],
         },
       ]}
     >
@@ -337,7 +365,19 @@ export function Folha({
         ]}
       >
         <View style={estilos.zonaArrasto} {...gesto.panHandlers}>
-          <View style={estilos.alca} />
+          <Animated.View
+            style={[
+              estilos.alca,
+              {
+                // Alça responde ao dedo: estica e acende conforme o
+                // arrasto arma o fecho (ensina o limiar sem texto).
+                opacity: arrasto.interpolate({ inputRange: [0, 110], outputRange: [0.55, 1], extrapolate: "clamp" }),
+                transform: [{
+                  scaleX: arrasto.interpolate({ inputRange: [0, 110], outputRange: [1, 1.45], extrapolate: "clamp" }),
+                }],
+              },
+            ]}
+          />
         </View>
         {typeof children === "function" ? children(fecharAnimado) : children}
       </Animated.View>
@@ -428,5 +468,185 @@ export function PulsoAlvo() {
         }],
       }}
     />
+  );
+}
+
+// LiquidTabs (specimen nomeado, posts novos da biblioteca): indicador
+// estica na direção da viagem e assenta com spring.snappy — deformação
+// contida (8%), interrompível, some no reduced-motion.
+export function useEsticaLiquida(indice: number) {
+  const reduzido = useMovimentoReduzido();
+  const estica = useRef(new Animated.Value(1)).current;
+  const primeira = useRef(true);
+  useEffect(() => {
+    if (primeira.current) { primeira.current = false; return; }
+    if (reduzido) return;
+    estica.setValue(1.08);
+    animarMola(estica, 1, molas.snappy, reduzido).start();
+  }, [indice, estica, reduzido]);
+  return estica;
+}
+
+// AcendeAoMudar: véu semântico que acende e apaga quando o estado muda
+// (fonte citada, sincronização, plano atual) — P16 confirmar pulsando,
+// sem glow decorativo (P3): é wash plano dentro do próprio cartão.
+export function AcendeAoMudar({
+  chave,
+  cor = cores.marcaSuave,
+  raio = raios.medio,
+  children,
+  style,
+}: {
+  chave: string | number | boolean;
+  cor?: string;
+  raio?: number;
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const reduzido = useMovimentoReduzido();
+  const brilho = useRef(new Animated.Value(0)).current;
+  const primeira = useRef(true);
+  useEffect(() => {
+    if (primeira.current) { primeira.current = false; return; }
+    if (reduzido) return;
+    Animated.sequence([
+      Animated.timing(brilho, { toValue: 0.85, duration: 140, useNativeDriver: true }),
+      Animated.timing(brilho, { toValue: 0, duration: 260, useNativeDriver: true }),
+    ]).start();
+  }, [chave, brilho, reduzido]);
+  return (
+    <View style={[{ position: "relative" }, style]}>
+      {children}
+      <Animated.View
+        pointerEvents="none"
+        style={{
+          position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
+          borderRadius: raio, backgroundColor: cor, opacity: brilho,
+        }}
+      />
+    </View>
+  );
+}
+
+// DeslizaAoTrocar: conteúdo que troca de identidade (questão, filtro,
+// preço, prévia Aa) viaja curto do lado e assenta, em vez de teleportar.
+// Retoma da posição atual se trocar rápido (P1). P16: só troca de
+// identidade anima; digitar/rolar (frequente) nunca passa por aqui.
+export function DeslizaAoTrocar({
+  chave,
+  direcao = 1,
+  children,
+  style,
+}: {
+  chave: string | number;
+  direcao?: -1 | 1;
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const reduzido = useMovimentoReduzido();
+  const progresso = useRef(new Animated.Value(1)).current;
+  const primeira = useRef(true);
+  useEffect(() => {
+    if (primeira.current) { primeira.current = false; return; }
+    progresso.setValue(Math.min(0.35, 1));
+    animarMola(progresso, 1, molas.snappy, reduzido).start();
+  }, [chave, progresso, reduzido]);
+  return (
+    <Animated.View
+      style={[
+        style,
+        {
+          opacity: progresso.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, 1, 1] }),
+          transform: reduzido
+            ? []
+            : [{
+                translateX: progresso.interpolate({
+                  inputRange: [0, 1], outputRange: [direcao * 14, 0],
+                }),
+              }],
+        },
+      ]}
+    >
+      {children}
+    </Animated.View>
+  );
+}
+
+// PensandoIA (affectUI, princípio de espera da IA): três pontos violeta
+// em onda curta enquanto a resposta não chega; reduced-motion = pontos
+// parados. Cor violeta só porque é IA (semântica da casa).
+export function PensandoIA({ rotulo = "Procurando na lei" }: { rotulo?: string }) {
+  const reduzido = useMovimentoReduzido();
+  const onda = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (reduzido) return;
+    const anim = Animated.loop(
+      Animated.sequence([
+        Animated.timing(onda, { toValue: 1, duration: 420, useNativeDriver: true }),
+        Animated.timing(onda, { toValue: 0, duration: 420, useNativeDriver: true }),
+      ]),
+    );
+    anim.start();
+    return () => anim.stop();
+  }, [onda, reduzido]);
+  return (
+    <View
+      accessibilityLiveRegion="polite"
+      accessibilityLabel={rotulo}
+      style={{ flexDirection: "row", alignItems: "center", gap: 5, minHeight: 22 }}
+    >
+      {[0, 1, 2].map((i) => (
+        <Animated.View
+          key={i}
+          style={{
+            width: 7, height: 7, borderRadius: 4, backgroundColor: cores.ia,
+            opacity: reduzido
+              ? 0.55
+              : onda.interpolate({
+                  inputRange: [0, 0.5, 1],
+                  outputRange: i === 1 ? [0.35, 1, 0.35] : [1, 0.35, 1],
+                }),
+            transform: reduzido
+              ? []
+              : [{
+                  translateY: onda.interpolate({
+                    inputRange: [0, 0.5, 1],
+                    outputRange: i === 1 ? [0, -3, 0] : [-3, 0, -3],
+                  }),
+                }],
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
+// TremeFirme: erro firme, 2 oscilações curtas sem overshoot (d3).
+// Só quando a chave de erro muda; reduced-motion não treme.
+export function TremeFirme({
+  chave,
+  children,
+  style,
+}: {
+  chave: string | number | boolean;
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const reduzido = useMovimentoReduzido();
+  const x = useRef(new Animated.Value(0)).current;
+  const primeira = useRef(true);
+  useEffect(() => {
+    if (primeira.current) { primeira.current = false; return; }
+    if (reduzido || !chave) return;
+    Animated.sequence(
+      [-5, 4, -2, 0].map((v) =>
+        Animated.timing(x, { toValue: v, duration: 60, useNativeDriver: true }),
+      ),
+    ).start();
+  }, [chave, x, reduzido]);
+  return (
+    <Animated.View style={[style, { transform: [{ translateX: x }] }]}>
+      {children}
+    </Animated.View>
   );
 }

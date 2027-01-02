@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Modal, ScrollView, StyleSheet, Text, TextInput, View,
 } from "react-native";
-import { Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
+import { AcendeAoMudar, DeslizaAoTrocar, Entrada, Folha, NumeroContando, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { artigoGuardado, leiPorId, leisLista } from "../dados/pacote";
 import type { ItemGuardado } from "../dados/tipos";
@@ -64,8 +64,8 @@ function CartaoQuestao({
         const estado =
           escolha === null ? "" : i === exibida.certa ? "certa" : i === escolha ? "errada" : "";
         return (
+          <TremeFirme key={i} chave={estado === "errada" ? `erro-${i}` : ""}>
           <Toque escala={0.99} opacidade={0.82}
-            key={i}
             disabled={escolha !== null}
             onPress={() => {
               setEscolha(i);
@@ -103,10 +103,12 @@ function CartaoQuestao({
               {alt}
             </Text>
           </Toque>
+          </TremeFirme>
         );
       })}
       {escolha !== null && (
-        <Entrada distancia={10}>
+        <Entrada distancia={10} variante={acertou ? "escala" : "revela"}>
+        <AcendeAoMudar chave={acertou ? "certo" : "errado"} cor={acertou ? cores.verdeFundo : cores.vermelhoFundo}>
         <View style={[estilos.feedback, acertou ? estilos.feedbackOk : estilos.feedbackErro]} accessibilityLiveRegion="polite">
           <Text style={estilos.feedbackTitulo}>{acertou ? "Certo." : "Não foi dessa vez."}</Text>
           <Text style={estilos.feedbackTexto}>{questao.porque}</Text>
@@ -118,6 +120,7 @@ function CartaoQuestao({
             <Text style={estilos.feedbackBotaoTexto}>Abrir o artigo</Text>
           </Toque>
         </View>
+        </AcendeAoMudar>
         </Entrada>
       )}
     </View>
@@ -233,10 +236,10 @@ export function Estudar({
       <Fundo />
       <Cabecalho nome="Estudar" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagem}>
-        <Entrada indice={0}>
+        <DeslizaAoTrocar chave={objetivo}>
         <Text style={estilos.tituloPagina}>{objetivoAtual.titulo}</Text>
         <Text style={estilos.subPagina}>{objetivoAtual.sub}</Text>
-        </Entrada>
+        </DeslizaAoTrocar>
 
         <View style={estilos.numeros}>
           <View style={estilos.numeroBloco}>
@@ -248,7 +251,9 @@ export function Estudar({
             <Text style={estilos.numeroRotulo}>do edital</Text>
           </View>
           <View style={[estilos.numeroBloco, estilos.numeroDivisor]}>
-            <Text style={[estilos.numero, { color: "#b97d10" }]}>{pendentes}</Text>
+            <PopAoMudar chave={pendentes}>
+              <NumeroContando valor={pendentes} style={[estilos.numero, { color: "#b97d10" }]} />
+            </PopAoMudar>
             <Text style={estilos.numeroRotulo}>revisões hoje</Text>
           </View>
         </View>
@@ -287,7 +292,8 @@ export function Estudar({
               const feito = revisadosHoje.includes(chave);
               const agora = !feito && fila.findIndex((f) => !revisadosHoje.includes(`${f.leiId}:${f.indice}`)) === i;
               return (
-                <View key={chave} style={[estilos.filaItem, estilos.divisor]}>
+                <Entrada key={chave} indice={i} variante="lado" distancia={12}>
+                <View style={[estilos.filaItem, estilos.divisor]}>
                   <Toque escala={0.97}
                     onPress={() => alternarRevisado(chave)}
                     accessibilityRole="checkbox"
@@ -321,6 +327,7 @@ export function Estudar({
                     {feito ? "feito" : agora ? "vencida" : "hoje"}
                   </Text>
                 </View>
+                </Entrada>
               );
             })
           )}
@@ -368,8 +375,8 @@ export function Estudar({
         <SecHead titulo="Mapa livre" />
         <Grupo>
           {mapa.map((m, i) => (
+            <Entrada key={m.area} indice={i} variante="lado" distancia={10}>
             <Toque escala={0.99} opacidade={0.82}
-              key={m.area}
               disabled={!m.lei}
               onPress={() => m.lei && abrirArtigo(m.lei.id, 0)}
               accessibilityRole="button"
@@ -384,6 +391,7 @@ export function Estudar({
               </View>
               <Text style={estilos.mapaPct}>{m.lei ? `${m.pct}%` : "—"}</Text>
             </Toque>
+            </Entrada>
           ))}
         </Grupo>
 
@@ -505,6 +513,7 @@ export function Estudar({
             accessibilityLabel="Resposta discursiva"
           />
           {correcao && (
+            <Entrada variante="escala">
             <View style={[estilos.feedback, correcao.nota >= 6 ? estilos.feedbackOk : estilos.feedbackErro]}>
               <Text style={estilos.feedbackTitulo}>Nota pela rubrica: {correcao.nota.toFixed(1)}/10 · {correcao.palavras} palavras</Text>
               {correcao.itens.map((item) => (
@@ -523,6 +532,7 @@ export function Estudar({
                 <Text style={estilos.feedbackBotaoTexto}>Ver fundamento · {TEMAS_DISCURSIVA[temaDiscursiva].ref}</Text>
               </Toque>
             </View>
+            </Entrada>
           )}
           <Toque escala={0.97}
             onPress={() => setCorrecao(corrigirDiscursiva(TEMAS_DISCURSIVA[temaDiscursiva], respostaDiscursiva))}
@@ -619,6 +629,7 @@ function Simulado({
 
           {!terminou ? (
             <View style={estilos.cartaoQuestao}>
+              <DeslizaAoTrocar chave={indice}>
               <CartaoQuestao
                 key={indice}
                 questao={questoes[indice]}
@@ -633,6 +644,7 @@ function Simulado({
                   }, 900);
                 }}
               />
+              </DeslizaAoTrocar>
               <Text style={estilos.notaHonesta}>
                 Questões autorais da Lexia ligadas a artigos reais do pacote. Erros viram
                 revisão espaçada e ponto fraco.
@@ -640,7 +652,7 @@ function Simulado({
             </View>
           ) : (
             <View>
-              <Entrada indice={0}>
+              <Entrada indice={0} variante="escala">
               <Text style={estilos.placar}>
                 {acertos}/{questoes.length}
               </Text>

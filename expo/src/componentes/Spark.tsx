@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { cores, fontes, raios, sombraFlutuante } from "../tema/tokens";
 import { Icone } from "./Icones";
-import { AnelFoco, Entrada, Folha, PopAoMudar, Toque } from "./motion";
+import { AcendeAoMudar, AnelFoco, Entrada, Folha, PensandoIA, PopAoMudar, Toque } from "./motion";
 import { pacote } from "../dados/pacote";
 import { BarraReacaoAffect } from "./affect";
 import { ENDPOINT_IA } from "../logica/ia.ts";
@@ -104,7 +104,9 @@ export function Spark({
         accessibilityLabel="Perguntar à IA sobre esta tela"
         style={[estilos.botao, { bottom: insets.bottom + (sobreOverlay ? 20 : 96) }]}
       >
-        <Icone nome="spark" tamanho={25} cor="#fff" />
+        <PopAoMudar chave={aberta}>
+          <Icone nome="spark" tamanho={25} cor="#fff" />
+        </PopAoMudar>
       </Toque>
       )}
 
@@ -122,22 +124,26 @@ export function Spark({
 
           <ScrollView showsVerticalScrollIndicator={false}>
             <View style={estilos.cabeca}>
+              <PopAoMudar chave={aberta}>
               <View style={estilos.iconeCabeca}>
                 <Icone nome="spark" tamanho={19} cor="#fff" />
               </View>
+              </PopAoMudar>
               <Text style={estilos.titulo}>Perguntar à IA</Text>
             </View>
 
+            <Entrada variante="revela" distancia={8}>
             <View style={estilos.contexto}>
               <Text style={estilos.contextoRotulo}>Você está em</Text>
               <Text style={estilos.contextoNome}>{contexto.rotulo}</Text>
               <Text style={estilos.contextoDetalhe}>{contexto.detalhe}</Text>
             </View>
+            </Entrada>
 
             {enviadas.length === 0 && (
               <View style={estilos.sugestoes}>
                 {contexto.sugestoes.map((s) => (
-                  <Entrada key={s} indice={contexto.sugestoes.indexOf(s)}>
+                  <Entrada key={s} indice={contexto.sugestoes.indexOf(s)} variante="lado" distancia={14}>
                   <Toque
                     onPress={() => enviar(s)}
                     accessibilityRole="button"
@@ -151,12 +157,13 @@ export function Spark({
             )}
 
             {enviadas.map((mensagem, i) => (
-              <Entrada key={i} style={{ marginTop: 16, gap: 10 }}>
+              <Entrada key={i} variante="escala" style={{ marginTop: 16, gap: 10 }}>
                 <View style={estilos.msgUsuario}>
                   <Text style={estilos.msgUsuarioTexto}>{mensagem.pergunta}</Text>
                 </View>
                 {mensagem.resposta === null ? (
                   <View style={estilos.msgResposta}>
+                    <PensandoIA rotulo="Procurando na lei" />
                     <Text style={estilos.msgRespostaTexto}>Procurando na lei…</Text>
                   </View>
                 ) : (
@@ -174,6 +181,12 @@ export function Spark({
                     {mensagem.resposta.fontes.length > 0 && (
                       <View style={estilos.fontes}>
                         {mensagem.resposta.fontes.map((fonte) => (
+                          <AcendeAoMudar
+                            key={`${fonte.leiId}:${fonte.indice}`}
+                            chave={fonteAcesa === `${fonte.leiId}:${fonte.indice}` ? fonteAcesa : ""}
+                            cor={cores.iaFundo}
+                            raio={raios.pilula}
+                          >
                           <Toque
                             key={`${fonte.leiId}:${fonte.indice}`}
                             escala={0.97}
@@ -195,6 +208,7 @@ export function Spark({
                               {fonte.sigla || fonte.apelido} · {fonte.rotulo}
                             </Text>
                           </Toque>
+                          </AcendeAoMudar>
                         ))}
                       </View>
                     )}
@@ -228,6 +242,7 @@ export function Spark({
             ))}
 
             {pedindoConsentimento !== null && (
+              <Entrada variante="revela" distancia={10}>
               <View style={estilos.consentimento} accessibilityLiveRegion="polite">
                 <Text style={estilos.consentimentoTitulo}>Antes de perguntar à IA externa</Text>
                 <Text style={estilos.consentimentoTexto}>
@@ -253,6 +268,7 @@ export function Spark({
                   <Text style={estilos.consentimentoClaroTexto}>Responder só no aparelho</Text>
                 </Toque>
               </View>
+              </Entrada>
             )}
 
             <View style={estilos.compositor}>

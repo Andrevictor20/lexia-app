@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
+import { DeslizaAoTrocar, Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { leisLista, pacote } from "../dados/pacote";
 import type { AbrirArtigo } from "../logica/navegacao";
@@ -38,7 +38,7 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
           titulo="A lei inteira, no bolso"
           contexto={`${leisLista.length} leis conferidas no Planalto, para ler e buscar sem internet.`}
         />
-        <Entrada indice={1}>
+        <Entrada indice={1} variante="escala">
         <View style={estilos.armazenamento}>
           <View style={estilos.armazenamentoLinha}>
             <View style={estilos.armazenamentoNumeroLinha}>
@@ -72,7 +72,8 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
             const total = a === "Todas" ? leisLista.length
               : leisLista.filter((l) => metaLei(l).area === a).length;
             return (
-              <Toque key={a} escala={0.97}
+              <Entrada key={a} indice={AREAS.indexOf(a)} variante="lado" distancia={12} style={estilos.areaCaixa}>
+              <Toque escala={0.97}
                 onPress={() => setArea(a)}
                 accessibilityRole="button"
                 accessibilityState={{ selected: ativa }}
@@ -95,6 +96,7 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
                   {total > 0 ? (total === 1 ? "lei no pacote" : "leis no pacote") : "chega em atualização"}
                 </Text>
               </Toque>
+              </Entrada>
             );
           })}
         </View>
@@ -103,6 +105,7 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
           titulo={area === "Todas" ? "No pacote" : area}
           meta={`${lista.length} ${lista.length === 1 ? "lei" : "leis"} · data = última conferência`}
         />
+        <DeslizaAoTrocar chave={area}>
         {lista.length === 0 ? (
           <EstadoVazio
             titulo={`${area} ainda não entrou no pacote.`}
@@ -122,6 +125,7 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
             ))}
           </Grupo>
         )}
+        </DeslizaAoTrocar>
 
         <Prova lei={leisLista[0]} />
       </ScrollView>
@@ -145,8 +149,9 @@ const estilos = StyleSheet.create({
   armazenamentoForte: { fontFamily: fontes.interfaceNegrito, color: cores.tinta },
   armazenamentoNota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 10 },
   areas: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  areaCaixa: { flexBasis: "48%", flexGrow: 1 },
   areaTile: {
-    flexBasis: "48%", flexGrow: 1, minHeight: 92, padding: 14,
+    minHeight: 92, padding: 14,
     borderRadius: raios.cartao, backgroundColor: cores.superficie,
     borderWidth: 1, borderColor: cores.linha, ...sombraCartao,
   },

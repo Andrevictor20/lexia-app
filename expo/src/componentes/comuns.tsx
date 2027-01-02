@@ -1,6 +1,6 @@
 import React from "react";
 import { Animated, StyleSheet, Text, View, type ViewStyle } from "react-native";
-import { Entrada, Toque, animarMola, molas, useMovimentoReduzido } from "./motion";
+import { Entrada, PopAoMudar, Toque, animarMola, molas, useEsticaLiquida, useMovimentoReduzido } from "./motion";
 import { cores, espacos, fontes, raios, sombraCartao } from "../tema/tokens";
 import { dataBR, ehExemplo, pacote } from "../dados/pacote";
 import type { Lei } from "../dados/tipos";
@@ -50,9 +50,11 @@ export function Cabecalho({
           accessibilityLabel={perfilRotulo === "Conta" ? "Abrir seu perfil" : "Entrar e ver seu perfil"}
           style={estilos.perfilTag}
         >
+          <PopAoMudar chave={perfilRotulo}>
           <View style={estilos.perfilAvatar}>
             <Text style={estilos.perfilAvatarTexto}>§</Text>
           </View>
+          </PopAoMudar>
           <Text style={estilos.perfilTagTexto}>{perfilRotulo}</Text>
         </Toque>
       )}
@@ -130,18 +132,41 @@ export function Medidor({
   // origem na esquerda; muda de valor retomando da posição atual (P1).
   const reduzido = useMovimentoReduzido();
   const progresso = React.useRef(new Animated.Value(0)).current;
+  const [largura, setLargura] = React.useState(0);
   const alvo = Math.max(0, Math.min(100, pct)) / 100;
   React.useEffect(() => {
     animarMola(progresso, alvo, molas.suave, reduzido).start();
   }, [alvo, progresso, reduzido]);
   return (
-    <View style={[estilos.medidor, trilha ? { backgroundColor: trilha } : null]}>
+    <View
+      style={[estilos.medidor, trilha ? { backgroundColor: trilha } : null]}
+      onLayout={(e) => setLargura(e.nativeEvent.layout.width)}
+      accessibilityRole="progressbar"
+      accessibilityValue={{ min: 0, max: 100, now: Math.round(alvo * 100) }}
+    >
       <Animated.View
         style={[
           estilos.medidorPreenchimento,
           { backgroundColor: cor, transform: [{ scaleX: progresso }] },
         ]}
       />
+      {largura > 0 && alvo > 0 ? (
+        // Ponta acesa: ponto na cabeça do progresso viaja com a mola
+        // e ensina onde a leitura/estudo parou, sem número novo.
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: "absolute", top: -2, left: -4, width: 9, height: 9,
+            borderRadius: 5, backgroundColor: cor,
+            borderWidth: 1.5, borderColor: "#ffffff",
+            transform: [{
+              translateX: progresso.interpolate({
+                inputRange: [0, 1], outputRange: [0, largura],
+              }),
+            }],
+          }}
+        />
+      ) : null}
     </View>
   );
 }
@@ -186,6 +211,7 @@ export function Segmentos<T extends string>({
   React.useEffect(() => {
     animarMola(posicao, indice, molas.snappy, reduzido).start();
   }, [indice, posicao, reduzido]);
+  const estica = useEsticaLiquida(indice);
   const larguraItem = largura > 0 ? (largura - 8 - (opcoes.length - 1) * 4) / opcoes.length : 0;
   return (
     <View
@@ -201,6 +227,7 @@ export function Segmentos<T extends string>({
               width: larguraItem,
               transform: [
                 { translateX: Animated.multiply(posicao, larguraItem + 4) },
+                { scaleX: estica },
               ],
             },
           ]}
@@ -338,22 +365,26 @@ export function EstadoVazio({
   passos?: string[];
 }) {
   return (
-    <Entrada>
+    <Entrada variante="escala">
     <View style={estilos.vazio}>
+      <PopAoMudar chave={titulo}>
       <View style={estilos.vazioIcone}>
         <Icone nome={icone} tamanho={22} cor={cores.marinho} />
       </View>
+      </PopAoMudar>
       <Text style={estilos.vazioTitulo}>{titulo}</Text>
       <Text style={estilos.vazioTexto}>{texto}</Text>
       {!!passos?.length && (
         <View style={estilos.vazioPassos}>
           {passos.map((passo, i) => (
-            <View key={passo} style={estilos.vazioPasso}>
+            <Entrada key={passo} indice={i + 1} variante="lado" distancia={10}>
+            <View style={estilos.vazioPasso}>
               <View style={estilos.vazioPassoNumero}>
                 <Text style={estilos.vazioPassoNumeroTexto}>{i + 1}</Text>
               </View>
               <Text style={estilos.vazioPassoTexto}>{passo}</Text>
             </View>
+            </Entrada>
           ))}
         </View>
       )}
@@ -407,7 +438,7 @@ const estilos = StyleSheet.create({
   },
   marcaCaixa: { position: "relative", paddingHorizontal: 3, marginHorizontal: -3 },
   marcaFaixa: { position: "absolute", left: 0, right: 0, bottom: 3, height: "58%", backgroundColor: cores.marca, transformOrigin: "left center" },
-  marcaPalavra: { fontFamily: fontes.interfaceForte, fontSize: 34, lineHeight: 38, letterSpacing: -1.1, color: cores.tinta },
+  marcaPalavra: { fontFamily: fontes.interfaceForte, fontSize: 34, lineHeight: 38, letterSpacing: -1.1, color: cores.tinta, position: "relative", zIndex: 1 },
   secHead: {
     flexDirection: "row", alignItems: "baseline", justifyContent: "space-between",
     gap: 12, marginTop: espacos.secao, marginBottom: 12,
@@ -418,7 +449,7 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
     borderRadius: raios.cartao, paddingHorizontal: 16, ...sombraCartao,
   },
-  medidor: { height: 5, borderRadius: 99, backgroundColor: cores.vidroTrilha, overflow: "hidden" },
+  medidor: { height: 5, borderRadius: 99, backgroundColor: cores.vidroTrilha },
   medidorPreenchimento: { height: "100%", width: "100%", borderRadius: 99, transformOrigin: "left center" },
   selo: { alignSelf: "flex-start", paddingHorizontal: 8, paddingVertical: 3, borderRadius: raios.pilula, borderWidth: 1, borderColor: "rgba(11,30,58,0.14)" },
   seloTexto: { fontFamily: fontes.interfaceForte, fontSize: 11 },

@@ -12,6 +12,7 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFonts } from "expo-font";
 import { TelaAnimada } from "./src/componentes/comuns";
+import { Entrada } from "./src/componentes/motion";
 import { cores } from "./src/tema/tokens";
 import { leiPorId, pacote } from "./src/dados/pacote";
 import { carregarAtualizacaoSalva, conferirAtualizacao } from "./src/dados/atualizacaoApp";
@@ -19,7 +20,7 @@ import type { RegistroAtualizacao } from "./src/logica/atualizacao.ts";
 import type { ItemGuardado, Lei } from "./src/dados/tipos";
 import {
   abrirLeitor as navAbrirLeitor, abrirPerfil as navAbrirPerfil, abrirPlano as navAbrirPlano,
-  abrirSpark as navAbrirSpark, entrarNoApp, fecharItem, navInicial, temNaPilha,
+  abrirSpark as navAbrirSpark, entrarNoApp, fecharItem, navInicial, sairParaLogin, temNaPilha,
   trocarAba, voltar as navVoltar, type Aba, type EstadoNav,
 } from "./src/logica/navegacao";
 import { fecharFolhaDoTopo } from "./src/componentes/motion";
@@ -91,8 +92,8 @@ const cacheToken = Platform.OS === "web" ? undefined : {
 
 export default function App() {
   const chave = chaveClerk();
-  // Sem chave do Clerk, o app abre local-first do mesmo jeito, com o
-  // login honesto e a saída sem conta.
+  // Sem chave do Clerk, fica o login honesto: login é obrigatório
+  // (Andre, 2027-01-01), sem entrada sem sessão.
   return chave ? (
     <ClerkProvider publishableKey={chave} tokenCache={cacheToken}>
       <ProtecaoInicio>
@@ -151,7 +152,6 @@ function LexiaApp({ sessao }: {
   const [revisados, setRevisados] = useState<Record<string, string[]>>({});
   const planoAberto = temNaPilha(nav, "plano");
   const perfilAberto = temNaPilha(nav, "perfil");
-  const [entrouSemConta, setEntrouSemConta] = useState(false);
   const [esperaSessaoEsgotada, setEsperaSessaoEsgotada] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setEsperaSessaoEsgotada(true), 2500);
@@ -161,7 +161,6 @@ function LexiaApp({ sessao }: {
     clerkLigado: sessao !== null,
     sessaoCarregada: sessao?.carregada ?? false,
     logado: sessao?.logado ?? false,
-    escolheuSemConta: entrouSemConta,
     esperaEsgotada: esperaSessaoEsgotada,
   });
   const mostrarLogin = telaEntrada === "login";
@@ -170,6 +169,9 @@ function LexiaApp({ sessao }: {
   // raiz (voltar sai, nativo); dentro do app, a raiz é o Início.
   useEffect(() => {
     if (telaEntrada === "app") setNav((n) => (n.raiz === "app" ? n : entrarNoApp(n)));
+    // Sair/excluir: sessão cai, pilha zera e o login vira raiz —
+    // voltar nativo ali sai do app, não reentra sem conta.
+    if (telaEntrada === "login") setNav((n) => (n.raiz === "login" && n.pilha.length === 0 ? n : sairParaLogin(n)));
   }, [telaEntrada]);
   // Voltar do Android (botão e gesto do sistema): folha interna do
   // topo > spark/tela empilhada > aba anterior/Início > sair na raiz
@@ -376,10 +378,12 @@ function LexiaApp({ sessao }: {
   if (telaEntrada === "carregando") {
     return (
       <View style={estilos.abertura} accessibilityLiveRegion="polite">
-        <Text style={estilos.aberturaParagrafo}>§</Text>
-        <Text style={estilos.aberturaMarca}>
-          Lex<Text style={estilos.aberturaMarcaIa}>ia</Text>
-        </Text>
+        <Entrada variante="escala">
+          <Text style={estilos.aberturaParagrafo}>§</Text>
+          <Text style={estilos.aberturaMarca}>
+            Lex<Text style={estilos.aberturaMarcaIa}>ia</Text>
+          </Text>
+        </Entrada>
       </View>
     );
   }
@@ -391,8 +395,7 @@ function LexiaApp({ sessao }: {
         <TelaAnimada chave={mostrarLogin ? "login" : planoAberto ? "plano" : perfilAberto ? "perfil" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto || perfilAberto || mostrarLogin}>
         {mostrarLogin ? (
           <Login
-            continuarSemConta={() => { setEntrouSemConta(true); setNav((n) => entrarNoApp(n)); }}
-            aoEntrar={() => setEntrouSemConta(true)}
+            aoEntrar={() => setNav((n) => entrarNoApp(n))}
             pacoteAtual={pacoteAtual}
             aplicarSync={aplicarSync}
           />
@@ -408,7 +411,7 @@ function LexiaApp({ sessao }: {
             aplicarSync={aplicarSync}
             abrirPlano={abrirPlano}
             irPara={irPara}
-            aoSair={() => setEntrouSemConta(true)}
+            aoSair={() => setNav((n) => sairParaLogin(n))}
           />
         ) : leiAberta ? (
           <Leitor

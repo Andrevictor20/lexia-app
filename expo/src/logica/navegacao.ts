@@ -48,6 +48,12 @@ export function entrarNoApp(estado: EstadoNav): EstadoNav {
   return { ...estado, raiz: "app", pilha: estado.pilha.filter((i) => i.tipo !== "login-folha") };
 }
 
+// Sair/excluir conta (Andre, 2027-01-01): volta ao login como raiz,
+// pilha vazia — voltar nativo ali sai do app, nunca reentra sem sessão.
+export function sairParaLogin(_estado: EstadoNav): EstadoNav {
+  return { ...navInicial };
+}
+
 export function trocarAba(estado: EstadoNav, destino: Aba): EstadoNav {
   if (destino === estado.aba && estado.pilha.length === 0) return estado;
   const historico = destino === estado.aba
@@ -91,8 +97,8 @@ export function abrirPlano(estado: EstadoNav): EstadoNav {
 
 // Perfil é a porta da conta (0.6.0, bug relatado pelo Andre): tocar
 // em Conta abre a página de perfil empilhada sobre a aba de origem —
-// nunca a tela de login. Sem conta, o perfil mostra o estado honesto
-// e o caminho de entrar dentro dele; voltar desempilha para a origem.
+// nunca a tela de login. Perfil só existe logado (login obrigatório);
+// voltar desempilha para a origem.
 export function abrirPerfil(estado: EstadoNav): EstadoNav {
   return empilhar(estado, { tipo: "perfil", origem: estado.aba });
 }

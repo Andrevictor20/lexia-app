@@ -1,7 +1,6 @@
 // Perfil (0.6.0, pedido do Andre): a porta única da conta. Tocar em
 // Conta abre esta página — nunca o login (bug da 0.5.1). Identidade
-// quando logado, estado sem conta honesto com o caminho de entrar
-// dentro da página, biblioteca local com contagens reais, plano,
+// só logado (login obrigatório), biblioteca local com contagens reais, plano,
 // consentimento de IA, privacidade e exclusão/sair pela ContaClerk
 // (lógica de conta reaproveitada, sem duplicar).
 import React from "react";
@@ -13,7 +12,7 @@ import { exportarCodigo, lerCodigo, mesclar, type PacoteSync } from "../logica/c
 import { chaveClerk } from "../logica/clerk";
 import type { Aba } from "../logica/navegacao";
 import { ContaClerk } from "./ContaClerk";
-import { Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
+import { AcendeAoMudar, Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao, tabular } from "../tema/tokens";
 import { Fundo, Grupo, SecHead, estilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
@@ -143,13 +142,13 @@ function PerfilLocal({
   const logado = identidade.estado === "logado";
   const nomeMostrado = logado
     ? identidade.nome || nomeLocal || "Sua conta"
-    : nomeLocal || "Sem conta";
+    : nomeLocal || "Sua conta";
   const detalheMostrado =
     identidade.estado === "carregando"
       ? "Conferindo sua sessão…"
       : logado
         ? identidade.email || "Conta ligada neste aparelho"
-        : "Tudo fica neste aparelho. Entre para sincronizar entre aparelhos.";
+        : "Entre para usar a Lexia e sincronizar entre aparelhos.";
   const inicial = (nomeMostrado.trim()[0] || "§").toUpperCase();
 
   const atalhos: { rotulo: string; detalhe: string; valor: number; icone: string; destino: Aba }[] = [
@@ -171,7 +170,8 @@ function PerfilLocal({
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagemOverlay}>
-        <Entrada indice={0}>
+        <Entrada indice={0} variante="escala">
+          <AcendeAoMudar chave={identidade.estado} cor={cores.verdeFundo} raio={raios.cartao}>
           <View style={estilos.identidade}>
             <PopAoMudar chave={identidade.estado}>
               <View style={estilos.avatar}>
@@ -182,23 +182,27 @@ function PerfilLocal({
               <Text style={estilos.nome} numberOfLines={1}>{nomeMostrado}</Text>
               <Text style={estilos.detalhe}>{detalheMostrado}</Text>
               <View style={estilos.estadoLinha}>
-                <View style={[estilos.estadoPonto, logado && estilos.estadoPontoOk]} />
+                <PopAoMudar chave={logado}>
+                  <View style={[estilos.estadoPonto, logado && estilos.estadoPontoOk]} />
+                </PopAoMudar>
                 <Text style={estilos.estadoTexto}>
                   {identidade.estado === "carregando"
                     ? "Sessão sendo conferida"
                     : logado
                       ? "Sincronização disponível"
-                      : "Modo local, offline"}
+                      : "Aguardando sessão"}
                 </Text>
               </View>
             </View>
           </View>
+          </AcendeAoMudar>
         </Entrada>
 
         <SecHead titulo="Sua biblioteca" meta="neste aparelho" />
         <Grupo>
           {atalhos.map((a, i) => (
-            <Toque key={a.rotulo} escala={0.99} opacidade={0.82}
+            <Entrada key={a.rotulo} indice={i} variante="lado" distancia={12}>
+            <Toque escala={0.99} opacidade={0.82}
               onPress={() => irPara(a.destino)}
               accessibilityRole="button"
               accessibilityLabel={`${a.rotulo}: ${a.valor}. ${a.detalhe}`}
@@ -213,21 +217,22 @@ function PerfilLocal({
               <NumeroContando valor={a.valor} style={estilos.atalhoValor} />
               <Icone nome="chevron" tamanho={16} cor={cores.tinta3} espessura={2.2} />
             </Toque>
+            </Entrada>
           ))}
         </Grupo>
 
-        <SecHead titulo={logado ? "Conta e sincronização" : "Entrar na conta"} />
+        <SecHead titulo="Conta e sincronização" />
         <View style={estilos.cartao}>
           <Text style={estilos.cartaoTexto}>
             {logado
               ? "Salvos, lidos, revisões e estudo sincronizam sem apagar nada deste aparelho."
-              : "Com Google ou código por e-mail, salvos, revisões e estudo acompanham você entre aparelhos. Sem conta, nada sai daqui."}
+              : "Salvos, revisões e estudo acompanham você entre aparelhos."}
           </Text>
           {clerkLigado ? (
             <ContaClerk pacoteAtual={pacoteAtual} aplicarSync={aplicarSync} aoSair={aoSair} />
           ) : (
             <Text style={estilos.cartaoTexto}>
-              Login ainda não configurado neste aparelho. Seus dados seguem salvos aqui, sem conta.
+              Login ainda não configurado neste aparelho.
             </Text>
           )}
           <TextInput
@@ -242,6 +247,7 @@ function PerfilLocal({
         </View>
 
         <SecHead titulo="Plano" />
+        <Entrada variante="escala">
         <Toque escala={0.985} onPress={abrirPlano} accessibilityRole="button"
           accessibilityLabel="Ver o plano Plus"
           style={estilos.plano}>
@@ -255,8 +261,9 @@ function PerfilLocal({
             <Icone nome="seta" tamanho={17} cor="#241a05" espessura={2.4} />
           </View>
         </Toque>
+        </Entrada>
 
-        <SecHead titulo="Trocar de aparelho sem conta" />
+        <SecHead titulo="Trocar de aparelho" />
         <View style={estilos.cartao}>
           <Text style={estilos.cartaoTexto}>
             Gere o código aqui e cole no outro aparelho: a importação mescla sem apagar nada.
@@ -291,7 +298,11 @@ function PerfilLocal({
             }}>
             <Text style={estilos.botaoTexto}>Importar e mesclar</Text>
           </Toque>
-          {!!recado && <Text style={estilos.cartaoTexto} accessibilityLiveRegion="polite">{recado}</Text>}
+          {!!recado && (
+            <Entrada variante="revela" distancia={6}>
+              <Text style={estilos.cartaoTexto} accessibilityLiveRegion="polite">{recado}</Text>
+            </Entrada>
+          )}
         </View>
 
         <SecHead titulo="Privacidade e seus dados" />
