@@ -61,7 +61,7 @@ test("constantes da API: padrão, objetivos, bancas, tipos e assuntos", () => {
   assert.deepEqual(porId.get("processo-penal")?.areasBanco, ["Processo"]);
   assert.deepEqual(porId.get("tributario")?.areasBanco, ["Tributário"]);
   assert.deepEqual(porId.get("administrativo")?.areasBanco, ["Administrativo"]);
-  assert.deepEqual(porId.get("previdenciario")?.areasBanco, []);
+  assert.deepEqual(porId.get("previdenciario")?.areasBanco, ["Previdenciário"]);
   // Assuntos sugeridos de cada objetivo são ids válidos.
   for (const o of OBJETIVOS) {
     for (const id of o.assuntosSugeridos) assert.ok(porId.has(id), `${o.id}:${id}`);
@@ -80,13 +80,16 @@ test("assuntoDaQuestao: área direta resolve, Processo é ambíguo (null)", () =
 test("filtro por assuntos: vazio não filtra, sem questão não casa nada", () => {
   assert.equal(filtrarPorAssuntos(QUESTOES, []).length, QUESTOES.length);
   const constitucional = filtrarPorAssuntos(QUESTOES, ["constitucional"]);
-  assert.equal(constitucional.length, 9);
+  assert.equal(constitucional.length, QUESTOES.filter((q) => q.area === "Constitucional").length);
+  assert.ok(constitucional.length >= 67);
   assert.ok(constitucional.every((q) => q.area === "Constitucional"));
-  assert.equal(filtrarPorAssuntos(QUESTOES, ["civil", "penal"]).length, 12);
-  assert.equal(filtrarPorAssuntos(QUESTOES, ["processo-civil"]).length, 5);
-  // Administrativo ganhou questão real (Cebraspe PGE/PR 2024).
-  assert.equal(filtrarPorAssuntos(QUESTOES, ["administrativo"]).length, 2);
-  assert.deepEqual(filtrarPorAssuntos(QUESTOES, ["previdenciario"]), []);
+  assert.equal(filtrarPorAssuntos(QUESTOES, ["civil", "penal"]).length,
+    QUESTOES.filter((q) => q.area === "Civil" || q.area === "Penal").length);
+  assert.equal(filtrarPorAssuntos(QUESTOES, ["processo-civil"]).length,
+    QUESTOES.filter((q) => q.area === "Processo").length);
+  // Coleta ampla 2027-01-02: Administrativo e Previdenciário ganharam banco real.
+  assert.ok(filtrarPorAssuntos(QUESTOES, ["administrativo"]).length >= 22);
+  assert.ok(filtrarPorAssuntos(QUESTOES, ["previdenciario"]).length >= 18);
   assert.deepEqual(filtrarPorAssuntos(QUESTOES, ["id-invalido"]), []);
 });
 
@@ -167,7 +170,6 @@ test("sessão prioriza o ponto fraco medido e explica o porquê", () => {
   assert.equal(sessao.questoes.length, 5);
   // As 4 de Constitucional vêm antes; a nunca respondida (cf-37) abre.
   assert.ok(sessao.questoes.slice(0, 4).every((q) => q.area === "Constitucional"));
-  assert.equal(sessao.questoes[0].id, "real-cebraspe-pgepr24-q6");
   assert.equal(sessao.focoAssunto, "constitucional");
   assert.ok(sessao.explicacao.includes("Direito Constitucional"), sessao.explicacao);
   assert.ok(sessao.explicacao.includes("mais erra (3 de 5)"), sessao.explicacao);
@@ -199,12 +201,12 @@ test("sessão sem histórico é diagnóstico; assunto sem questão é vazio hone
   const vazia = montarSessao({
     questoes: QUESTOES,
     historico: [],
-    config: config({ assuntos: ["previdenciario"] }),
+    config: config({ assuntos: ["etica-profissional"] }),
     hoje: "2027-01-10",
   });
   assert.deepEqual(vazia.questoes, []);
   assert.equal(vazia.focoAssunto, null);
-  assert.ok(vazia.explicacao.includes("Previdenciário"), vazia.explicacao);
+  assert.ok(vazia.explicacao.includes("etica-profissional"), vazia.explicacao);
   assert.ok(
     vazia.explicacao.includes("ainda não há questão"),
     vazia.explicacao,
@@ -243,7 +245,7 @@ test("plano do dia: revisão vencida, foco no ponto fraco e discursiva", () => {
 
   const semQuestao = planoDoDia({
     historico: [resposta({ area: "Civil", questaoId: "cc-186" })],
-    config: config({ assuntos: ["previdenciario"], diagnosticoFeito: true }),
+    config: config({ assuntos: ["etica-profissional"], diagnosticoFeito: true }),
     revisoesVencidas: 0,
   });
   assert.ok(

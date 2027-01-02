@@ -133,7 +133,7 @@ export const ASSUNTOS: AssuntoDireito[] = [
   { id: "tributario", rotulo: "Direito Tributário", areasBanco: ["Tributário"] },
   { id: "administrativo", rotulo: "Direito Administrativo", areasBanco: ["Administrativo"] },
   { id: "empresarial", rotulo: "Direito Empresarial", areasBanco: ["Empresarial"] },
-  { id: "previdenciario", rotulo: "Direito Previdenciário", areasBanco: [] },
+  { id: "previdenciario", rotulo: "Direito Previdenciário", areasBanco: ["Previdenciário"] },
   { id: "infancia", rotulo: "Direito da Criança e do Adolescente", areasBanco: ["Infância"] },
   { id: "social", rotulo: "Direitos Sociais e Proteção à Mulher", areasBanco: ["Social"] },
 ];

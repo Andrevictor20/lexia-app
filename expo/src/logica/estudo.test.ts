@@ -6,20 +6,20 @@ import {
 } from "./estudo.ts";
 import { QUESTOES, QUESTOES_AUTORAIS, QUESTOES_REAIS } from "../dados/questoes.ts";
 
-test("banco: 24 autorais + 31 reais de prova oficial, ligadas a artigo", () => {
-  assert.equal(QUESTOES_AUTORAIS.length, 24);
-  assert.equal(QUESTOES_REAIS.length, 31);
-  assert.equal(QUESTOES.length, 55);
+test("banco: autorais + reais de prova oficial, ligadas a artigo", () => {
+  assert.ok(QUESTOES_AUTORAIS.length >= 24, `autorais ${QUESTOES_AUTORAIS.length}`);
+  assert.ok(QUESTOES_REAIS.length >= 329, `reais ${QUESTOES_REAIS.length}`);
+  assert.equal(QUESTOES.length, QUESTOES_AUTORAIS.length + QUESTOES_REAIS.length);
   for (const q of QUESTOES_AUTORAIS) {
-    assert.ok(q.leiId && q.numero && q.alts.length === 4 && q.certa >= 0 && q.certa < 4, q.id);
+    assert.ok(q.leiId && q.numero && (q.alts.length === 4 || q.alts.length === 5) && q.certa >= 0 && q.certa < q.alts.length, q.id);
   }
   for (const q of QUESTOES_REAIS) {
     assert.equal(q.origem, "real", q.id);
-    assert.ok(q.fonte?.includes("Cebraspe · PGE/PR 2024"), q.id);
-    assert.ok(q.leiId && q.numero && q.alts.length === 5 && q.certa >= 0 && q.certa < 5, q.id);
+    assert.match(q.fonte ?? "", /Cebraspe|FGV|Instituto AOCP/, q.id);
+    assert.ok(q.leiId && q.numero && (q.alts.length === 4 || q.alts.length === 5) && q.certa >= 0 && q.certa < q.alts.length, q.id);
     assert.ok(q.q.length > 20 && q.alts.every((a) => a.length > 2), q.id);
   }
-  assert.equal(new Set(QUESTOES.map((q) => q.id)).size, 55);
+  assert.equal(new Set(QUESTOES.map((q) => q.id)).size, QUESTOES.length);
 });
 
 test("SM-2 lite: acertos espaçam, erro volta para amanhã", () => {

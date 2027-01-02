@@ -1,7 +1,9 @@
 import { QUESTOES_REAIS } from "./questoes-reais.ts";
-// Banco de questões da Lexia: 24 AUTORAIS (escritas para o app) +
-// 31 REAIS de prova oficial pública (questoes-reais.ts, Cebraspe
-// PGE/PR 2024, fonte citada em cada uma). Origem sempre rotulada
+// Banco de questões da Lexia: AUTORAIS (escritas para o app, em
+// questoes-autorais.ts) + 329 REAIS de prova oficial pública
+// (questoes-reais.ts: Cebraspe PGE/PR 2024, PGE/PI 2025, PGE/ES
+// 2025, PGE/RN 2024; FGV OAB 43º/44º; Instituto AOCP TRF2 2024 —
+// fonte citada em cada uma). Origem sempre rotulada
 // na tela; nunca fingir que autoral é de banca nem o contrário.
 // O feedback mostra o trecho real do artigo do pacote.
 export interface Questao {

@@ -40,7 +40,12 @@ const CHAVE_CONFIG = "lexia:estudo-config";
 function indiceDoNumero(leiId: string, numero: string): number {
   const lei = leiPorId(leiId);
   if (!lei) return 0;
-  const i = lei.artigos.findIndex((a) => String(a.numero) === numero);
+  // CLT: os dois primeiros "artigos" são o decreto de aprovação
+  // (numero 1 e 2 repetidos); o art. 1º/2º da Consolidação vem
+  // depois. Na CF, duplicata é corpo × ADCT e a primeira é a certa.
+  const i = lei.artigos.findIndex((a) =>
+    String(a.numero) === numero &&
+    !/^(Fica aprovada|O presente decreto-lei entrará em vigor)/.test(a.texto));
   return i >= 0 ? i : 0;
 }
 
