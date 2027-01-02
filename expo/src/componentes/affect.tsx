@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { AnelFoco, PopAoMudar, Toque } from "./motion";
 import { Icone } from "./Icones";
-import { cores, fontes, raios } from "../tema/tokens";
+import { cores, fontes } from "../tema/tokens";
 
 export function BotaoAffect({
   rotulo,
@@ -85,7 +85,7 @@ export function CampoTextoAffect({
           <Text style={estilos.limparTexto}>×</Text>
         </Toque>
       ) : null}
-      <AnelFoco focado={focado} raio={raios.pilula} />
+      <AnelFoco focado={focado} raio={14} />
     </View>
   );
 }
@@ -125,7 +125,7 @@ export function BarraReacaoAffect({
 
 const estilos = StyleSheet.create({
   botao: {
-    minHeight: 52, paddingHorizontal: 20, borderRadius: raios.pilula, flexDirection: "row", gap: 10,
+    minHeight: 52, paddingHorizontal: 20, borderRadius: 14, flexDirection: "row", gap: 10,
     alignItems: "center", justifyContent: "center",
     backgroundColor: cores.marinho,
   },
@@ -137,7 +137,7 @@ const estilos = StyleSheet.create({
   botaoTextoEscuro: { color: cores.tinta },
   campoCaixa: {
     position: "relative", minHeight: 56, flexDirection: "row", gap: 10,
-    alignItems: "center", paddingHorizontal: 16, borderRadius: raios.pilula,
+    alignItems: "center", paddingHorizontal: 16, borderRadius: 14,
     backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
   },
   campo: {
@@ -145,19 +145,17 @@ const estilos = StyleSheet.create({
     color: cores.tinta,
   },
   limpar: {
-    width: 48, height: 48, borderRadius: 24, alignItems: "center",
-    justifyContent: "center", backgroundColor: cores.superficie2,
+    width: 48, height: 48, alignItems: "center", justifyContent: "center",
   },
   limparTexto: { fontFamily: fontes.interfaceForte, fontSize: 18, color: cores.tinta2 },
-  reacao: {
-    flexDirection: "row", gap: 6, padding: 6, borderRadius: raios.pilula,
-    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
-  },
+  // Reação sem caixa-pílula (anti-slop): texto com sublinhado no
+  // ativo, alvo de toque de 48 mantido.
+  reacao: { flexDirection: "row", gap: 20, flexWrap: "wrap" },
   reacaoItem: {
-    flex: 1, minHeight: 48, borderRadius: raios.pilula, alignItems: "center",
-    justifyContent: "center", paddingHorizontal: 10,
+    minHeight: 48, justifyContent: "center", paddingHorizontal: 2,
+    borderBottomWidth: 2, borderBottomColor: "transparent",
   },
-  reacaoItemAtivo: { backgroundColor: cores.marinho },
+  reacaoItemAtivo: { borderBottomColor: cores.ia },
   reacaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta2 },
-  reacaoTextoAtivo: { color: "#f2f5fb" },
+  reacaoTextoAtivo: { color: cores.ia },
 });

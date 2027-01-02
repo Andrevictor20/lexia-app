@@ -119,3 +119,27 @@ test("colchete genérico, lei trocada e artigo inventado são recusados", () => 
   assert.equal(validarCitacoes("Pelo [CLT · Art. 49], sim.", fontes), false);
   assert.equal(validarCitacoes("Pelo [CDC · Art. 49-A], sim.", fontes), false);
 });
+
+// Regressão 2027-01-02: a resposta local cortava o artigo em 240
+// caracteres com "…" — o fim do artigo (onde mora o direito) sumia.
+test("resposta local traz o artigo integral, sem corte de caracteres", () => {
+  const fim = "FIM-DO-ARTIGO-QUE-NAO-PODE-SUMIR.";
+  const longo = {
+    ...dados,
+    leis: {
+      ...dados.leis,
+      cdc: {
+        ...dados.leis.cdc,
+        artigos: dados.leis.cdc.artigos.map((a) =>
+          a.numero === "42"
+            ? { ...a, texto: `${a.texto} ${"Parágrafo de enchimento para passar de mil caracteres. ".repeat(30)}${fim}` }
+            : a),
+      },
+    },
+  };
+  const r = responderLocal(longo as never, "cobrança indevida devolve em dobro?");
+  assert.equal(r.encontrou, true);
+  assert.ok(r.texto.length > 1000, `resposta curta demais: ${r.texto.length}`);
+  assert.ok(r.texto.includes(fim), "o fim do artigo sumiu da resposta");
+  assert.doesNotMatch(r.texto, /…/);
+});

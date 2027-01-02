@@ -448,12 +448,13 @@ export function recuperar(
   return resultados.sort((a, b) => b.pontos - a.pontos).slice(0, limite);
 }
 
-function primeirasFrases(texto: string, max = 240): string {
-  const limpo = texto.replace(/\s+/g, " ").trim();
-  if (limpo.length <= max) return limpo;
-  const corte = limpo.slice(0, max);
-  const fim = Math.max(corte.lastIndexOf(". "), corte.lastIndexOf("; "));
-  return (fim > 120 ? corte.slice(0, fim + 1) : corte) + "…";
+// Texto integral do artigo, sem corte de caracteres (2027-01-02,
+// cobrança do Andre): a folha da IA rola por dentro e mostra a
+// resposta até o fim. Antes, primeirasFrases cortava em 240
+// caracteres com "…" escondido — o parágrafo único do CDC art. 42
+// (devolução em dobro) nunca aparecia.
+function textoIntegral(texto: string): string {
+  return texto.replace(/\s+/g, " ").trim();
 }
 
 // Resposta local extrativa: só afirma o que está no trecho citado.
@@ -493,7 +494,7 @@ export function responderLocal(
   const outras = resto.filter((f) => f.pontos >= principal.pontos * 0.6);
   const lei = dados.leis[principal.leiId];
   const artigo = lei?.artigos[principal.indice];
-  let texto = `Pelo ${principal.apelido}, ${principal.rotulo}: ${primeirasFrases(artigo?.texto ?? principal.trecho)}`;
+  let texto = `Pelo ${principal.apelido}, ${principal.rotulo}: ${textoIntegral(artigo?.texto ?? principal.trecho)}`;
   if (outras.length) {
     texto += `\n\nVeja também: ${outras.map((f) => `${f.apelido}, ${f.rotulo}`).join("; ")}.`;
   }

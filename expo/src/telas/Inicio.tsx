@@ -1,15 +1,15 @@
 import React, { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { AnelFoco, DeslizaAoTrocar, Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
-import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
+import { cores, fontes, raios } from "../tema/tokens";
 import { artigoGuardado, dataBR, leiPorId, leisLista, pacote } from "../dados/pacote";
 import type { ItemGuardado } from "../dados/tipos";
-import { analisarConsulta, buscar, fatiarDestaque, trecho } from "../logica/busca";
+import { analisarConsulta, buscar, fatiarDestaque } from "../logica/busca";
 import type { Aba, AbrirArtigo } from "../logica/navegacao";
 import type { RegistroAtualizacao } from "../logica/atualizacao.ts";
 import {
   Cabecalho, EstadoVazio, Fundo, Grupo, LinhaLei, Marca, Medidor, SecHead,
-  Segmentos, Selo, estilosComuns, metaLei,
+  Selo, estilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 
@@ -148,18 +148,24 @@ export function Inicio({
           >
             <Text style={estilos.botaoBuscarTexto}>Buscar</Text>
           </Toque>
-          <AnelFoco focado={focado} />
+          <AnelFoco focado={focado} raio={14} />
         </View>
         </Entrada>
 
-        <Segmentos
-          valor={escopo}
-          aoTrocar={setEscopo}
-          opcoes={[
-            { id: "tudo", nome: "Toda a lei" },
-            { id: "salvos", nome: "Meus salvos" },
-          ]}
-        />
+        <View style={estilos.escopos}>
+          {([["tudo", "Toda a lei"], ["salvos", "Meus salvos"]] as const).map(([id, nome]) => (
+            <Toque
+              key={id}
+              escala={0.98}
+              onPress={() => setEscopo(id)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: escopo === id }}
+              style={[estilos.escopo, escopo === id && estilos.escopoAtivo]}
+            >
+              <Text style={[estilos.escopoTexto, escopo === id && estilos.escopoTextoAtivo]}>{nome}</Text>
+            </Toque>
+          ))}
+        </View>
 
         {buscando ? (
           <>
@@ -180,7 +186,7 @@ export function Inicio({
                 aoAgir={() => setConsulta("")}
               />
             ) : (
-              <Grupo>
+              <Grupo style={estilos.grupoPlano}>
                 {resultados.map((r, i) => (
                   <Entrada key={`${r.leiId}:${r.indice}`} indice={i} distancia={8}>
                   <Toque
@@ -228,23 +234,23 @@ export function Inicio({
                     ? `${leiUltima.apelido} · ${artigoUltimo.rotulo || `Art. ${artigoUltimo.numero}`}`
                     : `${primeiraLei?.apelido || primeiraLei?.titulo || "Lei"} · Art. 1º`}
                 </Text>
-                <Text style={estilos.continuarTitulo} numberOfLines={2}>
+                <Text style={estilos.continuarTitulo}>
                   {artigoUltimo
-                    ? trecho(artigoUltimo.texto, [], 55)
-                    : "Sua leitura começa aqui: a lei principal, offline e conferida na fonte."}
+                    ? artigoUltimo.capitulo || "Continue de onde parou"
+                    : "Comece pelo primeiro artigo"}
                 </Text>
                 <Text style={estilos.continuarMeta}>
                   {ultima
                     ? `${pctLeitura}% da lei · offline`
                     : `${totalArtigos.toLocaleString("pt-BR")} artigos no aparelho · offline`}
                 </Text>
-                <View style={{ marginTop: 12 }}>
-                  <Medidor pct={ultima ? pctLeitura : 4} cor={cores.dourado} trilha="rgba(255,255,255,0.18)" />
-                </View>
+                {!!ultima && (
+                  <View style={{ marginTop: 12 }}>
+                    <Medidor pct={pctLeitura} cor={cores.dourado} />
+                  </View>
+                )}
               </View>
-              <View style={estilos.irDourado}>
-                <Icone nome="seta" tamanho={18} cor="#241a05" espessura={2.4} />
-              </View>
+              <Icone nome="seta" tamanho={20} cor={cores.douradoTinta} espessura={2.4} />
             </Toque>
             </Entrada>
 
@@ -257,7 +263,7 @@ export function Inicio({
               style={estilos.hoje}
             >
               <PopAoMudar chave={revisoesPendentes}>
-                <NumeroContando valor={revisoesPendentes} style={estilos.hojeNumero} />
+                <NumeroContando valor={revisoesPendentes} style={[estilos.hojeNumero, revisoesPendentes > 0 && { color: cores.ambar }]} />
               </PopAoMudar>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={estilos.hojeTitulo}>
@@ -274,14 +280,15 @@ export function Inicio({
             </Entrada>
 
             <SecHead titulo="Situações comuns" />
-            <View style={estilos.situacoes}>
+            <View>
               {situacoes.map((s, i) => (
-                <Entrada key={s.ref} indice={i} variante="lado" distancia={i % 2 ? 14 : -14} style={estilos.situacaoCaixa}>
+                <Entrada key={s.ref} indice={i} variante="lado" distancia={12}>
                 <Toque
-                  escala={0.97}
+                  escala={0.99}
+                  opacidade={0.82}
                   onPress={() => abrirArtigo(s.leiId, s.indice)}
                   accessibilityRole="button"
-                  style={estilos.situacao}
+                  style={[estilos.situacao, i > 0 && estilos.divisorTopo]}
                 >
                   <Text style={estilos.situacaoTexto}>{s.texto}</Text>
                   <Text style={estilos.situacaoRef}>{s.ref}</Text>
@@ -296,7 +303,7 @@ export function Inicio({
             />
 
             {registroAtualizacao && registroAtualizacao.mudancas.length > 0 && (
-              <Grupo>
+              <Grupo style={estilos.grupoPlano}>
                 <Toque
                   escala={0.99}
                   opacidade={0.82}
@@ -368,7 +375,7 @@ export function Inicio({
               </Grupo>
             )}
 
-            <Grupo>
+            <Grupo style={estilos.grupoPlano}>
               {diario.map((lei, i) => {
                 const [ano, mes, dia] = lei.conferido_em.slice(0, 10).split("-").map(Number);
                 return (
@@ -406,7 +413,7 @@ export function Inicio({
                   : "data = última conferência"
               }
             />
-            <Grupo>
+            <Grupo style={estilos.grupoPlano}>
               {maisUsadas.map((lei, i) => (
                 <LinhaLei
                   key={lei.id}
@@ -417,9 +424,6 @@ export function Inicio({
               ))}
             </Grupo>
 
-            <Text style={estilos.nota}>
-              Textos de artigos reais, conferidos no Planalto, para ler e estudar offline.
-            </Text>
           </>
         )}
       </ScrollView>
@@ -436,12 +440,22 @@ const estilos = StyleSheet.create({
   },
   busca: {
     position: "relative", flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16,
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
-    borderRadius: raios.pilula, padding: 4, paddingLeft: 14, ...sombraCartao,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
+    borderRadius: 14, padding: 4, paddingLeft: 14,
   },
+  escopos: { flexDirection: "row", gap: 24, marginTop: 4, borderBottomWidth: 1, borderBottomColor: cores.linha },
+  escopo: {
+    minHeight: 52, justifyContent: "center", paddingHorizontal: 2,
+    borderBottomWidth: 3, borderBottomColor: "transparent", marginBottom: -1,
+  },
+  escopoAtivo: { borderBottomColor: cores.marinho },
+  escopoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta2 },
+  escopoTextoAtivo: { color: cores.tinta },
+  grupoPlano: { borderRadius: 16, shadowOpacity: 0, elevation: 0 },
+  divisorTopo: { borderTopWidth: 1, borderTopColor: cores.linha },
   campo: { flex: 1, minWidth: 0, minHeight: 48, paddingLeft: 6, paddingRight: 8, includeFontPadding: false, fontFamily: fontes.interface, fontSize: 16, color: cores.tinta, backgroundColor: "transparent" },
   botaoBuscar: {
-    height: 48, paddingHorizontal: 18, borderRadius: raios.pilula, backgroundColor: cores.marinho,
+    height: 48, paddingHorizontal: 18, borderRadius: 10, backgroundColor: cores.marinho,
     alignItems: "center", justifyContent: "center",
   },
   botaoBuscarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#f2f5fb" },
@@ -455,44 +469,40 @@ const estilos = StyleSheet.create({
   resultadoTrecho: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 4 },
   destaque: { backgroundColor: cores.marca },
   continuar: {
-    flexDirection: "row", gap: 16, alignItems: "center", minHeight: 96,
-    borderRadius: raios.grande, padding: 20, backgroundColor: cores.marinho,
-    borderWidth: 1, borderColor: "rgba(255,255,255,0.24)", ...sombraCartao,
+    flexDirection: "row", gap: 16, alignItems: "center",
+    paddingVertical: 16, paddingLeft: 16,
+    borderLeftWidth: 3, borderLeftColor: cores.dourado,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   continuarRef: {
     fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.7,
-    textTransform: "uppercase", color: cores.douradoClaro,
+    textTransform: "uppercase", color: cores.douradoTinta,
   },
   continuarTitulo: {
-    fontFamily: fontes.interfaceNegrito, fontSize: 17, lineHeight: 22,
-    color: cores.sobreMarinho, marginTop: 3, minHeight: 44,
+    fontFamily: fontes.lei, fontSize: 20, lineHeight: 26,
+    color: cores.tinta, marginTop: 3,
   },
-  continuarMeta: { fontFamily: fontes.interface, fontSize: 13, color: cores.sobreMarinho2, marginTop: 4 },
-  irDourado: {
-    width: 44, height: 44, borderRadius: 22, backgroundColor: cores.dourado,
-    alignItems: "center", justifyContent: "center",
-  },
+  continuarMeta: { fontFamily: fontes.interface, fontSize: 13, color: cores.tinta2, marginTop: 4 },
   hoje: {
-    flexDirection: "row", gap: 16, alignItems: "center", minHeight: 72, padding: 16,
-    borderRadius: raios.cartao, backgroundColor: cores.vidro,
-    borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
+    flexDirection: "row", gap: 16, alignItems: "center", minHeight: 64, paddingVertical: 12,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   hojeNumero: {
-    fontFamily: fontes.interfaceForte, fontSize: 32, letterSpacing: -1, fontVariant: ["tabular-nums"],
-    color: cores.ambar, minWidth: 44,
+    fontFamily: fontes.interfaceForte, fontSize: 28, letterSpacing: -1, fontVariant: ["tabular-nums"],
+    color: cores.tinta, minWidth: 40,
   },
   hojeTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   hojeMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 2 },
-  situacoes: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
-  situacaoCaixa: { flexBasis: "47%", flexGrow: 1 },
   situacao: {
-    flex: 1, minHeight: 116, padding: 16, borderRadius: raios.cartao,
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
+    flexDirection: "row", alignItems: "center", gap: 16,
+    minHeight: 60, paddingVertical: 12,
   },
-  situacaoTexto: { fontFamily: fontes.interfaceMedia, fontSize: 15, lineHeight: 20, color: cores.tinta, minHeight: 60 },
+  situacaoTexto: { flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 15, lineHeight: 21, color: cores.tinta },
   situacaoRef: {
     fontFamily: fontes.interfaceNegrito, fontSize: 12, lineHeight: 17,
-    letterSpacing: 0.2, color: cores.douradoTinta, marginTop: "auto", paddingTop: 12, minHeight: 46,
+    letterSpacing: 0.2, color: cores.douradoTinta,
   },
   diario: { flexDirection: "row", gap: 16, alignItems: "flex-start", paddingVertical: 16, minHeight: 72 },
   diarioQuando: { width: 52 },
@@ -501,14 +511,13 @@ const estilos = StyleSheet.create({
     fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.7,
     textTransform: "uppercase", color: cores.tinta2,
   },
-  diarioTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta, marginTop: 6, minHeight: 40 },
+  diarioTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta, marginTop: 6 },
   diarioMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 3 },
-  nota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, textAlign: "center", marginTop: 24, paddingHorizontal: 44 },
   mudanca: { paddingVertical: 16, gap: 8 },
   antesCaixa: { backgroundColor: cores.vermelhoFundo, borderRadius: raios.medio, padding: 12 },
   depoisCaixa: { backgroundColor: cores.verdeFundo, borderRadius: raios.medio, padding: 12 },
   mudancaRotulo: { fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.7, textTransform: "uppercase", color: cores.tinta2 },
   mudancaTexto: { fontFamily: fontes.lei, fontSize: 14, lineHeight: 20, color: cores.tinta, marginTop: 4 },
-  verArtigo: { alignSelf: "flex-start", minHeight: 48, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula, backgroundColor: cores.superficie2 },
+  verArtigo: { alignSelf: "flex-start", minHeight: 48, justifyContent: "center", paddingHorizontal: 14, borderRadius: 10, backgroundColor: cores.superficie2 },
   verArtigoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.marinho },
 });

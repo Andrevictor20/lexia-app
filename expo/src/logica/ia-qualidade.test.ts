@@ -1,7 +1,7 @@
 // Qualidade da IA fora dos casos dourados (2027-01-02, cobrança do
 // Andre): 16 perguntas variadas no pacote real. Antes: 6/16 e
 // ~380ms por resposta local. Depois: 14/16, 3–62ms após o índice,
-// texto ~300 caracteres. Férias (CLT 139 em vez de 130) e criança
+// texto integral do artigo (sem o corte de 240 de antes). Férias (CLT 139 em vez de 130) e criança
 // (ECA 90 em vez de CF 227) seguem como erro conhecido nomeado.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -29,7 +29,7 @@ const CASOS: [string, string, string[] | null, string[]][] = [
   ["sem fonte futebol", "Quem ganhou o campeonato brasileiro de futebol ontem?", null, []],
 ];
 
-test("qualidade fora dos dourados: fonte certa, curta e sem inventar", () => {
+test("qualidade fora dos dourados: fonte certa, integral e sem inventar", () => {
   for (const [nome, pergunta, leis, rotulos] of CASOS) {
     const r = responderLocal(pacote, pergunta);
     if (leis === null) {
@@ -39,7 +39,11 @@ test("qualidade fora dos dourados: fonte certa, curta e sem inventar", () => {
       assert.equal(r.encontrou, true, nome);
       assert.ok(leis.includes(r.fontes[0].leiId), `${nome}: ${r.fontes[0].leiId}`);
       assert.ok(rotulos.includes(r.fontes[0].rotulo), `${nome}: ${r.fontes[0].rotulo}`);
-      assert.ok(r.texto.length < 420, `${nome}: ${r.texto.length} caracteres`);
+      // Integral: o artigo inteiro do pacote está na resposta, sem "…".
+      const artigo = pacote.leis[r.fontes[0].leiId].artigos[r.fontes[0].indice];
+      const integral = artigo.texto.replace(/\s+/g, " ").trim();
+      assert.ok(r.texto.includes(integral), `${nome}: artigo cortado (${r.texto.length} caracteres)`);
+      assert.doesNotMatch(r.texto, /…/, nome);
     }
   }
 });

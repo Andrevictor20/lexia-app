@@ -304,3 +304,17 @@ test("limite de uso: estouro devolve 429 com retry-after, sem provedor", async (
   assert.equal(r.status, 200);
   assert.equal(chamou, 1);
 });
+
+// Regressão 2027-01-02: resposta externa cortada pelo limite de
+// tokens (finish_reason "length") não pode ir para a folha como se
+// estivesse completa — recusa e o app cai para o local integral.
+test("resposta cortada por limite de tokens vira 502, não texto truncado", async () => {
+  const r = await tratar(
+    pedido({ pergunta: "posso devolver?", fontes: FONTES }),
+    { FREEAI_API_KEY: "segredo-de-teste" },
+    async () => Response.json({
+      choices: [{ finish_reason: "length", message: { content: "Pode [CDC · Art. 49], porque o prazo de sete dias com" } }],
+    }),
+  );
+  assert.equal(r.status, 502);
+});

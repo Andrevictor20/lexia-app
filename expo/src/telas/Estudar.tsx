@@ -3,7 +3,7 @@ import {
   Modal, ScrollView, StyleSheet, Text, TextInput, View,
 } from "react-native";
 import { AcendeAoMudar, DeslizaAoTrocar, Entrada, Folha, NumeroContando, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
-import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
+import { cores, fontes, raios } from "../tema/tokens";
 import { artigoGuardado, leiPorId, leisLista } from "../dados/pacote";
 import type { ItemGuardado } from "../dados/tipos";
 import { normalizar, trecho } from "../logica/busca";
@@ -648,7 +648,7 @@ function QuizSessao({
                   </Text>
                 )}
                 <SecHead titulo="Resultado por assunto" />
-                <Grupo>
+                <Grupo style={estilos.grupoPlano}>
                   {porAssuntoFinal.map((a, i) => (
                     <Entrada key={a.rotulo} indice={i} variante="lado" distancia={10}>
                       <View style={[estilos.resultadoLinha, i < porAssuntoFinal.length - 1 && estilos.divisor]}>
@@ -929,7 +929,7 @@ export function Estudar({
           </View>
           <View style={[estilos.numeroBloco, estilos.numeroDivisor]}>
             <PopAoMudar chave={pendentes}>
-              <NumeroContando valor={pendentes} style={[estilos.numero, { color: "#b97d10" }]} />
+              <NumeroContando valor={pendentes} style={[estilos.numero, pendentes > 0 && { color: "#b97d10" }]} />
             </PopAoMudar>
             <Text style={estilos.numeroRotulo}>revisões hoje</Text>
           </View>
@@ -963,7 +963,6 @@ export function Estudar({
 
         <SecHead titulo="Plano de hoje" meta={`nível ${nivel} de 3`} />
         <View style={estilos.planoCard}>
-          <Text style={estilos.planoTitulo}>{plano.titulo}</Text>
           <Text style={estilos.planoExplicacao}>{plano.explicacao}</Text>
           {plano.passos.map((passo, i) => (
             <View key={`${i}-${passo}`} style={estilos.planoPasso}>
@@ -973,9 +972,6 @@ export function Estudar({
               <Text style={[estilos.filaMeta, { flex: 1, marginTop: 4 }]}>{passo}</Text>
             </View>
           ))}
-          <Text style={estilos.notaHonesta}>
-            A sessão mira primeiro o que você mais erra.
-          </Text>
           <Toque escala={0.97}
             onPress={() => iniciarSessao(false)}
             accessibilityRole="button"
@@ -1067,7 +1063,7 @@ export function Estudar({
             <Entrada distancia={8} variante="revela">
               <View>
                 <Text style={estilos.configRotulo}>Objetivo</Text>
-                <Grupo>
+                <Grupo style={estilos.grupoPlano}>
                   {OBJETIVOS.map((o, i) => (
                     <OpcaoLinha
                       key={o.id}
@@ -1108,7 +1104,7 @@ export function Estudar({
                   selectionColor="rgba(11,36,71,0.25)"
                   accessibilityLabel="Buscar assunto"
                 />
-                <Grupo>
+                <Grupo style={estilos.grupoPlano}>
                   {assuntosFiltrados.length === 0 ? (
                     <Text style={[estilos.filaMeta, { paddingVertical: 12 }]}>
                       Nenhum assunto com esse nome. Adicione como assunto próprio abaixo.
@@ -1127,7 +1123,7 @@ export function Estudar({
                 </Grupo>
 
                 {config.assuntosProprios.length > 0 && (
-                  <Grupo>
+                  <Grupo style={estilos.grupoPlano}>
                     {config.assuntosProprios.map((nome, i) => (
                       <View
                         key={nome}
@@ -1180,7 +1176,7 @@ export function Estudar({
                 {config.objetivo === "concurso" && (
                   <>
                     <Text style={estilos.configRotulo}>Banca</Text>
-                    <Grupo>
+                    <Grupo style={estilos.grupoPlano}>
                       {BANCAS.map((b, i) => (
                         <OpcaoLinha
                           key={b.id}
@@ -1202,7 +1198,7 @@ export function Estudar({
                 {config.objetivo !== "oab1" && (
                   <>
                     <Text style={estilos.configRotulo}>Tipo de questão</Text>
-                    <Grupo>
+                    <Grupo style={estilos.grupoPlano}>
                       {TIPOS_QUESTAO.map((t, i) => (
                         <OpcaoLinha
                           key={t.id}
@@ -1336,7 +1332,7 @@ export function Estudar({
         )}
 
         <SecHead titulo="Hoje, numa fila só" meta="revisão + trilha + questões" />
-        <Grupo>
+        <Grupo style={estilos.grupoPlano}>
           {fila.length === 0 ? (
             <View style={estilos.filaVazia}>
               <Text style={estilos.filaTitulo}>Nada vencido hoje.</Text>
@@ -1438,7 +1434,7 @@ export function Estudar({
         </Grupo>
 
         <SecHead titulo="Mapa livre" />
-        <Grupo>
+        <Grupo style={estilos.grupoPlano}>
           {mapa.map((m, i) => (
             <Entrada key={m.area} indice={i} variante="lado" distancia={10}>
               <Toque escala={0.99} opacidade={0.82}
@@ -1531,7 +1527,7 @@ export function Estudar({
             </Text>
           </View>
           <View style={estilos.irDourado}>
-            <Icone nome="seta" tamanho={18} cor="#241a05" espessura={2.4} />
+            <Icone nome="seta" tamanho={20} cor={cores.douradoTinta} espessura={2.4} />
           </View>
         </Toque>
 
@@ -1547,7 +1543,7 @@ export function Estudar({
             texto={`Você respondeu ${historico.length} questão(ões) sem erro registrado. O mapa cresce com o banco autoral ligado aos artigos.`}
           />
         ) : (
-          <Grupo>
+          <Grupo style={estilos.grupoPlano}>
             {fracos.map((q, i) => (
               <Toque escala={0.99} opacidade={0.82}
                 key={q.ref}
@@ -1802,9 +1798,11 @@ const estilos = StyleSheet.create({
     color: cores.tinta, marginTop: 20,
   },
   subPagina: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta2, marginTop: 8 },
+  grupoPlano: { borderRadius: 16, shadowOpacity: 0, elevation: 0 },
   numeros: {
-    flexDirection: "row", marginTop: 16, padding: 16, borderRadius: raios.cartao,
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
+    flexDirection: "row", marginTop: 16, paddingVertical: 14,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   numeroBloco: { flex: 1, minWidth: 0 },
   numeroDivisor: { borderLeftWidth: 1, borderLeftColor: cores.linha, paddingLeft: 16 },
@@ -1826,7 +1824,7 @@ const estilos = StyleSheet.create({
   noFeito: { backgroundColor: cores.verde, borderColor: cores.verde },
   noAgora: { borderColor: "rgba(150,105,15,0.55)", backgroundColor: "rgba(150,105,15,0.12)" },
   noTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, color: cores.tinta2 },
-  filaTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta, minHeight: 40 },
+  filaTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   filaMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 2 },
   filaTag: {
     minWidth: 44, textAlign: "right", marginTop: 4,
@@ -1835,7 +1833,7 @@ const estilos = StyleSheet.create({
   },
   botaoMarinho: {
     alignSelf: "flex-start", minHeight: 48, justifyContent: "center", marginTop: 12,
-    paddingHorizontal: 16, borderRadius: raios.pilula, backgroundColor: cores.marinho,
+    paddingHorizontal: 18, borderRadius: 14, backgroundColor: cores.marinho,
   },
   botaoMarinhoGrande: {
     minHeight: 52, justifyContent: "center", alignItems: "center", marginTop: 20,
@@ -1844,14 +1842,16 @@ const estilos = StyleSheet.create({
   botaoMarinhoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: "#f2f5fb" },
   mapaLinha: { flexDirection: "row", alignItems: "flex-start", gap: 12, paddingVertical: 12, minHeight: 60 },
   mapaArea: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
-  mapaMeta: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 17, color: cores.tinta2, marginTop: 2, minHeight: 34 },
+  mapaMeta: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 17, color: cores.tinta2, marginTop: 2 },
   mapaPct: {
     width: 42, textAlign: "right", paddingTop: 2,
     fontFamily: fontes.interfaceForte, fontSize: 13, color: cores.tinta,
   },
   cartaoQuestao: {
-    padding: 16, borderRadius: raios.cartao, backgroundColor: cores.vidro,
-    borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
+    paddingVertical: 16, paddingLeft: 16,
+    borderLeftWidth: 3, borderLeftColor: cores.dourado,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   questaoRef: {
     fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.7,
@@ -1894,26 +1894,23 @@ const estilos = StyleSheet.create({
   },
   feedbackBotao: {
     alignSelf: "flex-start", minHeight: 48, justifyContent: "center", marginTop: 14,
-    paddingHorizontal: 16, borderRadius: raios.pilula,
-    backgroundColor: cores.vidroForte, borderWidth: 1, borderColor: cores.vidroBorda,
+    paddingHorizontal: 2,
   },
-  feedbackBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta },
+  feedbackBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.marinho, textDecorationLine: "underline" },
   outraQuestao: {
     alignSelf: "flex-start", minHeight: 48, justifyContent: "center", marginTop: 12,
-    paddingHorizontal: 16, borderRadius: raios.pilula,
-    borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
+    paddingHorizontal: 18, borderRadius: 14,
+    borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.superficie,
   },
   outraQuestaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta },
   ajudaBotao: {
     flexDirection: "row", alignItems: "center", gap: 8, alignSelf: "flex-start",
-    minHeight: 48, justifyContent: "center", marginTop: 12, paddingHorizontal: 16,
-    borderRadius: raios.pilula, borderWidth: 1, borderColor: "rgba(112,71,232,0.4)",
-    backgroundColor: cores.iaFundo,
+    minHeight: 48, justifyContent: "center", marginTop: 8, paddingHorizontal: 2,
   },
-  ajudaBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.ia },
+  ajudaBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.ia, textDecorationLine: "underline" },
   ajudaCaixa: {
-    marginTop: 12, padding: 16, borderRadius: raios.medio,
-    backgroundColor: cores.iaFundo, borderWidth: 1, borderColor: "rgba(112,71,232,0.28)",
+    marginTop: 12, paddingLeft: 14,
+    borderLeftWidth: 2, borderLeftColor: cores.ia,
   },
   ajudaCabecalho: { flexDirection: "row", alignItems: "center", gap: 8 },
   ajudaTitulo: { fontFamily: fontes.interfaceForte, fontSize: 13, color: cores.ia },
@@ -1925,33 +1922,34 @@ const estilos = StyleSheet.create({
   },
   criterioItem: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2 },
   linhaAcao: {
-    flexDirection: "row", gap: 16, alignItems: "center", minHeight: 72, padding: 16,
-    borderRadius: raios.cartao, backgroundColor: cores.vidro,
-    borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
+    flexDirection: "row", gap: 16, alignItems: "center", minHeight: 64, paddingVertical: 12,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   linhaDiscursiva: { borderColor: "rgba(112,71,232,0.34)" },
   linhaAcaoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   linhaAcaoMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 2 },
   simuladoCta: {
-    flexDirection: "row", gap: 16, alignItems: "center", minHeight: 88, padding: 20,
-    borderRadius: raios.grande, backgroundColor: cores.marinho,
-    borderWidth: 1, borderColor: "rgba(255,255,255,0.24)", ...sombraCartao,
+    flexDirection: "row", gap: 16, alignItems: "center", minHeight: 72,
+    paddingVertical: 14, paddingLeft: 16,
+    borderLeftWidth: 3, borderLeftColor: cores.dourado,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
-  simuladoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 17, lineHeight: 22, color: cores.sobreMarinho },
-  simuladoMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.sobreMarinho2, marginTop: 4 },
-  irDourado: {
-    width: 44, height: 44, borderRadius: 22, backgroundColor: cores.dourado,
-    alignItems: "center", justifyContent: "center",
-  },
+  simuladoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 17, lineHeight: 22, color: cores.tinta },
+  simuladoMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 4 },
+  irDourado: { alignItems: "center", justifyContent: "center" },
   fracoLinha: { flexDirection: "row", gap: 12, alignItems: "flex-start", paddingVertical: 12, minHeight: 60 },
   fracoAcao: {
     fontFamily: fontes.interfaceForte, fontSize: 13, color: cores.marinho,
     textDecorationLine: "underline", paddingTop: 2,
   },
   plusCard: {
-    flexDirection: "row", gap: 16, alignItems: "flex-start", minHeight: 76, padding: 16,
-    borderRadius: raios.cartao, backgroundColor: cores.marcaSuave,
-    borderWidth: 1, borderColor: cores.douradoClaro, ...sombraCartao,
+    flexDirection: "row", gap: 16, alignItems: "flex-start", minHeight: 64,
+    paddingVertical: 14, paddingLeft: 16,
+    borderLeftWidth: 3, borderLeftColor: cores.dourado,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   plusTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   plusMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 3 },
@@ -1998,22 +1996,21 @@ const estilos = StyleSheet.create({
   quizContagem: { fontFamily: fontes.interfaceForte, fontSize: 13, color: cores.tinta2, marginBottom: 8 },
   quizExplicacao: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginBottom: 12 },
   diagCard: {
-    marginTop: 16, padding: 16, borderRadius: raios.cartao,
-    backgroundColor: cores.superficie2, borderWidth: 1, borderColor: cores.vidroBorda,
+    marginTop: 16, paddingVertical: 14, paddingLeft: 16,
+    borderLeftWidth: 3, borderLeftColor: cores.marinho,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   diagTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 16, lineHeight: 21, color: cores.tinta },
   diagTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 6 },
   diagBotoes: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 14 },
-  planoCard: {
-    padding: 16, borderRadius: raios.cartao, backgroundColor: cores.vidro,
-    borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
-  },
-  planoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 17, lineHeight: 22, color: cores.tinta },
-  planoExplicacao: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta2, marginTop: 6 },
+  planoCard: { paddingVertical: 4 },
+  planoExplicacao: { fontFamily: fontes.lei, fontSize: 17, lineHeight: 25, color: cores.tinta },
   planoPasso: { flexDirection: "row", gap: 12, alignItems: "flex-start", marginTop: 12 },
   configCard: {
-    padding: 16, borderRadius: raios.cartao, backgroundColor: cores.vidro,
-    borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
+    paddingVertical: 4,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   configResumo: { flexDirection: "row", gap: 12, alignItems: "flex-start", minHeight: 52 },
   configRotulo: {
@@ -2038,8 +2035,9 @@ const estilos = StyleSheet.create({
     width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center",
   },
   statsCard: {
-    padding: 16, borderRadius: raios.cartao, backgroundColor: cores.vidro,
-    borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
+    paddingVertical: 14,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   statsHeroiLinha: { flexDirection: "row", gap: 16, alignItems: "flex-start" },
   statsHeroi: {

@@ -407,6 +407,13 @@ export async function tratar(
     return json({ erro: "provedor indisponível", codigo }, 502);
   }
   const respostaCorpo = await r.json().catch(() => null);
+  // Corte por limite de tokens não é resposta completa: finish_reason
+  // "length" recusa e o app cai para a resposta local integral, em
+  // vez de mostrar texto truncado como se tivesse terminado.
+  if (respostaCorpo?.choices?.[0]?.finish_reason === "length") {
+    emitir("resposta_invalida");
+    return json({ erro: "resposta cortada pelo limite do provedor", codigo: "resposta_invalida" }, 502);
+  }
   const resposta = respostaCorpo?.choices?.[0]?.message?.content?.trim();
   // Eco da própria chave ou padrão de segredo (api_key=, Bearer,
   // token=...) em qualquer resposta recusa a resposta inteira: o

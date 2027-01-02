@@ -257,12 +257,16 @@ export function Folha({
   aoFechar,
   alturaMaxima = "88%",
   alturaMinima,
+  altura,
   children,
 }: {
   aberta: boolean;
   aoFechar: () => void;
   alturaMaxima?: string;
   alturaMinima?: string;
+  // Altura definida (folha da IA com resposta): sem ela, o filho
+  // flex:1 com rolagem própria não tem teto e a folha não rola.
+  altura?: string;
   children: React.ReactNode | ((fechar: () => void) => React.ReactNode);
 }) {
   const insets = useSafeAreaInsets();
@@ -362,6 +366,7 @@ export function Folha({
           {
             maxHeight: alturaMaxima as ViewStyle["maxHeight"],
             minHeight: alturaMinima as ViewStyle["minHeight"],
+            height: altura as ViewStyle["height"],
             paddingBottom: insets.bottom + 24,
             transform: [{ translateY: deslocamento }],
           },

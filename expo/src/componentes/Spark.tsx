@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAuth } from "@clerk/expo";
-import { cores, fontes, raios, sombraFlutuante } from "../tema/tokens";
+import { cores, fontes, sombraFlutuante } from "../tema/tokens";
 import { Icone } from "./Icones";
 import { AcendeAoMudar, AnelFoco, Entrada, Folha, PensandoIA, PopAoMudar, Toque } from "./motion";
 import { pacote } from "../dados/pacote";
@@ -56,6 +56,20 @@ export function Spark({
   const [pedindoConsentimento, setPedindoConsentimento] = useState<string | null>(null);
   const [reacoes, setReacoes] = useState<Record<number, string>>({});
   const [fonteAcesa, setFonteAcesa] = useState<string | null>(null);
+  // Rolagem própria da folha (2027-01-02): cabeçalho e compositor
+  // fixos, conversa rola no meio até o fim da resposta integral.
+  // Ao enviar, pousa no começo da pergunta nova — nunca no meio do
+  // texto nem escondendo o fim atrás do compositor.
+  const rolagemRef = useRef<ScrollView>(null);
+  const posicoesRef = useRef<number[]>([]);
+  useEffect(() => {
+    if (!enviadas.length) return;
+    const t = setTimeout(() => {
+      const y = posicoesRef.current[enviadas.length - 1];
+      if (y != null) rolagemRef.current?.scrollTo({ y: Math.max(0, y - 12), animated: true });
+    }, 60);
+    return () => clearTimeout(t);
+  }, [enviadas.length]);
   // Relê a decisão toda vez que a folha abre (0.5.1): revogar ou
   // permitir em Plano/Privacidade vale já nesta abertura, sem
   // reiniciar o app. Enquanto relê, volta a "sem decisão" para
@@ -125,46 +139,55 @@ export function Spark({
       </Toque>
       )}
 
-      <Folha aberta={aberta} aoFechar={aoFechar} alturaMaxima={enviadas.length ? "97%" : "88%"} alturaMinima={enviadas.length ? "92%" : undefined}>
+      {/* Folha maior com resposta (96%) e rolagem própria: o texto
+          integral rola dentro dela, compositor fixo embaixo nunca
+          cobre o fim da resposta. Anti-slop: sem caixa dentro de
+          caixa, sem pílula de sugestão/fonte, sem bolha de chat —
+          pergunta como título, artigo em serifada com fio violeta
+          à esquerda (violeta só IA), fonte como linha clicável. */}
+      <Folha aberta={aberta} aoFechar={aoFechar} alturaMaxima={enviadas.length ? "96%" : "88%"} altura={enviadas.length ? "96%" : undefined}>
         {(fechar) => (
-        <>
-          <Toque
-            onPress={fechar}
-            accessibilityRole="button"
-            accessibilityLabel="Fechar folha da IA"
-            style={estilos.fechar}
-          >
-            <Icone nome="fechar" tamanho={18} cor={cores.tinta2} espessura={2.4} />
-          </Toque>
-
-          <ScrollView showsVerticalScrollIndicator={false}>
-            <View style={estilos.cabeca}>
-              <PopAoMudar chave={aberta}>
-              <View style={estilos.iconeCabeca}>
-                <Icone nome="spark" tamanho={19} cor="#fff" />
+        <View style={estilos.folhaCorpo}>
+          <View style={estilos.cabeca}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <View style={estilos.cabecaLinha}>
+                <Icone nome="spark" tamanho={18} cor={cores.ia} />
+                <Text style={estilos.titulo}>Perguntar à IA</Text>
               </View>
-              </PopAoMudar>
-              <Text style={estilos.titulo}>Perguntar à IA</Text>
-            </View>
-
-            <Entrada variante="revela" distancia={8}>
-            <View style={estilos.contexto}>
-              <Text style={estilos.contextoRotulo}>Você está em</Text>
               <Text style={estilos.contextoNome}>{contexto.rotulo}</Text>
-              {enviadas.length === 0 && <Text style={estilos.contextoDetalhe}>{contexto.detalhe}</Text>}
+              {enviadas.length === 0 && (
+                <Text style={estilos.contextoDetalhe}>{contexto.detalhe}</Text>
+              )}
             </View>
-            </Entrada>
+            <Toque
+              onPress={fechar}
+              accessibilityRole="button"
+              accessibilityLabel="Fechar folha da IA"
+              style={estilos.fechar}
+            >
+              <Icone nome="fechar" tamanho={20} cor={cores.tinta2} espessura={2.4} />
+            </Toque>
+          </View>
 
+          <ScrollView
+            ref={rolagemRef}
+            style={estilos.rolagem}
+            contentContainerStyle={estilos.rolagemConteudo}
+            showsVerticalScrollIndicator
+            nestedScrollEnabled
+            keyboardShouldPersistTaps="handled"
+          >
             {enviadas.length === 0 && (
-              <View style={estilos.sugestoes}>
-                {contexto.sugestoes.map((s) => (
-                  <Entrada key={s} indice={contexto.sugestoes.indexOf(s)} variante="lado" distancia={14}>
+              <View>
+                {contexto.sugestoes.map((sugestao, i) => (
+                  <Entrada key={sugestao} indice={i} variante="lado" distancia={14}>
                   <Toque
-                    onPress={() => enviar(s)}
+                    onPress={() => enviar(sugestao)}
                     accessibilityRole="button"
-                    style={estilos.sugestao}
+                    style={[estilos.sugestao, i > 0 && estilos.divisorTopo]}
                   >
-                    <Text style={estilos.sugestaoTexto}>{s}</Text>
+                    <Text style={estilos.sugestaoTexto}>{sugestao}</Text>
+                    <Icone nome="seta" tamanho={16} cor={cores.ia} espessura={2.4} />
                   </Toque>
                   </Entrada>
                 ))}
@@ -172,10 +195,12 @@ export function Spark({
             )}
 
             {enviadas.map((mensagem, i) => (
-              <Entrada key={i} variante="escala" style={{ marginTop: 16, gap: 10 }}>
-                <View style={estilos.msgUsuario}>
-                  <Text style={estilos.msgUsuarioTexto}>{mensagem.pergunta}</Text>
-                </View>
+              <View
+                key={i}
+                onLayout={(e) => { posicoesRef.current[i] = e.nativeEvent.layout.y; }}
+              >
+              <Entrada variante="escala" style={{ marginTop: i === 0 ? 4 : 28 }}>
+                <Text style={estilos.msgUsuario}>{mensagem.pergunta}</Text>
                 {mensagem.resposta === null ? (
                   <View style={estilos.msgResposta}>
                     <PensandoIA rotulo="Procurando na lei" />
@@ -188,11 +213,20 @@ export function Spark({
                         ? "Olá"
                         : mensagem.resposta.encontrou
                           ? mensagem.resposta.modo === "externa"
-                            ? "Fonte na lei"
-                            : "Da lei, no aparelho"
+                            ? "Resposta com fonte na lei"
+                            : "Artigo integral, no aparelho"
                           : "Não encontrei na lei"}
                     </Text>
-                    <Text style={estilos.msgRespostaTexto}>{mensagem.resposta.texto}</Text>
+                    <Text
+                      style={[
+                        estilos.msgRespostaTexto,
+                        mensagem.resposta.encontrou && mensagem.resposta.modo !== "externa" &&
+                          estilos.msgRespostaLei,
+                      ]}
+                      selectable
+                    >
+                      {mensagem.resposta.texto}
+                    </Text>
                     {mensagem.aguardandoExterna && (
                       <Text style={estilos.aguardando}>Refinando com a IA externa…</Text>
                     )}
@@ -202,12 +236,11 @@ export function Spark({
                           <AcendeAoMudar
                             key={`${fonte.leiId}:${fonte.indice}`}
                             chave={fonteAcesa === `${fonte.leiId}:${fonte.indice}` ? fonteAcesa : ""}
-                            cor={cores.iaFundo}
-                            raio={raios.pilula}
+                            cor={cores.marcaSuave}
+                            raio={8}
                           >
                           <Toque
-                            key={`${fonte.leiId}:${fonte.indice}`}
-                            escala={0.97}
+                            escala={0.99}
                             accessibilityRole="button"
                             accessibilityLabel={`Abrir fonte ${fonte.apelido} ${fonte.rotulo}`}
                             onPress={() => {
@@ -219,18 +252,20 @@ export function Spark({
                                 abrirArtigo?.(fonte.leiId, fonte.indice);
                               }, 380);
                             }}
-                            style={[estilos.fonteChip,
-                              fonteAcesa === `${fonte.leiId}:${fonte.indice}` && estilos.fonteChipAcesa]}
+                            style={[estilos.fonteLinha,
+                              fonteAcesa === `${fonte.leiId}:${fonte.indice}` && estilos.fonteLinhaAcesa]}
                           >
-                            <Text style={estilos.fonteChipTexto}>
-                              {fonte.sigla || fonte.apelido} · {fonte.rotulo}
+                            <Text style={estilos.fonteRotulo}>Fonte</Text>
+                            <Text style={estilos.fonteTexto}>
+                              {fonte.apelido} · {fonte.rotulo}
                             </Text>
+                            <Icone nome="seta" tamanho={16} cor={cores.ia} espessura={2.4} />
                           </Toque>
                           </AcendeAoMudar>
                         ))}
                       </View>
                     )}
-                    <View style={{ marginTop: 12 }}>
+                    <View style={{ marginTop: 14 }}>
                       <BarraReacaoAffect itens={[
                         { id: "util", rotulo: "Útil", ativo: reacoes[i] === "util",
                           aoTocar: () => setReacoes((r) => ({ ...r, [i]: "util" })) },
@@ -257,6 +292,7 @@ export function Spark({
                   </View>
                 )}
               </Entrada>
+              </View>
             ))}
 
             {pedindoConsentimento !== null && (
@@ -286,7 +322,9 @@ export function Spark({
               </View>
               </Entrada>
             )}
+          </ScrollView>
 
+          <View style={estilos.rodape}>
             <View style={estilos.compositor}>
               <View style={estilos.campoCaixa}>
               <TextInput
@@ -298,13 +336,13 @@ export function Spark({
                 onSubmitEditing={() => enviar()}
                 placeholder="Pergunte sobre esta tela…"
                 placeholderTextColor={cores.tinta3}
-            underlineColorAndroid="transparent"
-            cursorColor={cores.marinho}
-            selectionColor="rgba(11,36,71,0.25)"
+                underlineColorAndroid="transparent"
+                cursorColor={cores.marinho}
+                selectionColor="rgba(11,36,71,0.25)"
                 returnKeyType="send"
                 accessibilityLabel="Perguntar à IA"
               />
-              <AnelFoco focado={focado} cor={cores.ia} />
+              <AnelFoco focado={focado} cor={cores.ia} raio={14} />
               </View>
               <Toque
                 escala={0.9}
@@ -318,12 +356,9 @@ export function Spark({
                 </PopAoMudar>
               </Toque>
             </View>
-
-            <Text style={estilos.cota}>
-              Estudo, não aconselhamento jurídico.
-            </Text>
-          </ScrollView>
-        </>
+            <Text style={estilos.cota}>Estudo, não aconselhamento jurídico.</Text>
+          </View>
+        </View>
         )}
       </Folha>
     </>
@@ -336,78 +371,82 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.ia, alignItems: "center", justifyContent: "center",
     borderWidth: 1, borderColor: "rgba(255,255,255,0.4)", ...sombraFlutuante,
   },
-  fechar: {
-    position: "absolute", top: 12, right: 12, zIndex: 2, width: 48, height: 48, borderRadius: 24,
-    borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.superficie,
-    alignItems: "center", justifyContent: "center",
+  folhaCorpo: { flex: 1, minHeight: 0 },
+  cabeca: {
+    flexDirection: "row", alignItems: "flex-start", gap: 12,
+    paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
-  cabeca: { flexDirection: "row", alignItems: "center", gap: 10, paddingRight: 52 },
-  iconeCabeca: {
-    width: 36, height: 36, borderRadius: 18, backgroundColor: cores.ia,
-    alignItems: "center", justifyContent: "center",
-  },
+  cabecaLinha: { flexDirection: "row", alignItems: "center", gap: 8 },
   titulo: { fontFamily: fontes.interfaceForte, fontSize: 20, letterSpacing: -0.4, color: cores.tinta },
-  contexto: {
-    marginTop: 16, borderRadius: raios.medio, paddingVertical: 12, paddingHorizontal: 16,
-    backgroundColor: cores.superficie2, borderWidth: 1, borderColor: cores.linha,
+  fechar: {
+    width: 48, height: 48, marginTop: -8, marginRight: -12,
+    alignItems: "center", justifyContent: "center",
   },
-  contextoRotulo: {
+  contextoNome: { fontFamily: fontes.interfaceNegrito, fontSize: 13, lineHeight: 18, color: cores.ia, marginTop: 4 },
+  contextoDetalhe: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2, marginTop: 2 },
+  rolagem: { flex: 1, minHeight: 0 },
+  rolagemConteudo: { paddingTop: 16, paddingBottom: 24 },
+  divisorTopo: { borderTopWidth: 1, borderTopColor: cores.linha },
+  sugestao: {
+    flexDirection: "row", alignItems: "center", gap: 12,
+    minHeight: 56, paddingVertical: 10,
+  },
+  sugestaoTexto: { flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 15, lineHeight: 21, color: cores.tinta },
+  msgUsuario: {
+    fontFamily: fontes.interfaceForte, fontSize: 17, lineHeight: 23,
+    letterSpacing: -0.3, color: cores.tinta,
+  },
+  msgResposta: {
+    marginTop: 12, paddingLeft: 14,
+    borderLeftWidth: 2, borderLeftColor: cores.ia,
+  },
+  msgRespostaCabeca: {
     fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.7,
     textTransform: "uppercase", color: cores.ia,
   },
-  contextoNome: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 21, color: cores.tinta, marginTop: 2 },
-  contextoDetalhe: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 2 },
-  sugestoes: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 },
-  sugestao: {
-    minHeight: 48, justifyContent: "center", paddingHorizontal: 14, paddingVertical: 8,
-    borderRadius: raios.pilula, backgroundColor: cores.superficie,
-    borderWidth: 1, borderColor: cores.linha,
+  msgRespostaTexto: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 23, color: cores.tinta, marginTop: 8 },
+  // Artigo integral é texto da lei: serifada, como no leitor.
+  msgRespostaLei: { fontFamily: fontes.lei, fontSize: 16, lineHeight: 26 },
+  fontes: { marginTop: 16, borderTopWidth: 1, borderTopColor: cores.linha },
+  fonteLinha: {
+    flexDirection: "row", alignItems: "center", gap: 10, minHeight: 56,
+    paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
-  sugestaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, lineHeight: 18, color: cores.tinta },
-  msgUsuario: {
-    alignSelf: "flex-end", maxWidth: "88%", backgroundColor: cores.marinho,
-    borderRadius: raios.medio, borderBottomRightRadius: 6, paddingVertical: 10, paddingHorizontal: 14,
+  fonteLinhaAcesa: { backgroundColor: cores.marcaSuave },
+  fonteRotulo: {
+    fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.7,
+    textTransform: "uppercase", color: cores.tinta3,
   },
-  msgUsuarioTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: "#f2f5fb" },
-  msgResposta: {
-    borderRadius: raios.medio, padding: 16,
-    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
-  },
-  msgRespostaCabeca: { fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.4, textTransform: "uppercase", color: cores.ia },
-  msgRespostaTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta, marginTop: 6 },
-  fontes: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
-  fonteChip: { minHeight: 48, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula, backgroundColor: cores.iaFundo, borderWidth: 1, borderColor: cores.linha },
-  fonteChipTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.ia },
-  compositor: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16 },
+  fonteTexto: { flex: 1, fontFamily: fontes.interfaceNegrito, fontSize: 14, lineHeight: 19, color: cores.tinta },
+  rodape: { borderTopWidth: 1, borderTopColor: cores.linha, paddingTop: 12 },
+  compositor: { flexDirection: "row", alignItems: "center", gap: 8 },
   campoCaixa: { flex: 1, minWidth: 0, position: "relative" },
   campo: {
-    minHeight: 52, includeFontPadding: false, borderRadius: raios.pilula, paddingHorizontal: 16,
+    minHeight: 52, includeFontPadding: false, borderRadius: 14, paddingHorizontal: 14,
     borderWidth: 1.5, borderColor: cores.linha, backgroundColor: cores.superficie,
     fontFamily: fontes.interface, fontSize: 16, color: cores.tinta,
   },
   enviar: {
-    width: 52, height: 52, borderRadius: 26, backgroundColor: cores.ia,
+    width: 52, height: 52, borderRadius: 14, backgroundColor: cores.ia,
     alignItems: "center", justifyContent: "center",
-    borderWidth: 1, borderColor: "rgba(255,255,255,0.4)",
   },
-  fonteChipAcesa: { backgroundColor: cores.marca, borderColor: cores.dourado },
   denunciaNota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 8 },
   consentimento: {
-    marginTop: 16, padding: 16, borderRadius: raios.medio,
-    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
+    marginTop: 16, paddingLeft: 14,
+    borderLeftWidth: 2, borderLeftColor: cores.ambar,
   },
   consentimentoTitulo: { fontFamily: fontes.interfaceForte, fontSize: 15, color: cores.tinta },
   consentimentoTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 6 },
   consentimentoBotao: {
     minHeight: 52, alignItems: "center", justifyContent: "center", marginTop: 14,
-    borderRadius: raios.medio, backgroundColor: cores.ia,
+    borderRadius: 14, backgroundColor: cores.ia,
   },
   consentimentoBotaoTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: "#fff" },
   consentimentoClaro: {
     minHeight: 52, alignItems: "center", justifyContent: "center", marginTop: 8,
-    borderRadius: raios.medio, borderWidth: 1, borderColor: cores.linha,
+    borderRadius: 14, borderWidth: 1, borderColor: cores.linha,
   },
   consentimentoClaroTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
-  cota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 10, marginHorizontal: 2 },
+  cota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 8 },
   aguardando: { fontFamily: fontes.interfaceNegrito, fontSize: 12, color: cores.ia, marginTop: 8 },
 });

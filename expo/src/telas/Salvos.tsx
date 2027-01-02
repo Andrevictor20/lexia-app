@@ -8,7 +8,7 @@ import type { ItemGuardado } from "../dados/tipos";
 import { normalizar, trecho } from "../logica/busca";
 import type { Aba, AbrirArtigo } from "../logica/navegacao";
 import {
-  Cabecalho, EstadoVazio, Fundo, Grupo, Segmentos, TituloTela, estilosComuns, metaLei,
+  Cabecalho, EstadoVazio, Fundo, Grupo, TituloTela, estilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 
@@ -65,15 +65,20 @@ export function Salvos({
         </View>
         </Entrada>
 
-        <Segmentos
-          valor={segmento}
-          aoTrocar={setSegmento}
-          opcoes={[
-            { id: "artigos", nome: "Artigos" },
-            { id: "questoes", nome: "Questões" },
-            { id: "respostas", nome: "Respostas IA" },
-          ]}
-        />
+        <View style={estilos.segmentos}>
+          {([["artigos", "Artigos"], ["questoes", "Questões"], ["respostas", "Respostas IA"]] as const).map(([id, nome]) => (
+            <Toque
+              key={id}
+              escala={0.98}
+              onPress={() => setSegmento(id)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: segmento === id }}
+              style={[estilos.segmento, segmento === id && estilos.segmentoAtivo]}
+            >
+              <Text style={[estilos.segmentoTexto, segmento === id && estilos.segmentoTextoAtivo]}>{nome}</Text>
+            </Toque>
+          ))}
+        </View>
 
         <DeslizaAoTrocar chave={segmento} style={{ marginTop: 16 }}>
           {segmento === "questoes" ? (
@@ -111,7 +116,7 @@ export function Salvos({
             />
           ) : (
             <>
-            <Grupo>
+            <Grupo style={estilos.grupoPlano}>
               {filtrados.map((s, i) => {
                 const lei = leiPorId(s.leiId);
                 const art = artigoGuardado(lei, s);
@@ -130,7 +135,7 @@ export function Salvos({
                       <Text style={estilos.ref}>
                         {sigla === "CF" ? "CF/88" : sigla} · {art.rotulo || `Art. ${art.numero}`}
                       </Text>
-                      <Text style={estilos.titulo} numberOfLines={1}>
+                      <Text style={estilos.titulo}>
                         {art.capitulo || lei.apelido}
                       </Text>
                       <Text style={estilos.trecho} numberOfLines={2}>
@@ -157,7 +162,7 @@ export function Salvos({
                 animado de fácil assimilação: a ação se explica). */}
             <Entrada indice={2} variante="escala" distancia={10}>
               <View style={estilos.proximo}>
-                <Text style={estilos.proximoRotulo}>PRÓXIMO PASSO</Text>
+                
                 <Text style={estilos.proximoTitulo}>
                   {filtrados.length === 1
                     ? "Um artigo guardado já vira revisão."
@@ -170,12 +175,10 @@ export function Salvos({
                 <View style={estilos.proximoAcoes}>
                   <Toque escala={0.97} onPress={() => irPara("estudar")}
                     accessibilityRole="button" style={estilos.proximoBotao}>
-                    <Icone nome="estudar" tamanho={17} cor="#0b1e3a" espessura={2.2} />
                     <Text style={estilos.proximoBotaoTexto}>Revisar no Estudar</Text>
                   </Toque>
                   <Toque escala={0.97} onPress={() => irPara("inicio")}
                     accessibilityRole="button" style={estilos.proximoBotaoClaro}>
-                    <Icone nome="busca" tamanho={16} cor={cores.sobreMarinho} espessura={2.2} />
                     <Text style={estilos.proximoBotaoClaroTexto}>Buscar outra situação</Text>
                   </Toque>
                 </View>
@@ -190,6 +193,15 @@ export function Salvos({
 }
 
 const estilos = StyleSheet.create({
+  grupoPlano: { borderRadius: 16, shadowOpacity: 0, elevation: 0 },
+  segmentos: { flexDirection: "row", gap: 24, marginTop: 4, borderBottomWidth: 1, borderBottomColor: cores.linha },
+  segmento: {
+    minHeight: 52, justifyContent: "center", paddingHorizontal: 2,
+    borderBottomWidth: 3, borderBottomColor: "transparent", marginBottom: -1,
+  },
+  segmentoAtivo: { borderBottomColor: cores.marinho },
+  segmentoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta2 },
+  segmentoTextoAtivo: { color: cores.tinta },
   resumo: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 22, color: cores.tinta2, marginTop: 18 },
   busca: {
     position: "relative", flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16,
@@ -204,35 +216,31 @@ const estilos = StyleSheet.create({
     textTransform: "uppercase", color: cores.douradoTinta,
   },
   titulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta, marginTop: 3 },
-  trecho: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 4 },
+  trecho: { fontFamily: fontes.lei, fontSize: 14, lineHeight: 21, color: cores.tinta2, marginTop: 4 },
   remover: { minHeight: 48, minWidth: 64, alignItems: "flex-end", justifyContent: "center", marginRight: -8, paddingHorizontal: 8 },
   removerTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.vermelho },
   proximo: {
-    marginTop: 16, padding: 20, borderRadius: raios.grande,
-    backgroundColor: cores.marinhoFundo, overflow: "hidden",
-  },
-  proximoRotulo: {
-    fontFamily: fontes.interfaceNegrito, fontSize: 11, letterSpacing: 1.1,
-    color: cores.marca,
+    marginTop: 24, paddingVertical: 16, paddingLeft: 16,
+    borderLeftWidth: 3, borderLeftColor: cores.dourado,
+    borderTopWidth: 1, borderTopColor: cores.linha,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   proximoTitulo: {
-    fontFamily: fontes.interfaceForte, fontSize: 21, lineHeight: 26,
-    letterSpacing: -0.5, color: "#f7f2e6", marginTop: 8,
+    fontFamily: fontes.lei, fontSize: 21, lineHeight: 27, color: cores.tinta,
   },
   proximoTexto: {
     fontFamily: fontes.interface, fontSize: 14, lineHeight: 20,
-    color: cores.sobreMarinho, marginTop: 6,
+    color: cores.tinta2, marginTop: 6,
   },
-  proximoAcoes: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 16 },
+  proximoAcoes: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 20, marginTop: 14 },
   proximoBotao: {
-    flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48,
-    paddingHorizontal: 16, borderRadius: raios.pilula, backgroundColor: cores.marca,
+    minHeight: 52, justifyContent: "center",
+    paddingHorizontal: 18, borderRadius: 14, backgroundColor: cores.marinho,
   },
-  proximoBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#0b1e3a" },
-  proximoBotaoClaro: {
-    flexDirection: "row", alignItems: "center", gap: 8, minHeight: 48,
-    paddingHorizontal: 16, borderRadius: raios.pilula,
-    borderWidth: 1, borderColor: "rgba(238,241,247,0.35)",
+  proximoBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#f2f5fb" },
+  proximoBotaoClaro: { minHeight: 52, justifyContent: "center", paddingHorizontal: 2 },
+  proximoBotaoClaroTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.marinho,
+    textDecorationLine: "underline",
   },
-  proximoBotaoClaroTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.sobreMarinho },
 });
