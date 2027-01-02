@@ -40,6 +40,8 @@ export const URL_MANIFESTO =
   "https://raw.githubusercontent.com/Andrevictor20/lexia-app/main/data/questoes-manifest.json";
 export const URL_LOTE =
   "https://raw.githubusercontent.com/Andrevictor20/lexia-app/main/data/questoes.json";
+export const URL_BASE_DADOS =
+  "https://raw.githubusercontent.com/Andrevictor20/lexia-app/main/data/";
 
 export const MAX_QUESTOES_POR_LOTE = 20000;
 const TAMANHO_UPSERT = 100;
@@ -282,7 +284,8 @@ export async function tratar(
     return json({ erro: "falha ao buscar o manifesto no repo", codigo: "fonte" }, 502);
   }
   const manifesto = await rManifesto.json().catch(() => null) as
-    { versao?: unknown; total?: unknown; sha256?: unknown } | null;
+    { versao?: unknown; total?: unknown; sha256?: unknown;
+      partes?: unknown } | null;
   if (!manifesto || !Number.isInteger(manifesto.versao) ||
       !Number.isInteger(manifesto.total) ||
       typeof manifesto.sha256 !== "string") {
@@ -319,22 +322,54 @@ export async function tratar(
     return r;
   }
 
-  const rLote = await fetchFn(URL_LOTE).catch(() => null);
-  if (!rLote || !rLote.ok) {
-    return json({ erro: "falha ao buscar o lote no repo", codigo: "fonte" }, 502);
-  }
-  const bruto = await rLote.text();
-  if (bruto.length > MAX_LOTE_CHARS) {
-    return json({ erro: "lote grande demais", codigo: "corpo_grande" }, 413);
-  }
-  if ((await sha256Hex(bruto)) !== manifesto.sha256) {
-    return json({ erro: "hash do lote não confere com o manifesto", codigo: "fonte" }, 502);
-  }
+  // Lote fatiado em partes (manifesto.partes) quando o arquivo
+  // único passa do limite de push do repo; sem partes, arquivo único.
   let corpo: unknown;
-  try {
-    corpo = JSON.parse(bruto);
-  } catch {
-    return json({ erro: "lote não é JSON válido", codigo: "fonte" }, 502);
+  if (Array.isArray(manifesto.partes) && manifesto.partes.length > 0) {
+    const questoes: unknown[] = [];
+    for (const parte of manifesto.partes as Record<string, unknown>[]) {
+      if (typeof parte?.arquivo !== "string" ||
+          !/^questoes-parte-\d+\.json$/.test(parte.arquivo) ||
+          typeof parte?.sha256 !== "string") {
+        return json({ erro: "manifesto de partes inválido", codigo: "fonte" }, 502);
+      }
+      const rParte = await fetchFn(URL_BASE_DADOS + parte.arquivo).catch(() => null);
+      if (!rParte || !rParte.ok) {
+        return json({ erro: "falha ao buscar parte do lote", codigo: "fonte" }, 502);
+      }
+      const brutoParte = await rParte.text();
+      if (brutoParte.length > MAX_LOTE_CHARS ||
+          (await sha256Hex(brutoParte)) !== parte.sha256) {
+        return json({ erro: "hash da parte não confere", codigo: "fonte" }, 502);
+      }
+      try {
+        const parsed = JSON.parse(brutoParte) as { versao?: unknown; questoes?: unknown };
+        if (parsed.versao !== versaoLote || !Array.isArray(parsed.questoes)) {
+          return json({ erro: "parte não confere com o manifesto", codigo: "fonte" }, 502);
+        }
+        questoes.push(...parsed.questoes);
+      } catch {
+        return json({ erro: "parte não é JSON válido", codigo: "fonte" }, 502);
+      }
+    }
+    corpo = { versao: versaoLote, questoes };
+  } else {
+    const rLote = await fetchFn(URL_LOTE).catch(() => null);
+    if (!rLote || !rLote.ok) {
+      return json({ erro: "falha ao buscar o lote no repo", codigo: "fonte" }, 502);
+    }
+    const bruto = await rLote.text();
+    if (bruto.length > MAX_LOTE_CHARS) {
+      return json({ erro: "lote grande demais", codigo: "corpo_grande" }, 413);
+    }
+    if ((await sha256Hex(bruto)) !== manifesto.sha256) {
+      return json({ erro: "hash do lote não confere com o manifesto", codigo: "fonte" }, 502);
+    }
+    try {
+      corpo = JSON.parse(bruto);
+    } catch {
+      return json({ erro: "lote não é JSON válido", codigo: "fonte" }, 502);
+    }
   }
   const lote = validarLote(corpo);
   if ("erros" in lote) {

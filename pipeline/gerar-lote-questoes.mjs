@@ -50,9 +50,30 @@ for (const q of QUESTOES) {
 const lote = JSON.stringify({ versao, questoes: QUESTOES });
 const sha256 = createHash("sha256").update(lote).digest("hex");
 writeFileSync(join(raiz, "data", "questoes.json"), lote);
+// Partes de até ~2 MB: o push pelo conector GitHub recusa corpo
+// grande (413 com lote de 4,9 MB no lote 14), então o lote também
+// sai fatiado e a função importar-questoes busca as partes.
+const partes = [];
+let atual = [];
+let bytesAtual = 0;
+for (const q of QUESTOES) {
+  const b = Buffer.byteLength(JSON.stringify(q)) + 1;
+  if (atual.length && bytesAtual + b > 2_000_000) {
+    partes.push(atual); atual = []; bytesAtual = 0;
+  }
+  atual.push(q); bytesAtual += b;
+}
+if (atual.length) partes.push(atual);
+const manifestoPartes = partes.map((qs, i) => {
+  const texto = JSON.stringify({ versao, questoes: qs });
+  const arquivo = `questoes-parte-${i + 1}.json`;
+  writeFileSync(join(raiz, "data", arquivo), texto);
+  return { arquivo, total: qs.length,
+    sha256: createHash("sha256").update(texto).digest("hex") };
+});
 writeFileSync(
   join(raiz, "data", "questoes-manifest.json"),
-  JSON.stringify({ versao, total: QUESTOES.length, sha256 }, null, 2) + "\n",
+  JSON.stringify({ versao, total: QUESTOES.length, sha256, partes: manifestoPartes }, null, 2) + "\n",
 );
 console.log(
   `lote gerado: versao=${versao} total=${QUESTOES.length} ` +

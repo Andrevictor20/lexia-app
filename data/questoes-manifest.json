@@ -1,5 +1,22 @@
 {
-  "versao": 12,
-  "total": 3487,
-  "sha256": "3f0ba97e275d866ce02f00eaf30fe265338e4fbc1d02f6d212f491a2de1f1497"
+  "versao": 13,
+  "total": 3715,
+  "sha256": "ac84849ff35d23bc96484349a3a0dd09b676c6ac0b42e68a01520bec5314ac9f",
+  "partes": [
+    {
+      "arquivo": "questoes-parte-1.json",
+      "total": 1726,
+      "sha256": "36de2bf5886069bb6ca41224a2a7ce641c792af2261bf1575551bf0d74c31e3b"
+    },
+    {
+      "arquivo": "questoes-parte-2.json",
+      "total": 1230,
+      "sha256": "8591d4eb966376e5b4ebe1834d1f51699a767fc0b78a262c981461bc84e435ac"
+    },
+    {
+      "arquivo": "questoes-parte-3.json",
+      "total": 759,
+      "sha256": "16c9c7a51cc846784513968f7fe7672128be82c590f99e0279d1afca4580aaa2"
+    }
+  ]
 }
