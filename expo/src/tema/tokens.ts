@@ -8,17 +8,21 @@
 // Tema claro/escuro (2027-01-02): duas paletas com as MESMAS chaves
 // semânticas; quem consome é o hook useTema/useTemaEstilos
 // (src/tema/Tema.tsx), nunca a paleta fixa. O escuro não é inversão
-// automática nem dark decorativo: fundo marinho profundo chapado,
-// superfícies um degrau acima separadas por borda fina (sem glow),
-// tinta suave para leitura longa e cada par texto/fundo conferido
-// por contraste WCAG em src/tema/tema.test.ts (mínimo 4,5:1).
+// automática nem dark decorativo. Correção do Andre (2027-01-02):
+// mais black/cinza escuro NEUTRO, não marinho profundo — fundo
+// preto chapado, superfícies cinza um degrau acima separadas por
+// borda fina (sem glow), marca-texto/dourado só como acento, tinta
+// suave para leitura longa e cada par texto/fundo conferido por
+// contraste WCAG em src/tema/tema.test.ts (mínimo 4,5:1; o teste
+// também cobra a neutralidade das superfícies escuras).
 //
 // Papéis que não podem ser confundidos:
-// - marinho: texto/ícone/borda de destaque sobre fundo/superfície.
-// - acao + sobreAcao: botão principal (no escuro inverte: fundo claro,
-//   texto marinho — continua óbvio sem brilhar).
-// - heroi + sobreMarinho: cartão marinho de destaque (identidade do
-//   Perfil, preço do Plus), marinho nos dois temas.
+// - marinho: texto/ícone/borda de destaque sobre fundo/superfície
+//   (no escuro vira branco neutro — destaque sem tingir de azul).
+// - acao + sobreAcao: botão principal (no escuro inverte: fundo
+//   branco, texto preto — continua óbvio sem brilhar).
+// - heroi + sobreMarinho: cartão de destaque (identidade do Perfil,
+//   preço do Plus); marinho no claro, cinza elevado no escuro.
 // - ia: texto/ícone de IA; iaForte + sobreIa: botão/FAB de IA.
 // - verde/ambar/vermelho: texto semântico; *Forte: preenchimento com
 //   texto/ícone branco por cima (letra certa, contador, perigo).
@@ -81,59 +85,61 @@ export const paletaClara = {
 
 export type Paleta = { readonly [K in keyof typeof paletaClara]: string };
 
-// Escuro de leitura longa: papel marinho profundo (o mesmo do leitor
-// escuro, #0a1424), tinta que não é branco puro (não cansa nem
-// vibra), superfícies planas um degrau acima com borda fina. Sem
-// glow, sem gradiente, sem neon: cor semântica clareia só o
-// suficiente para passar no contraste sobre o fundo escuro.
+// Escuro black/cinza neutro (correção do Andre, 2027-01-02; antes
+// marinho profundo #0a1424): fundo preto chapado (o mesmo papel do
+// leitor escuro), superfícies cinza escuro neutro um degrau acima
+// com borda fina, tinta que não é branco puro (leitura longa sem
+// vibração/halação sobre o preto). Sem glow, sem gradiente, sem
+// neon: cor semântica clareia só o suficiente para o contraste e
+// marca-texto/dourado aparecem só como acento pontual.
 export const paletaEscura: Paleta = {
-  fundo: "#0a1424",
-  fundoTopo: "#0d1930",
-  superficie: "#13223c",
-  superficie2: "#1c2f4f",
-  tinta: "#eef1f7",
-  marinho: "#a8c2ea",
-  marinhoFundo: "#071831",
-  heroi: "#16335f",
-  tinta2: "#b9c7dc",
-  tinta3: "#9db0cc",
-  linha: "#2a3f63",
-  acao: "#dbe7fa",
-  sobreAcao: "#0b2447",
-  ia: "#c0a8ff",
-  iaFundo: "#2a2145",
+  fundo: "#0a0a0b",
+  fundoTopo: "#101012",
+  superficie: "#17171a",
+  superficie2: "#232328",
+  tinta: "#e6e6ea",
+  marinho: "#f5f5f7",
+  marinhoFundo: "#131316",
+  heroi: "#2a2a30",
+  tinta2: "#c6c6cd",
+  tinta3: "#a3a3ab",
+  linha: "#2b2b31",
+  acao: "#f4f4f5",
+  sobreAcao: "#111113",
+  ia: "#c9b8ff",
+  iaFundo: "#1b1826",
   iaForte: "#6d45e0",
   sobreIa: "#ffffff",
   dourado: "#c9a13b",
   douradoClaro: "#e7d3a8",
   douradoTinta: "#e8c97a",
   verde: "#5fce8f",
-  verdeFundo: "#123324",
+  verdeFundo: "#0f1f16",
   verdeForte: "#1e7d4f",
   ambar: "#e8b84b",
-  ambarFundo: "#3a2c10",
+  ambarFundo: "#241b0e",
   ambarForte: "#96690f",
   vermelho: "#ff9d94",
-  vermelhoFundo: "#3d1a17",
+  vermelhoFundo: "#261512",
   vermelhoForte: "#b3372f",
   // Marca-texto no escuro vira âmbar fechado: a tinta clara continua
-  // legível por cima (5,35:1) sem faixa amarela acesa na tela.
+  // legível por cima (4,9:1) sem faixa amarela acesa na tela.
   marca: "#7a5f10",
-  marcaSuave: "#3d3112",
-  vidro: "#16263f",
-  vidroForte: "#1a2c4a",
-  vidroBorda: "rgba(190,210,240,0.16)",
-  vidroLuz: "rgba(255,255,255,0.10)",
-  vidroTrilha: "#22365a",
-  sobreMarinho: "#eef1f7",
-  sobreMarinho2: "#b9c7dc",
+  marcaSuave: "#332a10",
+  vidro: "#1a1a1e",
+  vidroForte: "#212126",
+  vidroBorda: "rgba(255,255,255,0.12)",
+  vidroLuz: "rgba(255,255,255,0.08)",
+  vidroTrilha: "#2a2a30",
+  sobreMarinho: "#f4f4f5",
+  sobreMarinho2: "#c2c2ca",
   verdeBorda: "rgba(95,206,143,0.35)",
   ambarBorda: "rgba(232,184,75,0.45)",
   vermelhoBorda: "rgba(255,157,148,0.40)",
-  iaBorda: "rgba(192,168,255,0.40)",
-  selecao: "rgba(168,194,234,0.35)",
-  veu: "rgba(2,6,14,0.62)",
-  alca: "rgba(190,210,240,0.35)",
+  iaBorda: "rgba(201,184,255,0.40)",
+  selecao: "rgba(255,255,255,0.30)",
+  veu: "rgba(0,0,0,0.66)",
+  alca: "rgba(255,255,255,0.34)",
 };
 
 // Compatibilidade: paleta clara fixa. Componente NÃO usa isto —

@@ -59,12 +59,28 @@ test("contraste mínimo 4,5:1 nos pares reais, claro e escuro", () => {
   }
 });
 
-test("escuro é papel marinho profundo, sem preto/branco puros", () => {
-  assert.notEqual(paletaEscura.fundo, "#000000");
+test("escuro é black/cinza neutro (não marinho), sem branco puro", () => {
+  // Correção do Andre (2027-01-02): superfícies preto/cinza escuro
+  // neutro. Neutralidade = canais RGB quase iguais (spread <= 8);
+  // marinho profundo tinha o azul ~26 acima do vermelho.
+  const spread = (hex: string) => {
+    const canais = [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16));
+    return Math.max(...canais) - Math.min(...canais);
+  };
+  for (const chave of [
+    "fundo", "fundoTopo", "superficie", "superficie2", "marinhoFundo",
+    "heroi", "linha", "vidro", "vidroForte", "vidroTrilha",
+  ] as const) {
+    assert.ok(spread(paletaEscura[chave]) <= 8, `${chave} tingida: ${paletaEscura[chave]}`);
+  }
+  // Fundo preto de verdade (quase #000) e tinta suave p/ leitura longa.
+  assert.ok(contraste(paletaEscura.fundo, "#000000") <= 1.2);
   assert.notEqual(paletaEscura.tinta, "#ffffff");
   // Superfície um degrau acima do fundo, separada sem glow.
   assert.notEqual(paletaEscura.superficie, paletaEscura.fundo);
   assert.ok(contraste(paletaEscura.tinta, paletaEscura.fundo) >= 7);
+  // Leitor escuro no mesmo papel preto neutro.
+  assert.ok(spread(TEMAS_LEITURA.escuro.papel) <= 8);
 });
 
 test("leitor segue o app no automático e respeita o fixado", () => {

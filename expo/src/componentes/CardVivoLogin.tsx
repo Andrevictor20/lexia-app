@@ -422,7 +422,10 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
   card: {
     marginTop: 14, minHeight: 432, overflow: "hidden",
     paddingTop: 16, paddingBottom: 48,
+    // Borda fina: no escuro o card é cinza sobre preto (não marinho)
+    // e precisa da borda para não sumir no fundo.
     borderRadius: 34, backgroundColor: cores.marinhoFundo,
+    borderWidth: 1, borderColor: cores.vidroBorda,
   },
   paragrafo: {
     position: "absolute", right: -26, top: -58,

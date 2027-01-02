@@ -120,8 +120,10 @@ export const TEMAS_LEITURA: Record<TemaLeitura, PaletaLeitura> = {
     dourado: "#7a5c1d", ia: "#7047e8",
   },
   escuro: {
-    papel: "#0a1424", tinta: "#eef1f7", tinta2: "#9fb0c9", linha: "#22365a",
-    barra: "rgba(16,31,56,0.85)", grifo: "#3d3112", destaque: "#7a5f10", alvo: "rgba(168,194,234,0.10)",
-    dourado: "#e8c97a", ia: "#c0a8ff",
+    // Mesmo papel preto neutro do tema escuro do app (não marinho):
+    // tinta suave, grifo/destaque âmbar só como acento de leitura.
+    papel: "#0a0a0b", tinta: "#e6e6ea", tinta2: "#a8a8b1", linha: "#2b2b31",
+    barra: "rgba(18,18,21,0.88)", grifo: "#332a10", destaque: "#7a5f10", alvo: "rgba(255,255,255,0.05)",
+    dourado: "#e8c97a", ia: "#c9b8ff",
   },
 };
