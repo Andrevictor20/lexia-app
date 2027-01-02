@@ -7,7 +7,7 @@ import {
 import { QUESTOES, QUESTOES_AUTORAIS, QUESTOES_REAIS } from "../dados/questoes.ts";
 
 test("banco: autorais + reais de prova oficial, ligadas a artigo", () => {
-  assert.ok(QUESTOES_AUTORAIS.length >= 24, `autorais ${QUESTOES_AUTORAIS.length}`);
+  assert.ok(QUESTOES_AUTORAIS.length >= 144, `autorais ${QUESTOES_AUTORAIS.length}`);
   assert.ok(QUESTOES_REAIS.length >= 329, `reais ${QUESTOES_REAIS.length}`);
   assert.equal(QUESTOES.length, QUESTOES_AUTORAIS.length + QUESTOES_REAIS.length);
   for (const q of QUESTOES_AUTORAIS) {

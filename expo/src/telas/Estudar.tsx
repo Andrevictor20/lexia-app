@@ -203,11 +203,13 @@ function CartaoQuestao({
   return (
     <View>
       <Text style={estilos.questaoRef}>{questao.ref}</Text>
-      {(questao.origem === "real" || rotuloHonesto) && (
+      {(questao.origem === "real" || questao.fonte || rotuloHonesto) && (
         <Text style={estilos.rotuloHonesto}>
           {questao.origem === "real"
             ? `Questão real · ${questao.fonte ?? "prova oficial pública"} · gabarito definitivo`
-            : rotuloHonesto}
+            : questao.fonte
+              ? `Questão autoral · ${questao.fonte}`
+              : rotuloHonesto}
         </Text>
       )}
       {modo === "certo-errado" && certoErrado ? (

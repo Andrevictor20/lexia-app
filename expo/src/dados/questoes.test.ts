@@ -13,7 +13,7 @@ const pacote = leisJson as unknown as {
 
 test("banco: contagem e origem rotulada", () => {
   assert.ok(QUESTOES_REAIS.length >= 329, `reais: ${QUESTOES_REAIS.length}`);
-  assert.ok(QUESTOES_AUTORAIS.length >= 24, `autorais: ${QUESTOES_AUTORAIS.length}`);
+  assert.ok(QUESTOES_AUTORAIS.length >= 144, `autorais: ${QUESTOES_AUTORAIS.length}`);
   assert.equal(QUESTOES.length, QUESTOES_REAIS.length + QUESTOES_AUTORAIS.length);
   for (const q of QUESTOES_REAIS) {
     assert.equal(q.origem, "real", q.id);

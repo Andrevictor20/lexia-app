@@ -1,4 +1,5 @@
 import { QUESTOES_REAIS } from "./questoes-reais.ts";
+import { QUESTOES_AUTORAIS_NOVAS } from "./questoes-autorais.ts";
 // Banco de questões da Lexia: AUTORAIS (escritas para o app, em
 // questoes-autorais.ts) + 329 REAIS de prova oficial pública
 // (questoes-reais.ts: Cebraspe PGE/PR 2024, PGE/PI 2025, PGE/ES
@@ -20,7 +21,7 @@ export interface Questao {
   fonte?: string;
 }
 
-export const QUESTOES_AUTORAIS: Questao[] = [
+const QUESTOES_AUTORAIS_ORIGINAIS: Questao[] = [
   { id: "cdc-49", leiId: "cdc", numero: "49", ref: "CDC · Art. 49", area: "Consumidor",
     q: "Consumidora comprou um celular em loja virtual e o recebeu em 10 de março. Em 16 de março, arrependida, quer devolver o aparelho sem defeito. Segundo o CDC, ela:",
     alts: ["Não pode devolver, porque o produto não tem defeito.", "Pode desistir em até 7 dias do recebimento, sem precisar justificar.", "Pode desistir em até 30 dias, desde que pague o frete de retorno.", "Só pode desistir se a loja concordar por escrito."],
@@ -121,4 +122,8 @@ export const QUESTOES_AUTORAIS: Questao[] = [
 
 
 export { QUESTOES_REAIS };
+export const QUESTOES_AUTORAIS: Questao[] = [
+  ...QUESTOES_AUTORAIS_ORIGINAIS,
+  ...QUESTOES_AUTORAIS_NOVAS,
+];
 export const QUESTOES: Questao[] = [...QUESTOES_AUTORAIS, ...QUESTOES_REAIS];
