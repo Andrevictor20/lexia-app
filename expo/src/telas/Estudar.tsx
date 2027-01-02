@@ -198,7 +198,13 @@ function CartaoQuestao({
   return (
     <View>
       <Text style={estilos.questaoRef}>{questao.ref}</Text>
-      {!!rotuloHonesto && <Text style={estilos.rotuloHonesto}>{rotuloHonesto}</Text>}
+      {(questao.origem === "real" || rotuloHonesto) && (
+        <Text style={estilos.rotuloHonesto}>
+          {questao.origem === "real"
+            ? `Questão real · ${questao.fonte ?? "prova oficial pública"} · gabarito definitivo`
+            : rotuloHonesto}
+        </Text>
+      )}
       {modo === "certo-errado" && certoErrado ? (
         <>
           <Text style={estilos.questaoTexto}>{certoErrado.afirmacao}</Text>
@@ -257,7 +263,7 @@ function CartaoQuestao({
                     aoResponder?.(i === exibida.certa);
                   }}
                   accessibilityRole="button"
-                  accessibilityLabel={`Alternativa ${"ABCD"[i]}: ${alt}`}
+                  accessibilityLabel={`Alternativa ${"ABCDE"[i]}: ${alt}`}
                   accessibilityState={{ disabled: escolha !== null, selected: escolha === i }}
                   style={[estilos.alternativa]}>
                   <PopAoMudar chave={estado}>
@@ -272,7 +278,7 @@ function CartaoQuestao({
                           estilos.letraTexto,
                           (estado === "certa" || estado === "errada") && { color: "#fff" },
                         ]}>
-                        {"ABCD"[i]}
+                        {"ABCDE"[i]}
                       </Text>
                     </View>
                   </PopAoMudar>
@@ -617,8 +623,8 @@ function QuizSessao({
                   </Entrada>
                 )}
                 <Text style={estilos.notaHonesta}>
-                  Questões autorais da Lexia ligadas a artigos reais do pacote. Erros viram
-                  revisão espaçada e ponto fraco.
+                  Questões reais de prova oficial e autorais da Lexia, ligadas a artigos do
+                  pacote. Erros viram revisão espaçada e ponto fraco.
                 </Text>
               </View>
             ) : (
@@ -1187,8 +1193,8 @@ export function Estudar({
                       ))}
                     </Grupo>
                     <Text style={estilos.notaHonesta}>
-                      As questões são autorais da Lexia, escritas no estilo da banca escolhida —
-                      nunca questão real da banca, e isso vem rotulado em cada questão.
+                      O banco mistura questões reais de prova oficial (fonte citada em cada uma)
+                      e autorais da Lexia no estilo da banca escolhida, rotuladas uma a uma.
                     </Text>
                   </>
                 )}
@@ -1756,8 +1762,8 @@ function Simulado({
                       />
                     </DeslizaAoTrocar>
                     <Text style={estilos.notaHonesta}>
-                      Questões autorais da Lexia ligadas a artigos reais do pacote. Erros viram
-                      revisão espaçada e ponto fraco.
+                      Questões reais de prova oficial e autorais da Lexia, ligadas a artigos do
+                      pacote. Erros viram revisão espaçada e ponto fraco.
                     </Text>
                   </View>
                 ) : (

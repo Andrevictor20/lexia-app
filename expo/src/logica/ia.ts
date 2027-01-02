@@ -124,7 +124,7 @@ export function podeExecutarEscritaIA(confirmadoPeloUsuario: boolean): boolean {
 }
 
 const PARADAS = new Set(
-  "a o e de da do das dos em no na nos nas um uma uns umas que qual quais como quando onde quem por pelo pela para com sem se ao aos à às é são foi ser ter tem meu minha seu sua isso esse essa este esta posso pode devo deve quero saber sobre artigo art lei".split(" "),
+  "a o e de da do das dos em no na nos nas um uma uns umas que qual quais como quando onde quem por pelo pela para com sem se ao aos à às é são foi ser ter tem meu minha seu sua isso esse essa este esta posso pode devo deve quero saber sobre artigo art lei tenho duas vezes mesma mas fui funciona melhor afinal recebi direito".split(" "),
 );
 
 // Conversa sem conteúdo jurídico (defeito do aparelho, 2027-01-01:
@@ -241,7 +241,7 @@ const SINONIMOS: Record<string, string[]> = {
   devolucao: ["desistir", "arrependimento"],
   arrependi: ["desistir", "arrependimento"],
   online: ["fora do estabelecimento", "telefone", "domicilio"],
-  demitido: ["rescisao", "verbas rescisorias", "aviso previo"],
+  internet: ["fora do estabelecimento", "telefone", "domicilio"],
   demissao: ["rescisao", "verbas rescisorias"],
   verbas: ["verbas rescisorias", "rescisao"],
   cobranca: ["cobranca", "indevida"],
@@ -263,10 +263,23 @@ const SINONIMOS: Record<string, string[]> = {
   contrato: ["contrato"],
   dano: ["dano", "indenizacao"],
   prejuizo: ["dano", "indenizacao"],
+  indenizacao: ["dano", "reparar"],
+  vazou: ["dados pessoais"],
+  cobrou: ["cobranca", "indevida", "repeticao do indebito"],
+  fatura: ["cobranca", "indevida"],
+  inadimplente: ["cadastros", "dados pessoais", "consumidor"],
+  sujo: ["cadastro", "inadimplentes"],
+  bicicleta: ["subtrair", "furto"],
+  pegaram: ["subtrair", "furto"],
+  roubaram: ["subtrair", "furto", "roubo"],
+  preventiva: ["prisao preventiva"],
+  recorrer: ["recurso", "defesa previa"],
+  transito: ["transito", "multa"],
+  demitido: ["rescindir", "antecedencia", "aviso previo"],
 };
 
 export function termosDaPergunta(pergunta: string): string[] {
-  const base = normalizar(pergunta)
+  const base = normalizar(minimizarPergunta(pergunta).replace(/\[[^\]]*removido\]/g, " "))
     .replace(/[^a-z0-9 ]/g, " ")
     .split(/\s+/)
     .filter((t) => t.length > 2 && !PARADAS.has(t) && !CONVERSA.has(t));
@@ -308,6 +321,48 @@ export const LIMIAR_RELEVANCIA = 5;
 
 // Recuperação por relevância: termo no texto, frase, capítulo e
 // título da lei pontuam; artigo do contexto (leitor) ganha impulso.
+// Índice normalizado em cache por pacote (2027-01-02): antes cada
+// pergunta normalizava 9.324 artigos de novo (~380ms medidos).
+// Agora normaliza uma vez e pesa termo raro (IDF): "inadimplentes"
+// vale mais que "receita"; sem casamento forte, admite não achar.
+interface ArtigoIndexado {
+  lei: Pacote["leis"][string];
+  indice: number;
+  textoNorm: string;
+  palavrasTexto: Set<string>;
+  palavrasCapitulo: Set<string>;
+  palavrasTitulo: Set<string>;
+}
+const cacheIndice = new WeakMap<Pacote, { artigos: ArtigoIndexado[]; df: Map<string, number>; postagens: Map<string, number[]> }>();
+
+function indiceDoPacote(dados: Pacote) {
+  const pronto = cacheIndice.get(dados);
+  if (pronto && pronto.artigos.length) return pronto;
+  const artigos: ArtigoIndexado[] = [];
+  const df = new Map<string, number>();
+  const postagens = new Map<string, number[]>();
+  for (const lei of Object.values(dados.leis)) {
+    const palavrasTitulo = palavras(normalizar(`${lei.titulo} ${lei.apelido ?? ""} ${lei.sigla ?? ""} ${lei.categoria ?? ""}`));
+    lei.artigos.forEach((art, indice) => {
+      const textoNorm = normalizar(art.texto);
+      const palavrasTexto = palavras(textoNorm);
+      const posicao = artigos.length;
+      for (const w of palavrasTexto) {
+        df.set(w, (df.get(w) ?? 0) + 1);
+        const lista = postagens.get(w);
+        if (lista) lista.push(posicao); else postagens.set(w, [posicao]);
+      }
+      artigos.push({
+        lei, indice, textoNorm, palavrasTexto, palavrasTitulo,
+        palavrasCapitulo: palavras(normalizar(art.capitulo || "")),
+      });
+    });
+  }
+  const entrada = { artigos, df, postagens };
+  if (artigos.length) cacheIndice.set(dados, entrada);
+  return entrada;
+}
+
 export function recuperar(
   dados: Pacote,
   pergunta: string,
@@ -316,47 +371,84 @@ export function recuperar(
 ): (FonteIA & { pontos: number })[] {
   const termos = termosDaPergunta(pergunta);
   if (!termos.length && !contexto) return [];
-  const resultados: (FonteIA & { pontos: number })[] = [];
-  for (const lei of Object.values(dados.leis)) {
-    const tituloNorm = normalizar(`${lei.titulo} ${lei.apelido ?? ""} ${lei.sigla ?? ""} ${lei.categoria ?? ""}`);
-    const palavrasTitulo = palavras(tituloNorm);
-    lei.artigos.forEach((art, indice) => {
-      const textoNorm = normalizar(art.texto);
-      const palavrasTexto = palavras(textoNorm);
-      const capituloNorm = normalizar(art.capitulo || "");
-      const palavrasCapitulo = palavras(capituloNorm);
-      let pontos = 0;
-      let casados = 0;
-      for (const termo of termos) {
-        if (casaTermo(palavrasTexto, textoNorm, termo)) {
-          pontos += termo.includes(" ") ? 6 : termo.length >= 5 ? 5 : 3;
-          casados++;
-        }
-        if (casaTermo(palavrasCapitulo, capituloNorm, termo)) pontos += 2;
-        if (casaTermo(palavrasTitulo, tituloNorm, termo)) pontos += 1;
+  const { artigos, df, postagens } = indiceDoPacote(dados);
+  const total = Math.max(artigos.length, 1);
+  const idf = (termo: string) => {
+    const base = termo.split(" ")[0];
+    const freq = df.get(base) ?? total / 20;
+    return Math.log(1 + total / Math.max(freq, 1));
+  };
+  const originais = termos.filter((t) => !t.includes(" "));
+  // Duas palavras de conteúdo que não existem em nenhuma lei do
+  // pacote = pergunta fora da lei (bolo de cenoura, futebol):
+  // admitir, sem citar artigo que só casou palavra solta.
+  const ausentes = originais.filter((t) => t.length > 3 && !df.has(t));
+  const temSinonimo = originais.some((t) => Object.keys(SINONIMOS).some((k) => t.startsWith(k)));
+  if (!contexto && ausentes.length >= 2 && !temSinonimo) return [];
+  // Candidatos pelo índice invertido: só artigos com algum termo
+  // (ou radical dele), não os 9.324 a cada pergunta.
+  const candidatos = new Set<number>();
+  for (const termo of termos) {
+    const base = termo.split(" ")[0];
+    for (const pos of postagens.get(base) ?? []) candidatos.add(pos);
+    if (base.length >= 6) {
+      for (const [palavra, lista] of postagens) {
+        if (palavra.startsWith(base)) for (const pos of lista) candidatos.add(pos);
       }
-      const ehContexto = contexto?.leiId === lei.id && contexto?.indice === indice;
-      if (ehContexto) pontos += 8;
-      // Sem casamento de verdade no texto, ou abaixo do limiar, o
-      // artigo não entra: melhor admitir que não achou do que citar
-      // artigo aleatório com cara de resposta.
-      if (casados === 0 && !ehContexto) return;
-      if (pontos < LIMIAR_RELEVANCIA && !ehContexto) return;
-      resultados.push({
-        leiId: lei.id,
-        apelido: lei.apelido || lei.titulo,
-        sigla: lei.sigla,
-        indice,
-        rotulo: art.rotulo || `Art. ${art.numero}`,
-        trecho: trecho(art.texto, termos, 110),
-        pontos,
-      });
+    }
+  }
+  if (contexto) {
+    const pos = artigos.findIndex((a) => a.lei.id === contexto.leiId && a.indice === contexto.indice);
+    if (pos >= 0) candidatos.add(pos);
+  }
+  const resultados: (FonteIA & { pontos: number })[] = [];
+  for (const pos of candidatos) {
+    const item = artigos[pos];
+    const { lei, indice } = item;
+    const art = lei.artigos[indice];
+    let pontos = 0;
+    let casados = 0;
+    let forte = false;
+    let casadosOriginais = 0;
+    for (const termo of termos) {
+      const peso = idf(termo);
+      if (casaTermo(item.palavrasTexto, item.textoNorm, termo)) {
+        const ocorrencias = Math.min(item.textoNorm.split(termo).length - 1, 3);
+        pontos += (termo.includes(" ") ? 2.2 : 1) * peso * (1 + 0.25 * Math.max(ocorrencias - 1, 0));
+        // Definição no início do artigo ("Tributo é toda...") é a
+        // resposta direta para "o que é X".
+        if (item.textoNorm.startsWith(`${termo} e `)) pontos += 10;
+        casados++;
+        if (originais.includes(termo)) casadosOriginais++;
+        if (peso >= 4.5 || (total < 100 && peso >= 1.5)) forte = true;
+      }
+      if (casaTermo(item.palavrasCapitulo, [...item.palavrasCapitulo].join(" "), termo)) pontos += 0.35 * peso;
+      if (casaTermo(item.palavrasTitulo, [...item.palavrasTitulo].join(" "), termo)) pontos += 0.2 * peso;
+    }
+    const ehContexto = contexto?.leiId === lei.id && contexto?.indice === indice;
+    if (ehContexto) pontos += 12;
+    if (casados === 0 && !ehContexto) continue;
+    // Um termo comum sozinho ("receita", "brasileiro") não é fonte:
+    // exige dois casamentos ou um termo raro de verdade.
+    if (!ehContexto && casados < 2 && !forte) continue;
+    if (!ehContexto && pontos < 6 && !forte) continue;
+    // Cobertura: artigo que casa só uma palavra solta de pergunta
+    // sem relação com a lei (receita de bolo, futebol) não é fonte.
+    if (!ehContexto && originais.length >= 3 && (casadosOriginais === 0 || casados / originais.length < 0.34)) continue;
+    resultados.push({
+      leiId: lei.id,
+      apelido: lei.apelido || lei.titulo,
+      sigla: lei.sigla,
+      indice,
+      rotulo: art.rotulo || `Art. ${art.numero}`,
+      trecho: trecho(art.texto, termos, 110),
+      pontos,
     });
   }
   return resultados.sort((a, b) => b.pontos - a.pontos).slice(0, limite);
 }
 
-function primeirasFrases(texto: string, max = 320): string {
+function primeirasFrases(texto: string, max = 240): string {
   const limpo = texto.replace(/\s+/g, " ").trim();
   if (limpo.length <= max) return limpo;
   const corte = limpo.slice(0, max);
@@ -373,8 +465,7 @@ export function responderLocal(
   if (ehSaudacao(pergunta) && !contexto) {
     return {
       encontrou: false,
-      texto:
-        "Olá! Eu respondo a partir das leis do pacote, citando o artigo exato. Pergunte uma situação — por exemplo: “comprei online, posso devolver?” ou “cobrança indevida devolve em dobro?”.",
+      texto: "Olá! Pergunte uma situação e eu respondo com o artigo exato. Ex.: “comprei online, posso devolver?”",
       fontes: [],
       modo: "local",
     };
@@ -382,8 +473,7 @@ export function responderLocal(
   if (classificarPergunta(pergunta).intencao === "escrita") {
     return {
       encontrou: false,
-      texto:
-        "Eu leio e explico a lei, mas não executo ações por você: salvar, apagar ou alterar qualquer coisa só acontece pelo seu toque na tela da ação, com a sua confirmação. Se quiser, pergunte a situação e eu mostro o artigo que trata dela.",
+      texto: "Não executo ações por você: salvar ou apagar só pelo seu toque, com confirmação. Pergunte a situação que eu mostro o artigo.",
       fontes: [],
       modo: "local",
     };
@@ -393,8 +483,7 @@ export function responderLocal(
   if (!fontes.length) {
     return {
       encontrou: false,
-      texto:
-        "Não encontrei isso nas leis do pacote. Tente dizer a situação com outras palavras ou o nome da lei — eu só respondo com artigo que existe no aparelho, sem inventar.",
+      texto: "Não encontrei nas leis do pacote. Diga a situação com outras palavras ou o nome da lei.",
       fontes: [],
       modo: "local",
     };
@@ -406,9 +495,7 @@ export function responderLocal(
   const artigo = lei?.artigos[principal.indice];
   let texto = `Pelo ${principal.apelido}, ${principal.rotulo}: ${primeirasFrases(artigo?.texto ?? principal.trecho)}`;
   if (outras.length) {
-    texto += `\n\nTambém vale olhar: ${outras
-      .map((f) => `${f.apelido}, ${f.rotulo}`)
-      .join("; ")}. Toque numa fonte abaixo para abrir o artigo exato.`;
+    texto += `\n\nVeja também: ${outras.map((f) => `${f.apelido}, ${f.rotulo}`).join("; ")}.`;
   }
   return { encontrou: true, texto, fontes: [principal, ...outras], modo: "local" };
 }

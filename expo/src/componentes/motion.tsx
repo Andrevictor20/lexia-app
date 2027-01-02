@@ -256,11 +256,13 @@ export function Folha({
   aberta,
   aoFechar,
   alturaMaxima = "88%",
+  alturaMinima,
   children,
 }: {
   aberta: boolean;
   aoFechar: () => void;
   alturaMaxima?: string;
+  alturaMinima?: string;
   children: React.ReactNode | ((fechar: () => void) => React.ReactNode);
 }) {
   const insets = useSafeAreaInsets();
@@ -359,6 +361,7 @@ export function Folha({
           estilos.folha,
           {
             maxHeight: alturaMaxima as ViewStyle["maxHeight"],
+            minHeight: alturaMinima as ViewStyle["minHeight"],
             paddingBottom: insets.bottom + 24,
             transform: [{ translateY: deslocamento }],
           },

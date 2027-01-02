@@ -1,7 +1,9 @@
-// Banco de questões AUTORAIS da Lexia (backend etapa 3): escritas
-// para o app, ligadas a artigos reais do pacote — não são questões
-// de banca copiadas. O feedback mostra o trecho real do artigo,
-// vindo do pacote, não texto decorado aqui.
+import { QUESTOES_REAIS } from "./questoes-reais.ts";
+// Banco de questões da Lexia: 24 AUTORAIS (escritas para o app) +
+// 31 REAIS de prova oficial pública (questoes-reais.ts, Cebraspe
+// PGE/PR 2024, fonte citada em cada uma). Origem sempre rotulada
+// na tela; nunca fingir que autoral é de banca nem o contrário.
+// O feedback mostra o trecho real do artigo do pacote.
 export interface Questao {
   id: string;
   leiId: string;
@@ -12,9 +14,11 @@ export interface Questao {
   alts: string[];
   certa: number;
   porque: string;
+  origem?: "autoral" | "real";
+  fonte?: string;
 }
 
-export const QUESTOES: Questao[] = [
+export const QUESTOES_AUTORAIS: Questao[] = [
   { id: "cdc-49", leiId: "cdc", numero: "49", ref: "CDC · Art. 49", area: "Consumidor",
     q: "Consumidora comprou um celular em loja virtual e o recebeu em 10 de março. Em 16 de março, arrependida, quer devolver o aparelho sem defeito. Segundo o CDC, ela:",
     alts: ["Não pode devolver, porque o produto não tem defeito.", "Pode desistir em até 7 dias do recebimento, sem precisar justificar.", "Pode desistir em até 30 dias, desde que pague o frete de retorno.", "Só pode desistir se a loja concordar por escrito."],
@@ -112,3 +116,7 @@ export const QUESTOES: Questao[] = [
     alts: ["No gênero, que cause morte, lesão, sofrimento físico, sexual ou psicológico e dano moral ou patrimonial.", "Em desentendimento conjugal qualquer.", "Apenas em agressão física comprovada por laudo.", "Somente dentro da residência do casal."],
     certa: 0, porque: "A lei alcança violência baseada no gênero, inclusive psicológica, moral e patrimonial, não só física." },
 ];
+
+
+export { QUESTOES_REAIS };
+export const QUESTOES: Questao[] = [...QUESTOES_AUTORAIS, ...QUESTOES_REAIS];

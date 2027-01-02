@@ -4,14 +4,22 @@ import {
   TEMAS_DISCURSIVA, corrigirDiscursiva, embaralharAlternativas, pontosFracos, questoesDoSimulado,
   revisarCartao, vencidos,
 } from "./estudo.ts";
-import { QUESTOES } from "../dados/questoes.ts";
+import { QUESTOES, QUESTOES_AUTORAIS, QUESTOES_REAIS } from "../dados/questoes.ts";
 
-test("banco autoral tem 24 questões ligadas a lei e artigo", () => {
-  assert.equal(QUESTOES.length, 24);
-  for (const q of QUESTOES) {
+test("banco: 24 autorais + 31 reais de prova oficial, ligadas a artigo", () => {
+  assert.equal(QUESTOES_AUTORAIS.length, 24);
+  assert.equal(QUESTOES_REAIS.length, 31);
+  assert.equal(QUESTOES.length, 55);
+  for (const q of QUESTOES_AUTORAIS) {
     assert.ok(q.leiId && q.numero && q.alts.length === 4 && q.certa >= 0 && q.certa < 4, q.id);
   }
-  assert.equal(new Set(QUESTOES.map((q) => q.id)).size, 24);
+  for (const q of QUESTOES_REAIS) {
+    assert.equal(q.origem, "real", q.id);
+    assert.ok(q.fonte?.includes("Cebraspe · PGE/PR 2024"), q.id);
+    assert.ok(q.leiId && q.numero && q.alts.length === 5 && q.certa >= 0 && q.certa < 5, q.id);
+    assert.ok(q.q.length > 20 && q.alts.every((a) => a.length > 2), q.id);
+  }
+  assert.equal(new Set(QUESTOES.map((q) => q.id)).size, 55);
 });
 
 test("SM-2 lite: acertos espaçam, erro volta para amanhã", () => {
@@ -67,7 +75,7 @@ test("discursiva por rubrica marca presença e ausência", () => {
 });
 
 test("alternativas embaralhadas corrigem o viés de gabarito", () => {
-  const letras = [0, 0, 0, 0];
+  const letras = [0, 0, 0, 0, 0];
   for (let dia = 1; dia <= 28; dia += 1) {
     for (const q of QUESTOES) {
       const e = embaralharAlternativas(q, `${q.id}:2027-01-${String(dia).padStart(2, "0")}`);
@@ -77,5 +85,5 @@ test("alternativas embaralhadas corrigem o viés de gabarito", () => {
     }
   }
   const total = letras.reduce((a, b) => a + b, 0);
-  for (const n of letras) assert.ok(n / total > 0.15 && n / total < 0.35, `letra fora do equilíbrio: ${letras}`);
+  for (const n of letras) assert.ok(n / total > 0.08 && n / total < 0.35, `letra fora do equilíbrio: ${letras}`);
 });

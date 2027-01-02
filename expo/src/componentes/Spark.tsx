@@ -9,7 +9,7 @@ import { AcendeAoMudar, AnelFoco, Entrada, Folha, PensandoIA, PopAoMudar, Toque 
 import { pacote } from "../dados/pacote";
 import { BarraReacaoAffect } from "./affect";
 import { ENDPOINT_IA } from "../logica/ia.ts";
-import { responder, type RespostaIA } from "../logica/ia.ts";
+import { classificarPergunta, responder, responderLocal, type RespostaIA } from "../logica/ia.ts";
 import type { AbrirArtigo } from "../logica/navegacao";
 import {
   gravarConsentimento, lerConsentimento, precisaPedirConsentimento,
@@ -49,7 +49,7 @@ export function Spark({
   const { getToken } = useAuth();
   const [focado, setFocado] = useState(false);
   const [pergunta, setPergunta] = useState("");
-  const [enviadas, setEnviadas] = useState<{ pergunta: string; resposta: RespostaIA | null }[]>([]);
+  const [enviadas, setEnviadas] = useState<{ pergunta: string; resposta: RespostaIA | null; aguardandoExterna?: boolean }[]>([]);
   // Consentimento de IA externa (Apple 5.1.2(i) / Play User Data):
   // nada vai a provedor terceiro antes da permissão explícita.
   const [consentimento, setConsentimento] = useState<ConsentimentoIA | null>(null);
@@ -80,19 +80,31 @@ export function Spark({
     }
     setPedindoConsentimento(null);
     const posicao = enviadas.length;
-    setEnviadas((antes) => [...antes, { pergunta: texto, resposta: null }]);
+    // Resposta local instantânea visível já (2027-01-02, cobrança do
+    // Andre: responder mais rápido, sem espera morta). Se a pergunta
+    // pede análise externa, ela substitui quando chegar, com o
+    // progresso honesto no cabeçalho da resposta.
+    const ctx = contexto.leiId != null && contexto.indice != null
+      ? { leiId: contexto.leiId, indice: contexto.indice }
+      : null;
+    const local = responderLocal(pacote, texto, ctx);
+    const vaiExterna = !!ENDPOINT_IA && consentiuAgora !== "local" &&
+      (consentimento as string) !== "so-aparelho" && local.encontrou &&
+      classificarPergunta(texto, { encontrou: true }).precisaExterna;
+    setEnviadas((antes) => [...antes, { pergunta: texto, resposta: local, aguardandoExterna: vaiExterna }]);
     setPergunta("");
+    if (!vaiExterna) return;
     getToken().catch(() => null).then((token) => responder(
       pacote,
       texto,
       contexto.leiId != null && contexto.indice != null
         ? { leiId: contexto.leiId, indice: contexto.indice }
         : null,
-      consentiuAgora === "local" || consentimento === "so-aparelho" ? "" : undefined,
+      undefined,
       { token },
     )).then((resposta) =>
       setEnviadas((antes) =>
-        antes.map((m, i) => (i === posicao ? { ...m, resposta } : m)),
+        antes.map((m, i) => (i === posicao ? { ...m, resposta, aguardandoExterna: false } : m)),
       ),
     );
   };
@@ -113,7 +125,7 @@ export function Spark({
       </Toque>
       )}
 
-      <Folha aberta={aberta} aoFechar={aoFechar}>
+      <Folha aberta={aberta} aoFechar={aoFechar} alturaMaxima={enviadas.length ? "97%" : "88%"} alturaMinima={enviadas.length ? "92%" : undefined}>
         {(fechar) => (
         <>
           <Toque
@@ -139,7 +151,7 @@ export function Spark({
             <View style={estilos.contexto}>
               <Text style={estilos.contextoRotulo}>Você está em</Text>
               <Text style={estilos.contextoNome}>{contexto.rotulo}</Text>
-              <Text style={estilos.contextoDetalhe}>{contexto.detalhe}</Text>
+              {enviadas.length === 0 && <Text style={estilos.contextoDetalhe}>{contexto.detalhe}</Text>}
             </View>
             </Entrada>
 
@@ -176,11 +188,14 @@ export function Spark({
                         ? "Olá"
                         : mensagem.resposta.encontrou
                           ? mensagem.resposta.modo === "externa"
-                            ? "Resposta com fonte na lei"
-                            : "Resposta local, a partir do texto da lei"
+                            ? "Fonte na lei"
+                            : "Da lei, no aparelho"
                           : "Não encontrei na lei"}
                     </Text>
                     <Text style={estilos.msgRespostaTexto}>{mensagem.resposta.texto}</Text>
+                    {mensagem.aguardandoExterna && (
+                      <Text style={estilos.aguardando}>Refinando com a IA externa…</Text>
+                    )}
                     {mensagem.resposta.fontes.length > 0 && (
                       <View style={estilos.fontes}>
                         {mensagem.resposta.fontes.map((fonte) => (
@@ -249,10 +264,8 @@ export function Spark({
               <View style={estilos.consentimento} accessibilityLiveRegion="polite">
                 <Text style={estilos.consentimentoTitulo}>Antes de perguntar à IA externa</Text>
                 <Text style={estilos.consentimentoTexto}>
-                  Perguntas de análise podem ser enviadas a um provedor de IA terceiro, só com a
-                  pergunta minimizada (sem e-mail, documento, telefone ou segredo) e trechos de
-                  lei pública. Sem permissão, a Lexia responde só no aparelho, a partir do texto
-                  da lei. Você pode revogar ou permitir de novo depois no Perfil, na seção Privacidade e seus dados.
+                  Análise pode ir a um provedor de IA terceiro, só com a pergunta minimizada
+                  e trechos de lei pública. Sem permissão, responde só no aparelho. Revogável no Perfil.
                 </Text>
                 <Toque escala={0.97} accessibilityRole="button" style={estilos.consentimentoBotao}
                   onPress={() => {
@@ -307,9 +320,7 @@ export function Spark({
             </View>
 
             <Text style={estilos.cota}>
-              Situação simples responde no aparelho; análise usa a IA com fonte, com a
-              sua permissão, e qualquer falha volta ao local. Informação de estudo, não
-              aconselhamento jurídico.
+              Estudo, não aconselhamento jurídico.
             </Text>
           </ScrollView>
         </>
@@ -398,4 +409,5 @@ const estilos = StyleSheet.create({
   },
   consentimentoClaroTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
   cota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 10, marginHorizontal: 2 },
+  aguardando: { fontFamily: fontes.interfaceNegrito, fontSize: 12, color: cores.ia, marginTop: 8 },
 });
