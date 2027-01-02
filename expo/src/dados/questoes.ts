@@ -17,6 +17,10 @@ import { QUESTOES_REAIS_LOTE7_OAB28 } from "./questoes-reais-lote7-oab28.ts";
 import { QUESTOES_REAIS_LOTE7_OAB29 } from "./questoes-reais-lote7-oab29.ts";
 import { QUESTOES_REAIS_LOTE7_OAB30 } from "./questoes-reais-lote7-oab30.ts";
 import { QUESTOES_AUTORAIS_LOTE7 } from "./questoes-autorais-lote7.ts";
+import { QUESTOES_REAIS_LOTE8_OAB25 } from "./questoes-reais-lote8-oab25.ts";
+import { QUESTOES_REAIS_LOTE8_OAB26 } from "./questoes-reais-lote8-oab26.ts";
+import { QUESTOES_REAIS_LOTE8_OAB27 } from "./questoes-reais-lote8-oab27.ts";
+import { QUESTOES_AUTORAIS_LOTE8 } from "./questoes-autorais-lote8.ts";
 // Banco de questões da Lexia: AUTORAIS (escritas para o app, em
 // questoes-autorais.ts) + 701 REAIS de prova oficial pública
 // (questoes-reais.ts: Cebraspe PGE/PR 2024, PGE/PI 2025, PGE/ES
@@ -156,7 +160,11 @@ const QUESTOES_AUTORAIS_ORIGINAIS: Questao[] = [
 // gabarito preliminar mantido, sem definitivo separado localizado)
 // e +80 autorais áreas fracas. Banco: 1.990 (1.446 reais + 544
 // autorais).
-export const QUESTOES_REAIS: Questao[] = [...QUESTOES_REAIS_LOTE1, ...QUESTOES_REAIS_LOTE2, ...QUESTOES_REAIS_LOTE3, ...QUESTOES_REAIS_LOTE4, ...QUESTOES_REAIS_LOTE5_OAB34, ...QUESTOES_REAIS_LOTE5_OAB35, ...QUESTOES_REAIS_LOTE5_OAB36, ...QUESTOES_REAIS_LOTE6_OAB31, ...QUESTOES_REAIS_LOTE6_OAB32, ...QUESTOES_REAIS_LOTE6_OAB33, ...QUESTOES_REAIS_LOTE7_OAB28, ...QUESTOES_REAIS_LOTE7_OAB29, ...QUESTOES_REAIS_LOTE7_OAB30];
+// Lote 8 (2027-01-02): +178 reais FGV OAB 25º/26º/27º (60+59+59;
+// gabarito preliminar mantido, sem definitivo separado localizado)
+// e +80 autorais áreas fracas. Banco: 2.248 (1.624 reais + 624
+// autorais).
+export const QUESTOES_REAIS: Questao[] = [...QUESTOES_REAIS_LOTE1, ...QUESTOES_REAIS_LOTE2, ...QUESTOES_REAIS_LOTE3, ...QUESTOES_REAIS_LOTE4, ...QUESTOES_REAIS_LOTE5_OAB34, ...QUESTOES_REAIS_LOTE5_OAB35, ...QUESTOES_REAIS_LOTE5_OAB36, ...QUESTOES_REAIS_LOTE6_OAB31, ...QUESTOES_REAIS_LOTE6_OAB32, ...QUESTOES_REAIS_LOTE6_OAB33, ...QUESTOES_REAIS_LOTE7_OAB28, ...QUESTOES_REAIS_LOTE7_OAB29, ...QUESTOES_REAIS_LOTE7_OAB30, ...QUESTOES_REAIS_LOTE8_OAB25, ...QUESTOES_REAIS_LOTE8_OAB26, ...QUESTOES_REAIS_LOTE8_OAB27];
 export const QUESTOES_AUTORAIS: Questao[] = [
   ...QUESTOES_AUTORAIS_ORIGINAIS,
   ...QUESTOES_AUTORAIS_NOVAS,
@@ -165,5 +173,6 @@ export const QUESTOES_AUTORAIS: Questao[] = [
   ...QUESTOES_AUTORAIS_LOTE5,
   ...QUESTOES_AUTORAIS_LOTE6,
   ...QUESTOES_AUTORAIS_LOTE7,
+  ...QUESTOES_AUTORAIS_LOTE8,
 ];
 export const QUESTOES: Questao[] = [...QUESTOES_AUTORAIS, ...QUESTOES_REAIS];

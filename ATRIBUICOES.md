@@ -164,3 +164,23 @@ formato da 2ª fase, rotuladas como autorais. Licença: nenhuma
 licença OAB/FGV concedida ou alegada; tese do ato oficial
 (Lei 9.610/1998, art. 8º, IV); confirmação de advogado antes de
 uso comercial em app pago.
+
+## Lote 8 (2027-01-02) — sem QAPI, só oficial e autoral
+
+Questões reais FGV/OAB 25º/26º/27º Exames, 1ª fase Tipo 1:
+examinadas 240, entraram 178 (60+59+59) ligadas a artigo do
+pacote; fora 62 (1 anulada: 27º q41; 6 filosofia; 55 sem artigo
+claro no pacote). URLs e SHA-256 dos cadernos, gabaritos e
+comunicados oficiais nos cabeçalhos de
+`expo/src/dados/questoes-reais-lote8-oab25.ts`,
+`questoes-reais-lote8-oab26.ts` e `questoes-reais-lote8-oab27.ts`.
+Ressalva registrada nos cabeçalhos: sem gabarito definitivo
+separado localizado no s.oab.org.br; a letra aplicada é a do
+gabarito preliminar oficial mantido (25º e 26º sem anulações por
+comunicado oficial; 27º com retificação da q1 e anulação da q41),
+sem rotular preliminar como definitivo. Mais 80 autorais novas
+nas leis mais fracas em `questoes-autorais-lote8.ts`, rotuladas
+como autorais. Banco: 2.248 questões (1.624 reais + 624
+autorais). Licença: nenhuma licença FGV/OAB concedida ou alegada;
+tese do ato oficial (Lei 9.610/1998, art. 8º, IV); confirmação
+de advogado antes de uso comercial em app pago.
