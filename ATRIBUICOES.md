@@ -128,3 +128,22 @@ autorais. Banco: 925 questões (701 reais + 224 autorais). Licença:
 nenhuma licença FGV/OAB concedida ou alegada; tese do ato oficial
 (Lei 9.610/1998, art. 8º, IV); confirmação de advogado antes de
 uso comercial em app pago.
+
+## Lote 5 (2027-01-02) — sem QAPI, só oficial e autoral
+
+Questões reais FGV/OAB 34º/35º/36º Exames, 1ª fase Tipo 1:
+examinadas 240, entraram 189 (69+58+62) ligadas a artigo do
+pacote; fora 51 (5 anuladas: 34º q63, 35º q50/q59, 36º q50/q51;
+6 filosofia; 40 sem artigo claro no pacote). URLs e SHA-256 de
+cadernos, gabaritos e comunicados oficiais nos cabeçalhos de
+`expo/src/dados/questoes-reais-lote5-oab34.ts`,
+`questoes-reais-lote5-oab35.ts` e `questoes-reais-lote5-oab36.ts`.
+Ressalva registrada nos cabeçalhos: para 34º/35º/36º a OAB não
+publica PDF separado de gabaritos definitivos; a letra aplicada é
+a do gabarito preliminar oficial mantido, com anulações dos
+comunicados oficiais e conferência cruzada registrada. Mais 80
+autorais novas em `questoes-autorais-lote5.ts`, rotuladas como
+autorais. Banco: 1.466 questões (1.082 reais + 384 autorais).
+Licença: nenhuma licença FGV/OAB concedida ou alegada; tese do
+ato oficial (Lei 9.610/1998, art. 8º, IV); confirmação de
+advogado antes de uso comercial em app pago.
