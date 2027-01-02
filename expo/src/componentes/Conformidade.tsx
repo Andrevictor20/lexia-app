@@ -23,11 +23,11 @@ const SECOES: { titulo: string; texto: string }[] = [
   },
   {
     titulo: "Conta e sincronização",
-    texto: "A conta é opcional. Com Google ou código por e-mail (Clerk), salvos, lidos, revisões e estudo sincronizam no Supabase para acompanhar você entre aparelhos. Você pode sair da conta e excluir a conta dentro do app, na tela Plano; excluir apaga a conta e os dados sincronizados, sem desativação disfarçada.",
+    texto: "A conta é opcional. Com Google ou código por e-mail (Clerk), salvos, lidos, revisões e estudo sincronizam no Supabase para acompanhar você entre aparelhos. Você pode sair da conta e excluir a conta dentro do app, na página de perfil; excluir apaga a conta e os dados sincronizados, sem desativação disfarçada.",
   },
   {
     titulo: "Inteligência artificial",
-    texto: "Situações simples respondem no aparelho, a partir do texto da lei. Quando uma pergunta precisa de análise, a Lexia pede sua permissão antes de enviar a pergunta minimizada (sem e-mail, documento, telefone ou segredo) e trechos de lei pública ao provedor de IA. Sem permissão, a resposta continua local. Você pode revogar ou permitir de novo a qualquer momento em Plano, na seção Privacidade e seus dados, e nesta folha. Toda resposta cita a fonte; você pode denunciar uma resposta pelo botão Denunciar na folha da IA.",
+    texto: "Situações simples respondem no aparelho, a partir do texto da lei. Quando uma pergunta precisa de análise, a Lexia pede sua permissão antes de enviar a pergunta minimizada (sem e-mail, documento, telefone ou segredo) e trechos de lei pública ao provedor de IA. Sem permissão, a resposta continua local. Você pode revogar ou permitir de novo a qualquer momento no Perfil, na seção Privacidade e seus dados, e nesta folha. Toda resposta cita a fonte; você pode denunciar uma resposta pelo botão Denunciar na folha da IA.",
   },
   {
     titulo: "Permissões",
@@ -141,7 +141,7 @@ const estilos = StyleSheet.create({
   controle: {
     marginTop: 18, padding: 16, borderRadius: raios.medio,
     backgroundColor: cores.superficie, borderWidth: 1,
-    borderColor: "rgba(112,71,232,0.45)",
+    borderColor: cores.linha,
   },
   controleTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
   controleTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 6 },
@@ -151,7 +151,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 16, borderRadius: raios.medio,
     borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.superficie,
   },
-  controleBotaoAtivo: { borderColor: cores.ia, backgroundColor: cores.iaFundo },
+  controleBotaoAtivo: { borderColor: cores.marinho, backgroundColor: cores.superficie2 },
   controleBotaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta, textAlign: "center" },
   fechar: {
     minHeight: 52, alignItems: "center", justifyContent: "center", marginTop: 22,

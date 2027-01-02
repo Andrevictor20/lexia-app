@@ -1,31 +1,21 @@
 import React, { useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import type { ItemGuardado } from "../dados/tipos";
-import { exportarCodigo, lerCodigo, mesclar, type PacoteSync } from "../logica/conta";
-import { chaveClerk } from "../logica/clerk";
-import { ContaClerk } from "./ContaClerk";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
-import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
-import {
-  Fundo, Marca, SecHead, Segmentos, estilosComuns,
-} from "../componentes/comuns";
+import { cores, fontes, raios, sombraCartao, tabular } from "../tema/tokens";
+import { Fundo, Marca, SecHead, Segmentos, estilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
-import { BotaoPrivacidade, ControleConsentimentoIA } from "../componentes/Conformidade";
 
-// Tela do plano (protótipo Plus) como vitrine honesta da fase de teste
-// (decisão do Andre, 2027-01-01): tudo liberado, nada trancado atrás do
-// Plus e nada cobrado. Mostra como a separação Free/Plus deve ficar
-// depois — períodos, Pix ainda não ligado, tabela Free × Plus e o aviso
-// discreto de IA só aqui e no spark.
+// Plano Plus como vitrine honesta: ainda não está à venda, nada é
+// cobrado e nenhum recurso está trancado atrás dele hoje. Conta,
+// sincronização e privacidade moram no Perfil (porta única); aqui
+// fica só o que o Plus acrescenta quando existir.
 const PERIODOS = [
-  { id: "1", nome: "1 mês", detalhe: "R$ 14,90", valor: "R$ 14,90", por: "/mês" },
-  { id: "3", nome: "3 meses", detalhe: "R$ 39,90", valor: "R$ 39,90", por: "por 3 meses" },
-  { id: "6", nome: "6 meses", detalhe: "R$ 69,90", valor: "R$ 69,90", por: "por 6 meses" },
+  { id: "1", nome: "1 mês", detalhe: "R$ 14,90", valor: "R$ 14,90", por: "por mês" },
+  { id: "3", nome: "3 meses", detalhe: "R$ 39,90", valor: "R$ 39,90", por: "por 3 meses · R$ 13,30/mês" },
+  { id: "6", nome: "6 meses", detalhe: "R$ 69,90", valor: "R$ 69,90", por: "por 6 meses · R$ 11,65/mês" },
 ] as const;
 
 const COMPARACAO: { recurso: string; free: string; plus: string }[] = [
-  { recurso: "Nesta fase de teste", free: "Tudo liberado", plus: "Tudo liberado" },
   { recurso: "Legislação offline", free: "Completa", plus: "Completa" },
   { recurso: "Busca, sumário, grifo, nota e salvar", free: "Sem limite", plus: "Sem limite" },
   { recurso: "Linguagem simples e prova de atualização", free: "Incluídas", plus: "Incluídas" },
@@ -43,94 +33,63 @@ const COMPARACAO: { recurso: string; free: string; plus: string }[] = [
   { recurso: "Conta e anúncios", free: "Sem conta, sem anúncio", plus: "Sem anúncio" },
 ];
 
-export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
-  voltar: () => void;
-  salvos: ItemGuardado[];
-  lidos: ItemGuardado[];
-  revisados: Record<string, string[]>;
-  aplicarSync: (m: PacoteSync) => void;
-}) {
-  const [perfil, setPerfil] = React.useState("");
-  const [codigo, setCodigo] = React.useState("");
-  const [recadoConta, setRecadoConta] = React.useState("");
-  const clerkLigado = chaveClerk() !== null;
-  React.useEffect(() => {
-    AsyncStorage.getItem("lexia:perfil").then((v) => { if (v) setPerfil(v); }).catch(() => {});
-  }, []);
-  const pacoteAtual = async (): Promise<PacoteSync> => {
-    const [hist, cart] = await AsyncStorage.multiGet(["lexia:estudo-historico", "lexia:estudo-cartoes"]);
-    return {
-      schema: 1, perfil, exportadoEm: new Date().toISOString(), salvos, lidos, revisados,
-      historico: hist[1] ? JSON.parse(hist[1]) : [],
-      cartoes: cart[1] ? JSON.parse(cart[1]) : [],
-    };
-  };
+export function Plano({ voltar }: { voltar: () => void }) {
   const [periodo, setPeriodo] = useState<(typeof PERIODOS)[number]["id"]>("1");
-  const [aviso, setAviso] = useState<null | "pix" | "cancelar">(null);
+  const [aviso, setAviso] = useState<null | "compra" | "cancelar">(null);
   const atual = PERIODOS.find((p) => p.id === periodo) ?? PERIODOS[0];
 
   return (
     <View style={estilosComuns.tela}>
       <Fundo />
       <View style={estilos.topbar}>
-        <Toque escala={0.97}
-          onPress={voltar}
-          accessibilityRole="button"
-          accessibilityLabel="Voltar"
-          style={[estilos.voltar]}     >
+        <Toque escala={0.97} onPress={voltar} accessibilityRole="button"
+          accessibilityLabel="Voltar" style={estilos.voltar}>
           <Icone nome="voltar" tamanho={18} cor={cores.tinta} espessura={2.4} />
         </Toque>
-        <Text style={estilos.migalha}>Plano · fase de teste</Text>
+        <Text style={estilos.migalha}>Plano Plus</Text>
       </View>
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagemOverlay}>
-        <View>
+        <Entrada indice={0}>
           <Text style={estilos.titulo}>O grátis é a lei.</Text>
           <View style={estilos.tituloLinha}>
             <Text style={estilos.titulo}>O Plus é a </Text>
             <Marca tamanho={32}>aprovação.</Marca>
           </View>
-        </View>
-        <Text style={estilos.subtitulo}>
-          Como o Plus deve ficar quando a cobrança ligar: fila do dia, trilha, simulado e IA de
-          estudo.
-        </Text>
-
-        <View style={estilos.teste}>
-          <Text style={estilos.testeTitulo}>Fase de teste — tudo liberado</Text>
-          <Text style={estilos.testeTexto}>
-            Hoje nenhuma função está trancada atrás do Plus e nada é cobrado. A separação Free/Plus
-            vem depois; esta tela é só a vitrine do que ela deve ser.
+          <Text style={estilos.subtitulo}>
+            Fila do dia, trilha pelo edital, simulado e IA de estudo — por cima da lei
+            completa e gratuita, nunca no lugar dela.
           </Text>
-        </View>
+        </Entrada>
 
-        <View style={estilos.precoLinha}>
-          <PopAoMudar chave={atual.id}>
-            <Text style={estilos.preco}>{atual.valor}</Text>
-          </PopAoMudar>
-          <Text style={estilos.precoPor}>{atual.por}</Text>
-        </View>
+        <Entrada indice={1}>
+          <View style={estilos.precoCartao}>
+            <Text style={estilos.precoParagrafo}>§</Text>
+            <Text style={estilos.precoRotulo}>LEXIA PLUS · VALORES PREVISTOS</Text>
+            <View style={estilos.precoLinha}>
+              <PopAoMudar chave={atual.id}>
+                <Text style={estilos.preco}>{atual.valor}</Text>
+              </PopAoMudar>
+              <Text style={estilos.precoPor}>{atual.por}</Text>
+            </View>
+            <Segmentos
+              valor={periodo}
+              aoTrocar={setPeriodo}
+              opcoes={PERIODOS.map((p) => ({ id: p.id, nome: p.nome, detalhe: p.detalhe }))}
+            />
+            <Toque escala={0.97} onPress={() => setAviso("compra")} accessibilityRole="button"
+              style={estilos.comprar}>
+              <Text style={estilos.comprarTexto}>Plus ainda não está à venda</Text>
+            </Toque>
+            <Text style={estilos.fino}>
+              Nada é cobrado hoje e nenhum recurso está trancado. Quando o Plus existir, a
+              compra de bem digital dentro da loja usa o sistema da própria loja,{" "}
+              <Text style={estilos.finoForte}>sem renovação automática</Text> escondida.
+            </Text>
+          </View>
+        </Entrada>
 
-        <Segmentos
-          valor={periodo}
-          aoTrocar={setPeriodo}
-          opcoes={PERIODOS.map((p) => ({ id: p.id, nome: p.nome, detalhe: p.detalhe }))}
-        />
-
-        <Toque escala={0.97}
-          onPress={() => setAviso("pix")}
-          accessibilityRole="button"
-          style={[estilos.pix]}     >
-          <Icone nome="pix" tamanho={19} cor="#f2f5fb" />
-          <Text style={estilos.pixTexto}>Plus ainda não está à venda</Text>
-        </Toque>
-        <Text style={estilos.fino}>
-          Valores ilustrativos — nesta fase nada é cobrado e nada está à venda.{"\n"}
-          Quando o Plus existir, a compra de bem digital dentro da loja usa o sistema
-          da própria loja, <Text style={estilos.finoForte}>sem renovação automática</Text> escondida.
-        </Text>
-
-        <SecHead titulo="Free × Plus" meta="como deve ficar depois" />
+        <SecHead titulo="Free × Plus" meta="como fica quando o Plus existir" />
         <View style={estilos.comparacao}>
           <View style={[estilos.comparacaoLinha, estilos.comparacaoCabeca]}>
             <Text style={[estilos.comparacaoColuna, estilos.comparacaoCabecaTexto]}>Free</Text>
@@ -140,186 +99,113 @@ export function Plano({ voltar, salvos, lidos, revisados, aplicarSync }: {
           </View>
           {COMPARACAO.map((linha, i) => (
             <Entrada key={linha.recurso} indice={i} distancia={8}>
-            <View
-              style={[estilos.comparacaoItem, i < COMPARACAO.length - 1 && estilos.divisor]}
-            >
-              <Text style={estilos.comparacaoRecurso}>{linha.recurso}</Text>
-              <View style={estilos.comparacaoLinha}>
-                <Text style={estilos.comparacaoColuna}>{linha.free}</Text>
-                <Text style={estilos.comparacaoColuna}>{linha.plus}</Text>
+              <View style={[estilos.comparacaoItem, i < COMPARACAO.length - 1 && estilos.divisor]}>
+                <Text style={estilos.comparacaoRecurso}>{linha.recurso}</Text>
+                <View style={estilos.comparacaoLinha}>
+                  <Text style={estilos.comparacaoColuna}>{linha.free}</Text>
+                  <Text style={estilos.comparacaoColuna}>{linha.plus}</Text>
+                </View>
               </View>
-            </View>
             </Entrada>
           ))}
         </View>
 
         <View style={estilos.cota}>
           <View style={estilos.cotaLinha}>
-            <Text style={estilos.cotaRotulo}>IA nesta fase de teste</Text>
-            <Text style={estilos.cotaValor}>Sem limite</Text>
+            <Text style={estilos.cotaRotulo}>IA hoje</Text>
+            <Text style={estilos.cotaValor}>Sem limite de plano</Text>
           </View>
           <View style={estilos.cotaLinha}>
-            <Text style={estilos.cotaRotulo}>Quando ligar · Free 20/dia, Plus 1.000/mês</Text>
-            <Text style={estilos.cotaValor}>ainda não ligada</Text>
+            <Text style={estilos.cotaRotulo}>Quando a cota ligar</Text>
+            <Text style={estilos.cotaValor}>Free 20/dia · Plus 1.000/mês</Text>
           </View>
           <Text style={estilos.cotaNota}>
-            Hoje a IA ainda não está ligada, então nada consome. Quando ligar, só consome ao gerar
-            resposta com fonte — ler, buscar e abrir a fonte não consomem.
+            Só consome ao gerar resposta com fonte — ler, buscar e abrir a fonte não consomem.
+            O saldo aparece só aqui e na folha da IA.
           </Text>
         </View>
 
         <View style={estilos.cancelar}>
           <Text style={estilos.cancelarTitulo}>Cancelar em 2 toques</Text>
-          <Toque escala={0.97}
-            onPress={() => setAviso("cancelar")}
-            accessibilityRole="button"
-            style={[estilos.botaoPerigo]}       >
+          <Text style={estilos.cancelarTexto}>
+            Quando houver Plus ativo, o cancelamento fica aqui, sem letra miúda e sem
+            prender seus salvos: a lei e a biblioteca continuam suas no Free.
+          </Text>
+          <Toque escala={0.97} onPress={() => setAviso("cancelar")} accessibilityRole="button"
+            style={estilos.botaoPerigo}>
             <Text style={estilos.botaoPerigoTexto}>Cancelar o Plus</Text>
           </Toque>
-        </View>
-
-        <SecHead titulo="Conta e sincronização" />
-        <View style={estilos.teste}>
-          <Text style={estilos.testeTitulo}>{perfil ? `Perfil local: ${perfil}` : "Sem conta, tudo no aparelho"}</Text>
-          <Text style={estilos.testeTexto}>
-            Salvos, lidos, revisões e estudo ficam neste aparelho. Para trocar de aparelho,
-            gere o código de sincronização aqui e cole no outro: a importação mescla sem apagar
-            nada. Conta de verdade {clerkLigado ? "pelo Clerk: Google ou código por e-mail abaixo, sincronizando no Supabase" : "entra quando a chave do Clerk for configurada"}.
-          </Text>
-          {clerkLigado ? <ContaClerk pacoteAtual={pacoteAtual} aplicarSync={aplicarSync} /> : null}
-          <TextInput
-            style={estilos.campoConta}
-            value={perfil}
-            onChangeText={(v) => { setPerfil(v); AsyncStorage.setItem("lexia:perfil", v).catch(() => {}); }}
-            placeholder="Seu nome (perfil local)"
-            placeholderTextColor={cores.tinta3}
-            underlineColorAndroid="transparent"
-            accessibilityLabel="Nome do perfil local"
-          />
-          <Toque escala={0.97}
-            onPress={async () => { setCodigo(exportarCodigo(await pacoteAtual())); setRecadoConta("Código gerado. Copie e guarde: ele carrega seus dados."); }}
-            accessibilityRole="button"
-            style={[estilos.botaoConta]}       >
-            <Text style={estilos.botaoContaTexto}>Gerar código de sincronização</Text>
-          </Toque>
-          <TextInput
-            style={[estilos.campoConta, { minHeight: 72 }]}
-            value={codigo}
-            onChangeText={setCodigo}
-            placeholder="Cole aqui o código do outro aparelho"
-            placeholderTextColor={cores.tinta3}
-            underlineColorAndroid="transparent"
-            multiline
-            accessibilityLabel="Código de sincronização"
-          />
-          <Toque escala={0.97}
-            onPress={async () => {
-              try {
-                const importado = lerCodigo(codigo);
-                const mesclado = mesclar(await pacoteAtual(), importado);
-                aplicarSync(mesclado);
-                await AsyncStorage.multiSet([
-                  ["lexia:estudo-historico", JSON.stringify(mesclado.historico)],
-                  ["lexia:estudo-cartoes", JSON.stringify(mesclado.cartoes)],
-                ]);
-                setRecadoConta(`Importado e mesclado: ${mesclado.salvos.length} salvos, ${mesclado.lidos.length} lidos, ${mesclado.historico.length} respostas de estudo.`);
-              } catch (e) {
-                setRecadoConta(e instanceof Error ? e.message : "Código inválido. Nada foi alterado.");
-              }
-            }}
-            accessibilityRole="button"
-            style={[estilos.botaoConta]}       >
-            <Text style={estilos.botaoContaTexto}>Importar e mesclar</Text>
-          </Toque>
-          {recadoConta ? <Text style={estilos.testeTexto}>{recadoConta}</Text> : null}
-        </View>
-
-        <SecHead titulo="Privacidade e seus dados" />
-        <View style={estilos.teste}>
-          <Text style={estilos.testeTitulo}>Sem conta, nada sai do aparelho</Text>
-          <Text style={estilos.testeTexto}>
-            A Lexia pede só internet. A IA pede permissão antes de enviar qualquer pergunta
-            a um provedor externo; você pode revogar ou permitir de novo aqui embaixo, a
-            qualquer momento, e denunciar uma resposta na folha da IA.
-            Excluir a conta fica logo acima, quando você está logado. A Lexia mostra a lei
-            oficial para estudo; não é aconselhamento jurídico.
-          </Text>
-          <ControleConsentimentoIA />
-          <BotaoPrivacidade rotulo="Ler privacidade, termos e aviso jurídico" />
         </View>
       </ScrollView>
 
       <Folha aberta={aviso !== null} aoFechar={() => setAviso(null)}>
-          <Text style={estilos.folhaTitulo}>
-            {aviso === "pix" ? "Plus ainda não está à venda" : "Nada para cancelar nesta fase"}
-          </Text>
-          <Text style={estilos.folhaTexto}>
-            {aviso === "pix"
-              ? `Nesta fase de teste tudo está liberado sem pagar e nenhum valor é cobrado. Quando o Plus existir, bem digital vendido dentro da App Store ou da Play Store usa a compra da própria loja — a Lexia não vende por fora dentro do app. Valores ilustrativos.`
-              : "Nesta fase de teste não há Plus ativo nem cobrança: tudo está liberado e não há nada para cancelar. Quando o Plus existir, o cancelamento fica aqui, em 2 toques, sem letra miúda."}
-          </Text>
-          <Toque escala={0.97}
-            onPress={() => setAviso(null)}
-            accessibilityRole="button"
-            style={[estilos.botaoMarinho]}       >
-            <Text style={estilos.botaoMarinhoTexto}>Entendi</Text>
-          </Toque>
+        <Text style={estilos.folhaTitulo}>
+          {aviso === "compra" ? "Plus ainda não está à venda" : "Nada para cancelar"}
+        </Text>
+        <Text style={estilos.folhaTexto}>
+          {aviso === "compra"
+            ? "Hoje nenhum valor é cobrado e nenhum recurso está trancado atrás do Plus. Quando ele existir, bem digital vendido dentro da App Store ou da Play Store usa a compra da própria loja — a Lexia não vende por fora dentro do app. Valores previstos, sujeitos a mudança."
+            : "Não há Plus ativo nem cobrança: não há nada para cancelar. Quando o Plus existir, o cancelamento fica aqui, em 2 toques, sem letra miúda."}
+        </Text>
+        <Toque escala={0.97} onPress={() => setAviso(null)} accessibilityRole="button"
+          style={estilos.botaoMarinho}>
+          <Text style={estilos.botaoMarinhoTexto}>Entendi</Text>
+        </Toque>
       </Folha>
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  campoConta: {
-    marginTop: 12, paddingHorizontal: 14, paddingVertical: 10, borderRadius: raios.medio,
-    backgroundColor: cores.vidroForte, borderWidth: 1, borderColor: cores.vidroBorda,
-    fontFamily: fontes.interface, fontSize: 13, color: cores.tinta,
-  },
-  botaoConta: {
-    marginTop: 12, minHeight: 48, alignItems: "center", justifyContent: "center",
-    borderRadius: raios.medio, backgroundColor: cores.marinho,
-  },
-  botaoContaTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: "#f2f5fb" },
   topbar: {
-    flexDirection: "row", alignItems: "center", gap: 12, minHeight: 65,
-    paddingHorizontal: 16, paddingVertical: 8,
-    backgroundColor: cores.vidro,
-    borderBottomWidth: 1, borderBottomColor: cores.vidroBorda,
+    flexDirection: "row", alignItems: "center", gap: 12, minHeight: 64,
+    paddingHorizontal: 20, paddingVertical: 8,
+    backgroundColor: cores.superficie,
+    borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   voltar: {
     width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center",
-    borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
+    borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.superficie,
   },
   migalha: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta, flex: 1 },
   titulo: {
-    fontFamily: fontes.interfaceForte, fontSize: 32, lineHeight: 36,
-    letterSpacing: -1, color: cores.tinta, marginTop: 8,
+    fontFamily: fontes.interfaceForte, fontSize: 32, lineHeight: 37,
+    letterSpacing: -1, color: cores.tinta, marginTop: 20,
   },
-  tituloLinha: { flexDirection: "row", alignItems: "flex-end", flexWrap: "wrap" },
-  subtitulo: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 24, color: cores.tinta2, marginTop: 12 },
-  teste: {
-    marginTop: 16, padding: 16, borderRadius: raios.cartao,
-    backgroundColor: "rgba(184,145,47,0.12)", borderWidth: 1,
-    borderColor: "rgba(184,145,47,0.52)", ...sombraCartao,
+  tituloLinha: { flexDirection: "row", alignItems: "flex-end", flexWrap: "wrap", marginTop: -16 },
+  subtitulo: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 23, color: cores.tinta2, marginTop: 12 },
+  precoCartao: {
+    marginTop: 20, padding: 20, borderRadius: raios.grande, overflow: "hidden",
+    backgroundColor: cores.marinho, ...sombraCartao,
   },
-  testeTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
-  testeTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 3 },
-  precoLinha: { flexDirection: "row", alignItems: "baseline", gap: 10, marginTop: 24 },
-  preco: { fontFamily: fontes.interfaceForte, fontSize: 42, letterSpacing: -1.3, color: cores.tinta },
-  precoPor: { fontFamily: fontes.interface, fontSize: 14, color: cores.tinta2 },
-  pix: {
-    flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 9,
-    minHeight: 56, marginTop: 16, borderRadius: raios.medio, backgroundColor: cores.marinho,
+  precoParagrafo: {
+    position: "absolute", right: -18, top: -52,
+    fontFamily: fontes.lei, fontSize: 170, lineHeight: 170,
+    color: "rgba(247,242,230,0.10)",
   },
-  pixTexto: { fontFamily: fontes.interfaceForte, fontSize: 15, color: "#f2f5fb" },
+  precoRotulo: {
+    fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 1,
+    color: cores.douradoClaro,
+  },
+  precoLinha: { flexDirection: "row", alignItems: "baseline", gap: 10, marginTop: 10 },
+  preco: {
+    fontFamily: fontes.interfaceForte, fontSize: 44, letterSpacing: -1.4,
+    color: "#f7f2e6", ...tabular,
+  },
+  precoPor: { fontFamily: fontes.interface, fontSize: 14, color: cores.sobreMarinho2 },
+  comprar: {
+    minHeight: 56, marginTop: 16, borderRadius: raios.medio,
+    alignItems: "center", justifyContent: "center", backgroundColor: cores.dourado,
+  },
+  comprarTexto: { fontFamily: fontes.interfaceForte, fontSize: 15, color: "#241a05" },
   fino: {
     fontFamily: fontes.interface, fontSize: 13, lineHeight: 20,
-    color: cores.tinta2, textAlign: "center", marginTop: 12,
+    color: cores.sobreMarinho2, marginTop: 14,
   },
-  finoForte: { fontFamily: fontes.interfaceNegrito, color: cores.tinta },
+  finoForte: { fontFamily: fontes.interfaceNegrito, color: cores.sobreMarinho },
   comparacao: {
-    backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda,
-    borderRadius: raios.cartao, paddingHorizontal: 16, paddingVertical: 8, ...sombraCartao,
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
+    borderRadius: raios.cartao, paddingHorizontal: 16, paddingVertical: 4, ...sombraCartao,
   },
   comparacaoCabeca: { borderBottomWidth: 1, borderBottomColor: cores.linha, paddingVertical: 12 },
   comparacaoCabecaTexto: { fontFamily: fontes.interfaceForte, fontSize: 15, color: cores.tinta },
@@ -330,17 +216,18 @@ const estilos = StyleSheet.create({
   comparacaoColuna: {
     flex: 1, fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2,
   },
-  cota: { marginTop: 16, paddingTop: 12, borderTopWidth: 1, borderTopColor: cores.linha },
-  cotaLinha: { flexDirection: "row", justifyContent: "space-between", gap: 12, paddingVertical: 3 },
+  cota: { marginTop: 20, paddingTop: 16, borderTopWidth: 1, borderTopColor: cores.linha },
+  cotaLinha: { flexDirection: "row", justifyContent: "space-between", gap: 12, paddingVertical: 4 },
   cotaRotulo: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, flex: 1 },
-  cotaValor: { fontFamily: fontes.interfaceMedia, fontSize: 13, color: cores.tinta },
-  cotaNota: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 21, color: cores.tinta2, marginTop: 10 },
-  cancelar: { marginTop: 32, paddingTop: 20, borderTopWidth: 2, borderTopColor: cores.tinta },
-  cancelarTitulo: { fontFamily: fontes.interfaceForte, fontSize: 20, letterSpacing: -0.3, color: cores.tinta },
+  cotaValor: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta, ...tabular },
+  cotaNota: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 8 },
+  cancelar: { marginTop: 28, paddingTop: 20, borderTopWidth: 1, borderTopColor: cores.linha },
+  cancelarTitulo: { fontFamily: fontes.interfaceForte, fontSize: 19, letterSpacing: -0.4, color: cores.tinta },
+  cancelarTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 21, color: cores.tinta2, marginTop: 6 },
   botaoPerigo: {
     alignSelf: "flex-start", minHeight: 52, justifyContent: "center", marginTop: 16,
     paddingHorizontal: 20, borderRadius: raios.medio,
-    borderWidth: 1, borderColor: "rgba(179,55,47,0.55)", backgroundColor: "rgba(179,55,47,0.07)",
+    borderWidth: 1, borderColor: "rgba(179,55,47,0.55)", backgroundColor: cores.vermelhoFundo,
   },
   botaoPerigoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.vermelho },
   folhaTitulo: { fontFamily: fontes.interfaceForte, fontSize: 20, letterSpacing: -0.4, color: cores.tinta },

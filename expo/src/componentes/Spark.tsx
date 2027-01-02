@@ -25,8 +25,7 @@ export interface ContextoSpark {
 
 // Spark violeta flutuante contextual em todas as telas (violeta só IA):
 // folha "Perguntar à IA" com contexto, sugestões e compositor. Fase de
-// teste (2027-01-01): sem limite e sem trava de plano — o aviso discreto
-// fica só aqui (e na tela do plano). Backend etapa 2: responde a partir
+// sem trava de plano — o aviso discreto fica só aqui (e no plano). Backend etapa 2: responde a partir
 // dos artigos do pacote com fonte clicável (resposta local extrativa,
 // sem custo/chave); IA generativa externa entra pelo ENDPOINT_IA de
 // logica/ia.ts quando o Andre escolher provedor.
@@ -235,7 +234,7 @@ export function Spark({
                   Perguntas de análise podem ser enviadas a um provedor de IA terceiro, só com a
                   pergunta minimizada (sem e-mail, documento, telefone ou segredo) e trechos de
                   lei pública. Sem permissão, a Lexia responde só no aparelho, a partir do texto
-                  da lei. Você pode revogar ou permitir de novo depois em Plano, na seção Privacidade e seus dados.
+                  da lei. Você pode revogar ou permitir de novo depois no Perfil, na seção Privacidade e seus dados.
                 </Text>
                 <Toque escala={0.97} accessibilityRole="button" style={estilos.consentimentoBotao}
                   onPress={() => {
@@ -289,9 +288,9 @@ export function Spark({
             </View>
 
             <Text style={estilos.cota}>
-              Fase de teste: sem limite e sem trava de plano. Situação simples responde
-              no aparelho; análise usa a IA com fonte, com a sua permissão, e qualquer
-              falha volta ao local. Informação de estudo, não aconselhamento jurídico.
+              Situação simples responde no aparelho; análise usa a IA com fonte, com a
+              sua permissão, e qualquer falha volta ao local. Informação de estudo, não
+              aconselhamento jurídico.
             </Text>
           </ScrollView>
         </>
@@ -320,7 +319,7 @@ const estilos = StyleSheet.create({
   titulo: { fontFamily: fontes.interfaceForte, fontSize: 20, letterSpacing: -0.4, color: cores.tinta },
   contexto: {
     marginTop: 16, borderRadius: raios.medio, paddingVertical: 12, paddingHorizontal: 16,
-    backgroundColor: "rgba(112,71,232,0.10)", borderWidth: 1, borderColor: "rgba(112,71,232,0.24)",
+    backgroundColor: cores.superficie2, borderWidth: 1, borderColor: cores.linha,
   },
   contextoRotulo: {
     fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.7,
@@ -330,11 +329,11 @@ const estilos = StyleSheet.create({
   contextoDetalhe: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 2 },
   sugestoes: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 },
   sugestao: {
-    minHeight: 44, justifyContent: "center", paddingHorizontal: 14, paddingVertical: 8,
+    minHeight: 48, justifyContent: "center", paddingHorizontal: 14, paddingVertical: 8,
     borderRadius: raios.pilula, backgroundColor: cores.superficie,
-    borderWidth: 1, borderColor: "rgba(112,71,232,0.55)",
+    borderWidth: 1, borderColor: cores.linha,
   },
-  sugestaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, lineHeight: 18, color: cores.ia },
+  sugestaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, lineHeight: 18, color: cores.tinta },
   msgUsuario: {
     alignSelf: "flex-end", maxWidth: "88%", backgroundColor: cores.marinho,
     borderRadius: raios.medio, borderBottomRightRadius: 6, paddingVertical: 10, paddingHorizontal: 14,
@@ -342,12 +341,12 @@ const estilos = StyleSheet.create({
   msgUsuarioTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: "#f2f5fb" },
   msgResposta: {
     borderRadius: raios.medio, padding: 16,
-    backgroundColor: cores.iaFundo, borderWidth: 1, borderColor: "rgba(112,71,232,0.28)",
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
   },
   msgRespostaCabeca: { fontFamily: fontes.interfaceForte, fontSize: 12, letterSpacing: 0.4, textTransform: "uppercase", color: cores.ia },
   msgRespostaTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta, marginTop: 6 },
   fontes: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
-  fonteChip: { minHeight: 48, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula, backgroundColor: cores.superficie, borderWidth: 1, borderColor: "rgba(112,71,232,0.45)" },
+  fonteChip: { minHeight: 48, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula, backgroundColor: cores.iaFundo, borderWidth: 1, borderColor: cores.linha },
   fonteChipTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.ia },
   compositor: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16 },
   campoCaixa: { flex: 1, minWidth: 0, position: "relative" },
@@ -365,7 +364,7 @@ const estilos = StyleSheet.create({
   denunciaNota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 8 },
   consentimento: {
     marginTop: 16, padding: 16, borderRadius: raios.medio,
-    backgroundColor: cores.superficie, borderWidth: 1, borderColor: "rgba(112,71,232,0.45)",
+    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
   },
   consentimentoTitulo: { fontFamily: fontes.interfaceForte, fontSize: 15, color: cores.tinta },
   consentimentoTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 6 },

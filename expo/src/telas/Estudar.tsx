@@ -22,8 +22,7 @@ import {
 
 // Estudar (protótipo Plus): objetivo OAB 1ª fase, números, "Hoje, numa
 // fila só", Mapa livre, Lei seca ativa, Discursiva, Simulado, pontos
-// fracos e cartão da fase de teste. Decisão do Andre (2027-01-01): tudo
-// liberado no teste, nada trancado atrás do Plus. Fila de revisão e
+// fracos e cartão do plano. Nada trancado atrás do Plus hoje. Fila de revisão e
 // questões ligadas a artigos reais funcionam; o que ainda não existe
 // (trilha pelo edital, IA/discursiva) é estado honesto nomeado, sem
 // inventar IA funcional nem progresso falso.
@@ -254,8 +253,8 @@ export function Estudar({
           </View>
         </View>
         <Text style={estilos.notaHonesta}>
-          Data da prova e trilha pelo edital ainda não entraram; as revisões acima são as suas, de
-          verdade. Nesta fase de teste, tudo que existe está liberado.
+          Data da prova e trilha pelo edital ainda não entraram; as revisões acima são as
+          suas, de verdade.
         </Text>
 
         <Segmentos
@@ -270,8 +269,7 @@ export function Estudar({
             <View style={estilos.filaVazia}>
               <Text style={estilos.filaTitulo}>Nada vencido hoje.</Text>
               <Text style={estilos.filaMeta}>
-                Salve ou leia um artigo e ele entra na fila de revisão — liberada por completo nesta
-                fase de teste.
+                Salve ou leia um artigo e ele entra na fila de revisão espaçada.
               </Text>
               <Toque escala={0.97}
                 onPress={() => irPara("leis")}
@@ -330,7 +328,7 @@ export function Estudar({
             {
               titulo: "Lei seca ativa · CDC, arts. 42 a 49",
               meta: "Texto oficial + questões ligadas",
-              tag: "liberado",
+              tag: "começar",
               acao: () => leiCDC && abrirArtigo(leiCDC.id, indiceDoNumero(leiCDC.id, "42")),
             },
             {
@@ -468,21 +466,21 @@ export function Estudar({
           </Grupo>
         )}
 
-        <SecHead titulo="Fase de teste" />
+        <SecHead titulo="Plano Plus" />
         <Toque escala={0.97}
           onPress={abrirPlano}
           accessibilityRole="button"
-          accessibilityLabel="Fase de teste, tudo liberado. Ver como o plano deve ficar depois"
+          accessibilityLabel="Ver o plano Plus"
           style={[estilos.plusCard]}     >
           <View style={{ flex: 1, minWidth: 0 }}>
-            <Text style={estilos.plusTitulo}>Tudo liberado nesta fase de teste.</Text>
+            <Text style={estilos.plusTitulo}>Estudo completo, sem trava hoje.</Text>
             <Text style={estilos.plusMeta}>
-              O Plus (fila, trilha, simulado e IA de estudo) vem depois; por enquanto, use tudo.
+              Fila, trilha, simulado e IA de estudo: o que o Plus acrescenta quando existir.
             </Text>
           </View>
           <View style={{ alignItems: "flex-end", minWidth: 88 }}>
-            <Text style={estilos.plusPreco}>Grátis</Text>
-            <Text style={estilos.plusMeta}>nesta fase</Text>
+            <Text style={estilos.plusPreco}>Plus</Text>
+            <Text style={estilos.plusMeta}>ainda não à venda</Text>
           </View>
         </Toque>
       </ScrollView>
@@ -636,8 +634,8 @@ function Simulado({
                 }}
               />
               <Text style={estilos.notaHonesta}>
-                Questões autorais da Lexia ligadas a artigos reais do pacote, liberadas nesta
-                fase de teste. Erros viram revisão espaçada e ponto fraco.
+                Questões autorais da Lexia ligadas a artigos reais do pacote. Erros viram
+                revisão espaçada e ponto fraco.
               </Text>
             </View>
           ) : (
@@ -679,7 +677,7 @@ const estilos = StyleSheet.create({
   },
   numeroBloco: { flex: 1, minWidth: 0 },
   numeroDivisor: { borderLeftWidth: 1, borderLeftColor: cores.linha, paddingLeft: 16 },
-  numero: { fontFamily: fontes.interfaceForte, fontSize: 30, letterSpacing: -0.9, color: cores.tinta },
+  numero: { fontFamily: fontes.interfaceForte, fontSize: 30, letterSpacing: -0.9, color: cores.tinta, fontVariant: ["tabular-nums"] },
   numeroRotulo: { fontFamily: fontes.interfaceMedia, fontSize: 12, lineHeight: 16, color: cores.tinta2, marginTop: 6 },
   notaHonesta: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 10 },
   objetivos: { flexDirection: "row", gap: 8, marginTop: 16 },
@@ -712,7 +710,7 @@ const estilos = StyleSheet.create({
     textTransform: "uppercase", color: cores.tinta3,
   },
   botaoMarinho: {
-    alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginTop: 12,
+    alignSelf: "flex-start", minHeight: 48, justifyContent: "center", marginTop: 12,
     paddingHorizontal: 16, borderRadius: raios.pilula, backgroundColor: cores.marinho,
   },
   botaoMarinhoGrande: {
@@ -795,8 +793,8 @@ const estilos = StyleSheet.create({
   },
   plusCard: {
     flexDirection: "row", gap: 16, alignItems: "flex-start", minHeight: 76, padding: 16,
-    borderRadius: raios.cartao, backgroundColor: "rgba(184,145,47,0.12)",
-    borderWidth: 1, borderColor: "rgba(184,145,47,0.52)", ...sombraCartao,
+    borderRadius: raios.cartao, backgroundColor: cores.marcaSuave,
+    borderWidth: 1, borderColor: cores.douradoClaro, ...sombraCartao,
   },
   plusTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   plusMeta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 3 },
@@ -826,7 +824,7 @@ const estilos = StyleSheet.create({
   migalha: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta, flex: 1 },
   simMeta: { flexDirection: "row", alignItems: "center", gap: 16, marginTop: 14, marginBottom: 16 },
   cronometro: {
-    fontFamily: fontes.interfaceForte, fontSize: 28, letterSpacing: -0.6,
+    fontFamily: fontes.interfaceForte, fontSize: 28, letterSpacing: -0.6, fontVariant: ["tabular-nums"],
     color: cores.tinta, minWidth: 66,
   },
   simProgresso: { flex: 1, flexDirection: "row", gap: 4 },

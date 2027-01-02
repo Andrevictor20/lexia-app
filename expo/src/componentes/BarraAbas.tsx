@@ -75,7 +75,7 @@ export function BarraAbas({
             >
               <PopAoMudar chave={selecionada}>
               <View>
-                <Icone nome={aba.id} tamanho={21} cor={selecionada ? "#f2f5fb" : cores.tinta2} />
+                <Icone nome={aba.id} tamanho={21} cor={selecionada ? cores.marinho : cores.tinta3} />
                 {aba.id === "estudar" && revisoesPendentes > 0 && (
                   <View style={estilos.contador}>
                     <PopAoMudar chave={revisoesPendentes}>
@@ -102,15 +102,18 @@ const estilos = StyleSheet.create({
     ...sombraFlutuante,
   },
   indicador: {
+    // Wash marinho claro deslizando (0.6.0): a pílula marinho cheia
+    // pesava e competia com o spark; ativa se lê por tinta + wash.
     position: "absolute", top: 6, bottom: 6, left: 6,
-    borderRadius: raios.pilula, backgroundColor: cores.marinho,
+    borderRadius: raios.pilula, backgroundColor: cores.superficie2,
+    borderWidth: 1, borderColor: cores.linha,
   },
   aba: {
-    flex: 1, minHeight: 56, alignItems: "center", justifyContent: "center", gap: 2,
+    flex: 1, minHeight: 54, alignItems: "center", justifyContent: "center", gap: 2,
     paddingVertical: 8, paddingHorizontal: 2, borderRadius: raios.pilula,
   },
-  nome: { fontFamily: fontes.interfaceNegrito, fontSize: 12, color: cores.tinta2 },
-  nomeAtivo: { color: "#f2f5fb" },
+  nome: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta3 },
+  nomeAtivo: { fontFamily: fontes.interfaceForte, color: cores.marinho },
   contador: {
     position: "absolute", top: -5, right: -11, minWidth: 16, height: 16, paddingHorizontal: 4,
     borderRadius: 99, backgroundColor: cores.ambar, alignItems: "center", justifyContent: "center",

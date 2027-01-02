@@ -24,6 +24,7 @@ export type AbrirArtigo = (leiId: string, indice?: number, termos?: string[]) =>
 export type ItemPilha =
   | { tipo: "leitor"; leiId: string; indice?: number; origem: Aba }
   | { tipo: "plano"; origem: Aba }
+  | { tipo: "perfil"; origem: Aba }
   | { tipo: "login-folha"; origem: Aba }
   | { tipo: "spark" }
   | { tipo: "folha"; id: string };
@@ -86,6 +87,14 @@ export function abrirLeitor(estado: EstadoNav, leiId: string, indice?: number): 
 
 export function abrirPlano(estado: EstadoNav): EstadoNav {
   return empilhar(estado, { tipo: "plano", origem: estado.aba });
+}
+
+// Perfil é a porta da conta (0.6.0, bug relatado pelo Andre): tocar
+// em Conta abre a página de perfil empilhada sobre a aba de origem —
+// nunca a tela de login. Sem conta, o perfil mostra o estado honesto
+// e o caminho de entrar dentro dele; voltar desempilha para a origem.
+export function abrirPerfil(estado: EstadoNav): EstadoNav {
+  return empilhar(estado, { tipo: "perfil", origem: estado.aba });
 }
 
 export function abrirLoginFolha(estado: EstadoNav): EstadoNav {

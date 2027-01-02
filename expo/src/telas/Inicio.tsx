@@ -65,8 +65,7 @@ export function Inicio({
   revisoesPendentes,
   abrirArtigo,
   irPara,
-  abrirPlano,
-  abrirLogin,
+  abrirPerfil,
   logado,
   registroAtualizacao,
 }: {
@@ -75,8 +74,7 @@ export function Inicio({
   revisoesPendentes: number;
   abrirArtigo: AbrirArtigo;
   irPara: (a: Aba) => void;
-  abrirPlano: () => void;
-  abrirLogin: () => void;
+  abrirPerfil: () => void;
   logado?: boolean;
   registroAtualizacao?: RegistroAtualizacao | null;
 }) {
@@ -112,7 +110,7 @@ export function Inicio({
   return (
     <View style={estilosComuns.tela}>
       <Fundo />
-      <Cabecalho marca aoAbrirPlano={abrirPlano} aoAbrirLogin={abrirLogin} loginRotulo={logado ? "Conta" : "Entrar"} />
+      <Cabecalho marca aoAbrirPerfil={abrirPerfil} perfilRotulo={logado ? "Conta" : "Entrar"} />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagem} keyboardShouldPersistTaps="handled" removeClippedSubviews>
         <Entrada indice={0}>
         <View style={estilos.tituloCaixa}>
@@ -415,7 +413,7 @@ export function Inicio({
             </Grupo>
 
             <Text style={estilos.nota}>
-              Textos de artigos reais, conferidos no Planalto. Nesta fase de teste, tudo liberado.
+              Textos de artigos reais, conferidos no Planalto, para ler e estudar offline.
             </Text>
           </>
         )}
@@ -475,7 +473,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
   },
   hojeNumero: {
-    fontFamily: fontes.interfaceForte, fontSize: 32, letterSpacing: -1,
+    fontFamily: fontes.interfaceForte, fontSize: 32, letterSpacing: -1, fontVariant: ["tabular-nums"],
     color: cores.ambar, minWidth: 44,
   },
   hojeTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
@@ -483,7 +481,7 @@ const estilos = StyleSheet.create({
   situacoes: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
   situacaoCaixa: { flexBasis: "47%", flexGrow: 1 },
   situacao: {
-    flex: 1, minHeight: 128, padding: 18, borderRadius: raios.cartao,
+    flex: 1, minHeight: 116, padding: 16, borderRadius: raios.cartao,
     backgroundColor: cores.vidro, borderWidth: 1, borderColor: cores.vidroBorda, ...sombraCartao,
   },
   situacaoTexto: { fontFamily: fontes.interfaceMedia, fontSize: 15, lineHeight: 20, color: cores.tinta, minHeight: 60 },

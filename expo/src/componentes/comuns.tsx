@@ -23,15 +23,13 @@ export function Fundo() {
 export function Cabecalho({
   nome,
   marca,
-  aoAbrirPlano,
-  aoAbrirLogin,
-  loginRotulo = "Entrar",
+  aoAbrirPerfil,
+  perfilRotulo = "Entrar",
 }: {
   nome?: string;
   marca?: boolean;
-  aoAbrirPlano?: () => void;
-  aoAbrirLogin?: () => void;
-  loginRotulo?: string;
+  aoAbrirPerfil?: () => void;
+  perfilRotulo?: string;
 }) {
   return (
     <View style={estilos.appbar}>
@@ -42,35 +40,34 @@ export function Cabecalho({
       ) : (
         <Text style={estilos.nomeTela}>{nome}</Text>
       )}
-      <View style={estilos.appbarAcoes}>
-        {aoAbrirPlano && (
-          // Fase de teste (decisão do Andre, 2027-01-01): tudo liberado,
-          // nada trancado atrás do Plus. O selo diz o estado real (P5) e
-          // leva à vitrine do plano, sem fingir cobrança.
-          <Toque
-            onPress={aoAbrirPlano}
-            accessibilityRole="button"
-            accessibilityLabel="Fase de teste, tudo liberado. Ver o plano"
-            style={estilos.plusTag}
-          >
-            <Text style={estilos.plusTagTexto}>TESTE · TUDO LIBERADO</Text>
-          </Toque>
-        )}
-        {aoAbrirLogin && (
-          // Login achável em 1 toque (teste no aparelho, 2027-01-01:
-          // "faltou a tela de login pra eu testar"). Conta é opcional:
-          // sem ela, tudo segue liberado no aparelho.
-          <Toque
-            onPress={aoAbrirLogin}
-            accessibilityRole="button"
-            accessibilityLabel={loginRotulo === "Conta" ? "Abrir conta" : "Entrar na conta"}
-            style={estilos.entrarTag}
-          >
-            <Text style={estilos.entrarTagTexto}>{loginRotulo}</Text>
-          </Toque>
-        )}
-      </View>
+      {aoAbrirPerfil && (
+        // Uma porta só para a conta (0.6.0): o perfil. Sem selo no
+        // cabeçalho e sem segunda porta para o plano aqui —
+        // o plano mora dentro do perfil e no Estudar.
+        <Toque
+          onPress={aoAbrirPerfil}
+          accessibilityRole="button"
+          accessibilityLabel={perfilRotulo === "Conta" ? "Abrir seu perfil" : "Entrar e ver seu perfil"}
+          style={estilos.perfilTag}
+        >
+          <View style={estilos.perfilAvatar}>
+            <Text style={estilos.perfilAvatarTexto}>§</Text>
+          </View>
+          <Text style={estilos.perfilTagTexto}>{perfilRotulo}</Text>
+        </Toque>
+      )}
     </View>
+  );
+}
+
+// Herói de tela (P8): título forte + linha de contexto curta, o mesmo
+// ritmo em Leis/Estudar/Salvos/Perfil — fim da hierarquia inconsistente.
+export function TituloTela({ titulo, contexto }: { titulo: string; contexto?: string }) {
+  return (
+    <Entrada indice={0}>
+      <Text style={estilos.tituloTela}>{titulo}</Text>
+      {!!contexto && <Text style={estilos.tituloContexto}>{contexto}</Text>}
+    </Entrada>
   );
 }
 
@@ -330,19 +327,38 @@ export function EstadoVazio({
   texto,
   acao,
   aoAgir,
+  icone = "salvos",
+  passos,
 }: {
   titulo: string;
   texto: string;
   acao?: string;
   aoAgir?: () => void;
+  icone?: string;
+  passos?: string[];
 }) {
   return (
     <Entrada>
     <View style={estilos.vazio}>
+      <View style={estilos.vazioIcone}>
+        <Icone nome={icone} tamanho={22} cor={cores.marinho} />
+      </View>
       <Text style={estilos.vazioTitulo}>{titulo}</Text>
       <Text style={estilos.vazioTexto}>{texto}</Text>
+      {!!passos?.length && (
+        <View style={estilos.vazioPassos}>
+          {passos.map((passo, i) => (
+            <View key={passo} style={estilos.vazioPasso}>
+              <View style={estilos.vazioPassoNumero}>
+                <Text style={estilos.vazioPassoNumeroTexto}>{i + 1}</Text>
+              </View>
+              <Text style={estilos.vazioPassoTexto}>{passo}</Text>
+            </View>
+          ))}
+        </View>
+      )}
       {acao && aoAgir && (
-        <BotaoAffect rotulo={acao} aoTocar={aoAgir} style={{ alignSelf: "flex-start", marginTop: 14 }} />
+        <BotaoAffect rotulo={acao} aoTocar={aoAgir} style={{ alignSelf: "flex-start", marginTop: 16 }} />
       )}
     </View>
     </Entrada>
@@ -362,25 +378,33 @@ const estilos = StyleSheet.create({
   haloDourado: { top: -190, right: -120, backgroundColor: "rgba(184,145,47,0.14)" },
   haloMarinho: { top: -210, left: -150, backgroundColor: "rgba(11,36,71,0.10)" },
   appbar: {
-    minHeight: 65, flexDirection: "row", alignItems: "center", justifyContent: "space-between",
+    minHeight: 64, flexDirection: "row", alignItems: "center", justifyContent: "space-between",
     gap: 12, paddingHorizontal: espacos.margem, paddingVertical: 8,
     backgroundColor: cores.superficie,
     borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
   wordmark: { fontFamily: fontes.interfaceForte, fontSize: 24, letterSpacing: -0.7, color: cores.tinta },
   wordmarkIa: { color: cores.douradoTinta },
-  nomeTela: { fontFamily: fontes.interfaceForte, fontSize: 26, letterSpacing: -0.8, color: cores.tinta },
-  plusTag: {
-    minHeight: 48, justifyContent: "center", paddingHorizontal: 14, borderRadius: raios.pilula,
-    backgroundColor: "rgba(184,145,47,0.14)", borderWidth: 1, borderColor: "rgba(184,145,47,0.38)",
+  nomeTela: { fontFamily: fontes.interfaceForte, fontSize: 22, letterSpacing: -0.5, color: cores.tinta },
+  perfilTag: {
+    minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8,
+    paddingLeft: 6, paddingRight: 16, borderRadius: raios.pilula,
+    backgroundColor: cores.superficie2, borderWidth: 1, borderColor: cores.linha,
   },
-  plusTagTexto: { fontFamily: fontes.interfaceForte, fontSize: 11, letterSpacing: 0.6, color: cores.douradoTinta },
-  appbarAcoes: { flexDirection: "row", alignItems: "center", gap: 8 },
-  entrarTag: {
-    minHeight: 48, justifyContent: "center", paddingHorizontal: 16, borderRadius: raios.pilula,
+  perfilAvatar: {
+    width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center",
     backgroundColor: cores.marinho,
   },
-  entrarTagTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, color: "#f2f5fb" },
+  perfilAvatarTexto: { fontFamily: fontes.lei, fontSize: 18, color: cores.marca },
+  perfilTagTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
+  tituloTela: {
+    fontFamily: fontes.interfaceForte, fontSize: 30, lineHeight: 35,
+    letterSpacing: -0.9, color: cores.tinta, marginTop: 20,
+  },
+  tituloContexto: {
+    fontFamily: fontes.interface, fontSize: 14, lineHeight: 21,
+    color: cores.tinta2, marginTop: 6,
+  },
   marcaCaixa: { position: "relative", paddingHorizontal: 3, marginHorizontal: -3 },
   marcaFaixa: { position: "absolute", left: 0, right: 0, bottom: 3, height: "58%", backgroundColor: cores.marca, transformOrigin: "left center" },
   marcaPalavra: { fontFamily: fontes.interfaceForte, fontSize: 34, lineHeight: 38, letterSpacing: -1.1, color: cores.tinta },
@@ -388,11 +412,11 @@ const estilos = StyleSheet.create({
     flexDirection: "row", alignItems: "baseline", justifyContent: "space-between",
     gap: 12, marginTop: espacos.secao, marginBottom: 12,
   },
-  secTitulo: { fontFamily: fontes.interfaceForte, fontSize: 18, letterSpacing: -0.4, color: cores.tinta },
+  secTitulo: { fontFamily: fontes.interfaceForte, fontSize: 17, letterSpacing: -0.3, color: cores.tinta },
   secMeta: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta2, textAlign: "right", flexShrink: 1 },
   grupo: {
     backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
-    borderRadius: raios.cartao, paddingHorizontal: 18, ...sombraCartao,
+    borderRadius: raios.cartao, paddingHorizontal: 16, ...sombraCartao,
   },
   medidor: { height: 5, borderRadius: 99, backgroundColor: cores.vidroTrilha, overflow: "hidden" },
   medidorPreenchimento: { height: "100%", width: "100%", borderRadius: 99, transformOrigin: "left center" },
@@ -418,14 +442,14 @@ const estilos = StyleSheet.create({
   },
   provaTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta },
   provaTexto: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, marginTop: 2 },
-  linhaLei: { flexDirection: "row", gap: 10, alignItems: "flex-start", paddingVertical: 12, minHeight: 72 },
+  linhaLei: { flexDirection: "row", gap: 12, alignItems: "center", paddingVertical: 12, minHeight: 64 },
   linhaDivisor: { borderBottomWidth: 1, borderBottomColor: cores.linha },
   siglaTile: {
-    width: 44, height: 44, borderRadius: 16, alignItems: "center", justifyContent: "center",
-    backgroundColor: "rgba(11,36,71,0.10)", borderWidth: 1, borderColor: "rgba(11,36,71,0.16)",
+    width: 44, height: 44, borderRadius: 14, alignItems: "center", justifyContent: "center",
+    backgroundColor: cores.superficie2, borderWidth: 1, borderColor: cores.linha,
   },
-  siglaTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: "#143d8f" },
-  linhaLeiNome: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta, minHeight: 40 },
+  siglaTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, letterSpacing: 0.2, color: cores.marinho },
+  linhaLeiNome: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 20, color: cores.tinta },
   linhaLeiMeta: { fontFamily: fontes.interface, fontSize: 13, color: cores.tinta2, marginTop: 2 },
   vigente: { fontFamily: fontes.interfaceNegrito, color: cores.verde },
   linhaLeiEstado: { minWidth: 76, alignItems: "flex-end", gap: 2 },
@@ -434,12 +458,24 @@ const estilos = StyleSheet.create({
   offlineTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 12, color: cores.verde },
   linhaLeiData: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta2 },
   vazio: {
-    paddingVertical: 24, paddingHorizontal: 20, borderRadius: raios.cartao,
+    paddingVertical: 20, paddingHorizontal: 20, borderRadius: raios.cartao,
     backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha,
-    borderStyle: "dashed", ...sombraCartao,
+    ...sombraCartao,
   },
-  vazioTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta, marginBottom: 4 },
-  vazioTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 22, color: cores.tinta2 },
+  vazioIcone: {
+    width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center",
+    backgroundColor: cores.superficie2, marginBottom: 14,
+  },
+  vazioTitulo: { fontFamily: fontes.interfaceForte, fontSize: 17, letterSpacing: -0.3, color: cores.tinta, marginBottom: 4 },
+  vazioTexto: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 21, color: cores.tinta2 },
+  vazioPassos: { marginTop: 16, gap: 10 },
+  vazioPasso: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 28 },
+  vazioPassoNumero: {
+    width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center",
+    backgroundColor: cores.marcaSuave, borderWidth: 1, borderColor: cores.douradoClaro,
+  },
+  vazioPassoNumeroTexto: { fontFamily: fontes.interfaceForte, fontSize: 12, color: cores.douradoTinta },
+  vazioPassoTexto: { flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 13, lineHeight: 18, color: cores.tinta },
   botaoMarinho: {
     alignSelf: "flex-start", minHeight: 44, justifyContent: "center", marginTop: 12,
     paddingHorizontal: 16, borderRadius: raios.pilula, backgroundColor: cores.marinho,

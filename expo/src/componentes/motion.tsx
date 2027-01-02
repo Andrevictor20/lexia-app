@@ -359,3 +359,74 @@ const estilos = StyleSheet.create({
     backgroundColor: "rgba(11,36,71,0.26)",
   },
 });
+
+// Número-herói que conta uma vez ao montar (600ms, spring.suave via
+// valor animado): ensina "isto é a sua contagem real" sem texto.
+// P16: não repete a cada visita nem anima em troca frequente; valor
+// novo depois da montagem entra direto. Reduced-motion: valor final.
+export function NumeroContando({
+  valor,
+  formatar = (n: number) => String(Math.round(n)),
+  style,
+}: {
+  valor: number;
+  formatar?: (n: number) => string;
+  style?: StyleProp<import("react-native").TextStyle>;
+}) {
+  const reduzido = useMovimentoReduzido();
+  const [mostrado, setMostrado] = useState(reduzido ? valor : 0);
+  const montou = useRef(false);
+  useEffect(() => {
+    if (montou.current || reduzido) { setMostrado(valor); return; }
+    montou.current = true;
+    // rAF com desaceleração: texto não anima no driver nativo e a
+    // regra da casa proíbe Animated em JS para transform/opacity.
+    let quadro = 0;
+    const inicio = Date.now();
+    const passo = () => {
+      const t = Math.min(1, (Date.now() - inicio) / 600);
+      setMostrado(valor * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) quadro = requestAnimationFrame(passo);
+    };
+    quadro = requestAnimationFrame(passo);
+    return () => cancelAnimationFrame(quadro);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [valor, reduzido]);
+  return (
+    <Animated.Text style={[{ fontVariant: ["tabular-nums"] }, style]}>
+      {formatar(mostrado)}
+    </Animated.Text>
+  );
+}
+
+// Destaque guiado do artigo-alvo no leitor: anel marca-texto que
+// pulsa duas vezes ao pousar e some, ensinando onde a busca pousou
+// sem seta nem texto. Reduced-motion: anel parado e discreto.
+export function PulsoAlvo() {
+  const reduzido = useMovimentoReduzido();
+  const progresso = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (reduzido) return;
+    const anim = Animated.sequence([
+      Animated.timing(progresso, { toValue: 1, duration: 420, useNativeDriver: true }),
+      Animated.timing(progresso, { toValue: 0.25, duration: 320, useNativeDriver: true }),
+      Animated.timing(progresso, { toValue: 1, duration: 420, useNativeDriver: true }),
+      Animated.timing(progresso, { toValue: 0, duration: 520, useNativeDriver: true }),
+    ]);
+    anim.start();
+    return () => anim.stop();
+  }, [progresso, reduzido]);
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={{
+        position: "absolute", top: 6, left: 0, right: 0, bottom: 6,
+        borderRadius: raios.medio, borderWidth: 2, borderColor: cores.dourado,
+        opacity: reduzido ? 0.35 : progresso,
+        transform: [{
+          scale: progresso.interpolate({ inputRange: [0, 1], outputRange: [0.995, 1] }),
+        }],
+      }}
+    />
+  );
+}

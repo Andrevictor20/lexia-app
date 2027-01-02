@@ -3,7 +3,7 @@
 // por abas é estado simples, menos dependência para o MVP.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BackHandler, Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import { ClerkProvider, useAuth } from "@clerk/clerk-expo";
+import { ClerkProvider, useAuth } from "@clerk/expo";
 import * as SecureStore from "expo-secure-store";
 import * as WebBrowser from "expo-web-browser";
 import { chaveClerk } from "./src/logica/clerk";
@@ -18,7 +18,7 @@ import { carregarAtualizacaoSalva, conferirAtualizacao } from "./src/dados/atual
 import type { RegistroAtualizacao } from "./src/logica/atualizacao.ts";
 import type { ItemGuardado, Lei } from "./src/dados/tipos";
 import {
-  abrirLeitor as navAbrirLeitor, abrirLoginFolha, abrirPlano as navAbrirPlano,
+  abrirLeitor as navAbrirLeitor, abrirPerfil as navAbrirPerfil, abrirPlano as navAbrirPlano,
   abrirSpark as navAbrirSpark, entrarNoApp, fecharItem, navInicial, temNaPilha,
   trocarAba, voltar as navVoltar, type Aba, type EstadoNav,
 } from "./src/logica/navegacao";
@@ -32,6 +32,7 @@ import { Salvos } from "./src/telas/Salvos";
 import { Leitor } from "./src/telas/Leitor";
 import { Plano } from "./src/telas/Plano";
 import { Login } from "./src/telas/Login";
+import { Perfil } from "./src/telas/Perfil";
 import type { PacoteSync } from "./src/logica/conta";
 import { decidirEntrada } from "./src/logica/entrada";
 
@@ -149,7 +150,7 @@ function LexiaApp({ sessao }: {
   const [ultima, setUltima] = useState<ItemGuardado | null>(null);
   const [revisados, setRevisados] = useState<Record<string, string[]>>({});
   const planoAberto = temNaPilha(nav, "plano");
-  const loginAberto = temNaPilha(nav, "login-folha");
+  const perfilAberto = temNaPilha(nav, "perfil");
   const [entrouSemConta, setEntrouSemConta] = useState(false);
   const [esperaSessaoEsgotada, setEsperaSessaoEsgotada] = useState(false);
   useEffect(() => {
@@ -163,7 +164,7 @@ function LexiaApp({ sessao }: {
     escolheuSemConta: entrouSemConta,
     esperaEsgotada: esperaSessaoEsgotada,
   });
-  const mostrarLogin = loginAberto || telaEntrada === "login";
+  const mostrarLogin = telaEntrada === "login";
   const sparkAberto = temNaPilha(nav, "spark");
   // Raiz da pilha acompanha a decisão de entrada: login de entrada é
   // raiz (voltar sai, nativo); dentro do app, a raiz é o Início.
@@ -281,7 +282,7 @@ function LexiaApp({ sessao }: {
     setNav((n) => trocarAba(n, destino));
   }, []);
   const abrirPlano = useCallback(() => setNav((n) => navAbrirPlano(n)), []);
-  const abrirLogin = useCallback(() => setNav((n) => abrirLoginFolha(n)), []);
+  const abrirPerfil = useCallback(() => setNav((n) => navAbrirPerfil(n)), []);
   const voltarUma = useCallback(() => {
     const r = navVoltar(navRef.current);
     if (r.consumiu) setNav(r.estado);
@@ -328,11 +329,18 @@ function LexiaApp({ sessao }: {
         sugestoes: ["Explica em linguagem simples", "Onde isso se aplica?", "Isso cai em prova?"],
       };
     }
+    if (perfilAberto) {
+      return {
+        rotulo: "Perfil",
+        detalhe: "Sua conta, sua biblioteca neste aparelho e o plano, num lugar só.",
+        sugestoes: ["O que sincroniza com a conta?", "Como funciona o Plus?"],
+      };
+    }
     if (planoAberto) {
       return {
-        rotulo: "Plano · fase de teste",
-        detalhe: "Nesta fase tudo está liberado e nada é cobrado; o Plus é a vitrine do que vem depois.",
-        sugestoes: ["O que está liberado no teste?", "Como vai funcionar a compra do Plus?"],
+        rotulo: "Plano Plus",
+        detalhe: "O Plus ainda não está à venda; nada é cobrado e a lei segue completa no grátis.",
+        sugestoes: ["O que o Plus acrescenta?", "Como vai funcionar a compra do Plus?"],
       };
     }
     if (leiAberta) {
@@ -355,7 +363,7 @@ function LexiaApp({ sessao }: {
       default:
         return { rotulo: "Início", detalhe: "A IA responde a partir das leis do pacote, citando o artigo exato e a fonte oficial.", sugestoes: ["Comprei online, posso devolver?", "Cobrança indevida devolve em dobro?"] };
     }
-  }, [sparkRotulo, planoAberto, leiAberta, indiceAlvo, aba]);
+  }, [sparkRotulo, perfilAberto, planoAberto, leiAberta, indiceAlvo, aba]);
 
   if (!podeRenderizar) {
     return (
@@ -365,7 +373,7 @@ function LexiaApp({ sessao }: {
     );
   }
 
-  if (telaEntrada === "carregando" && !loginAberto) {
+  if (telaEntrada === "carregando") {
     return (
       <View style={estilos.abertura} accessibilityLiveRegion="polite">
         <Text style={estilos.aberturaParagrafo}>§</Text>
@@ -380,22 +388,27 @@ function LexiaApp({ sessao }: {
     <SafeAreaProvider>
       <SafeAreaView style={estilos.tela} edges={["top"]}>
         <StatusBar style="dark" />
-        <TelaAnimada chave={mostrarLogin ? "login" : planoAberto ? "plano" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto || mostrarLogin}>
+        <TelaAnimada chave={mostrarLogin ? "login" : planoAberto ? "plano" : perfilAberto ? "perfil" : leiAberta ? `lei-${leiAberta.id}` : aba} direcao={direcao} profundidade={!!leiAberta || planoAberto || perfilAberto || mostrarLogin}>
         {mostrarLogin ? (
           <Login
-            voltar={loginAberto ? voltarUma : undefined}
             continuarSemConta={() => { setEntrouSemConta(true); setNav((n) => entrarNoApp(n)); }}
-            aoEntrar={() => { if (!loginAberto) { setEntrouSemConta(true); } }}
+            aoEntrar={() => setEntrouSemConta(true)}
             pacoteAtual={pacoteAtual}
             aplicarSync={aplicarSync}
           />
         ) : planoAberto ? (
-          <Plano
+          <Plano voltar={voltarUma} />
+        ) : perfilAberto ? (
+          <Perfil
             voltar={voltarUma}
             salvos={salvos}
             lidos={lidos}
             revisados={revisados}
+            revisoesPendentes={revisoesPendentes}
             aplicarSync={aplicarSync}
+            abrirPlano={abrirPlano}
+            irPara={irPara}
+            aoSair={() => setEntrouSemConta(true)}
           />
         ) : leiAberta ? (
           <Leitor
@@ -415,8 +428,7 @@ function LexiaApp({ sessao }: {
             revisoesPendentes={revisoesPendentes}
             abrirArtigo={abrirArtigo}
             irPara={irPara}
-            abrirPlano={abrirPlano}
-            abrirLogin={abrirLogin}
+            abrirPerfil={abrirPerfil}
             logado={!!sessao?.logado}
             registroAtualizacao={registroAtualizacao}
           />
@@ -444,10 +456,10 @@ function LexiaApp({ sessao }: {
             setNav((n) => navAbrirSpark(n));
           }}
           aoFechar={() => setNav((n) => fecharItem(n, "spark"))}
-          sobreOverlay={!!leiAberta || planoAberto}
+          sobreOverlay={!!leiAberta || planoAberto || perfilAberto}
           abrirArtigo={abrirArtigo}
         />)}
-        {!leiAberta && !planoAberto && !mostrarLogin && (
+        {!leiAberta && !planoAberto && !perfilAberto && !mostrarLogin && (
           <BarraAbas ativa={aba} aoTrocar={irPara} revisoesPendentes={revisoesPendentes} />
         )}
       </SafeAreaView>

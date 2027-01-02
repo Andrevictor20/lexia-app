@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  abrirFolha, abrirLeitor, abrirLoginFolha, abrirPlano, abrirSpark,
+  abrirFolha, abrirLeitor, abrirLoginFolha, abrirPerfil, abrirPlano, abrirSpark,
   entrarNoApp, navInicial, trocarAba, voltar, type EstadoNav,
 } from "./navegacao.ts";
 
@@ -90,4 +90,34 @@ test("trocar de aba pela barra limpa a pilha sem órfã", () => {
 test("não empilha spark/plano duplicado", () => {
   const e = abrirSpark(abrirSpark(abrirPlano(abrirPlano(noApp()))));
   assert.deepEqual(e.pilha.map((i) => i.tipo), ["plano", "spark"]);
+});
+
+// Regressão 0.6.0 (bug do Andre na 0.5.1): tocar em Conta voltava
+// para o login, porque o botão "Conta" chamava abrirLoginFolha e a
+// tela de login substituía o app mesmo logado. Conta agora empilha
+// o perfil sobre a aba; login de entrada continua sendo só a raiz.
+test("Conta abre perfil sobre a aba, sem login-folha nem trocar a raiz", () => {
+  const e = abrirPerfil(noApp());
+  assert.deepEqual(e.pilha.map((i) => i.tipo), ["perfil"]);
+  assert.equal(e.raiz, "app");
+  assert.equal(e.aba, "inicio");
+});
+
+test("voltar do perfil desempilha para a aba de origem", () => {
+  for (const origem of ["inicio", "leis", "estudar", "salvos"] as const) {
+    const r = voltar(abrirPerfil(trocarAba(noApp(), origem)));
+    assert.equal(r.consumiu, true, origem);
+    assert.equal(r.fechou, "perfil");
+    assert.equal(r.estado.aba, origem);
+    assert.equal(r.estado.pilha.length, 0);
+    assert.equal(r.estado.raiz, "app");
+  }
+});
+
+test("perfil não empilha duplicado e plano abre a partir dele", () => {
+  const e = abrirPlano(abrirPerfil(abrirPerfil(noApp())));
+  assert.deepEqual(e.pilha.map((i) => i.tipo), ["perfil", "plano"]);
+  const r = voltar(e);
+  assert.equal(r.fechou, "plano");
+  assert.deepEqual(r.estado.pilha.map((i) => i.tipo), ["perfil"]);
 });

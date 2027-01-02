@@ -6,37 +6,44 @@
 import React from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import * as Linking from "expo-linking";
-import { useAuth, useOAuth, useSignIn, useSignUp, useUser } from "@clerk/clerk-expo";
+import { useAuth, useSSO, useSignIn, useSignUp, useUser } from "@clerk/expo";
 import type { PacoteSync } from "../logica/conta";
 import { apagarSincronizacao, configSupabase, excluirContaESincronizacao, sincronizar } from "../logica/supabase";
 import { AnelFoco, Entrada, Toque } from "../componentes/motion";
 import { OtpCodigo, type StatusOtp } from "../componentes/OtpCodigo";
 import { cores, fontes, raios } from "../tema/tokens";
 
-export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEntrar }: {
+export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEntrar, aoSair }: {
   pacoteAtual: () => Promise<PacoteSync>;
   aplicarSync: (m: PacoteSync) => void;
   variante?: "plano" | "entrada";
   aoEntrar?: () => void;
+  // Sair/excluir não pode derrubar a pessoa na tela de login: quem
+  // chama marca "segue sem conta" e o app continua aberto (0.6.0).
+  aoSair?: () => void;
 }) {
   const { isLoaded, isSignedIn, getToken, signOut } = useAuth();
   const { user } = useUser();
-  const { startOAuthFlow } = useOAuth({ strategy: "oauth_google" });
-  const { signIn, setActive: ativarEntrada } = useSignIn();
-  const { signUp, setActive: ativarCadastro } = useSignUp();
+  const { startSSOFlow } = useSSO();
+  const { signIn } = useSignIn();
+  const { signUp } = useSignUp();
   const [email, setEmail] = React.useState("");
   const [codigo, setCodigo] = React.useState("");
   const [aguardandoCodigo, setAguardandoCodigo] = React.useState<null | "entrada" | "cadastro">(null);
   const [recado, setRecado] = React.useState("");
   const [confirmarExclusao, setConfirmarExclusao] = React.useState(false);
-  const [ocupado, setOcupado] = React.useState(false);
+  const [ocupado, setOcupadoEstado] = React.useState(false);
+  // Guarda por ref: toque duplo não passa (estado assíncrono deixava
+  // duas chamadas simultâneas e o Clerk respondia factor_not_found).
+  const ocupadoRef = React.useRef(false);
+  const setOcupado = (v: boolean) => { ocupadoRef.current = v; setOcupadoEstado(v); };
   const [foco, setFoco] = React.useState<"email" | "codigo" | null>(null);
   const [statusOtp, setStatusOtp] = React.useState<StatusOtp>("idle");
   const entrada = variante === "entrada";
   const supa = configSupabase();
 
   const sincronizarAgora = async () => {
-    if (ocupado) return;
+    if (ocupadoRef.current) return;
     if (!supa || !user) { setRecado("Sincronização ainda não configurada neste aparelho."); return; }
     setOcupado(true);
     try {
@@ -50,11 +57,12 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
   };
 
   const entrarComGoogle = async () => {
-    if (ocupado) return;
+    if (ocupadoRef.current) return;
     setOcupado(true);
     try {
-      const { createdSessionId, setActive } = await startOAuthFlow({
-        redirectUrl: Linking.createURL("plano"),
+      const { createdSessionId, setActive } = await startSSOFlow({
+        strategy: "oauth_google",
+        redirectUrl: Linking.createURL("perfil"),
       });
       if (createdSessionId && setActive) {
         await setActive({ session: createdSessionId });
@@ -65,56 +73,58 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
     } finally { setOcupado(false); }
   };
 
+  // Core 3 (@clerk/expo): métodos por fator retornam { error } em
+  // vez de lançar; sessão ativa é o finalize() do recurso.
   const pedirCodigo = async () => {
-    if (ocupado) return;
+    if (ocupadoRef.current) return;
     const alvo = email.trim();
     if (!alvo || !signIn || !signUp) { setRecado("Confira o e-mail."); return; }
     setOcupado(true);
     try {
-      const tentativa = await signIn.create({ identifier: alvo });
-      const fator = tentativa.supportedFirstFactors?.find(
-        (f) => f.strategy === "email_code",
-      ) as { emailAddressId?: string } | undefined;
-      if (!fator?.emailAddressId) throw new Error("sem fator de e-mail");
-      await signIn.prepareFirstFactor({
-        strategy: "email_code", emailAddressId: fator.emailAddressId,
-      });
-      setAguardandoCodigo("entrada"); setStatusOtp("idle");
-      setRecado("Código enviado. Confira seu e-mail e cole abaixo.");
-    } catch (e: any) {
-      const codigoErro = e?.errors?.[0]?.code;
-      if (codigoErro === "form_identifier_not_found") {
-        try {
-          await signUp.create({ emailAddress: alvo });
-          await signUp.prepareEmailAddressVerification({ strategy: "email_code" });
-          setAguardandoCodigo("cadastro"); setStatusOtp("idle");
-          setRecado("Conta nova: código enviado. Confira seu e-mail e cole abaixo.");
-        } catch { setRecado("Não consegui enviar o código. Confira o e-mail."); }
-      } else setRecado("Não consegui enviar o código. Confira o e-mail.");
+      const { error } = await signIn.emailCode.sendCode({ emailAddress: alvo });
+      if (error) console.log("[conta] sendCode erro", error.code);
+      if (!error) {
+        setAguardandoCodigo("entrada"); setStatusOtp("idle");
+        setRecado("Código enviado. Confira seu e-mail e cole abaixo.");
+        return;
+      }
+      if (error.code === "form_identifier_not_found") {
+        const criado = await signUp.create({ emailAddress: alvo });
+        if (!criado.error) {
+          const envio = await signUp.verifications.sendEmailCode();
+          if (!envio.error) {
+            setAguardandoCodigo("cadastro"); setStatusOtp("idle");
+            setRecado("Conta nova: código enviado. Confira seu e-mail e cole abaixo.");
+            return;
+          }
+        }
+      }
+      setRecado("Não consegui enviar o código. Confira o e-mail.");
+    } catch (e) {
+      console.log("[conta] pedirCodigo excecao", String(e).slice(0, 160));
+      setRecado("Não consegui enviar o código. Confira o e-mail.");
     } finally { setOcupado(false); }
   };
 
   const confirmarCodigo = async (codigoDireto?: string) => {
-    if (ocupado) return;
+    if (ocupadoRef.current) return;
     const codigoUso = (codigoDireto ?? codigo).trim();
     setStatusOtp("verifying");
     if (!signIn || !signUp || !aguardandoCodigo) return;
     setOcupado(true);
     try {
       if (aguardandoCodigo === "entrada") {
-        const r = await signIn.attemptFirstFactor({
-          strategy: "email_code", code: codigoUso,
-        });
-        if (r.status === "complete" && r.createdSessionId) {
+        const { error } = await signIn.emailCode.verifyCode({ code: codigoUso });
+        if (!error && signIn.status === "complete") {
           setStatusOtp("success");
-          await ativarEntrada?.({ session: r.createdSessionId });
+          await signIn.finalize();
           setRecado("Entrou. Toque em sincronizar para ligar os dados.");
         } else { setStatusOtp("error"); setRecado("Código inválido ou vencido. Nada foi alterado."); }
       } else {
-        const r = await signUp.attemptEmailAddressVerification({ code: codigoUso });
-        if (r.status === "complete" && r.createdSessionId) {
+        const { error } = await signUp.verifications.verifyEmailCode({ code: codigoUso });
+        if (!error && signUp.status === "complete") {
           setStatusOtp("success");
-          await ativarCadastro?.({ session: r.createdSessionId });
+          await signUp.finalize();
           setRecado("Conta criada. Toque em sincronizar para ligar os dados.");
         } else { setStatusOtp("error"); setRecado("Código inválido ou vencido. Nada foi alterado."); }
       }
@@ -148,7 +158,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
         </View>
         <Text style={estilos.texto}>
           {demorou
-            ? "Confira a internet e tente de novo. Sem conta, tudo segue liberado neste aparelho."
+            ? "Confira a internet e tente de novo. Sem conta, tudo segue neste aparelho."
             : "Google e código por e-mail aparecem aqui em instantes."}
         </Text>
       </View>
@@ -168,7 +178,13 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
           <Text style={estilos.botaoTexto}>{ocupado ? "Sincronizando…" : "Sincronizar agora"}</Text>
         </Toque>
         <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoClaro]}
-          onPress={async () => { await signOut(); setRecado("Saiu da conta. Os dados deste aparelho continuam aqui."); }}>
+          onPress={async () => {
+            aoSair?.();
+            // Callback no lugar do redirect padrão do Clerk: sair
+            // não recarrega nem derruba a pessoa na tela de login.
+            await signOut(async () => {});
+            setRecado("Saiu da conta. Os dados deste aparelho continuam aqui.");
+          }}>
           <Text style={estilos.botaoClaroTexto}>Sair da conta</Text>
         </Toque>
         {confirmarExclusao ? (<>
@@ -181,7 +197,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
           <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoPerigo]}
             accessibilityLabel="Confirmar exclusão definitiva da conta"
             onPress={async () => {
-              if (ocupado) return;
+              if (ocupadoRef.current) return;
               setOcupado(true);
               try {
                 // 0.5.1: linha de sincronização do Supabase sai ANTES
@@ -201,8 +217,9 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
                   },
                 });
                 if (resultado === "excluida") {
+                  aoSair?.();
                   setConfirmarExclusao(false);
-                  setRecado("Conta e dados sincronizados excluídos. Você continua usando a Lexia sem conta, com tudo liberado neste aparelho.");
+                  setRecado("Conta e dados sincronizados excluídos. Você continua usando a Lexia sem conta, com seus dados neste aparelho.");
                 } else if (resultado === "sync-falhou") {
                   setRecado("Não consegui apagar seus dados sincronizados, então a conta NÃO foi excluída. Confira a internet e tente de novo; se repetir, a permissão de exclusão no servidor ainda precisa ser aplicada.");
                 } else {

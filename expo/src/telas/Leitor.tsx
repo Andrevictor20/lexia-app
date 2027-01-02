@@ -3,7 +3,7 @@ import {
   Animated, FlatList, StyleSheet, Text, TextInput, View,
   type ViewToken,
 } from "react-native";
-import { AnelFoco, Entrada, Folha, PopAoMudar, Toque } from "../componentes/motion";
+import { AnelFoco, Entrada, Folha, PopAoMudar, PulsoAlvo, Toque } from "../componentes/motion";
 import { cores, fontes, raios } from "../tema/tokens";
 import type { Artigo, Lei } from "../dados/tipos";
 import { analisarConsulta, fatiarDestaque, normalizar } from "../logica/busca";
@@ -172,7 +172,7 @@ export function Leitor({
     () => [
       {
         id: "simples", n: "01", titulo: "Linguagem simples",
-        corpo: "A explicação em linguagem simples, gerada a partir do texto oficial com fonte, entra com a IA contextual. Ainda não ligada — o texto oficial acima é a referência. Nesta fase de teste não há trava de plano.",
+        corpo: "A explicação em linguagem simples, gerada a partir do texto oficial com fonte, entra com a IA contextual. Enquanto isso, o texto oficial acima é a referência — e o spark responde a partir dele.",
       },
       {
         id: "exemplo", n: "02", titulo: "Exemplo",
@@ -180,7 +180,7 @@ export function Leitor({
       },
       {
         id: "questoes", n: "03", titulo: "Questões deste artigo",
-        corpo: "Questões ligadas a este artigo, com correção pelo trecho exato, fazem parte do modo estudo — liberado nesta fase de teste, na aba Estudar.",
+        corpo: "Questões ligadas a este artigo, com correção pelo trecho exato, ficam no modo estudo, na aba Estudar.",
       },
     ],
     [],
@@ -373,6 +373,7 @@ export function Leitor({
                 ehAlvo && estilos.artigoAlvo,
               ]}
             >
+              {ehAlvo && <PulsoAlvo />}
               <View style={estilos.artRef}>
                 <Text style={estilos.ref}>
                   {sigla === "CF" ? "CF/88" : sigla} · {rotulo}
@@ -612,7 +613,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 16, paddingVertical: 8, borderBottomWidth: 1,
   },
   botaoCirculo: {
-    width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center",
+    width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center",
     borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
   },
   migalha: { fontFamily: fontes.interfaceNegrito, fontSize: 15, flex: 1 },
@@ -626,7 +627,7 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.dourado, transformOrigin: "left center",
   },
   pilulaBarra: {
-    minHeight: 44, justifyContent: "center", paddingHorizontal: 16, borderRadius: raios.pilula,
+    minHeight: 48, justifyContent: "center", paddingHorizontal: 16, borderRadius: raios.pilula,
     borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidroForte,
   },
   pilulaBarraTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13 },
@@ -653,7 +654,7 @@ const estilos = StyleSheet.create({
     fontFamily: fontes.interfaceForte, fontSize: 24, lineHeight: 28,
     letterSpacing: -0.6, marginTop: 6,
   },
-  artigo: { paddingVertical: 24, paddingBottom: 8, borderBottomWidth: 1 },
+  artigo: { position: "relative", paddingVertical: 24, paddingBottom: 8, borderBottomWidth: 1 },
   artigoAlvo: { backgroundColor: "rgba(255,228,92,0.14)", paddingHorizontal: 12, marginHorizontal: -12, borderRadius: raios.medio, borderLeftWidth: 3, borderLeftColor: cores.marca },
   artRef: { flexDirection: "row", alignItems: "center", gap: 8, flexWrap: "wrap" },
   ref: {
@@ -669,7 +670,7 @@ const estilos = StyleSheet.create({
   destaque: { backgroundColor: cores.marca },
   acoes: { flexDirection: "row", gap: 8, flexWrap: "wrap", marginTop: 16 },
   acao: {
-    flexDirection: "row", alignItems: "center", gap: 7, minHeight: 44,
+    flexDirection: "row", alignItems: "center", gap: 7, minHeight: 48,
     paddingHorizontal: 16, borderRadius: raios.pilula,
     borderWidth: 1, borderColor: cores.vidroBorda, backgroundColor: cores.vidro,
   },
@@ -680,7 +681,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1, fontFamily: fontes.interface, fontSize: 14, lineHeight: 20,
     textAlignVertical: "top",
   },
-  acaoIa: { borderColor: "rgba(112,71,232,0.55)", backgroundColor: "rgba(112,71,232,0.09)" },
+  acaoIa: { borderColor: cores.linha, backgroundColor: cores.iaFundo },
   acaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13 },
   camadas: { marginTop: 18, borderTopWidth: 1 },
   camada: { borderBottomWidth: 1 },

@@ -1,12 +1,12 @@
 import React, { useMemo, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { Entrada, PopAoMudar, Toque } from "../componentes/motion";
+import { Entrada, NumeroContando, PopAoMudar, Toque } from "../componentes/motion";
 import { cores, fontes, raios, sombraCartao } from "../tema/tokens";
 import { leisLista, pacote } from "../dados/pacote";
 import type { AbrirArtigo } from "../logica/navegacao";
 import {
   Cabecalho, EstadoVazio, Fundo, Grupo, LinhaLei, Medidor, Prova, SecHead,
-  estilosComuns, metaLei,
+  TituloTela, estilosComuns, metaLei,
 } from "../componentes/comuns";
 
 // Leis (protótipo): cartão de armazenamento offline, categorias em grade
@@ -34,13 +34,21 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
       <Fundo />
       <Cabecalho nome="Leis" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagem}>
-        <Entrada indice={0}>
+        <TituloTela
+          titulo="A lei inteira, no bolso"
+          contexto={`${leisLista.length} leis conferidas no Planalto, para ler e buscar sem internet.`}
+        />
+        <Entrada indice={1}>
         <View style={estilos.armazenamento}>
           <View style={estilos.armazenamentoLinha}>
-            <Text style={estilos.armazenamentoNumero}>
-              {mb.toFixed(1).replace(".", ",")}
+            <View style={estilos.armazenamentoNumeroLinha}>
+              <NumeroContando
+                valor={mb}
+                formatar={(n) => n.toFixed(1).replace(".", ",")}
+                style={estilos.armazenamentoNumero}
+              />
               <Text style={estilos.armazenamentoUnidade}> MB</Text>
-            </Text>
+            </View>
             <Text style={estilos.armazenamentoRotulo}>
               <Text style={estilos.armazenamentoForte}>no aparelho.</Text>
               {"\n"}Leitura e busca offline.
@@ -58,29 +66,38 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
         </Entrada>
 
         <SecHead titulo="Áreas" meta="toque para filtrar" />
-        <Grupo>
-          {AREAS.map((a, i) => {
+        <View style={estilos.areas}>
+          {AREAS.map((a) => {
             const ativa = a === area;
             const total = a === "Todas" ? leisLista.length
               : leisLista.filter((l) => metaLei(l).area === a).length;
             return (
-              <Toque key={a} escala={0.99} opacidade={0.82}
+              <Toque key={a} escala={0.97}
                 onPress={() => setArea(a)}
                 accessibilityRole="button"
                 accessibilityState={{ selected: ativa }}
                 accessibilityLabel={`Filtrar por ${a}, ${total} ${total === 1 ? "lei" : "leis"}`}
-                style={[estilos.areaLinha, i < AREAS.length - 1 && estilos.areaDivisor]}>
-                <View style={[estilos.areaMarca, ativa && estilos.areaMarcaAtiva]}>
-                  {ativa ? <Text style={estilos.areaCheck}>✓</Text> : null}
+                style={[estilos.areaTile, ativa && estilos.areaTileAtiva]}>
+                <View style={estilos.areaTopo}>
+                  <Text style={[estilos.areaTotal, ativa && estilos.areaTotalAtivo]}>
+                    {total > 0 ? total : "—"}
+                  </Text>
+                  {ativa && (
+                    <PopAoMudar chave={ativa}>
+                      <View style={estilos.areaCheck}>
+                        <Text style={estilos.areaCheckTexto}>✓</Text>
+                      </View>
+                    </PopAoMudar>
+                  )}
                 </View>
-                <Text style={[estilos.areaNome, ativa && estilos.areaNomeAtivo]}>{a}</Text>
-                <Text style={estilos.areaTotal}>
-                  {total > 0 ? `${total} ${total === 1 ? "lei" : "leis"}` : "chega em atualização"}
+                <Text style={[estilos.areaNome, ativa && estilos.areaNomeAtivo]} numberOfLines={1}>{a}</Text>
+                <Text style={estilos.areaMeta}>
+                  {total > 0 ? (total === 1 ? "lei no pacote" : "leis no pacote") : "chega em atualização"}
                 </Text>
               </Toque>
             );
           })}
-        </Grupo>
+        </View>
 
         <SecHead
           titulo={area === "Todas" ? "No pacote" : area}
@@ -114,42 +131,38 @@ export function Leis({ abrirArtigo }: { abrirArtigo: AbrirArtigo }) {
 
 const estilos = StyleSheet.create({
   armazenamento: {
-    marginTop: 20, padding: 16, borderRadius: raios.cartao,
+    marginTop: 16, padding: 16, borderRadius: raios.cartao,
     backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha, ...sombraCartao,
   },
   armazenamentoLinha: { flexDirection: "row", alignItems: "flex-end", gap: 12 },
+  armazenamentoNumeroLinha: { flexDirection: "row", alignItems: "baseline", minWidth: 118 },
   armazenamentoNumero: {
     fontFamily: fontes.interfaceForte, fontSize: 34, letterSpacing: -1,
-    color: cores.tinta, minWidth: 104,
+    color: cores.tinta,
   },
   armazenamentoUnidade: { fontFamily: fontes.interfaceNegrito, fontSize: 17, color: cores.tinta2 },
   armazenamentoRotulo: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 20, color: cores.tinta2, flex: 1 },
   armazenamentoForte: { fontFamily: fontes.interfaceNegrito, color: cores.tinta },
   armazenamentoNota: { fontFamily: fontes.interface, fontSize: 12, lineHeight: 18, color: cores.tinta2, marginTop: 10 },
-  categorias: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 },
-  categoriaCaixa: { flexBasis: "31%", flexGrow: 1 },
-  categoria: {
-    // Altura fixa: grade 3×4 simétrica mesmo com nomes longos
-    // (Constitucional, Administrativo) em largura de celular.
-    flex: 1, minHeight: 52, alignItems: "center", justifyContent: "center",
-    paddingHorizontal: 4, paddingVertical: 8, borderRadius: raios.pilula,
-    backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.linha, ...sombraCartao,
+  areas: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  areaTile: {
+    flexBasis: "48%", flexGrow: 1, minHeight: 92, padding: 14,
+    borderRadius: raios.cartao, backgroundColor: cores.superficie,
+    borderWidth: 1, borderColor: cores.linha, ...sombraCartao,
   },
-  categoriaAtiva: { backgroundColor: cores.marinho, borderColor: "rgba(255,255,255,0.24)" },
-  categoriaTexto: {
-    fontFamily: fontes.interfaceNegrito, fontSize: 12.5, lineHeight: 16,
-    letterSpacing: -0.2, color: cores.tinta2, textAlign: "center",
+  areaTileAtiva: { backgroundColor: cores.superficie2, borderColor: cores.marinho },
+  areaTopo: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between", minHeight: 32 },
+  areaTotal: {
+    fontFamily: fontes.interfaceForte, fontSize: 24, letterSpacing: -0.6,
+    color: cores.tinta3, fontVariant: ["tabular-nums"],
   },
-  categoriaTextoAtivo: { color: "#f2f5fb" },
-  areaLinha: { flexDirection: "row", alignItems: "center", gap: 12, minHeight: 52, paddingVertical: 8 },
-  areaDivisor: { borderBottomWidth: 1, borderBottomColor: cores.linha },
-  areaMarca: {
+  areaTotalAtivo: { color: cores.marinho },
+  areaCheck: {
     width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center",
-    borderWidth: 1.5, borderColor: cores.linha, backgroundColor: cores.superficie,
+    backgroundColor: cores.marinho,
   },
-  areaMarcaAtiva: { backgroundColor: cores.marinho, borderColor: cores.marinho },
-  areaCheck: { fontFamily: fontes.interfaceForte, fontSize: 13, color: "#fff" },
-  areaNome: { flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 15, color: cores.tinta2 },
-  areaNomeAtivo: { fontFamily: fontes.interfaceNegrito, color: cores.tinta },
-  areaTotal: { fontFamily: fontes.interface, fontSize: 13, color: cores.tinta3 },
+  areaCheckTexto: { fontFamily: fontes.interfaceForte, fontSize: 13, color: "#fff" },
+  areaNome: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta2, marginTop: 2 },
+  areaNomeAtivo: { color: cores.tinta },
+  areaMeta: { fontFamily: fontes.interface, fontSize: 12, color: cores.tinta3, marginTop: 2 },
 });

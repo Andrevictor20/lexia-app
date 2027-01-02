@@ -6,7 +6,7 @@
 // foco, reação em pílula com pop ao alternar. Nada de item Pro.
 import React from "react";
 import {
-  StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle,
+  ActivityIndicator, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle,
 } from "react-native";
 import { AnelFoco, PopAoMudar, Toque } from "./motion";
 import { Icone } from "./Icones";
@@ -38,6 +38,9 @@ export function BotaoAffect({
         style,
       ]}
     >
+      {ocupado ? (
+        <ActivityIndicator size="small" color={variante === "principal" ? "#f2f5fb" : cores.marinho} />
+      ) : null}
       <Text
         style={[
           estilos.botaoTexto,
@@ -122,7 +125,7 @@ export function BarraReacaoAffect({
 
 const estilos = StyleSheet.create({
   botao: {
-    minHeight: 52, paddingHorizontal: 20, borderRadius: raios.pilula,
+    minHeight: 52, paddingHorizontal: 20, borderRadius: raios.pilula, flexDirection: "row", gap: 10,
     alignItems: "center", justifyContent: "center",
     backgroundColor: cores.marinho,
   },

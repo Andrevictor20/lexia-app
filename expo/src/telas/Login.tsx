@@ -8,7 +8,7 @@
 // d3-motion-replica. P1/P2 springs interrompíveis,
 // P3 sem glow/gradiente decorativo, P5 estado real, P8 um efeito forte
 // (marca-texto). Conta continua opcional: continuar sem conta visível
-// e tudo liberado depois; sessão existente nem passa por aqui.
+// e a biblioteca segue neste aparelho; sessão existente nem passa por aqui.
 import React from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import type { PacoteSync } from "../logica/conta";
@@ -55,11 +55,7 @@ export function Login({
             <Text style={estilos.marca}>
               Lex<Text style={estilos.marcaIa}>ia</Text>
             </Text>
-            {!voltar && (
-              <View style={estilos.selo}>
-                <Text style={estilos.seloTexto}>TESTE · TUDO LIBERADO</Text>
-              </View>
-            )}
+
           </View>
         </Entrada>
 
@@ -135,15 +131,15 @@ export function Login({
 
         <Entrada indice={3}>
           <Toque escala={0.97} onPress={continuarSemConta} accessibilityRole="button"
-            accessibilityLabel="Continuar sem conta, tudo liberado"
+            accessibilityLabel="Continuar sem conta"
             style={estilos.semConta}>
             <Text style={estilos.semContaTexto}>Continuar sem conta</Text>
             <Icone nome="seta" tamanho={18} cor={cores.tinta} espessura={2.3} />
           </Toque>
           <Text style={estilos.fino}>
-            Nesta fase nada é cobrado. A sincronização mescla sem apagar
-            nada deste aparelho. A Lexia mostra a lei oficial para estudo;
-            não é aconselhamento jurídico.
+            A conta é opcional e nada é cobrado para entrar. A
+            sincronização mescla sem apagar nada deste aparelho. A Lexia
+            mostra a lei oficial para estudo; não é aconselhamento jurídico.
           </Text>
           <BotaoPrivacidade />
         </Entrada>
@@ -164,14 +160,6 @@ const estilos = StyleSheet.create({
     letterSpacing: -0.8, color: cores.tinta,
   },
   marcaIa: { color: cores.douradoTinta },
-  selo: {
-    paddingHorizontal: 11, paddingVertical: 7, borderRadius: raios.pilula,
-    backgroundColor: cores.marcaSuave,
-  },
-  seloTexto: {
-    fontFamily: fontes.interfaceNegrito, fontSize: 10,
-    letterSpacing: 0.4, color: cores.douradoTinta,
-  },
   hero: {
     marginTop: 14, minHeight: 392, overflow: "hidden",
     paddingHorizontal: 24, paddingTop: 26, paddingBottom: 52,
@@ -210,6 +198,7 @@ const estilos = StyleSheet.create({
   heroNumero: { flex: 1 },
   heroNumeroValor: {
     fontFamily: fontes.interfaceForte, fontSize: 18, color: "#f7f2e6",
+    fontVariant: ["tabular-nums"],
   },
   heroNumeroRotulo: {
     fontFamily: fontes.interface, fontSize: 11, lineHeight: 15,

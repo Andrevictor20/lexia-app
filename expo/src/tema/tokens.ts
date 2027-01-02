@@ -5,15 +5,15 @@
 // sem glow/gradiente decorativo (P3), um efeito forte por tela (P8:
 // marca-texto atrás da palavra-chave).
 export const cores = {
-  fundo: "#f3f5fa", // --paper
+  fundo: "#f4f6fa", // --paper
   fundoTopo: "#f7f9fd",
   superficie: "#ffffff",
   superficie2: "#e9eef7", // --wash
   tinta: "#0b1e3a", // --ink
   marinho: "#0b2447", // --navy
   marinhoFundo: "#071831", // --navy-deep
-  tinta2: "#52637c", // --muted
-  tinta3: "#71809a", // --faint
+  tinta2: "#46576f", // --muted
+  tinta3: "#5f7089", // --faint
   linha: "#e1e7f1",
   acao: "#0b2447",
   ia: "#7047e8", // --violet, só IA
@@ -53,10 +53,10 @@ export const fontes = {
 } as const;
 
 // Grade 4pt do protótipo: margem única 16, seções 32.
-export const espacos = { margem: 16, grade: 12, secao: 32 } as const;
+export const espacos = { margem: 20, grade: 12, secao: 28 } as const;
 // Raios macios do protótipo, um degrau acima (0.1.3, pedido do Andre:
 // aspecto mais arredondado e consistente). Padding proporcional ao raio.
-export const raios = { pequeno: 14, medio: 20, cartao: 26, grande: 30, folha: 32, pilula: 999 } as const;
+export const raios = { pequeno: 12, medio: 16, cartao: 22, grande: 26, folha: 28, pilula: 999 } as const;
 // Motion curto e interrompível (P1/P2); press escala .97 em ~180ms.
 export const motion = { rapido: 180, folha: 280 } as const;
 // Sombra de cartão do protótipo (aproximação RN, sem glow).
@@ -81,3 +81,17 @@ export const sombraFlutuante = {
   // vem da borda de luz e da sombra suave onde a plataforma desenha.
   elevation: 0,
 } as const;
+
+// Escala tipográfica única (0.6.0): um herói por tela (P8), título de
+// seção, corpo e meta — tracking fecha conforme o tamanho cresce e
+// números que contam usam algarismos tabulares (não pulam de largura).
+export const tipos = {
+  heroi: { fontFamily: fontes.interfaceForte, fontSize: 32, lineHeight: 37, letterSpacing: -1 },
+  titulo: { fontFamily: fontes.interfaceForte, fontSize: 22, lineHeight: 27, letterSpacing: -0.5 },
+  secao: { fontFamily: fontes.interfaceForte, fontSize: 17, lineHeight: 22, letterSpacing: -0.3 },
+  corpo: { fontFamily: fontes.interface, fontSize: 15, lineHeight: 22 },
+  corpoForte: { fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 21 },
+  meta: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19 },
+  rotulo: { fontFamily: fontes.interfaceForte, fontSize: 11, lineHeight: 15, letterSpacing: 0.8 },
+} as const;
+export const tabular: { fontVariant: ("tabular-nums")[] } = { fontVariant: ["tabular-nums"] };

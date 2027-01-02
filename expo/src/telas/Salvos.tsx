@@ -8,7 +8,7 @@ import type { ItemGuardado } from "../dados/tipos";
 import { normalizar, trecho } from "../logica/busca";
 import type { Aba, AbrirArtigo } from "../logica/navegacao";
 import {
-  Cabecalho, EstadoVazio, Fundo, Grupo, Segmentos, estilosComuns, metaLei,
+  Cabecalho, EstadoVazio, Fundo, Grupo, Segmentos, TituloTela, estilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 
@@ -46,12 +46,13 @@ export function Salvos({
       <Fundo />
       <Cabecalho nome="Salvos" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={estilosComuns.rolagem} keyboardShouldPersistTaps="handled" removeClippedSubviews>
-        <Entrada indice={0}>
-        <Text style={estilos.resumo}>
-          {salvos.length === 0
-            ? "Sua biblioteca pessoal, offline."
+        <TituloTela
+          titulo="Sua biblioteca"
+          contexto={salvos.length === 0
+            ? "Artigos, questões e respostas guardados neste aparelho, offline."
             : `${salvos.length} ${salvos.length === 1 ? "artigo guardado" : "artigos guardados"} neste aparelho, offline.`}
-        </Text>
+        />
+        <Entrada indice={1}>
         <View style={{ marginTop: 14 }}>
           <CampoTextoAffect
             rotuloAcessivel="Buscar nos salvos"
@@ -77,6 +78,7 @@ export function Salvos({
         <View style={{ marginTop: 16 }}>
           {segmento === "questoes" ? (
             <EstadoVazio
+              icone="estudar"
               titulo="Nenhuma questão salva."
               texto="Questões do modo estudo que você salvar — inclusive as que errar — ficam aqui para refazer focado."
               acao="Ir para Estudar"
@@ -84,13 +86,19 @@ export function Salvos({
             />
           ) : segmento === "respostas" ? (
             <EstadoVazio
+              icone="spark"
               titulo="Nenhuma resposta salva."
               texto="Pergunte pelo spark de IA e toque em “Salvar resposta”. Respostas com fonte ficam guardadas neste aparelho."
             />
           ) : salvos.length === 0 ? (
             <EstadoVazio
-              titulo="Nenhum artigo salvo."
-              texto="No leitor, toque em “Salvar” num artigo e ele fica guardado neste aparelho, disponível offline."
+              titulo="Nenhum artigo salvo ainda."
+              texto="Sua biblioteca começa no leitor — três toques e o artigo fica aqui, offline."
+              passos={[
+                "Abra uma lei e pouse no artigo",
+                "Toque em Salvar, logo abaixo do texto",
+                "Ele aparece aqui e entra na revisão do Estudar",
+              ]}
               acao="Ver as leis"
               aoAgir={() => irPara("leis")}
             />
