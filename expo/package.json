@@ -38,5 +38,5 @@
     "test": "node --test src/logica/busca.test.ts src/logica/atualizacao.test.ts src/logica/ia.test.ts src/logica/ia-funcao.test.ts src/logica/ia-evals.test.ts src/componentes/motion.test.ts src/logica/estudo.test.ts src/logica/conta.test.ts src/logica/supabase.test.ts src/logica/clerk.test.ts src/logica/entrada.test.ts src/logica/navegacao.test.ts src/logica/consentimento.test.ts",
     "typecheck": "tsc --noEmit"
   },
-  "version": "0.6.0"
+  "version": "0.6.1"
 }
