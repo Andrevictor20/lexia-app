@@ -150,10 +150,10 @@ function PerfilLocal({
     : nomeLocal || "Sua conta";
   const detalheMostrado =
     identidade.estado === "carregando"
-      ? "Conferindo sua sessão…"
+      ? "Conferindo sua conta…"
       : logado
         ? identidade.email || "Conta ligada neste aparelho"
-        : "Entre para usar a Lexia e sincronizar entre aparelhos.";
+        : "Entre para usar a Lexia e levar seus dados para outro aparelho.";
   const inicial = (nomeMostrado.trim()[0] || "§").toUpperCase();
 
   const atalhos: { rotulo: string; detalhe: string; valor: number; icone: string; destino: Aba }[] = [
@@ -192,10 +192,10 @@ function PerfilLocal({
                 </PopAoMudar>
                 <Text style={estilos.estadoTexto}>
                   {identidade.estado === "carregando"
-                    ? "Sessão sendo conferida"
+                    ? "Conta sendo conferida"
                     : logado
                       ? "Sincronização disponível"
-                      : "Aguardando sessão"}
+                      : "Aguardando sua conta"}
                 </Text>
               </View>
             </View>
@@ -226,11 +226,11 @@ function PerfilLocal({
           ))}
         </Grupo>
 
-        <SecHead titulo="Conta e sincronização" />
+        <SecHead titulo="Sua conta" />
         <View style={estilos.cartao}>
           <Text style={estilos.cartaoTexto}>
             {logado
-              ? "Salvos, lidos, revisões e estudo sincronizam sem apagar nada deste aparelho."
+              ? "Salvos, lidos, revisões e estudo ficam guardados na sua conta, sem apagar nada deste aparelho."
               : "Salvos, revisões e estudo acompanham você entre aparelhos."}
           </Text>
           {clerkLigado ? (
@@ -251,7 +251,7 @@ function PerfilLocal({
           />
         </View>
 
-        <SecHead titulo="Banco de questões" meta="offline" />
+        <SecHead titulo="Questões para estudar" meta="sem internet" />
         <BancoQuestoesOffline logado={logado} obterToken={obterToken} />
 
         <SecHead titulo="Plano" />
@@ -288,7 +288,7 @@ function PerfilLocal({
             placeholderTextColor={cores.tinta3}
             underlineColorAndroid="transparent"
             multiline
-            accessibilityLabel="Código de sincronização"
+            accessibilityLabel="Código para passar seus dados"
           />
           <Toque escala={0.97} accessibilityRole="button" style={estilos.botao}
             onPress={async () => {

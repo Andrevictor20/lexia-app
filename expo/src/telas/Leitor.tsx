@@ -361,14 +361,14 @@ export function Leitor({
             </Entrada>
           ) : (
             <Text style={[estilos.fim, { color: paleta.tinta2 }]}>
-              Role para cima para os artigos anteriores · {lei.artigos.length.toLocaleString("pt-BR")} no pacote
+              Role para cima para os artigos anteriores · {lei.artigos.length.toLocaleString("pt-BR")} no app
             </Text>
           )
         }
         ListFooterComponent={
           janela.fim >= lei.artigos.length ? (
             <Text style={[estilos.fim, { color: paleta.tinta2 }]}>
-              Fim do texto no pacote · {lei.artigos.length.toLocaleString("pt-BR")} artigos, offline.
+              Fim desta lei · {lei.artigos.length.toLocaleString("pt-BR")} artigos, sem internet.
             </Text>
           ) : null
         }

@@ -16,7 +16,7 @@ const PERIODOS = [
 ] as const;
 
 const COMPARACAO: { recurso: string; free: string; plus: string }[] = [
-  { recurso: "Legislação offline", free: "Completa", plus: "Completa" },
+  { recurso: "Leis sem internet", free: "Completa", plus: "Completa" },
   { recurso: "Busca, sumário, grifo, nota e salvar", free: "Sem limite", plus: "Sem limite" },
   { recurso: "Linguagem simples e prova de atualização", free: "Incluídas", plus: "Incluídas" },
   {

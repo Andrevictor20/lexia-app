@@ -246,7 +246,7 @@ export function BancoQuestoesOffline({ logado, obterToken }: {
             onPress={() => baixar(false)}
             accessibilityLabel={`Baixar para offline: ${totalEscolhido} questões, cerca de ${formatarTamanho(bytesEscolhidos)}`}>
             <Text style={temAtualizacao ? estilos.botaoClaroTexto : estilos.botaoTexto}>
-              {estado && estado.total > 0 ? "Baixar de novo" : "Baixar para offline"} ·{" "}
+              {estado && estado.total > 0 ? "Baixar de novo" : "Baixar para usar sem internet"} ·{" "}
               {totalEscolhido} questões · ~{formatarTamanho(bytesEscolhidos)}
             </Text>
           </Toque>

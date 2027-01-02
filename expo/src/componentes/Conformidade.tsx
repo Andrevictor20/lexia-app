@@ -19,11 +19,11 @@ const SECOES: { titulo: string; texto: string }[] = [
   },
   {
     titulo: "O que fica no aparelho",
-    texto: "Salvos, lidos, grifos, notas, revisões e estudo ficam neste aparelho e sincronizam com a sua conta. O pacote de leis funciona offline. Apagar os dados do app nas configurações do sistema remove os dados locais.",
+    texto: "Salvos, lidos, grifos, notas, revisões e estudo ficam neste aparelho e guardados na sua conta. As leis funcionam sem internet. Apagar os dados do app nas configurações do sistema remove os dados locais.",
   },
   {
-    titulo: "Conta e sincronização",
-    texto: "Para usar a Lexia é preciso entrar com Google ou código por e-mail (Clerk); salvos, lidos, revisões e estudo sincronizam no Supabase para acompanhar você entre aparelhos. Você pode sair da conta e excluir a conta dentro do app, na página de perfil; sair volta à tela de login e excluir apaga a conta e os dados sincronizados, sem desativação disfarçada.",
+    titulo: "Sua conta",
+    texto: "Para usar a Lexia é preciso entrar com Google ou código por e-mail (Clerk); salvos, lidos, revisões e estudo ficam guardados para acompanhar você entre aparelhos. Você pode sair da conta e excluir a conta dentro do app, na página de perfil; sair volta à tela de login e excluir apaga a conta e os dados guardados, sem desativação disfarçada.",
   },
   {
     titulo: "Inteligência artificial",
@@ -31,7 +31,7 @@ const SECOES: { titulo: string; texto: string }[] = [
   },
   {
     titulo: "Permissões",
-    texto: "A Lexia pede só acesso à internet (conta, sincronização, atualização do pacote e IA com permissão). Não pede localização, câmera, microfone, contatos nem arquivos.",
+    texto: "A Lexia pede só acesso à internet (sua conta, seus dados guardados, leis novas e IA com sua permissão). Não pede localização, câmera, microfone, contatos nem arquivos.",
   },
   {
     titulo: "Fonte e conferência",

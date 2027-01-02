@@ -48,3 +48,45 @@ test("sem Clerk configurado, login honesto sem saída sem conta", () => {
     "login",
   );
 });
+
+import { decidirTransicao } from "./entrada.ts";
+
+test("depois do login não repete a abertura: boas-vindas", () => {
+  assert.equal(
+    decidirTransicao({ anterior: "login", atual: "app", loginEmAndamento: false }),
+    "boas-vindas",
+  );
+});
+
+test("retorno do Google com app reiniciado: boas-vindas, sem abertura", () => {
+  assert.equal(
+    decidirTransicao({ anterior: null, atual: "app", loginEmAndamento: true }),
+    "boas-vindas",
+  );
+  assert.equal(
+    decidirTransicao({ anterior: "carregando", atual: "app", loginEmAndamento: true }),
+    "boas-vindas",
+  );
+});
+
+test("arranque a frio com sessão existente: abertura da marca", () => {
+  assert.equal(
+    decidirTransicao({ anterior: null, atual: "app", loginEmAndamento: false }),
+    "abertura",
+  );
+  assert.equal(
+    decidirTransicao({ anterior: "carregando", atual: "app", loginEmAndamento: false }),
+    "abertura",
+  );
+});
+
+test("sair para o login e ficar no app não disparam transição", () => {
+  assert.equal(
+    decidirTransicao({ anterior: "app", atual: "login", loginEmAndamento: false }),
+    "nenhuma",
+  );
+  assert.equal(
+    decidirTransicao({ anterior: "app", atual: "app", loginEmAndamento: false }),
+    "nenhuma",
+  );
+});

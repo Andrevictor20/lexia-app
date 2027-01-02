@@ -49,8 +49,8 @@ export function Salvos({
         <TituloTela
           titulo="Sua biblioteca"
           contexto={salvos.length === 0
-            ? "Artigos, questões e respostas guardados neste aparelho, offline."
-            : `${salvos.length} ${salvos.length === 1 ? "artigo guardado" : "artigos guardados"} neste aparelho, offline.`}
+            ? "Artigos, questões e respostas guardados neste aparelho, sem internet."
+            : `${salvos.length} ${salvos.length === 1 ? "artigo guardado" : "artigos guardados"} neste aparelho, sem internet.`}
         />
         <Entrada indice={1} variante="revela" distancia={10}>
         <View style={{ marginTop: 14 }}>
@@ -98,7 +98,7 @@ export function Salvos({
           ) : salvos.length === 0 ? (
             <EstadoVazio
               titulo="Nenhum artigo salvo ainda."
-              texto="Sua biblioteca começa no leitor — três toques e o artigo fica aqui, offline."
+              texto="Sua biblioteca começa no leitor — três toques e o artigo fica aqui, sem internet."
               passos={[
                 "Abra uma lei e pouse no artigo",
                 "Toque em Salvar, logo abaixo do texto",

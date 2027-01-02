@@ -246,7 +246,7 @@ export function Inicio({
                 <Text style={estilos.continuarMeta}>
                   {ultima
                     ? `${pctLeitura}% da lei · offline`
-                    : `${totalArtigos.toLocaleString("pt-BR")} artigos no aparelho · offline`}
+                    : `${totalArtigos.toLocaleString("pt-BR")} artigos no aparelho · sem internet`}
                 </Text>
                 {!!ultima && (
                   <View style={{ marginTop: 12 }}>
@@ -328,7 +328,7 @@ export function Inicio({
                     <Selo texto="Atualizado" tom="ambar" />
                     <Text style={estilos.diarioTitulo}>
                       {registroAtualizacao.mudancas.length}{" "}
-                      {registroAtualizacao.mudancas.length === 1 ? "artigo mudou" : "artigos mudaram"} no pacote {registroAtualizacao.versaoDepois}
+                      {registroAtualizacao.mudancas.length === 1 ? "artigo mudou" : "artigos mudaram"} nas leis do app
                     </Text>
                     <Text style={estilos.diarioMeta}>
                       {registroAtualizacao.fonte} · conferido em {dataBR(registroAtualizacao.conferidoEm)} · toque para ver antes e depois

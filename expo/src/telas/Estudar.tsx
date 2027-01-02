@@ -1418,7 +1418,7 @@ export function Estudar({
             },
             {
               titulo: "Lei que mudou vira estudo",
-              meta: "Antes/depois no Diário da lei, ao atualizar o pacote",
+              meta: "Antes e depois no Diário da lei, quando a lei muda",
               tag: "no Diário",
               acao: () => irPara("inicio"),
             },

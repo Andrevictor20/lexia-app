@@ -12,7 +12,9 @@ import { apagarSincronizacao, configSupabase, excluirContaESincronizacao, sincro
 import { AnelFoco, DeslizaAoTrocar, Entrada, PopAoMudar, TremeFirme, Toque } from "../componentes/motion";
 import { OtpCodigo, type StatusOtp } from "../componentes/OtpCodigo";
 import { cores, fontes, raios } from "../tema/tokens";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { GoogleG } from "../componentes/GoogleG";
+import { CHAVE_LOGIN_EM_ANDAMENTO } from "../logica/entrada";
 
 export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEntrar, aoSair }: {
   pacoteAtual: () => Promise<PacoteSync>;
@@ -45,21 +47,24 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
 
   const sincronizarAgora = async () => {
     if (ocupadoRef.current) return;
-    if (!supa || !user) { setRecado("Sincronização ainda não configurada neste aparelho."); return; }
+    if (!supa || !user) { setRecado("Guardar na conta ainda não está ligado neste aparelho."); return; }
     setOcupado(true);
     try {
       const token = await getToken();
       const final = token
         ? await sincronizar(supa, token, user.id, await pacoteAtual())
         : null;
-      if (final) { aplicarSync(final); setRecado("Conta ligada e dados sincronizados."); }
-      else setRecado("Não consegui sincronizar agora. Seus dados locais estão intactos; tente de novo.");
+      if (final) { aplicarSync(final); setRecado("Pronto: seus dados estão guardados na sua conta."); }
+      else setRecado("Não consegui guardar na sua conta agora. Nada se perdeu neste aparelho; tente de novo quando tiver internet.");
     } finally { setOcupado(false); }
   };
 
   const entrarComGoogle = async () => {
     if (ocupadoRef.current) return;
     setOcupado(true);
+    // Se o app reiniciar na volta do navegador, a marca faz a
+    // entrada cair nas boas-vindas, sem repetir a abertura.
+    AsyncStorage.setItem(`lexia:${CHAVE_LOGIN_EM_ANDAMENTO}`, "1").catch(() => {});
     try {
       const { createdSessionId, setActive } = await startSSOFlow({
         strategy: "oauth_google",
@@ -67,7 +72,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
       });
       if (createdSessionId && setActive) {
         await setActive({ session: createdSessionId });
-        setRecado("Entrou com Google. Toque em sincronizar para ligar os dados.");
+        setRecado("Entrou com Google.");
       } else setRecado("Login com Google não concluído. Nada foi alterado.");
     } catch {
       setRecado("Não consegui abrir o login com Google. Nada foi alterado.");
@@ -119,14 +124,14 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
         if (!error && signIn.status === "complete") {
           setStatusOtp("success");
           await signIn.finalize();
-          setRecado("Entrou. Toque em sincronizar para ligar os dados.");
+          setRecado("Entrou.");
         } else { setStatusOtp("error"); setRecado("Código inválido ou vencido. Nada foi alterado."); }
       } else {
         const { error } = await signUp.verifications.verifyEmailCode({ code: codigoUso });
         if (!error && signUp.status === "complete") {
           setStatusOtp("success");
           await signUp.finalize();
-          setRecado("Conta criada. Toque em sincronizar para ligar os dados.");
+          setRecado("Conta criada.");
         } else { setStatusOtp("error"); setRecado("Código inválido ou vencido. Nada foi alterado."); }
       }
     } catch {
@@ -148,6 +153,15 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
   React.useEffect(() => {
     if (entrada && isLoaded && isSignedIn) aoEntrar?.();
   }, [entrada, isLoaded, isSignedIn, aoEntrar]);
+  // Menos passos para quem é leigo: entrou, os dados sobem e
+  // descem sozinhos uma vez — sem botão "sincronizar" no caminho.
+  const sincronizouAoEntrar = React.useRef(false);
+  React.useEffect(() => {
+    if (!isLoaded || !isSignedIn || !user || sincronizouAoEntrar.current) return;
+    sincronizouAoEntrar.current = true;
+    sincronizarAgora();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoaded, isSignedIn, user]);
   // Caixa visível desde o primeiro quadro (medição 2027-01-01:
   // Google/e-mail só apareciam aos ~10,9s porque tudo esperava o
   // isLoaded do Clerk, embora a rede dele terminasse aos ~4,2s).
@@ -187,7 +201,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
         <Toque escala={0.97} accessibilityRole="button" style={[estilos.botao]}
           onPress={sincronizarAgora}>
           <DeslizaAoTrocar chave={ocupado ? "sync" : "pronto"}>
-            <Text style={estilos.botaoTexto}>{ocupado ? "Sincronizando…" : "Sincronizar agora"}</Text>
+            <Text style={estilos.botaoTexto}>{ocupado ? "Guardando…" : "Guardar na minha conta"}</Text>
           </DeslizaAoTrocar>
         </Toque>
         <Toque escala={0.97} accessibilityRole="button" style={[estilos.botaoClaro]}
@@ -232,7 +246,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
                 if (resultado === "excluida") {
                   aoSair?.();
                   setConfirmarExclusao(false);
-                  setRecado("Conta e dados sincronizados excluídos. Para usar a Lexia de novo, crie uma conta ou entre com outra.");
+                  setRecado("Conta e dados excluídos. Para usar a Lexia de novo, crie uma conta ou entre com outra.");
                 } else if (resultado === "sync-falhou") {
                   setRecado("Não consegui apagar seus dados sincronizados, então a conta NÃO foi excluída. Confira a internet e tente de novo; se repetir, a permissão de exclusão no servidor ainda precisa ser aplicada.");
                 } else {

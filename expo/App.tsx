@@ -3,7 +3,7 @@
 // por abas é estado simples, menos dependência para o MVP.
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Animated, BackHandler, Platform, Pressable, StyleSheet, Text, View } from "react-native";
-import { ClerkProvider, useAuth } from "@clerk/expo";
+import { ClerkProvider, useAuth, useUser } from "@clerk/expo";
 import * as SecureStore from "expo-secure-store";
 import * as WebBrowser from "expo-web-browser";
 import { chaveClerk } from "./src/logica/clerk";
@@ -14,6 +14,7 @@ import { useFonts } from "expo-font";
 import { TelaAnimada } from "./src/componentes/comuns";
 import { animarMola, molas, useMovimentoReduzido } from "./src/componentes/motion";
 import { Abertura } from "./src/componentes/Abertura";
+import { EntradaPosLogin } from "./src/componentes/EntradaPosLogin";
 import { cores } from "./src/tema/tokens";
 import { carregarPacoteLocal, leiPorId, leisLista, pacote } from "./src/dados/pacote";
 import { carregarAtualizacaoSalva, conferirAtualizacao } from "./src/dados/atualizacaoApp";
@@ -44,7 +45,10 @@ import { Plano } from "./src/telas/Plano";
 import { Login } from "./src/telas/Login";
 import { Perfil } from "./src/telas/Perfil";
 import type { PacoteSync } from "./src/logica/conta";
-import { decidirEntrada } from "./src/logica/entrada";
+import {
+  CHAVE_LOGIN_EM_ANDAMENTO, decidirEntrada, decidirTransicao,
+  type TelaEntrada,
+} from "./src/logica/entrada";
 
 async function ler<T>(chave: string, padrao: T): Promise<T> {
   try {
@@ -118,11 +122,18 @@ export default function App() {
 
 function ComSessaoClerk() {
   const { isLoaded, isSignedIn } = useAuth();
-  return <LexiaApp sessao={{ carregada: isLoaded, logado: !!isSignedIn }} />;
+  const { user } = useUser();
+  return (
+    <LexiaApp
+      sessao={{ carregada: isLoaded, logado: !!isSignedIn }}
+      primeiroNome={user?.firstName ?? null}
+    />
+  );
 }
 
-function LexiaApp({ sessao }: {
+function LexiaApp({ sessao, primeiroNome = null }: {
   sessao: { carregada: boolean; logado: boolean } | null;
+  primeiroNome?: string | null;
 }) {
   // Fonte nunca segura a tela: se falhar ou demorar mais de 2,5s, a
   // interface abre com a fonte do sistema (o Android faz esse fallback
@@ -442,6 +453,36 @@ function LexiaApp({ sessao }: {
   const [abertura, setAbertura] = useState<"mostrando" | "saindo" | "fora">("mostrando");
   const [aberturaMinima, setAberturaMinima] = useState(false);
   const [pulouAbertura, setPulouAbertura] = useState(false);
+  // Entrada pós-login (Andre, 2027-01-02): depois de entrar, a
+  // abertura não repete — boas-vindas curta com continuidade para
+  // o Início. Login pelo Google pode reiniciar o app: a marca
+  // guardada no aparelho faz o retorno cair nas boas-vindas.
+  const [boasVindas, setBoasVindas] = useState(false);
+  // null = ainda lendo a marca no aparelho; a decisão de transição
+  // espera essa leitura (corrida medida na prova: a sessão resolvia
+  // antes e as boas-vindas nunca apareciam).
+  const [loginEmAndamento, setLoginEmAndamento] = useState<boolean | null>(null);
+  const telaAnteriorRef = useRef<TelaEntrada | null>(null);
+  useEffect(() => {
+    AsyncStorage.getItem(`lexia:${CHAVE_LOGIN_EM_ANDAMENTO}`)
+      .then((v) => setLoginEmAndamento(!!v))
+      .catch(() => setLoginEmAndamento(false));
+  }, []);
+  useEffect(() => {
+    if (loginEmAndamento === null) return;
+    const anterior = telaAnteriorRef.current;
+    if (anterior === telaEntrada) return;
+    telaAnteriorRef.current = telaEntrada;
+    const transicao = decidirTransicao({
+      anterior, atual: telaEntrada, loginEmAndamento,
+    });
+    if (transicao === "boas-vindas") {
+      setAbertura("fora");
+      setBoasVindas(true);
+      setLoginEmAndamento(false);
+      AsyncStorage.removeItem(`lexia:${CHAVE_LOGIN_EM_ANDAMENTO}`).catch(() => {});
+    }
+  }, [telaEntrada, loginEmAndamento]);
   useEffect(() => {
     const t = setTimeout(() => setAberturaMinima(true), 950);
     return () => clearTimeout(t);
@@ -563,7 +604,13 @@ function LexiaApp({ sessao }: {
         {!overlayAberto && !mostrarLogin && telaEntrada === "app" && (
           <BarraAbas ativa={aba} aoTrocar={irPara} revisoesPendentes={revisoesPendentes} />
         )}
-        {abertura !== "fora" && (
+        {boasVindas && telaEntrada === "app" && (
+          <EntradaPosLogin
+            primeiroNome={primeiroNome}
+            aoTerminar={() => setBoasVindas(false)}
+          />
+        )}
+        {abertura !== "fora" && !boasVindas && (
           <Abertura
             saindo={abertura === "saindo"}
             aoTocar={() => setPulouAbertura(true)}

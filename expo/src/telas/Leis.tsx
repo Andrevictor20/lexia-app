@@ -56,7 +56,7 @@ export function Leis({ abrirArtigo, aoMudarArea }: {
             </View>
             <Text style={estilos.armazenamentoRotulo}>
               <Text style={estilos.armazenamentoForte}>no aparelho.</Text>
-              {"\n"}Leitura e busca offline.
+              {"\n"}Ler e buscar até sem internet.
             </Text>
           </View>
           <Text style={estilos.armazenamentoNota}>
@@ -97,15 +97,15 @@ export function Leis({ abrirArtigo, aoMudarArea }: {
         </View>
 
         <SecHead
-          titulo={area === "Todas" ? "No pacote" : area}
+          titulo={area === "Todas" ? "Todas as leis" : area}
           meta={`${lista.length} ${lista.length === 1 ? "lei" : "leis"} · data = última conferência`}
         />
         <DeslizaAoTrocar chave={area}>
         {lista.length === 0 ? (
           <EstadoVazio
             titulo={`${area} ainda não entrou no pacote.`}
-            texto={`Hoje o aparelho guarda ${leisLista.length} ${leisLista.length === 1 ? "lei" : "leis"} (${areasPresentes.join(", ")}), conferidas no Planalto. Esta área chega numa atualização do pacote — sem fingir que já está aqui.`}
-            acao="Ver as leis do pacote"
+            texto={`Hoje o aparelho guarda ${leisLista.length} ${leisLista.length === 1 ? "lei" : "leis"} (${areasPresentes.join(", ")}), conferidas na fonte oficial. Esta área ainda vai chegar — sem fingir que já está aqui.`}
+            acao="Ver as leis que já tem"
             aoAgir={() => setArea("Todas")}
           />
         ) : (
