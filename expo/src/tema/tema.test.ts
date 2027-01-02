@@ -59,11 +59,11 @@ test("contraste mínimo 4,5:1 nos pares reais, claro e escuro", () => {
   }
 });
 
-test("escuro é carvão quente (não marinho nem preto frio), sem branco puro", () => {
-  // Correções do Andre (2027-01-02): black/cinza sem marinho e
-  // depois carvão QUENTE tipo Muse: vermelho >= verde >= azul em
-  // toda superfície, spread pequeno (<= 12) para não virar marrom;
-  // marinho profundo tinha o azul ~26 acima do vermelho.
+test("escuro iguala o tom neutro do Muse, sem marrom nem branco puro", () => {
+  // Correções do Andre (2027-01-02): black/cinza sem marinho,
+  // igualado às cores amostradas da captura do Muse (#181818,
+  // #1f1f1f, #2b2b2b, #323232): cinza neutro, spread <= 2 em toda
+  // superfície (a versão quente tingia de marrom).
   const spread = (hex: string) => {
     const canais = [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16));
     return Math.max(...canais) - Math.min(...canais);
@@ -72,7 +72,7 @@ test("escuro é carvão quente (não marinho nem preto frio), sem branco puro", 
     "fundo", "fundoTopo", "superficie", "superficie2", "marinhoFundo",
     "heroi", "linha", "vidro", "vidroForte", "vidroTrilha",
   ] as const) {
-    assert.ok(spread(paletaEscura[chave]) <= 12, `${chave} tingida demais: ${paletaEscura[chave]}`);
+    assert.ok(spread(paletaEscura[chave]) <= 2, `${chave} tingida demais: ${paletaEscura[chave]}`);
     const [r, g, b] = [0, 2, 4].map((i) => parseInt(paletaEscura[chave].slice(1 + i, 3 + i), 16));
     assert.ok(r >= g && g >= b, `${chave} fria (não carvão quente): ${paletaEscura[chave]}`);
   }
@@ -82,8 +82,8 @@ test("escuro é carvão quente (não marinho nem preto frio), sem branco puro", 
   // Superfície um degrau acima do fundo, separada sem glow.
   assert.notEqual(paletaEscura.superficie, paletaEscura.fundo);
   assert.ok(contraste(paletaEscura.tinta, paletaEscura.fundo) >= 7);
-  // Leitor escuro no mesmo papel carvão quente.
-  assert.ok(spread(TEMAS_LEITURA.escuro.papel) <= 12);
+  // Leitor escuro no mesmo papel neutro.
+  assert.ok(spread(TEMAS_LEITURA.escuro.papel) <= 2);
 });
 
 test("leitor segue o app no automático e respeita o fixado", () => {

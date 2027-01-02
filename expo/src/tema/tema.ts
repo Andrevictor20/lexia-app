@@ -120,9 +120,9 @@ export const TEMAS_LEITURA: Record<TemaLeitura, PaletaLeitura> = {
     dourado: "#7a5c1d", ia: "#7047e8",
   },
   escuro: {
-    // Mesmo papel carvão quente do tema escuro do app (não marinho):
+    // Mesmo papel do tema escuro do app (tom amostrado do Muse):
     // tinta suave, grifo/destaque âmbar só como acento de leitura.
-    papel: "#161311", tinta: "#f2ede6", tinta2: "#b3aa9d", linha: "#38332c",
+    papel: "#181818", tinta: "#ededed", tinta2: "#a6a6a6", linha: "#333333",
     barra: "rgba(28,25,22,0.88)", grifo: "#332a10", destaque: "#7a5f10", alvo: "rgba(255,255,255,0.05)",
     dourado: "#e8c97a", ia: "#c9b8ff",
   },
