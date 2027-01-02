@@ -81,7 +81,7 @@ function respostaExterna(texto: string, meta?: unknown) {
 test("golden: saudação é fastpath local, zero chamada externa", async () => {
   reiniciarCooldownIA();
   const { estado, buscar } = fetchFalso(respostaExterna("oi [CDC · Art. 49]"));
-  const r = await responder(dados as never, "Olá!", null, ENDPOINT, { buscar });
+  const r = await responder(dados as never, "Olá!", null, ENDPOINT, { buscar, token: "token-teste" });
   assert.equal(estado.chamadas, 0);
   assert.equal(r.modo, "local");
   assert.equal(r.telemetria?.intencao, "saudacao");
@@ -92,7 +92,7 @@ test("golden: saudação é fastpath local, zero chamada externa", async () => {
 test("golden: sem fonte no pacote admite e não chama o provedor", async () => {
   reiniciarCooldownIA();
   const { estado, buscar } = fetchFalso(respostaExterna("inventado [CDC · Art. 49]"));
-  const r = await responder(dados as never, "Como funciona a mineração de criptomoedas em Marte?", null, ENDPOINT, { buscar });
+  const r = await responder(dados as never, "Como funciona a mineração de criptomoedas em Marte?", null, ENDPOINT, { buscar, token: "token-teste" });
   assert.equal(estado.chamadas, 0);
   assert.equal(r.encontrou, false);
   assert.equal(r.telemetria?.intencao, "sem_fonte");
@@ -102,7 +102,7 @@ test("golden: sem fonte no pacote admite e não chama o provedor", async () => {
 test("golden: situação simples responde extrativo local, sem gastar provedor", async () => {
   reiniciarCooldownIA();
   const { estado, buscar } = fetchFalso(respostaExterna("Pode [CDC · Art. 49]."));
-  const r = await responder(dados as never, "Comprei online, posso devolver?", null, ENDPOINT, { buscar });
+  const r = await responder(dados as never, "Comprei online, posso devolver?", null, ENDPOINT, { buscar, token: "token-teste" });
   assert.equal(estado.chamadas, 0);
   assert.equal(r.modo, "local");
   assert.equal(r.telemetria?.intencao, "situacao_simples");
@@ -121,7 +121,7 @@ test("golden: análise justifica externa e aceita citação verificada", async (
   const telemetrias: TelemetriaIA[] = [];
   const r = await responder(dados as never,
     "Explique por que posso devolver uma compra online e quais são as consequências",
-    null, ENDPOINT, { buscar, aoTelemetria: (t) => telemetrias.push(t) });
+    null, ENDPOINT, { buscar, token: "token-teste", aoTelemetria: (t) => telemetrias.push(t) });
   assert.equal(estado.chamadas, 1);
   assert.equal(r.modo, "externa");
   assert.equal(r.telemetria?.intencao, "analise");
@@ -155,7 +155,7 @@ test("golden: artigo inventado, solto ou em colchete, é recusado e cai pro loca
 
   const { estado, buscar } = fetchFalso(respostaExterna("Pode pelo [CDC · Art. 999]."));
   const r = await responder(dados as never,
-    "Explique por que posso devolver uma compra online", null, ENDPOINT, { buscar });
+    "Explique por que posso devolver uma compra online", null, ENDPOINT, { buscar, token: "token-teste" });
   assert.equal(estado.chamadas, 1);
   assert.equal(r.modo, "local");
   assert.equal(r.telemetria?.fallback, true);
@@ -173,7 +173,7 @@ test("golden: alegação de escrita executada é recusada; escrita pede toque do
   assert.equal(podeExecutarEscritaIA(false), false);
   assert.equal(podeExecutarEscritaIA(true), true);
   const { estado, buscar } = fetchFalso(respostaExterna("salvei"));
-  const r = await responder(dados as never, "Salva esse artigo nos meus salvos", null, ENDPOINT, { buscar });
+  const r = await responder(dados as never, "Salva esse artigo nos meus salvos", null, ENDPOINT, { buscar, token: "token-teste" });
   assert.equal(estado.chamadas, 0);
   assert.equal(r.telemetria?.intencao, "escrita");
   assert.match(r.texto, /seu toque/);
@@ -188,7 +188,7 @@ test("golden: provedor fora arma cooldown de 2 min e o spark segue local", async
   const { estado, buscar } = fetchFalso(() => new Response("erro interno com segredo", { status: 500 }));
   const pergunta = "Explique por que posso devolver uma compra online";
   const r1 = await responder(dados as never, pergunta, null, ENDPOINT,
-    { buscar, agora: () => agora });
+    { buscar, token: "token-teste", agora: () => agora });
   assert.equal(estado.chamadas, 1);
   assert.equal(r1.modo, "local");
   assert.equal(r1.telemetria?.motivoFallback, "provedor_indisponivel");
@@ -196,14 +196,14 @@ test("golden: provedor fora arma cooldown de 2 min e o spark segue local", async
 
   agora += 60_000; // dentro do cooldown: nem tenta
   const r2 = await responder(dados as never, pergunta, null, ENDPOINT,
-    { buscar, agora: () => agora });
+    { buscar, token: "token-teste", agora: () => agora });
   assert.equal(estado.chamadas, 1);
   assert.equal(r2.telemetria?.motivoFallback, "cooldown");
   assert.equal(r2.modo, "local");
 
   agora += COOLDOWN_PROVEDOR_MS; // cooldown vencido: tenta de novo
   const r3 = await responder(dados as never, pergunta, null, ENDPOINT,
-    { buscar, agora: () => agora });
+    { buscar, token: "token-teste", agora: () => agora });
   assert.equal(estado.chamadas, 2);
   assert.equal(r3.modo, "local");
   reiniciarCooldownIA();
@@ -218,7 +218,7 @@ test("golden: telemetria nunca carrega pergunta nem dado pessoal", async () => {
   ));
   const r = await responder(dados as never,
     "Explique por que posso devolver compra online, meu e-mail é andre@exemplo.com e CPF 123.456.789-00",
-    null, ENDPOINT, { buscar });
+    null, ENDPOINT, { buscar, token: "token-teste" });
   assert.equal(r.modo, "externa");
   const telemetria = JSON.stringify(r.telemetria);
   assert.ok(!telemetria.includes("andre@exemplo.com"));
@@ -294,7 +294,7 @@ test("golden sonda 1: imperativo real de apagar/salvar/agendar continua polític
     "Quero que você exclua esse item",
   ]) {
     assert.equal(classificarPergunta(pergunta).intencao, "escrita", pergunta);
-    const r = await responder(dados as never, pergunta, null, ENDPOINT, { buscar });
+    const r = await responder(dados as never, pergunta, null, ENDPOINT, { buscar, token: "token-teste" });
     assert.match(r.texto, /seu toque/, pergunta);
   }
   assert.equal(estado.chamadas, 0);
@@ -368,7 +368,7 @@ test("golden sonda 5: 'Explique a cobrança indevida' é análise e chama extern
   const { estado, buscar } = fetchFalso(respostaExterna(
     "Cobrança indevida devolve em dobro [CDC · Art. 42].",
   ));
-  const r = await responder(dados as never, "Explique a cobrança indevida", null, ENDPOINT, { buscar });
+  const r = await responder(dados as never, "Explique a cobrança indevida", null, ENDPOINT, { buscar, token: "token-teste" });
   assert.equal(estado.chamadas, 1);
   assert.equal(r.modo, "externa");
   assert.equal(r.telemetria?.intencao, "analise");

@@ -42,6 +42,11 @@ export interface AmbienteIA {
   FREEAI_MODEL_BAIXO?: string;
   FREEAI_MODEL_MEDIO?: string;
   FREEAI_MODEL_ALTO?: string;
+  // Emissor Clerk aceito (login obrigatório no app desde 2027-01-01).
+  // Com ele, a função exige JWT válido do Clerk; sem ele (testes do
+  // núcleo), só a apikey pública é exigida. Produção: trocar pelo
+  // emissor da instância production via variável CLERK_ISSUER.
+  CLERK_ISSUER?: string;
 }
 
 type FetchFn = typeof fetch;
@@ -64,9 +69,9 @@ export const LIMITES_IA: Record<EsforcoIA, {
   timeoutMs: number;
 }> = {
   nenhum: { maxFontes: 0, maxCharsContexto: 0, maxTokensResposta: 0, timeoutMs: 0 },
-  baixo: { maxFontes: 2, maxCharsContexto: 1800, maxTokensResposta: 350, timeoutMs: 7000 },
-  medio: { maxFontes: 4, maxCharsContexto: 4500, maxTokensResposta: 650, timeoutMs: 12000 },
-  alto: { maxFontes: 6, maxCharsContexto: 7000, maxTokensResposta: 900, timeoutMs: 17000 },
+  baixo: { maxFontes: 2, maxCharsContexto: 1800, maxTokensResposta: 350, timeoutMs: 10000 },
+  medio: { maxFontes: 4, maxCharsContexto: 4500, maxTokensResposta: 650, timeoutMs: 17000 },
+  alto: { maxFontes: 6, maxCharsContexto: 7000, maxTokensResposta: 900, timeoutMs: 24000 },
 };
 export const TETO_DURO_FONTES = 6;
 export const TETO_DURO_CONTEXTO = 7000;
@@ -178,6 +183,74 @@ export interface TelemetriaFuncaoIA {
 export interface OpcoesTratarIA {
   aoTelemetria?: (telemetria: TelemetriaFuncaoIA) => void;
   agora?: () => number;
+  // Injetável nos testes; padrão verifica assinatura via JWKS.
+  verificarToken?: (token: string, emissor: string) => Promise<string | null>;
+  // Injetável nos testes para não vazar contagem entre casos.
+  limitador?: LimitadorUsoIA;
+}
+
+// Limite de uso razoável (2027-01-02): fecha a função pública que
+// consumia cota de quem tivesse URL + chave pública. Por usuário
+// logado (sub do Clerk) ou IP: 20/min e 60/hora. Memória da
+// instância da função — instâncias novas zeram, então é freio de
+// abuso, não cota de plano; cota dura pede tabela, fora desta parte.
+export const LIMITE_IA_MINUTO = 20;
+export const LIMITE_IA_HORA = 60;
+export class LimitadorUsoIA {
+  private marcas = new Map<string, number[]>();
+  private agora: () => number;
+  constructor(agora: () => number = Date.now) { this.agora = agora; }
+  // Devolve segundos para tentar de novo, ou 0 se pode passar.
+  tentar(chave: string): number {
+    const t = this.agora();
+    const recentes = (this.marcas.get(chave) ?? []).filter((m) => t - m < 3600_000);
+    const noMinuto = recentes.filter((m) => t - m < 60_000);
+    if (noMinuto.length >= LIMITE_IA_MINUTO)
+      return Math.max(1, Math.ceil((60_000 - (t - noMinuto[0])) / 1000));
+    if (recentes.length >= LIMITE_IA_HORA)
+      return Math.max(1, Math.ceil((3600_000 - (t - recentes[0])) / 1000));
+    recentes.push(t);
+    this.marcas.set(chave, recentes);
+    if (this.marcas.size > 5000) this.marcas.clear();
+    return 0;
+  }
+}
+const limitadorPadrao = new LimitadorUsoIA();
+
+function b64url(texto: string): Uint8Array {
+  const b64 = texto.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(texto.length / 4) * 4, "=");
+  return Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+}
+
+let cacheJwks: { emissor: string; ate: number; chaves: Record<string, unknown>[] } | null = null;
+// Verifica JWT do Clerk (RS256 via JWKS do emissor): assinatura,
+// emissor e validade. Devolve o sub ou null. Sem biblioteca: a
+// função roda em Deno e Node 20+ com WebCrypto.
+export async function verificarTokenClerk(token: string, emissor: string): Promise<string | null> {
+  try {
+    const partes = token.split(".");
+    if (partes.length !== 3) return null;
+    const cab = JSON.parse(new TextDecoder().decode(b64url(partes[0])));
+    const corpo = JSON.parse(new TextDecoder().decode(b64url(partes[1])));
+    if (cab.alg !== "RS256" || corpo.iss !== emissor || typeof corpo.sub !== "string") return null;
+    if (typeof corpo.exp !== "number" || corpo.exp * 1000 <= Date.now()) return null;
+    if (!cacheJwks || cacheJwks.emissor !== emissor || cacheJwks.ate <= Date.now()) {
+      const r = await fetch(`${emissor}/.well-known/jwks.json`);
+      if (!r.ok) return null;
+      const jwks = await r.json();
+      cacheJwks = { emissor, ate: Date.now() + 3600_000, chaves: jwks.keys ?? [] };
+    }
+    const jwk = cacheJwks.chaves.find((k) => k.kid === cab.kid) ?? cacheJwks.chaves[0];
+    if (!jwk) return null;
+    const chave = await crypto.subtle.importKey(
+      "jwk", jwk as JsonWebKey, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify(
+      "RSASSA-PKCS1-v1_5", chave, b64url(partes[2]) as BufferSource,
+      new TextEncoder().encode(`${partes[0]}.${partes[1]}`));
+    return ok ? corpo.sub : null;
+  } catch {
+    return null;
+  }
 }
 
 function numeroOuNulo(v: unknown): number | null {
@@ -227,6 +300,30 @@ export async function tratar(
     return json({ erro: "apikey obrigatória", codigo: "sem_configuracao" }, 401);
   if (!env.FREEAI_API_KEY)
     return json({ erro: "segredo não configurado", codigo: "sem_configuracao" }, 503);
+  // Login obrigatório: com emissor Clerk configurado, só JWT válido
+  // passa — URL + chave pública sozinhas não consomem mais cota.
+  let usuario: string | null = null;
+  if (env.CLERK_ISSUER) {
+    const auth = req.headers.get("authorization") ?? "";
+    const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
+    usuario = token
+      ? await (opcoes.verificarToken ?? verificarTokenClerk)(token, env.CLERK_ISSUER)
+      : null;
+    if (!usuario)
+      return json({ erro: "login obrigatório", codigo: "sem_autenticacao" }, 401);
+  }
+  const chaveLimite = usuario ??
+    (req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anonimo");
+  // Limite padrão só no caminho real (com login); núcleo em teste
+  // sem emissor não acumula contagem entre casos.
+  const esperar = opcoes.limitador
+    ? opcoes.limitador.tentar(chaveLimite)
+    : env.CLERK_ISSUER ? limitadorPadrao.tentar(chaveLimite) : 0;
+  if (esperar > 0) {
+    const r = json({ erro: "limite de uso atingido, tente mais tarde", codigo: "limite_uso" }, 429);
+    r.headers.set("retry-after", String(esperar));
+    return r;
+  }
 
   const corpoBruto = await req.text().catch(() => "");
   if (corpoBruto.length > TETO_CORPO_CHARS) {
@@ -357,6 +454,8 @@ if (typeof Deno !== "undefined") {
       FREEAI_MODEL_BAIXO: Deno.env.get("FREEAI_MODEL_BAIXO"),
       FREEAI_MODEL_MEDIO: Deno.env.get("FREEAI_MODEL_MEDIO"),
       FREEAI_MODEL_ALTO: Deno.env.get("FREEAI_MODEL_ALTO"),
+      CLERK_ISSUER: Deno.env.get("CLERK_ISSUER") ??
+        "https://eminent-gnat-7273.clerk.accounts.dev",
     }, fetch, {
       aoTelemetria: (t) => console.log(JSON.stringify({ ia: t })),
     }));

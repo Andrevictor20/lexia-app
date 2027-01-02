@@ -4,9 +4,8 @@
 # Andre em 2027-01-01: Supabase mesmo, sem Cloudflare.
 
 [functions.ia]
-# O spark funciona sem conta nesta fase de teste (tudo liberado), então
-# não há JWT de usuário para verificar. A função exige a chave
-# publicável do app no cabeçalho apikey; quem tiver a URL e a chave
-# pública consegue chamar e consome cota do freeai.com — aceitável no
-# teste, fechar (login ou limite) antes de divulgar o app.
+# Login é obrigatório no app (2027-01-01) e a função verifica o JWT
+# do Clerk por dentro (JWKS), com limite de uso por usuário
+# (2027-01-02). Verify JWT do Supabase segue desligado porque o
+# token é do Clerk, não do Supabase Auth.
 verify_jwt = false

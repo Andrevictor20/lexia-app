@@ -187,3 +187,30 @@ IA. Evals golden em português em `expo/src/logica/ia-evals.test.ts`.
 Contrato compatível: `{resposta}` ganhou `meta` ao lado; app antigo
 sem intenção/esforço segue aceito. Sem APK novo; a publicação da
 função com o segredo continua sendo o passo da etapa 10.
+
+## 12. IA externa provada, função fechada com login e limite (2027-01-02)
+
+Prova real de ponta a ponta na web 412×915 com a conta teste:
+consentimento pedido antes de enviar, pergunta de análise chamou a
+Edge Function publicada e, numa das rodadas, respondeu 200 em
+8,9s citando [CDC · Art. 49] com fonte clicável. Nas outras, o
+provedor estourou o timeout da função publicada (12s, versão
+antiga no painel) e devolveu 502; o app caiu para a resposta
+local com fonte, denunciou a resposta e revogou o consentimento
+no Perfil, tudo gravado em vídeo vertical 824×1830
+(`screenshots-ia-externa/ia-externa.mp4`). Causa medida da
+intermitência: latência do freeai.com acima de 12s com frequência;
+o token guardado no cofre do Muse responde 401 direto no
+provedor (é outro token, não o segredo do Supabase, que funciona).
+
+Correções desta parte: timeouts em camadas subiram (função
+10/17/24s, app 13/20/28s por esforço); a função passou a exigir
+JWT válido do Clerk (login obrigatório no app) verificado via
+JWKS, com limite de uso por usuário de 20/min e 60/hora em
+memória da instância (freio de abuso, não cota de plano); o app
+manda o token da sessão e sem token nem chama, cai no local.
+**Falta republicar a função no painel** para o fechamento e os
+timeouts novos valerem ao vivo: colar `supabase/functions/ia/index.ts`
+atualizado em Edge Functions → ia → Deploy, Verify JWT desligado
+(a verificação do Clerk é dentro da função). Até lá, a versão
+publicada segue a antiga, sem login nem limite.

@@ -97,9 +97,9 @@ export const TETO_DURO_IA = {
 
 export const ORCAMENTOS_IA: Record<EsforcoIA, OrcamentoIA> = {
   nenhum: { maxFontes: 0, maxCharsContexto: 0, maxCharsPergunta: 600, timeoutMs: 0 },
-  baixo: { maxFontes: 2, maxCharsContexto: 1800, maxCharsPergunta: 600, timeoutMs: 8000 },
-  medio: { maxFontes: 4, maxCharsContexto: 4500, maxCharsPergunta: 600, timeoutMs: 15000 },
-  alto: { maxFontes: 6, maxCharsContexto: 7000, maxCharsPergunta: 600, timeoutMs: 20000 },
+  baixo: { maxFontes: 2, maxCharsContexto: 1800, maxCharsPergunta: 600, timeoutMs: 13000 },
+  medio: { maxFontes: 4, maxCharsContexto: 4500, maxCharsPergunta: 600, timeoutMs: 20000 },
+  alto: { maxFontes: 6, maxCharsContexto: 7000, maxCharsPergunta: 600, timeoutMs: 28000 },
 };
 
 export function orcamentoPara(esforco: EsforcoIA): OrcamentoIA {
@@ -736,6 +736,9 @@ export function montarFontesEnvio(
 // cooldown e cai para o local. Telemetria sanitizada acompanha a
 // resposta e o callback opcional — sem pergunta nem dado pessoal.
 export interface OpcoesResponderIA {
+  // JWT da sessão Clerk: a função exige login (2027-01-02). Sem
+  // token, nem chama — cai no local honesto.
+  token?: string | null;
   agora?: () => number;
   buscar?: typeof fetch;
   aoTelemetria?: (telemetria: TelemetriaIA) => void;
@@ -785,7 +788,7 @@ export async function responder(
     return fechar(local, { modo: "local_fallback", fallback: true, motivoFallback: codigo });
   };
 
-  if (!endpoint || !local.encontrou || !classificacao.precisaExterna) return fechar(local);
+  if (!endpoint || !opcoes.token || !local.encontrou || !classificacao.precisaExterna) return fechar(local);
   if (provedorEmCooldownIA(agora()))
     return fechar(local, { modo: "local_fallback", fallback: true, motivoFallback: "cooldown" });
 
@@ -803,6 +806,7 @@ export async function responder(
     const resposta = await buscar(endpoint, {
       method: "POST",
       headers: { "content-type": "application/json",
+                 authorization: `Bearer ${opcoes.token}`,
                  ...(CHAVE_PUBLICA_SUPABASE ? { apikey: CHAVE_PUBLICA_SUPABASE } : {}) },
       signal: controle.signal,
       body: JSON.stringify({

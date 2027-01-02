@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useAuth } from "@clerk/expo";
 import { cores, fontes, raios, sombraFlutuante } from "../tema/tokens";
 import { Icone } from "./Icones";
 import { AcendeAoMudar, AnelFoco, Entrada, Folha, PensandoIA, PopAoMudar, Toque } from "./motion";
@@ -45,6 +46,7 @@ export function Spark({
   abrirArtigo?: AbrirArtigo;
 }) {
   const insets = useSafeAreaInsets();
+  const { getToken } = useAuth();
   const [focado, setFocado] = useState(false);
   const [pergunta, setPergunta] = useState("");
   const [enviadas, setEnviadas] = useState<{ pergunta: string; resposta: RespostaIA | null }[]>([]);
@@ -80,14 +82,15 @@ export function Spark({
     const posicao = enviadas.length;
     setEnviadas((antes) => [...antes, { pergunta: texto, resposta: null }]);
     setPergunta("");
-    responder(
+    getToken().catch(() => null).then((token) => responder(
       pacote,
       texto,
       contexto.leiId != null && contexto.indice != null
         ? { leiId: contexto.leiId, indice: contexto.indice }
         : null,
       consentiuAgora === "local" || consentimento === "so-aparelho" ? "" : undefined,
-    ).then((resposta) =>
+      { token },
+    )).then((resposta) =>
       setEnviadas((antes) =>
         antes.map((m, i) => (i === posicao ? { ...m, resposta } : m)),
       ),

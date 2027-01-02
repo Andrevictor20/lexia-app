@@ -34,6 +34,12 @@ Gravar a URL em `EXPO_PUBLIC_ENDPOINT_IA` (`expo/.env`,
 APK. Antes disso o endpoint fica vazio de propósito e o spark
 responde local extrativo com fonte, dizendo isso na folha.
 
-Ressalva conhecida: função sem login consome cota do freeai.com de
-quem tiver a URL e a chave publicável — aceitável no teste, fechar
-(login ou limite) antes de divulgar o app.
+Atualização 2027-01-02: a função foi publicada e o segredo
+cadastrado; a IA externa respondeu de verdade citando o artigo,
+com intermitência por latência do provedor acima do timeout
+antigo. O código atual exige JWT válido do Clerk e limite de uso
+por usuário (20/min, 60/hora) e timeouts maiores — falta
+republicar colando `supabase/functions/ia/index.ts` atualizado em
+Edge Functions → ia, Verify JWT desligado (a verificação do
+Clerk é dentro da função). Até republicar, vale a versão antiga
+publicada, sem login nem limite.

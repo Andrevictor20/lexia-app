@@ -5,6 +5,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   tratar,
+  LimitadorUsoIA,
+  LIMITE_IA_MINUTO,
   modeloParaEsforco,
   PROMPT_VERSAO,
   TETO_DURO_FONTES,
@@ -266,4 +268,39 @@ test("golden sonda 5: teto de contexto da função inclui cabeçalho apelido/ró
   const conteudo = JSON.parse(corpoProvedor).messages[1].content as string;
   const trechos = conteudo.split("Trechos da lei:\n")[1].split("\n\nPergunta:")[0];
   assert.ok(trechos.length <= 7000, `trechos ${trechos.length}`);
+});
+
+test("login obrigatório: sem JWT válido não chama o provedor (2027-01-02)", async () => {
+  let chamou = false;
+  const env = { FREEAI_API_KEY: "segredo-de-teste",
+    CLERK_ISSUER: "https://exemplo.clerk.accounts.dev" };
+  const buscar = async () => { chamou = true; return new Response("{}"); };
+  const verificarToken = async (t: string) => (t === "bom" ? "user_1" : null);
+  const corpo = { pergunta: "posso devolver?", fontes: FONTES };
+  assert.equal((await tratar(pedido(corpo), env, buscar,
+    { verificarToken, limitador: new LimitadorUsoIA() })).status, 401);
+  assert.equal((await tratar(pedido(corpo,
+    { apikey: "publica", authorization: "Bearer ruim" }), env, buscar,
+    { verificarToken, limitador: new LimitadorUsoIA() })).status, 401);
+  assert.equal(chamou, false);
+  const ok = await tratar(pedido(corpo,
+    { apikey: "publica", authorization: "Bearer bom" }), env,
+    async () => Response.json({ choices: [{ message: { content: "Pode [CDC · Art. 49]." } }] }),
+    { verificarToken, limitador: new LimitadorUsoIA() });
+  assert.equal(ok.status, 200);
+});
+
+test("limite de uso: estouro devolve 429 com retry-after, sem provedor", async () => {
+  let chamou = 0;
+  const limitador = new LimitadorUsoIA(() => 1_000_000);
+  for (let i = 0; i < LIMITE_IA_MINUTO; i++) assert.equal(limitador.tentar("user_1"), 0);
+  assert.ok(limitador.tentar("user_1") > 0);
+  assert.equal(limitador.tentar("user_2"), 0); // outro usuário não paga pelo abuso
+  const r = await tratar(pedido({ pergunta: "posso devolver?", fontes: FONTES }),
+    { FREEAI_API_KEY: "segredo-de-teste" },
+    async () => { chamou++; return Response.json({ choices: [{ message: { content: "Pode [CDC · Art. 49]." } }] }); },
+    { limitador });
+  // Sem login, a chave é o IP (anonimo nos testes): limite próprio.
+  assert.equal(r.status, 200);
+  assert.equal(chamou, 1);
 });
