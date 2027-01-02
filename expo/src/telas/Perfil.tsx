@@ -19,6 +19,7 @@ import { useTema, useTemaEstilos } from "../tema/Tema";
 import { OPCOES_TEMA } from "../tema/tema";
 import { Fundo, Grupo, SecHead, Segmentos, useEstilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
+import { SimboloLexia } from "../componentes/LogoLexia";
 import { BotaoPrivacidade, ControleConsentimentoIA } from "../componentes/Conformidade";
 import { BancoQuestoesOffline } from "../componentes/BancoQuestoesOffline";
 
@@ -186,7 +187,7 @@ function PerfilLocal({
           <View style={estilos.identidade}>
             <PopAoMudar chave={identidade.estado}>
               <View style={estilos.avatar}>
-                <Text style={estilos.avatarTexto}>{logado ? inicial : "§"}</Text>
+                {logado ? <Text style={estilos.avatarTexto}>{inicial}</Text> : <SimboloLexia tamanho={74} />}
               </View>
             </PopAoMudar>
             <View style={{ flex: 1, minWidth: 0 }}>
@@ -381,7 +382,10 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     backgroundColor: "rgba(247,242,230,0.12)",
     borderWidth: 1, borderColor: "rgba(247,242,230,0.28)",
   },
-  avatarTexto: { fontFamily: fontes.interfaceForte, fontSize: 26, color: cores.douradoClaro },
+  avatarTexto: {
+    fontFamily: fontes.interfaceForte, fontSize: 26, lineHeight: 32,
+    color: cores.douradoClaro, includeFontPadding: false,
+  },
   nome: { fontFamily: fontes.interfaceForte, fontSize: 22, letterSpacing: -0.5, color: "#f7f2e6" },
   detalhe: { fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.sobreMarinho2, marginTop: 3 },
   estadoLinha: { flexDirection: "row", alignItems: "center", gap: 7, marginTop: 10 },

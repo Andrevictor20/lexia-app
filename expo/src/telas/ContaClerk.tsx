@@ -283,7 +283,7 @@ export function ContaClerk({ pacoteAtual, aplicarSync, variante = "plano", aoEnt
           disabled={conectando}
           style={[estilos.botaoGoogle, entrada && estilos.botaoGoogleEntrada]}
           onPress={entrarComGoogle}>
-          <GoogleG tamanho={entrada ? 22 : 20} />
+          <View style={estilos.botaoGoogleIcone}><GoogleG tamanho={entrada ? 22 : 20} /></View>
           <Text style={[estilos.botaoGoogleTexto, entrada && estilos.botaoGoogleTextoEntrada]}>
             {ocupado ? "Abrindo o Google…" : "Entrar com Google"}
           </Text>
@@ -362,50 +362,94 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
   campo: {
     minHeight: 56, paddingHorizontal: 16, paddingVertical: 12, borderRadius: raios.medio,
     backgroundColor: cores.fundo, borderWidth: 1, borderColor: cores.linha,
-    fontFamily: fontes.interface, fontSize: 15, color: cores.tinta,
+    fontFamily: fontes.interface, fontSize: 15, lineHeight: 21, color: cores.tinta,
+    includeFontPadding: false,
   },
   campoCodigo: {
     textAlign: "center", fontFamily: fontes.interfaceForte, fontSize: 22,
     letterSpacing: 6,
   },
+  // Botões do login (correção do Andre no aparelho, 2027-01-02:
+  // texto do botão Entrar cortado no tema escuro). Causa: botão só
+  // com minHeight, sem padding e texto sem lineHeight — no Android
+  // a Inter sem lineHeight explícito perde acento/descendente
+  // (ç, g) na caixa da linha, e sem flexShrink o rótulo não quebra
+  // em largura estreita/fonte grande, ele estoura e corta. Agora
+  // todo botão tem padding real, texto com lineHeight folgado,
+  // includeFontPadding desligado (a caixa é a do lineHeight, não a
+  // métrica crua da fonte), flexShrink + quebra de linha: em
+  // qualquer largura o texto inteiro aparece, nem que em 2 linhas
+  // (minHeight, nunca altura fixa). Vale claro e escuro.
   botao: {
-    marginTop: 12, minHeight: 48, alignItems: "center", justifyContent: "center",
+    marginTop: 12, minHeight: 52, alignItems: "center", justifyContent: "center",
+    paddingHorizontal: 20, paddingVertical: 14,
     borderRadius: raios.medio, backgroundColor: cores.acao,
   },
-  botaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.sobreAcao },
+  botaoTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 22,
+    color: cores.sobreAcao, textAlign: "center", flexShrink: 1,
+    includeFontPadding: false,
+  },
   botaoGoogle: {
-    marginTop: 12, minHeight: 52, flexDirection: "row", gap: 12,
+    marginTop: 12, minHeight: 56, flexDirection: "row", gap: 12,
     alignItems: "center", justifyContent: "center",
+    paddingHorizontal: 20, paddingVertical: 14,
     borderRadius: raios.medio, backgroundColor: "#ffffff",
     borderWidth: 1, borderColor: "#747775",
   },
-  botaoGoogleEntrada: { marginTop: 0, minHeight: 58 },
-  botaoGoogleTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: "#1f1f1f" },
-  botaoGoogleTextoEntrada: { fontSize: 16 },
+  botaoGoogleEntrada: { marginTop: 0, minHeight: 60 },
+  botaoGoogleIcone: { flexShrink: 0 },
+  botaoGoogleTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 14, lineHeight: 21,
+    color: "#1f1f1f", textAlign: "center", flexShrink: 1,
+    includeFontPadding: false,
+  },
+  botaoGoogleTextoEntrada: { fontSize: 16, lineHeight: 23 },
   divisor: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 18 },
   divisorLinha: { flex: 1, height: 1, backgroundColor: cores.linha },
-  divisorTexto: { fontFamily: fontes.interfaceMedia, fontSize: 12, color: cores.tinta3 },
+  divisorTexto: {
+    fontFamily: fontes.interfaceMedia, fontSize: 12, lineHeight: 17,
+    color: cores.tinta3, flexShrink: 1, textAlign: "center",
+    includeFontPadding: false,
+  },
   codigoResumo: {
     marginTop: 14, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 12,
-    paddingHorizontal: 14, borderRadius: raios.medio, backgroundColor: cores.superficie2,
+    paddingHorizontal: 14, paddingVertical: 8, borderRadius: raios.medio, backgroundColor: cores.superficie2,
   },
-  codigoResumoTexto: { flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 14, color: cores.tinta },
+  codigoResumoTexto: {
+    flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 14, lineHeight: 20,
+    color: cores.tinta, includeFontPadding: false,
+  },
   trocar: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8 },
-  trocarTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.marinho },
-  botaoEntrada: { minHeight: 56 },
+  trocarTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 13, lineHeight: 19,
+    color: cores.marinho, includeFontPadding: false,
+  },
+  botaoEntrada: { minHeight: 58 },
   carregandoLinha: { flexDirection: "row", alignItems: "center", gap: 10 },
   conectandoLinha: { flexDirection: "row", alignItems: "center", gap: 10, marginBottom: 12 },
   conectandoTexto: { flex: 1, fontFamily: fontes.interface, fontSize: 13, lineHeight: 19, color: cores.tinta2 },
   carregandoPonto: { width: 9, height: 9, borderRadius: 5, backgroundColor: cores.dourado },
-  carregandoTitulo: { fontFamily: fontes.interfaceNegrito, fontSize: 15, color: cores.tinta },
+  carregandoTitulo: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 21,
+    color: cores.tinta, flexShrink: 1, includeFontPadding: false,
+  },
   botaoClaro: {
-    marginTop: 12, minHeight: 48, alignItems: "center", justifyContent: "center",
+    marginTop: 12, minHeight: 52, alignItems: "center", justifyContent: "center",
+    paddingHorizontal: 20, paddingVertical: 14,
     borderRadius: raios.medio, borderWidth: 1, borderColor: cores.vidroBorda,
   },
-  botaoClaroTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 13, color: cores.tinta },
-  botaoPerigo: {
-    marginTop: 12, minHeight: 52, alignItems: "center", justifyContent: "center",
-    paddingHorizontal: 16, borderRadius: raios.medio, backgroundColor: cores.vermelhoForte,
+  botaoClaroTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 13, lineHeight: 20,
+    color: cores.tinta, textAlign: "center", flexShrink: 1,
+    includeFontPadding: false,
   },
-  botaoPerigoTexto: { fontFamily: fontes.interfaceForte, fontSize: 14, color: "#fff", textAlign: "center" },
+  botaoPerigo: {
+    marginTop: 12, minHeight: 56, alignItems: "center", justifyContent: "center",
+    paddingHorizontal: 20, paddingVertical: 14, borderRadius: raios.medio, backgroundColor: cores.vermelhoForte,
+  },
+  botaoPerigoTexto: {
+    fontFamily: fontes.interfaceForte, fontSize: 14, lineHeight: 21, color: "#fff",
+    textAlign: "center", flexShrink: 1, includeFontPadding: false,
+  },
 });

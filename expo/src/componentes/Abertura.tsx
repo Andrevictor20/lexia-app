@@ -1,5 +1,5 @@
 // Abertura criativa e curta da Lexia (0.7.1, pedido do Andre: nome
-// Lexia e depois o ícone, com animação mais criativa): o § pousa com
+// Lexia e depois o ícone, com animação mais criativa): o símbolo L§ pousa com
 // spring.pop girando até assentar, as letras de Lexia sobem em
 // cascata, o marca-texto passa atrás do "ia" (P8, um efeito forte) e
 // o ponto dourado cai e assenta — a mesma assinatura do ícone do
@@ -16,6 +16,7 @@ import { animarMola, molas, useMovimentoReduzido } from "./motion";
 import { fontes } from "../tema/tokens";
 import type { Paleta } from "../tema/tokens";
 import { useTemaEstilos } from "../tema/Tema";
+import { SimboloLexia } from "./LogoLexia";
 
 const LETRAS = ["L", "e", "x", "i", "a"];
 
@@ -47,14 +48,14 @@ export function Abertura({
       return;
     }
     const seq = Animated.sequence([
-      // 1) O ícone § pousa primeiro, girando até assentar (pop contido).
+      // 1) O símbolo L§ pousa primeiro, girando até assentar (pop contido).
       animarMola(icone, 1, molas.pop, reduzido),
       // 2) O nome sobe letra a letra, cascata curta de 45ms.
       Animated.stagger(
         45,
         letras.map((l) => animarMola(l, 1, molas.snappy, reduzido)),
       ),
-      // 3) Marca-texto passa atrás do "ia" e o ponto dourado cai.
+      // 3) Marca-texto passa atrás do "ia".
       Animated.parallel([
         animarMola(marcaTexto, 1, molas.suave, reduzido),
         animarMola(ponto, 1, molas.pop, reduzido),
@@ -82,7 +83,7 @@ export function Abertura({
         estilos.camada,
         {
           opacity: saida.interpolate({ inputRange: [0, 0.55, 1], outputRange: [1, 1, 0] }),
-          backgroundColor: cores.marinhoFundo,
+          backgroundColor: cores.heroi,
         },
       ]}
       pointerEvents={saindo ? "none" : "auto"}
@@ -107,23 +108,21 @@ export function Abertura({
                 ],
           }}
         >
-          <Animated.Text
-            style={[
-              estilos.paragrafo,
-              {
-                opacity: icone,
-                transform: reduzido
-                  ? []
-                  : [
-                      { scale: icone.interpolate({ inputRange: [0, 1], outputRange: [0.72, 1] }) },
-                      { rotate: icone.interpolate({ inputRange: [0, 1], outputRange: ["-7deg", "0deg"] }) },
-                      { translateY: icone.interpolate({ inputRange: [0, 1], outputRange: [26, 0] }) },
-                    ],
-              },
-            ]}
+          <Animated.View
+            style={{
+              opacity: icone,
+              transform: reduzido
+                ? []
+                : [
+                    { scale: icone.interpolate({ inputRange: [0, 1], outputRange: [0.72, 1] }) },
+                    { rotate: icone.interpolate({ inputRange: [0, 1], outputRange: ["-7deg", "0deg"] }) },
+                    { translateY: icone.interpolate({ inputRange: [0, 1], outputRange: [26, 0] }) },
+                  ],
+            }}
           >
-            §
-          </Animated.Text>
+            {/* Logo nova "margem L§" desenhada (LogoLexia.tsx). */}
+            <SimboloLexia tamanho={150} />
+          </Animated.View>
           <View style={estilos.nomeLinha}>
             {LETRAS.map((letra, i) => (
               <Animated.Text
@@ -163,22 +162,6 @@ export function Abertura({
                 },
               ]}
             />
-            {/* Ponto dourado do ícone, caindo e assentando. */}
-            <Animated.View
-              pointerEvents="none"
-              style={[
-                estilos.ponto,
-                {
-                  opacity: ponto,
-                  transform: reduzido
-                    ? []
-                    : [
-                        { translateY: ponto.interpolate({ inputRange: [0, 1], outputRange: [-34, 0] }) },
-                        { scale: ponto.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) },
-                      ],
-                },
-              ]}
-            />
           </View>
           <Animated.Text style={[estilos.rotulo, { opacity: rotulo }]}>
             LEIS BRASILEIRAS · FONTE OFICIAL
@@ -194,28 +177,21 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     position: "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 50,
   },
   toque: { flex: 1, alignItems: "center", justifyContent: "center" },
-  paragrafo: {
-    fontFamily: fontes.lei, fontSize: 132, lineHeight: 138, color: "#f7f2e6",
-  },
   nomeLinha: {
-    flexDirection: "row", alignItems: "flex-end", marginTop: -16,
+    flexDirection: "row", alignItems: "flex-end", marginTop: -6,
     position: "relative", paddingHorizontal: 6,
   },
   nome: {
-    fontFamily: fontes.interfaceForte, fontSize: 46, lineHeight: 52,
-    letterSpacing: -1.4, color: "#f7f2e6", zIndex: 1,
+    fontFamily: fontes.interfaceForte, fontSize: 46, lineHeight: 56,
+    letterSpacing: -1.4, color: "#f7f2e6", zIndex: 1, includeFontPadding: false,
   },
   nomeIa: { color: cores.tinta },
   marcaFaixa: {
     position: "absolute", right: 4, bottom: 6, width: 40, height: 19,
     backgroundColor: cores.marca, transformOrigin: "left center", zIndex: 0,
   },
-  ponto: {
-    position: "absolute", right: -16, top: 14, width: 13, height: 13,
-    borderRadius: 7, backgroundColor: cores.dourado,
-  },
   rotulo: {
-    fontFamily: fontes.interfaceNegrito, fontSize: 11, letterSpacing: 1.6,
-    color: cores.sobreMarinho2, marginTop: 16,
+    fontFamily: fontes.interfaceNegrito, fontSize: 11, lineHeight: 15, letterSpacing: 1.6,
+    color: cores.sobreMarinho2, marginTop: 16, textAlign: "center", includeFontPadding: false,
   },
 });

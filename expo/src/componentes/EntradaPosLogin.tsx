@@ -1,9 +1,8 @@
 // Entrada pós-login (Andre, 2027-01-02): SEM texto, só visual com
-// continuidade — e sem repetir a abertura da marca. O selo § pousa
-// no centro sobre o fundo claro do Início, o marca-texto passa
-// embaixo dele (P8, um efeito forte), o ponto dourado cai e assenta
-// no canto do selo; então o conjunto viaja encolhendo até o avatar
-// § da pílula Conta no topo do Início (P2, elemento viaja entre
+// continuidade — e sem repetir a abertura da marca. O selo L§ pousa
+// no centro sobre o fundo do Início (o pé amarelo do símbolo já é o
+// marca-texto, P8); então o conjunto viaja encolhendo até o avatar
+// L§ da pílula Conta no topo do Início (P2, elemento viaja entre
 // estados) enquanto a camada dissolve revelando o Início já montado
 // atrás. Curta (~0,9s), pulável ao toque (P1), reduced-motion =
 // selo parado e fade curto. Quem decide quando mostrar é o App
@@ -13,9 +12,9 @@ import {
   Animated, Pressable, StyleSheet, Text, View, useWindowDimensions,
 } from "react-native";
 import { animarMola, molas, useMovimentoReduzido } from "./motion";
-import { fontes } from "../tema/tokens";
 import type { Paleta } from "../tema/tokens";
 import { useTemaEstilos } from "../tema/Tema";
+import { SimboloLexia } from "./LogoLexia";
 
 export function EntradaPosLogin({
   aoTerminar,
@@ -85,7 +84,7 @@ export function EntradaPosLogin({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pronta, aguardando, reduzido]);
 
-  // Destino do voo: avatar § da pílula Conta (topo direito do Início).
+  // Destino do voo: avatar L§ da pílula Conta (topo direito do Início).
   const destinoX = Math.max(0, width / 2 - 104);
   const destinoY = -Math.max(0, height / 2 - 44);
   return (
@@ -150,53 +149,12 @@ export function EntradaPosLogin({
             },
           ]}
         >
-          {/* Marca-texto passando embaixo do selo, da esquerda. */}
-          <Animated.View
-            pointerEvents="none"
-            style={[
-              estilos.faixa,
-              {
-                opacity: faixa.interpolate({
-                  inputRange: [0, 0.25, 1], outputRange: [0, 1, 1],
-                }),
-                transform: [
-                  { rotate: "-2deg" },
-                  {
-                    scaleX: faixa.interpolate({
-                      inputRange: [0, 1], outputRange: [0.05, 1],
-                    }),
-                  },
-                ],
-              },
-            ]}
-          />
+          {/* Selo da logo nova (margem L§): o pé amarelo já é o
+              marca-texto e o terminal já é dourado — sem faixa nem
+              ponto solto duplicando a assinatura. */}
           <View style={[estilos.selo, { opacity: selo }]}>
-            <Text style={estilos.seloTexto}>§</Text>
+            <SimboloLexia tamanho={88} />
           </View>
-          {/* Ponto dourado caindo e assentando no canto do selo. */}
-          <Animated.View
-            pointerEvents="none"
-            style={[
-              estilos.ponto,
-              {
-                opacity: ponto,
-                transform: reduzido
-                  ? []
-                  : [
-                      {
-                        translateY: ponto.interpolate({
-                          inputRange: [0, 1], outputRange: [-38, 0],
-                        }),
-                      },
-                      {
-                        scale: ponto.interpolate({
-                          inputRange: [0, 1], outputRange: [0.4, 1],
-                        }),
-                      },
-                    ],
-              },
-            ]}
-          />
         </Animated.View>
       </Pressable>
     </Animated.View>
@@ -214,22 +172,8 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     alignItems: "center", justifyContent: "center",
   },
   selo: {
-    width: 72, height: 72, borderRadius: 22,
+    width: 76, height: 76, borderRadius: 23,
     backgroundColor: cores.heroi,
     alignItems: "center", justifyContent: "center",
-  },
-  seloTexto: {
-    fontFamily: fontes.lei, fontSize: 42, lineHeight: 48, color: cores.douradoClaro,
-  },
-  faixa: {
-    position: "absolute", left: 6, bottom: 8,
-    width: 116, height: 15, borderRadius: 3,
-    backgroundColor: cores.marca, transformOrigin: "left center",
-  },
-  ponto: {
-    position: "absolute", right: 14, top: 6,
-    width: 15, height: 15, borderRadius: 8,
-    backgroundColor: cores.dourado,
-    borderWidth: 2, borderColor: cores.fundo,
   },
 });

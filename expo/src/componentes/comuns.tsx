@@ -8,6 +8,7 @@ import { dataBR, ehExemplo, pacote } from "../dados/pacote";
 import type { Lei } from "../dados/tipos";
 import { Icone } from "./Icones";
 import { BotaoAffect } from "./affect";
+import { LogoLexia, SimboloLexia } from "./LogoLexia";
 
 // Componentes fiéis ao protótipo aprovado: appbar de vidro claro (blur só
 // no flutuante), marca-texto atrás da palavra-chave (P8), sec-head com
@@ -38,9 +39,7 @@ export function Cabecalho({
   return (
     <View style={estilos.appbar}>
       {marca ? (
-        <Text style={estilos.wordmark}>
-          Lex<Text style={estilos.wordmarkIa}>ia</Text>
-        </Text>
+        <LogoLexia tile={38} fonte={23} />
       ) : (
         <Text style={estilos.nomeTela}>{nome}</Text>
       )}
@@ -56,7 +55,7 @@ export function Cabecalho({
         >
           <PopAoMudar chave={perfilRotulo}>
           <View style={estilos.perfilAvatar}>
-            <Text style={estilos.perfilAvatarTexto}>§</Text>
+            <SimboloLexia tamanho={44} />
           </View>
           </PopAoMudar>
           <Text style={estilos.perfilTagTexto}>{perfilRotulo}</Text>
@@ -439,20 +438,20 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     backgroundColor: cores.superficie,
     borderBottomWidth: 1, borderBottomColor: cores.linha,
   },
-  wordmark: { fontFamily: fontes.interfaceForte, fontSize: 24, letterSpacing: -0.7, color: cores.tinta },
-  wordmarkIa: { color: cores.douradoTinta },
   nomeTela: { fontFamily: fontes.interfaceForte, fontSize: 22, letterSpacing: -0.5, color: cores.tinta },
   perfilTag: {
-    minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8,
-    paddingLeft: 6, paddingRight: 16, borderRadius: raios.pilula,
+    minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1,
+    paddingLeft: 6, paddingRight: 16, paddingVertical: 6, borderRadius: raios.pilula,
     backgroundColor: cores.superficie2, borderWidth: 1, borderColor: cores.linha,
   },
   perfilAvatar: {
     width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center",
     backgroundColor: cores.heroi,
   },
-  perfilAvatarTexto: { fontFamily: fontes.lei, fontSize: 18, color: cores.douradoClaro },
-  perfilTagTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
+  perfilTagTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 14, lineHeight: 20,
+    color: cores.tinta, flexShrink: 1, includeFontPadding: false,
+  },
   tituloTela: {
     fontFamily: fontes.interfaceForte, fontSize: 30, lineHeight: 35,
     letterSpacing: -0.9, color: cores.tinta, marginTop: 20,

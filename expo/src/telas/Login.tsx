@@ -27,6 +27,7 @@ import { Fundo, useEstilosComuns } from "../componentes/comuns";
 import { CardVivoLogin } from "../componentes/CardVivoLogin";
 import { Icone } from "../componentes/Icones";
 import { BotaoPrivacidade } from "../componentes/Conformidade";
+import { LogoLexia } from "../componentes/LogoLexia";
 
 export function Login({
   voltar,
@@ -58,9 +59,9 @@ export function Login({
                 <Icone nome="voltar" tamanho={18} cor={cores.tinta} espessura={2.4} />
               </Toque>
             ) : null}
-            <Text style={estilos.marca}>
-              Lex<Text style={estilos.marcaIa}>ia</Text>
-            </Text>
+            {/* Logo nova "margem L§" (LogoLexia.tsx): tile + nome,
+                marinho no claro e cinza neutro no escuro. */}
+            <LogoLexia tile={46} fonte={27} />
 
           </View>
         </Entrada>
@@ -111,11 +112,6 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     width: 48, height: 48, borderRadius: 21, alignItems: "center", justifyContent: "center",
     borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.superficie,
   },
-  marca: {
-    flex: 1, fontFamily: fontes.interfaceForte, fontSize: 27,
-    letterSpacing: -0.8, color: cores.tinta,
-  },
-  marcaIa: { color: cores.douradoTinta },
   folha: {
     marginTop: -34, marginHorizontal: 4, paddingHorizontal: 20,
     paddingTop: 14, paddingBottom: 20, borderRadius: 30,
@@ -127,8 +123,8 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     backgroundColor: cores.linha, marginBottom: 16,
   },
   titulo: {
-    fontFamily: fontes.interfaceForte, fontSize: 25, letterSpacing: -0.6,
-    color: cores.tinta,
+    fontFamily: fontes.interfaceForte, fontSize: 25, lineHeight: 31,
+    letterSpacing: -0.6, color: cores.tinta, includeFontPadding: false,
   },
   aviso: { fontFamily: fontes.interface, fontSize: 14, lineHeight: 21, color: cores.tinta2 },
   fino: {

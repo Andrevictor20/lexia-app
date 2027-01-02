@@ -18,7 +18,7 @@
 // Lógica pura em logica/onboarding.ts (testada); aqui gesto/desenho.
 import React, { useEffect, useRef, useState } from "react";
 import {
-  Animated, PanResponder, Pressable, StyleSheet, Text, View,
+  Animated, PanResponder, Pressable, StyleSheet, Text, View, useWindowDimensions,
 } from "react-native";
 import {
   DURACAO_CENA_MS, RESPIRO_APOS_TOQUE_MS, TOTAL_CENAS,
@@ -171,8 +171,10 @@ export function CardVivoLogin() {
       }}
       accessibilityLabel={`Conheça a Lexia: cena ${cenaAtiva + 1} de ${TOTAL_CENAS}. ${ROTULOS[cenaAtiva]}`}
     >
-      <Text style={estilos.paragrafo} pointerEvents="none">§</Text>
-      <View style={estilos.ponto} pointerEvents="none" />
+      {/* Sem marca d'água: o § gigante de fonte saiu com a logo
+          antiga e o símbolo novo em marca d'água virava placa na
+          borda do card (prova 2027-01-02). P5/P8: o card já tem
+          seu efeito forte; a logo mora no topo do login. */}
       <View style={estilos.progressoLinha}>
         {ROTULOS.map((rotulo, i) => (
           <Pressable
@@ -253,16 +255,24 @@ function Cena({ indice, ativa, totalArtigos }: {
   totalArtigos: number;
 }) {
   const { cores, estilos } = useTemaEstilos(criarEstilos);
+  const { width: larguraTela } = useWindowDimensions();
+  // Celular estreito (<360): título um degrau menor para a frase
+  // não quebrar feio nem estourar o card (sem corte em largura
+  // nenhuma; o texto continua podendo quebrar se a fonte crescer).
+  const tituloEstilo = larguraTela < 360
+    ? [estilos.titulo, { fontSize: 28, lineHeight: 33 }]
+    : estilos.titulo;
+  const marcaTamanho = larguraTela < 360 ? 28 : 33;
   const chave = ativa ? "ativa" : "parada";
   if (indice === 0) {
     return (
       <View>
         <Text style={estilos.rotulo}>{ROTULOS[0]}</Text>
-        <Text style={estilos.titulo}>A lei certa,</Text>
+        <Text style={tituloEstilo}>A lei certa,</Text>
         <View style={estilos.tituloLinha}>
-          <Text style={estilos.titulo}>sem</Text>
+          <Text style={tituloEstilo}>sem</Text>
           {/* O único marca-texto da tela (P8). */}
-          <Marca tamanho={33} cor={cores.tinta}>labirinto.</Marca>
+          <Marca tamanho={marcaTamanho} cor={cores.tinta}>labirinto.</Marca>
         </View>
         <View key={chave}>
           <Entrada indice={0} distancia={10}>
@@ -293,8 +303,8 @@ function Cena({ indice, ativa, totalArtigos }: {
     return (
       <View>
         <Text style={estilos.rotulo}>{ROTULOS[1]}</Text>
-        <Text style={estilos.titulo}>Ler hoje,</Text>
-        <Text style={estilos.titulo}>lembrar na prova.</Text>
+        <Text style={tituloEstilo}>Ler hoje,</Text>
+        <Text style={tituloEstilo}>lembrar na prova.</Text>
         <View key={chave}>
           <Entrada indice={0} distancia={10}>
             <View style={estilos.revisaoMini}>
@@ -333,8 +343,8 @@ function Cena({ indice, ativa, totalArtigos }: {
     return (
       <View>
         <Text style={estilos.rotulo}>{ROTULOS[2]}</Text>
-        <Text style={estilos.titulo}>Resposta sem fonte</Text>
-        <Text style={estilos.titulo}>não vale nada.</Text>
+        <Text style={tituloEstilo}>Resposta sem fonte</Text>
+        <Text style={tituloEstilo}>não vale nada.</Text>
         <View key={chave}>
           <Entrada indice={0} distancia={10} variante="lado">
             <View style={estilos.perguntaMini}>
@@ -362,8 +372,8 @@ function Cena({ indice, ativa, totalArtigos }: {
   return (
     <View>
       <Text style={estilos.rotulo}>{ROTULOS[3]}</Text>
-      <Text style={estilos.titulo}>Salvou aqui,</Text>
-      <Text style={estilos.titulo}>está lá também.</Text>
+      <Text style={tituloEstilo}>Salvou aqui,</Text>
+      <Text style={tituloEstilo}>está lá também.</Text>
       <View key={chave}>
         <Entrada indice={0} distancia={10}>
           <View style={estilos.salvosMini}>
@@ -424,17 +434,8 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     paddingTop: 16, paddingBottom: 48,
     // Borda fina: no escuro o card é cinza sobre preto (não marinho)
     // e precisa da borda para não sumir no fundo.
-    borderRadius: 34, backgroundColor: cores.marinhoFundo,
+    borderRadius: 34, backgroundColor: cores.heroi,
     borderWidth: 1, borderColor: cores.vidroBorda,
-  },
-  paragrafo: {
-    position: "absolute", right: -26, top: -58,
-    fontFamily: fontes.lei, fontSize: 238, lineHeight: 238,
-    color: "rgba(247,242,230,0.10)",
-  },
-  ponto: {
-    position: "absolute", right: 38, top: 150, width: 15, height: 15,
-    borderRadius: 8, backgroundColor: cores.dourado,
   },
   progressoLinha: {
     flexDirection: "row", gap: 6, paddingHorizontal: 24,
@@ -451,12 +452,12 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
   trilha: { flexDirection: "row" },
   cena: { paddingHorizontal: 24, paddingTop: 10 },
   rotulo: {
-    fontFamily: fontes.interfaceNegrito, fontSize: 11, letterSpacing: 1.1,
-    color: cores.sobreMarinho2,
+    fontFamily: fontes.interfaceNegrito, fontSize: 11, lineHeight: 15, letterSpacing: 1.1,
+    color: cores.sobreMarinho2, includeFontPadding: false,
   },
   titulo: {
     fontFamily: fontes.interfaceForte, fontSize: 33, lineHeight: 38,
-    letterSpacing: -1.1, color: "#f7f2e6", marginTop: 8,
+    letterSpacing: -1.1, color: "#f7f2e6", marginTop: 8, includeFontPadding: false,
   },
   tituloLinha: { flexDirection: "row", alignItems: "baseline", flexWrap: "wrap", gap: 10 },
   buscaMini: {
@@ -464,29 +465,36 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     paddingHorizontal: 16, borderRadius: 999, backgroundColor: cores.superficie,
   },
   buscaMiniTexto: {
-    flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 14, color: cores.tinta,
+    flex: 1, fontFamily: fontes.interfaceMedia, fontSize: 14, lineHeight: 19,
+    color: cores.tinta, includeFontPadding: false,
   },
   prova: {
     marginTop: 12, padding: 16, borderRadius: 20,
     backgroundColor: "rgba(247,242,230,0.08)",
     borderWidth: 1, borderColor: "rgba(247,242,230,0.16)",
   },
-  provaTopo: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  provaTopo: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 10 },
   provaSigla: {
-    fontFamily: fontes.interfaceNegrito, fontSize: 11, letterSpacing: 0.8,
-    color: cores.douradoClaro,
+    fontFamily: fontes.interfaceNegrito, fontSize: 11, lineHeight: 15, letterSpacing: 0.8,
+    color: cores.douradoClaro, flexShrink: 1, includeFontPadding: false,
   },
-  provaFonte: { fontFamily: fontes.interfaceMedia, fontSize: 11, color: cores.sobreMarinho2 },
+  provaFonte: {
+    fontFamily: fontes.interfaceMedia, fontSize: 11, lineHeight: 15,
+    color: cores.sobreMarinho2, flexShrink: 1, textAlign: "right", includeFontPadding: false,
+  },
   provaTexto: {
     fontFamily: fontes.lei, fontSize: 15, lineHeight: 22,
     color: "#f7f2e6", marginTop: 8,
   },
   perguntaMini: {
-    marginTop: 16, alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 8,
+    marginTop: 16, alignSelf: "flex-start", maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 8,
     paddingHorizontal: 14, paddingVertical: 11, borderRadius: 999,
     backgroundColor: cores.iaFundo,
   },
-  perguntaMiniTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 14, color: cores.tinta },
+  perguntaMiniTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 14, lineHeight: 19,
+    color: cores.tinta, flexShrink: 1, includeFontPadding: false,
+  },
   respostaMini: {
     marginTop: 12, padding: 16, borderRadius: 20, backgroundColor: cores.superficie,
   },
@@ -498,25 +506,32 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999,
     backgroundColor: cores.verdeFundo, borderWidth: 1, borderColor: cores.verdeBorda,
   },
-  fonteChipTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 11.5, color: cores.verde },
+  fonteChipTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 11.5, lineHeight: 16,
+    color: cores.verde, flexShrink: 1, includeFontPadding: false,
+  },
   revisaoMini: {
     marginTop: 16, padding: 14, borderRadius: 20, backgroundColor: cores.superficie,
   },
   revisaoRotulo: {
-    fontFamily: fontes.interfaceNegrito, fontSize: 11, letterSpacing: 0.8, color: cores.tinta3,
+    fontFamily: fontes.interfaceNegrito, fontSize: 11, lineHeight: 15, letterSpacing: 0.8,
+    color: cores.tinta3, flexShrink: 1, includeFontPadding: false,
   },
   revisaoPergunta: {
     fontFamily: fontes.interfaceNegrito, fontSize: 15, lineHeight: 21,
     color: cores.tinta, marginTop: 8,
   },
-  revisaoOpcoes: { flexDirection: "row", gap: 8, marginTop: 12 },
+  revisaoOpcoes: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
   revisaoOpcao: {
     flexDirection: "row", alignItems: "center", gap: 6,
     paddingHorizontal: 12, paddingVertical: 9, borderRadius: 999,
     borderWidth: 1, borderColor: cores.linha, backgroundColor: cores.fundo,
   },
   revisaoOpcaoCerta: { borderColor: cores.verdeBorda, backgroundColor: cores.verdeFundo },
-  revisaoOpcaoTexto: { fontFamily: fontes.interfaceNegrito, fontSize: 12.5, color: cores.tinta },
+  revisaoOpcaoTexto: {
+    fontFamily: fontes.interfaceNegrito, fontSize: 12.5, lineHeight: 17,
+    color: cores.tinta, flexShrink: 1, includeFontPadding: false,
+  },
   revisaoOpcaoApagada: { color: cores.tinta3 },
   medidorTrilha: {
     marginTop: 14, height: 5, borderRadius: 99, backgroundColor: cores.vidroTrilha,
@@ -530,7 +545,8 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
     color: cores.tinta2, marginTop: 12,
   },
   trechoFonte: {
-    fontFamily: fontes.interfaceMedia, fontSize: 11, color: cores.tinta3, marginTop: 3,
+    fontFamily: fontes.interfaceMedia, fontSize: 11, lineHeight: 15,
+    color: cores.tinta3, marginTop: 3, includeFontPadding: false,
   },
   salvosMini: {
     marginTop: 16, padding: 14, borderRadius: 20, backgroundColor: cores.superficie,
@@ -556,8 +572,8 @@ const criarEstilos = (cores: Paleta) => StyleSheet.create({
   },
   numero: { flex: 1 },
   numeroValor: {
-    fontFamily: fontes.interfaceForte, fontSize: 17, color: "#f7f2e6",
-    fontVariant: ["tabular-nums"],
+    fontFamily: fontes.interfaceForte, fontSize: 17, lineHeight: 22, color: "#f7f2e6",
+    fontVariant: ["tabular-nums"], includeFontPadding: false,
   },
   numeroRotulo: {
     fontFamily: fontes.interface, fontSize: 11, lineHeight: 15,
