@@ -12,6 +12,7 @@ import {
   Selo, estilosComuns, metaLei,
 } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
+import { FatoVerificavel } from "../componentes/refs";
 
 // Início = continuidade (protótipo): título com marca-texto, busca com
 // escopo, continuar lendo, revisões de hoje, situações comuns em grade
@@ -155,6 +156,14 @@ export function Inicio({
           <AnelFoco focado={focado} raio={14} />
         </View>
         </Entrada>
+
+        <FatoVerificavel
+          fatos={[
+            `${leisLista.length} leis do Planalto`,
+            `${totalArtigos.toLocaleString("pt-BR")} artigos`,
+            "sem internet",
+          ]}
+        />
 
         <View style={estilos.escopos}>
           {([["tudo", "Toda a lei"], ["salvos", "Meus salvos"]] as const).map(([id, nome]) => (

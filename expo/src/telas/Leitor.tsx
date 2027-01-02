@@ -9,6 +9,8 @@ import type { Artigo, Lei } from "../dados/tipos";
 import { analisarConsulta, fatiarDestaque, normalizar } from "../logica/busca";
 import { Prova, Selo, metaLei } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
+import { PalavraDificil } from "../componentes/refs";
+import { termosDoArtigo } from "../logica/glossario";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // Leitor contínuo (protótipo): topbar, barra de capítulo com Sumário e
@@ -412,6 +414,8 @@ export function Leitor({
                   <Text key={i} style={p.destaque ? estilos.destaque : undefined}>{p.texto}</Text>
                 ))}
               </Text>
+
+              <PalavraDificil termos={termosDoArtigo(art.texto)} />
 
               <View style={estilos.acoes}>
                 {/* Salvar: pop contido no marcador + wash dourado que
