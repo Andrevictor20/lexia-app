@@ -1,7 +1,8 @@
-import { QUESTOES_REAIS } from "./questoes-reais.ts";
+import { QUESTOES_REAIS as QUESTOES_REAIS_LOTE1 } from "./questoes-reais.ts";
+import { QUESTOES_REAIS_LOTE2 } from "./questoes-reais-lote2.ts";
 import { QUESTOES_AUTORAIS_NOVAS } from "./questoes-autorais.ts";
 // Banco de questões da Lexia: AUTORAIS (escritas para o app, em
-// questoes-autorais.ts) + 329 REAIS de prova oficial pública
+// questoes-autorais.ts) + 505 REAIS de prova oficial pública
 // (questoes-reais.ts: Cebraspe PGE/PR 2024, PGE/PI 2025, PGE/ES
 // 2025, PGE/RN 2024; FGV OAB 43º/44º; Instituto AOCP TRF2 2024 —
 // fonte citada em cada uma). Origem sempre rotulada
@@ -121,7 +122,10 @@ const QUESTOES_AUTORAIS_ORIGINAIS: Questao[] = [
 ];
 
 
-export { QUESTOES_REAIS };
+// Lote 2 (2027-01-02): FGV OAB 45º/46º/47º, +176 reais. Coleta
+// continua em lotes rumo a 5-20 mil; teto e APIs em
+// PESQUISA-APIS-QUESTOES.md.
+export const QUESTOES_REAIS: Questao[] = [...QUESTOES_REAIS_LOTE1, ...QUESTOES_REAIS_LOTE2];
 export const QUESTOES_AUTORAIS: Questao[] = [
   ...QUESTOES_AUTORAIS_ORIGINAIS,
   ...QUESTOES_AUTORAIS_NOVAS,

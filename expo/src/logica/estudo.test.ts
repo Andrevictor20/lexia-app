@@ -85,5 +85,14 @@ test("alternativas embaralhadas corrigem o viés de gabarito", () => {
     }
   }
   const total = letras.reduce((a, b) => a + b, 0);
-  for (const n of letras) assert.ok(n / total > 0.08 && n / total < 0.35, `letra fora do equilíbrio: ${letras}`);
+  // Banco misto 4/5 alternativas (lote 2 OAB é 4): a letra E só
+  // existe nas de 5, então o equilíbrio é contra o esperado de cada
+  // letra, não 20% fixo.
+  for (let letra = 0; letra < 5; letra += 1) {
+    const esperado = QUESTOES.filter((q) => q.alts.length > letra)
+      .reduce((soma, q) => soma + 28 / q.alts.length, 0) / total;
+    const obtido = letras[letra] / total;
+    assert.ok(Math.abs(obtido - esperado) < 0.03,
+      `letra ${letra} fora do equilíbrio: obtido ${obtido.toFixed(3)} esperado ${esperado.toFixed(3)} (${letras})`);
+  }
 });

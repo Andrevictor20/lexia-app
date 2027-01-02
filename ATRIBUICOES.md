@@ -76,3 +76,37 @@ das bancas concedida ou alegada; confirmação de advogado antes de
 uso comercial em app pago. Não é um banco de milhões: é o que as
 fontes oficiais públicas sustentam com gabarito definitivo e artigo
 do pacote.
+
+### Coleta lote 2 (2027-01-02): +176 questões reais FGV/OAB
+
+Mesma regra: só caderno + gabarito definitivo oficiais públicos,
+anuladas fora, cada questão ligada a artigo existente do pacote e
+com fonte citada na tela. Arquivo novo
+`expo/src/dados/questoes-reais-lote2.ts` (exporta
+`QUESTOES_REAIS_LOTE2`; integração em `questoes.ts` é do
+coordenador, ainda não importado). Pesquisa de APIs/fontes em
+`PESQUISA-APIS-QUESTOES.md`, na raiz do app-mvp.
+
+- FGV · Exame de Ordem OAB 45º (21/12/2025), 46º (03/05/2026) e
+  47º (06/09/2026), 1ª fase, Tipo 1 (Branca): examinadas 240
+  (80/exame), entraram 176 (45º: 57, 46º: 60, 47º: 59). Fora: 1
+  anulada (47º, questão 47), 36 de Ética/Filosofia/Eleitoral (leis
+  fora do pacote) e 27 sem artigo claro no pacote (LGPD, Lei de
+  Migração, LRF fiscal, tratados e leis especiais fora do pacote).
+- PDFs oficiais em s.oab.org.br, SHA-256 conferidos na coleta:
+  - 45 caderno https://s.oab.org.br/arquivos/2025/12/d092ea6d-5bdc-435e-a043-31520b8cdc95.pdf
+    `491405044d76b11475edb33170ec5d42590b790f856dc774517653f220380518`
+  - 45 gabarito definitivo https://s.oab.org.br/arquivos/2026/01/038bd1b7-d255-4323-ac1f-c59351757484.pdf
+    `a3c90403f91370714d631063896eac3e96a5cfdd0490e7490e5a4b58b20345a6`
+  - 46 caderno https://s.oab.org.br/arquivos/2026/05/b5f2a4bd-8885-4f42-909f-a2ecac329dab.pdf
+    `100b3e057e476afc37a699471d26025758c074e0f8d7c8aa28eaa6ef52b1ecfa`
+  - 46 gabarito definitivo https://s.oab.org.br/arquivos/2026/05/0662d6ed-01a3-4ee5-905f-a6704d72992b.pdf
+    `c57ac6a6c713f5efa3c3976506cb7f204f734b8ffb34d22cc0d3e23ab6651a5a`
+  - 47 caderno https://s.oab.org.br/arquivos/2026/09/7d502f11-d906-4378-bd43-27e0c854b981.pdf
+    `c93735cf586d20dc38d938e215c568c2478cbd71d06bcc1e2eeff58589cb6b3a`
+  - 47 gabarito definitivo https://s.oab.org.br/arquivos/2026/09/572dc8e2-78a0-4e37-b6de-20709e2c59ab.pdf
+    `480e9da40f4609a9515c20a9de6a239e8be601069b34e3bc09ac699d3d69d669`
+
+Licença/uso: o mesmo nomeado acima, sem exagero — nenhuma licença
+da FGV/OAB concedida ou alegada; confirmação de advogado antes de
+uso comercial em app pago.

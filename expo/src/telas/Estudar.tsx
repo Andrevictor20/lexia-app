@@ -14,6 +14,7 @@ import {
 import { Icone } from "../componentes/Icones";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QUESTOES, type Questao } from "../dados/questoes";
+import { carregarBancoQuestoes } from "../logica/questoes-offline";
 import {
   TEMAS_DISCURSIVA, corrigirDiscursiva, embaralharAlternativas, hojeISO, pontosFracos,
   questoesDoSimulado, revisarCartao, vencidos,
@@ -714,6 +715,15 @@ export function Estudar({
   const [historico, setHistorico] = useState<RespostaHistorico[]>([]);
   const [cartoes, setCartoes] = useState<CartaoRevisao[]>([]);
   const [temaDiscursiva, setTemaDiscursiva] = useState(0);
+  // Banco vigente: cache baixado do Supabase (Perfil > Banco de
+  // questões) sobre o embutido; sem download, o embutido mesmo.
+  // Leitura só do AsyncStorage — funciona sem rede.
+  const [banco, setBanco] = useState<Questao[]>(QUESTOES);
+  useEffect(() => {
+    carregarBancoQuestoes(AsyncStorage, QUESTOES)
+      .then((r) => { if (r.doCache > 0) setBanco(r.questoes); })
+      .catch(() => {});
+  }, []);
   const historicoRef = useRef<RespostaHistorico[]>([]);
   const cartoesRef = useRef<CartaoRevisao[]>([]);
 
@@ -772,7 +782,7 @@ export function Estudar({
 
   const iniciarSessao = (diagnostico: boolean, cfg: ConfigEstudo = config) => {
     const sessao = montarSessao({
-      questoes: QUESTOES,
+      questoes: banco,
       historico: historicoRef.current,
       config: cfg,
       quantas: 5,
@@ -847,7 +857,7 @@ export function Estudar({
 
   const fracosInfo = pontosFracos(historico);
   const fracos = fracosInfo.artigos.map((a) => {
-    const q = QUESTOES.find((x) => x.ref === a.ref)!;
+    const q = banco.find((x) => x.ref === a.ref)!;
     return { ...q, erros: a.erros };
   }).filter((q) => q.leiId);
   const leiCDC = leisLista.find((l) => metaLei(l).sigla.toUpperCase() === "CDC");
@@ -855,8 +865,8 @@ export function Estudar({
   // Questão do dia respeita os assuntos marcados; sem questão autoral
   // para eles, estado vazio honesto em vez de trocar o assunto calado.
   const poolDia = useMemo(
-    () => filtrarPorAssuntos(QUESTOES, config.assuntos) as Questao[],
-    [config.assuntos],
+    () => filtrarPorAssuntos(banco, config.assuntos) as Questao[],
+    [banco, config.assuntos],
   );
   const questaoDiaAtual = poolDia.length ? poolDia[questaoDoDia % poolDia.length] : null;
   const modoDia: "multipla" | "certo-errado" = config.tipo === "certo-errado" ? "certo-errado" : "multipla";
@@ -895,7 +905,7 @@ export function Estudar({
   // Ajuda da Lexia no plano: ponto fraco real + trecho do artigo mais
   // errado, gerado no aparelho (sem caixa-preta, sem inventar edital).
   const refMaisErrada = fracosInfo.artigos[0];
-  const questaoFraca = refMaisErrada ? QUESTOES.find((q) => q.ref === refMaisErrada.ref) : undefined;
+  const questaoFraca = refMaisErrada ? banco.find((q) => q.ref === refMaisErrada.ref) : undefined;
   const assuntoFraco = stats.porAssunto.length
     ? [...stats.porAssunto].sort((a, b) => pctDe(a.taxa) - pctDe(b.taxa))[0]
     : null;
@@ -1415,7 +1425,7 @@ export function Estudar({
             {
               titulo: "Questões ligadas a artigos",
               meta: "Correção pelo trecho exato",
-              tag: `${QUESTOES.length} questões`,
+              tag: `${banco.length} questões`,
               acao: () => {
                 setRespostasSimulado([]);
                 setSimuladoAberto(true);
@@ -1641,6 +1651,7 @@ export function Estudar({
       />
 
       <Simulado
+        banco={banco}
         aberto={simuladoAberto}
         fechar={() => setSimuladoAberto(false)}
         config={config}
@@ -1656,6 +1667,7 @@ export function Estudar({
 }
 
 function Simulado({
+  banco,
   aberto,
   fechar,
   config,
@@ -1663,6 +1675,7 @@ function Simulado({
   aoResponderQuestao,
   aoTerminar,
 }: {
+  banco: Questao[];
   aberto: boolean;
   fechar: () => void;
   config: ConfigEstudo;
@@ -1671,7 +1684,7 @@ function Simulado({
   aoTerminar: (respostas: boolean[]) => void;
 }) {
   const questoes = useMemo(() => {
-    const pool = filtrarPorAssuntos(QUESTOES, config.assuntos) as Questao[];
+    const pool = filtrarPorAssuntos(banco, config.assuntos) as Questao[];
     return questoesDoSimulado(pool);
     // Recalcula ao abrir, com a configuração vigente naquele momento.
     // eslint-disable-next-line react-hooks/exhaustive-deps

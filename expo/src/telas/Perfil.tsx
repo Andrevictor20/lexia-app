@@ -17,6 +17,7 @@ import { cores, fontes, raios, sombraCartao, tabular } from "../tema/tokens";
 import { Fundo, Grupo, SecHead, estilosComuns } from "../componentes/comuns";
 import { Icone } from "../componentes/Icones";
 import { BotaoPrivacidade, ControleConsentimentoIA } from "../componentes/Conformidade";
+import { BancoQuestoesOffline } from "../componentes/BancoQuestoesOffline";
 
 interface Contagens {
   grifos: number;
@@ -61,13 +62,15 @@ export function Perfil(props: {
 }
 
 function PerfilComClerk(props: React.ComponentProps<typeof PerfilLocal>) {
-  const { isLoaded, isSignedIn } = useAuth();
+  const { isLoaded, isSignedIn, getToken } = useAuth();
   const { user } = useUser();
+  const obterToken = React.useCallback(() => getToken(), [getToken]);
   const nome = user?.fullName || user?.firstName || "";
   const email = user?.primaryEmailAddress?.emailAddress || "";
   return (
     <PerfilLocal
       {...props}
+      obterToken={obterToken}
       identidade={
         !isLoaded
           ? { estado: "carregando" }
@@ -89,6 +92,7 @@ function PerfilLocal({
   abrirPlano,
   irPara,
   aoSair,
+  obterToken,
   identidade = { estado: "sem-conta" },
 }: {
   voltar: () => void;
@@ -100,6 +104,7 @@ function PerfilLocal({
   abrirPlano: () => void;
   irPara: (a: Aba) => void;
   aoSair: () => void;
+  obterToken?: () => Promise<string | null>;
   identidade?:
     | { estado: "carregando" }
     | { estado: "sem-conta" }
@@ -245,6 +250,9 @@ function PerfilLocal({
             accessibilityLabel="Nome neste aparelho"
           />
         </View>
+
+        <SecHead titulo="Banco de questões" meta="offline" />
+        <BancoQuestoesOffline logado={logado} obterToken={obterToken} />
 
         <SecHead titulo="Plano" />
         <Entrada variante="escala">
